@@ -37,6 +37,10 @@ PAGES = {
     "pharm/mock/index.html": "pharm-mock",
     "pharm/endodontic/index.html": "pharm-endodontic",
     "pharm/perio/index.html": "pharm-perio",
+    "psych/index.html": "psych-index",
+    "psych/guide.html": "psych-guide",
+    "psych/practice.html": "psych-practice",
+    "psych/terms.html": "psych-terms",
 }
 STYLE_BLOCK = re.compile(r'<style id="study-desk-theme">.*?</style>\n?', re.S)
 BODY = re.compile(r"<body\b([^>]*)>")

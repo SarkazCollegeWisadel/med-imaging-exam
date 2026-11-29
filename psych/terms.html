@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../finals/review.css"><link rel="stylesheet" href="../learn/transfer.css">
+<script defer src="../finals/review.js"></script><script defer src="../learn/transfer.js"></script>
+<title>名词与案例 · 学习台</title><style id="study-desk-theme">
+@font-face {
+  font-family: "Desk Song";
+  src: local("STSong"), local("华文宋体");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --desk-bg: #f3f0f1;
+  --desk-paper: #fffdfd;
+  --desk-ink: #2d272e;
+  --desk-muted: #625561;
+  --desk-line: #dcd1da;
+  --desk-fold: #ede4eb;
+  --desk-accent: #60475a;
+  --desk-hover: #75576e;
+  --desk-glass: linear-gradient(151deg, #fffdfdf2, #eee6eddb);
+  --desk-shadow: 0 2px 4px #392f3609, 0 8px 24px #392f3608;
+  --desk-song: "Desk Song", "STSong", "华文宋体", "Songti SC", SimSun, serif;
+  --desk-width: 820px;
+  --desk-spring: cubic-bezier(.18, 1.24, .32, 1);
+  --desk-spring-press: cubic-bezier(.2, 1.45, .47, 1);
+
+  /* Existing pages use several names for the same roles. */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --ok: #226040;
+  --okbg: #e8f4eb;
+  --bad: #922f34;
+  --badbg: #faebec;
+  --warn: #744c1b;
+  --warnbg: #f7f0e3;
+}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:desk-page-out .2s ease both}
+::view-transition-new(root){animation:desk-page-in .36s cubic-bezier(.22,1,.36,1) both}
+@keyframes desk-page-out{to{opacity:0;transform:translateY(-4px)}}
+@keyframes desk-page-in{from{opacity:0;transform:translateY(9px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+.pleats{position:absolute;z-index:-1;overflow:hidden;right:-1px;bottom:23px;width:clamp(160px,27vw,370px);height:100px;pointer-events:none;opacity:.86}
+.pleats i{position:absolute;inset:0}
+.pleats i:nth-child(1){clip-path:polygon(0 88%,42% 13%,33% 100%);background:linear-gradient(130deg,#c5b5c496,#efeaed)}
+.pleats i:nth-child(2){clip-path:polygon(33% 100%,42% 13%,62% 29%);background:linear-gradient(130deg,#c0abba,#e9e0e7)}
+.pleats i:nth-child(3){clip-path:polygon(33% 100%,62% 29%,62% 75%);background:linear-gradient(140deg,#eee5ec,#d4c4d0)}
+.pleats i:nth-child(4){clip-path:polygon(62% 29%,83% 0,62% 75%);background:linear-gradient(125deg,#c7b2c2,#eee5ec)}
+.pleats i:nth-child(5){clip-path:polygon(62% 75%,83% 0,100% 56%);background:linear-gradient(120deg,#d5c4d0,#f4eff4)}
+
+body.study-page {
+  background: radial-gradient(ellipse at 85% 0, #eee6ed, transparent 550px), var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.study-page :is(h1, h2, .stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  font-family: var(--desk-song);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.study-page :is(h1, h2, h3, h4) { color: var(--desk-ink); }
+.study-page a { color: var(--desk-accent); }
+.study-page :is(.sub, .foot, .src, .hint, .cap, figcaption, .who) { color: var(--desk-muted); }
+.study-page :is(a, button, summary, input, textarea):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 3px;
+}
+
+.study-page .study-desk-nav {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  padding-inline: clamp(10px, 3vw, 22px);
+  border-bottom: 0;
+}
+
+.study-page .study-desk-nav::after {
+  content: "";
+  position: absolute;
+  inset: auto max(12px, calc((100% - var(--desk-width)) / 2)) 0;
+  border-bottom: 1px solid var(--desk-line);
+  pointer-events: none;
+}
+
+.study-page .study-desk-links { max-width: var(--desk-width); }
+.study-page .study-desk-links > span {
+  margin-inline-start: auto;
+  color: var(--desk-muted);
+  font-size: .83em;
+}
+
+.study-page :is(.study-desk-nav a, .btn, .bar button, .tools button, .chip, .acts button, .copy, .jump a, :where(#toTop)) {
+  min-height: 34px;
+  border: 1px solid var(--desk-line);
+  border-radius: 100px;
+  background: var(--desk-glass);
+  color: var(--desk-accent);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 5px #5034480d;
+  transition: transform .26s var(--desk-spring-press), background-color .18s, border-color .18s;
+}
+
+.study-page :is(.study-desk-nav a, .btn, .bar button, .tools button, .chip, .acts button, .copy, .jump a, :where(#toTop)):hover {
+  background: #fff;
+  border-color: #af96aa;
+}
+
+.study-page :is(.btn, .bar button, .tools button, .chip, .acts button, .copy, :where(#toTop)):active {
+  transform: scale(.965);
+}
+
+.study-page :is(.btn.on, .bar button.on, .bar button.primary, .tools button.on, .chip.on, .acts button.on) {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+.study-page :is(.btn.on, .bar button.on, .bar button.primary, .tools button.on, .chip.on, .acts button.on):hover {
+  background: var(--desk-hover);
+  color: #fff;
+}
+
+.study-page :is(.copy.done, .acts button.ok) {
+  background: var(--okbg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.study-page :is(.acts button.bad, .acts button.wrong) {
+  background: var(--badbg);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.study-page button:disabled { opacity: .55; }
+
+.study-page > :is(header, .top),
+.study-page .study-hero,
+.study-page[data-desk-page="premed-quiz"] > .bar {
+  position: relative;
+  isolation: isolate;
+  z-index: auto;
+  max-width: var(--desk-width);
+  margin: 10px auto 14px;
+  padding: clamp(16px, 3vw, 27px);
+  border: 1px solid var(--desk-line);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fffdfd 46%, #f0e8ef);
+  box-shadow: var(--desk-shadow);
+}
+
+/* A fold on the heading surface leaves the exercise and source areas quiet. */
+.study-page > :is(header, .top)::after,
+.study-page .study-hero::after,
+.study-page[data-desk-page="premed-quiz"] > .bar::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(33%, 185px);
+  height: 100%;
+  background: linear-gradient(142deg, #d5c3d1 13%, #eee5ed 13% 38%, #d9c8d5 38% 51%, #f1eaf0 51%);
+  clip-path: polygon(66% 0, 100% 0, 100% 82%, 59% 100%, 0 100%, 42% 61%);
+  border-radius: 0 13px 13px 0;
+  opacity: .53;
+  pointer-events: none;
+}
+
+.study-page > :is(header, .top) h1,
+.study-page .study-hero h1,
+.study-page[data-desk-page="premed-quiz"] .bar h1 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  color: var(--desk-ink);
+  font: 400 clamp(26px, 4.8vw, 43px)/1.2 var(--desk-song);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.study-page > header .wrap { padding-inline: 0; }
+.study-page > :is(header, .top, .study-hero) :is(.sub, p) { color: var(--desk-muted); }
+.study-page .study-hero .sub { margin-bottom: 0; }
+.study-page .wrap { max-width: var(--desk-width); }
+.study-page .study-course-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.study-page .study-course-links a {
+  padding: 7px 10px;
+  background: #fffdfd99;
+  border: 1px solid var(--desk-line);
+  border-radius: 7px;
+  color: var(--desk-accent);
+  font-size: .82em;
+  text-decoration: none;
+}
+.study-page .study-course-links a:hover { background: var(--desk-fold); }
+
+.study-page .bar,
+.study-page .tools,
+.study-page .filters,
+.study-page > nav:not(.study-desk-nav),
+.study-page .jump,
+.study-page #score.score {
+  position: static;
+  inset: auto;
+  z-index: auto;
+}
+
+.study-page :is(.bar, .tools, .filters, .jump) { color: var(--desk-muted); }
+.study-page :is(.tools, .filters, .jump) { align-items: center; }
+.study-page .tools { margin-top: 12px; }
+.study-page .filters { padding-block: 9px; }
+.study-page .bar {
+  background: var(--desk-glass);
+  backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--desk-line);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+.study-page .bar .score { color: var(--ok); font-family: system-ui, sans-serif; letter-spacing: 0; }
+.study-page .bar .sc { color: var(--desk-ink); }
+.study-page header .bar { margin-top: 12px; }
+.study-page > nav:not(.study-desk-nav) {
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  background: transparent;
+  border-color: var(--desk-line);
+}
+.study-page > nav:not(.study-desk-nav) a {
+  background: var(--desk-fold);
+  color: var(--desk-accent);
+  border: 1px solid var(--desk-line);
+}
+.study-page > nav:not(.study-desk-nav) a:hover,
+.study-page > nav:not(.study-desk-nav) a.hl {
+  background: var(--desk-accent);
+  color: #fff;
+}
+.study-page .jump {
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 8px auto 0;
+  padding-inline: 14px;
+}
+.study-page .study-section-jump { margin-top: 12px; padding: 0; }
+.study-page .jump a { display: inline-flex; align-items: center; }
+.study-page #toTop {
+  position: static;
+  justify-content: center;
+  margin: 12px auto;
+}
+
+.study-page :is(.qi, .card, .b1box, .essay, .hero, .q:has(> .qh), details.sec, details.honesty, #toc) {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: 13px;
+  box-shadow: var(--desk-shadow);
+}
+.study-page .sec .card { border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
+.study-page :is(.qi img, .imgs img, .card > img) { border-color: var(--desk-line); }
+.study-page :is(.stem, .st, .ask, .card header h3) {
+  font-size: clamp(17px, 2.35vw, 20px);
+  line-height: 1.48;
+}
+.study-page :is(.tag:not(.warn, .ok, .n, .g, .bad), .b.sub) {
+  background: var(--desk-fold);
+  color: var(--desk-accent);
+  border-color: #d8c9d6;
+}
+.study-page :is(.tag.warn, .noimg, .b.warn) {
+  background: var(--warnbg);
+  color: var(--warn);
+  border-color: #d7bd91;
+}
+.study-page :is(.tag.g, .tag.ok, .b.exam) { background: var(--okbg); color: var(--ok); }
+.study-page :is(.tag.bad, .tag.n) { background: var(--badbg); color: var(--bad); }
+.study-page .opt {
+  background: #fdfafb;
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+}
+.study-page :is(.opt.sel, button.opt:hover):not(.right, .wrong, .wrongpick) { background: var(--desk-fold); }
+.study-page .opt :is(.lb, .k) { color: var(--desk-accent); }
+/* Masked pages answer nothing until the card is opened: data-desk-mask="on". */
+.study-page:not([data-desk-mask="on"]) .opt.right,
+.study-page .card.ans-on .opt.right {
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+.study-page:not([data-desk-mask="on"]) .opt.right :is(.k, .lb),
+.study-page .card.ans-on .opt.right :is(.k, .lb) { color: var(--ok); }
+.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick) {
+  background: var(--badbg);
+  border-color: var(--bad);
+}
+.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick) :is(.k, .lb) { color: var(--bad); }
+/* Missed a correct option on a wrong answer: amber, distinct from the answer green. */
+.study-page .card.ans-on .opt.missed {
+  background: var(--warnbg);
+  border-color: var(--warn);
+}
+.study-page .card.ans-on .opt.missed :is(.k, .lb) { color: var(--warn); }
+.study-page .opt.mine:not(.right, .wrong, .wrongpick) { background: var(--warnbg); border-color: var(--warn); }
+.study-page .card.ok { border-left: 3px solid var(--ok); }
+.study-page .card.wrong { border-left: 3px solid var(--bad); }
+.study-page .ans {
+  background: linear-gradient(148deg, #fbf5f9, var(--desk-fold));
+  border-color: #bca3b6;
+  color: var(--desk-ink);
+  transform-origin: top center;
+}
+.study-page .ans.warn { background: var(--warnbg); border-color: var(--warn); }
+.study-page .ansline b { color: var(--ok); }
+.study-page .mine { color: var(--desk-muted); }
+.study-page :is(.note.srcbox, .note.mid, .note.none, .ans .src, .src.no, .card .src:not(span), .prompt, .b1lead) {
+  background: #f4eef3;
+  color: var(--desk-muted);
+  border-color: #cdbac9;
+}
+.study-page .note.srcbox code {
+  background: #e8dce6;
+  color: #493646;
+  overflow-wrap: anywhere;
+}
+.study-page .src::before,
+.study-page .src.no::before { color: var(--desk-muted); }
+.study-page :is(details pre, code, th) { background: #f2ebf0; }
+.study-page :is(th, td) { border-color: var(--desk-line); }
+.study-page :is(h2.part, article h2) {
+  background: linear-gradient(113deg, var(--desk-fold) 64%, transparent 64%);
+  border-color: #aa8fa3;
+}
+
+.study-page[data-desk-page="premed-guide"] :is(main p, main li, td, strong) { color: var(--desk-ink); }
+.study-page[data-desk-page="premed-guide"] :is(blockquote, blockquote p, th) { color: var(--desk-muted); }
+.study-page[data-desk-page="premed-guide"] :is(blockquote, tr:nth-child(even) td) { background: #f4edf2; border-color: var(--desk-line); }
+.study-page[data-desk-page="premed-guide"] :is(code, hr, .foot) { border-color: var(--desk-line); }
+.study-page[data-desk-page="premed-guide"] code { color: var(--desk-accent); }
+.study-page[data-desk-page="premed-guide"] .go a { background: var(--desk-accent); color: #fff; }
+.study-page[data-desk-page="premed-guide"] .go a:hover { background: var(--desk-hover); }
+
+.study-page[data-desk-page="premed-quiz"] .q {
+  font-size: clamp(17px, 2.35vw, 20px);
+  line-height: 1.48;
+}
+.study-page[data-desk-page="premed-quiz"] .bar h1 {
+  display: flex;
+  flex-wrap: wrap;
+}
+.study-page[data-desk-page="premed-quiz"] .bar h1 span {
+  color: var(--desk-muted);
+  font-family: system-ui, sans-serif;
+}
+.study-page[data-desk-page="premed-quiz"] .bar h1 .score { color: var(--ok); }
+.study-page[data-desk-page="premed-quiz"] .hd { color: var(--desk-muted); }
+.study-page[data-desk-page="premed-quiz"] button.show {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fff;
+}
+.study-page[data-desk-page="premed-quiz"] button.show:hover { background: var(--desk-hover); }
+.study-page[data-desk-page="odontogenic"] #score {
+  max-width: var(--desk-width);
+  margin: 0 auto 12px;
+  background: var(--desk-glass);
+  border: 1px solid var(--desk-line);
+  border-radius: 11px;
+}
+.study-page[data-desk-page="odontogenic"] .card > .q { font-size: 20px; }
+.study-page.hide-ans[data-desk-page="imaging-list"] .ans b { background: #d9ccd6; color: transparent; }
+.study-page[data-desk-page="imaging-quiz"] :is(.prompt b, summary) { color: var(--desk-accent); }
+.study-page[data-desk-page="imaging-quiz"] details { background: #f5eef4; border-color: var(--desk-line); }
+.study-page[data-desk-page="imaging-quiz"] details .ans { background: transparent; color: var(--desk-accent); font-family: var(--desk-song); font-size: 18px; }
+.study-page[data-desk-page="pharm"] details { border: 1px solid var(--desk-line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold .34s cubic-bezier(.19, 1, .36, 1) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: .28; transform: perspective(460px) rotateX(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .study-page > :is(header, .top),
+  .study-page[data-desk-page="premed-quiz"] > .bar { margin-inline: 12px; }
+  .study-page[data-desk-page="odontogenic"] #score { margin-inline: 14px; }
+}
+
+@media (max-width: 540px) {
+  .pleats { height: 65px; width: 155px; opacity: .65; bottom: 27px; }
+}
+
+@media (max-width: 520px) {
+  .study-page .study-desk-links { gap: 5px 9px; }
+  .study-page .study-desk-links > span { margin-inline-start: 0; }
+  .study-page > :is(header, .top),
+  .study-page .study-hero,
+  .study-page[data-desk-page="premed-quiz"] > .bar { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-page :is(a, button) { transition: none !important; }
+}
+
+/* Standalone study pages that use the shared navigation without a local shell. */
+.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  text-decoration: none;
+}
+.study-page[data-desk-page="premed-environment"] { margin: 0; line-height: 1.65; }
+.study-page[data-desk-page="premed-environment"] main {
+  box-sizing: border-box;
+  max-width: var(--desk-width);
+  margin: auto;
+  padding: 12px 16px 28px;
+}
+.study-page[data-desk-page="premed-environment"] .card { padding: 12px 15px; margin-block: 10px; }
+.study-page[data-desk-page="premed-environment"] .card h3 { margin: 0; font-size: 18px; }
+.study-page[data-desk-page="premed-environment"] summary { cursor: pointer; padding: 4px 0; color: var(--desk-accent); }
+.study-page[data-desk-page="patho"] .card.key { border-inline-start: 3px solid var(--desk-accent); }
+.study-page[data-desk-page="patho"] .card > .q { font-family: var(--desk-song); }
+.study-page[data-desk-page="patho"] .bar button.primary { color: var(--desk-paper); }
+.study-page:is([data-desk-page="pharm-endodontic"], [data-desk-page="pharm-perio"]) :is(.card .body th, .numt th) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+</style>
+</head>
+<body data-course="psych" class="study-page" data-desk-page="psych-terms">
+<div class="study-desk-nav"><nav class="study-desk-links"><a href="../learn/">← 帮学总入口</a><a href="index.html">医学心理学</a></nav></div>
+<main class="desk"><header class="study-hero"><h1>名词与案例</h1>
+<p class="sub">49 条名词解释、20 个案例分析共 60 问。先自己想，再展开对答案。</p></header>
+<nav class="actions"><a class="btn" href="index.html">回学科首页</a><a class="btn" href="practice.html">去做题</a></nav>
+<h2 id="terms">名词解释</h2>
+<p class="note">主观题按「采分点」背：定义 + 提出者/年代 + 关键特征。以下为来源原文，未改写。</p>
+<details class="group"><summary>第一章 绪论 <small>· 7 条</small></summary>
+<article class="question"><small class="tag">医学心理学</small><details class="solution"><summary>看标准答案</summary><p>医学心理学是心理学与医学相互交叉结合的一门新兴学科，主要研究心理因素、健康和疾病三者之间的相互关系，探究心理活动在疾病发生、发展、转归以及预防康复全过程中的作用，同时运用心理学理论和技术解决临床各类医学场景中的心理行为问题。</p></details></article>
+<article class="question"><small class="tag">生物-心理-社会医学模式</small><details class="solution"><summary>看标准答案</summary><p>由恩格尔1977年提出，该模式摒弃了传统单一的生物医学模式，认为人体疾病与健康并非仅由生物因素决定，而是生物、心理、社会三大因素共同相互作用、共同影响的结果，是现代医学主流指导模式。</p></details></article>
+<article class="question"><small class="tag">心身疾病</small><details class="solution"><summary>看标准答案</summary><p>狭义指由心理社会因素作为主要病因参与发病，躯体存在明确器质性病理改变或生理功能紊乱的一类躯体疾病，心理因素在疾病的发生、加重、缓解过程中起到关键作用。</p></details></article>
+<article class="question"><small class="tag">观察法</small><details class="solution"><summary>看标准答案</summary><p>医学心理学最基础、最常用的研究方法。研究者通过直接或间接观察被试的外在行为、言语、表情等客观表现，记录心理活动规律，不干预、不控制研究对象，操作简便但主观性较强，难以探究内在心理动因。</p></details></article>
+<article class="question"><small class="tag">调查法</small><details class="solution"><summary>看标准答案</summary><p>通过问卷、访谈、座谈等形式，向研究对象或知情者收集相关心理与行为资料，间接了解个体心理特征的研究方法。适合大范围群体研究，效率高，缺点是资料易受被试主观意愿影响，客观性有限。</p></details></article>
+<article class="question"><small class="tag">测验法</small><details class="solution"><summary>看标准答案</summary><p>采用标准化、信效度合格的心理量表，定量测量个体的人格、情绪、智力、心理健康水平等心理特质的研究方法。结果客观、便于横向对比，是临床心理评估最核心的研究与测评手段。</p></details></article>
+<article class="question"><small class="tag">实验法</small><details class="solution"><summary>看标准答案</summary><p>医学心理学科学性最强的研究方法。研究者主动人为控制无关变量，操纵自变量，观测因变量的变化，明确变量之间的因果关系，分为实验室实验和现场实验，结果精准可控，但人为控制易脱离真实临床场景。</p></details></article>
+</details>
+<details class="group"><summary>第二章 医学心理学主要理论流派 <small>· 9 条</small></summary>
+<article class="question"><small class="tag">潜意识（无意识）</small><details class="solution"><summary>看标准答案</summary><p>精神分析学派核心概念，指个体无法被自我察觉、不能有意识感知的心理活动，包含被压抑的本能欲望、童年创伤、冲动与动机，是人类心理活动最原始、最主要的部分，也是神经症、心理冲突产生的根源。</p></details></article>
+<article class="question"><small class="tag">本我、自我、超我</small><details class="solution"><summary>看标准答案</summary><p>弗洛伊德人格三分结构。①本我：人格最原始部分，遵循快乐原则，追求本能欲望即刻满足；②自我：人格意识层面，遵循现实原则，协调本我冲动与现实环境的冲突；③超我：人格道德层面，遵循道德原则，代表社会规范、良心与自我理想。</p></details></article>
+<article class="question"><small class="tag">心理防御机制</small><details class="solution"><summary>看标准答案</summary><p>自我面对内心冲突、焦虑与挫折时，无意识启动的一种自我保护心理策略，目的是缓解内心痛苦、减轻焦虑，常见形式包括压抑、否认、投射、合理化、退行、升华等。</p></details></article>
+<article class="question"><small class="tag">经典条件反射</small><details class="solution"><summary>看标准答案</summary><p>巴甫洛夫提出，指一个中性刺激（无关刺激）与无条件刺激反复结合后，中性刺激单独出现即可诱发原本只有无条件刺激才能引发的反射，是后天习得的被动反射，核心规律包含获得、消退、泛化、分化。</p></details></article>
+<article class="question"><small class="tag">操作性条件反射</small><details class="solution"><summary>看标准答案</summary><p>斯金纳提出，个体自发做出某种行为后，受到强化（奖励/惩罚），进而导致该行为发生频率增加或减少的反射，行为在前，刺激结果在后，是人类日常行为习得的主要方式。</p></details></article>
+<article class="question"><small class="tag">需要层次理论</small><details class="solution"><summary>看标准答案</summary><p>马斯洛人本主义心理学核心理论，将人类需要由低到高分为五层：生理需要、安全需要、归属与爱的需要、尊重需要、自我实现需要；低层次需要得到基本满足后，个体才会追求高层次需要。</p></details></article>
+<article class="question"><small class="tag">精神分析理论</small><details class="solution"><summary>看标准答案</summary><p>由弗洛伊德创立的最早的系统心理学理论，核心观点为潜意识决定人的心理与行为，童年早期创伤、性心理发展、人格结构冲突是心理障碍产生的根源；主要研究方法包括自由联想、释梦、移情分析，多用于剖析深层心理冲突与神经症病因。</p></details></article>
+<article class="question"><small class="tag">行为学习理论</small><details class="solution"><summary>看标准答案</summary><p>该理论否认潜意识作用，认为所有正常与异常行为均是后天通过条件反射、强化、观察学习习得而来；心理问题本质是错误学习形成的不良行为，治疗核心为矫正不良行为、重建健康行为，代表人物有巴甫洛夫、斯金纳、班杜拉。</p></details></article>
+<article class="question"><small class="tag">认知理论</small><details class="solution"><summary>看标准答案</summary><p>核心观点：个体的情绪与行为并非由外界事件直接决定，而是由个体对事件的认知评价、思维方式决定；不合理认知、歪曲思维是焦虑、抑郁等情绪障碍的根本原因，治疗核心是纠正非理性认知，重建合理思维模式。</p></details></article>
+</details>
+<details class="group"><summary>第三章 心理学基础 <small>· 11 条</small></summary>
+<article class="question"><small class="tag">感觉</small><details class="solution"><summary>看标准答案</summary><p>人脑对当前直接作用于感觉器官的客观事物个别属性的反映，是最基础、最低级的心理过程，是一切高级心理活动的前提。</p></details></article>
+<article class="question"><small class="tag">知觉</small><details class="solution"><summary>看标准答案</summary><p>人脑对当前直接作用于感觉器官的客观事物整体属性的反映，在感觉基础上产生，具备整体性、选择性、理解性、恒常性四大基本特性。</p></details></article>
+<article class="question"><small class="tag">记忆</small><details class="solution"><summary>看标准答案</summary><p>人脑对过去经历过的事物的识记、保持、再认和回忆的心理过程，分为瞬时记忆、短时记忆、长时记忆三个阶段，是连接过去与当下心理活动的基础。</p></details></article>
+<article class="question"><small class="tag">思维</small><details class="solution"><summary>看标准答案</summary><p>人脑对客观事物间接、概括的反映，是人认知过程的最高级形式，能够揭露事物本质特征与内在规律，具备间接性、概括性两大核心特征。</p></details></article>
+<article class="question"><small class="tag">心境</small><details class="solution"><summary>看标准答案</summary><p>一种微弱、持久、具有弥漫性的情绪状态，无明确指向性，会在长时间内影响个体全部心理活动与行为表现，比如长期低落、平静愉悦。</p></details></article>
+<article class="question"><small class="tag">激情</small><details class="solution"><summary>看标准答案</summary><p>一种强烈、短暂、爆发式的情绪状态，有明确指向性和明显外部行为表现，个体自控能力短暂下降，例如暴怒、狂喜、极度悲痛。</p></details></article>
+<article class="question"><small class="tag">应激（情绪应激）</small><details class="solution"><summary>看标准答案</summary><p>个体面对突发、危急或重大压力事件时产生的高度紧张的情绪状态，目的是调动全身资源应对危机，长期应激会损伤身心健康。</p></details></article>
+<article class="question"><small class="tag">动机冲突</small><details class="solution"><summary>看标准答案</summary><p>个体在有目的的行为活动中，同时存在两个或两个以上相互矛盾、无法同时满足的动机，进而产生的心理冲突。分为双趋冲突、双避冲突、趋避冲突、多重趋避冲突四类。</p></details></article>
+<article class="question"><small class="tag">人格</small><details class="solution"><summary>看标准答案</summary><p>个体先天遗传与后天环境共同作用下，形成的整体且稳定的心理特征总和，包含气质、性格、自我意识三部分，具有独特性、稳定性、整体性、社会性四大特征。</p></details></article>
+<article class="question"><small class="tag">气质</small><details class="solution"><summary>看标准答案</summary><p>与生俱来的、先天的神经活动类型决定的心理活动动力特征，主要表现在心理活动速度、强度、灵活性、指向性，无好坏之分，分为胆汁质、多血质、黏液质、抑郁质四种类型。</p></details></article>
+<article class="question"><small class="tag">性格</small><details class="solution"><summary>看标准答案</summary><p>个体后天在社会生活中形成的，对客观现实稳定的态度以及与之匹配的习惯化行为方式，是人格的核心内容，有明显的好坏善恶之分。</p></details></article>
+</details>
+<details class="group"><summary>第四章 心理发展与心理健康 <small>· 3 条</small></summary>
+<article class="question"><small class="tag">心理健康</small><details class="solution"><summary>看标准答案</summary><p>指个体心理活动自身完整协调，同时能够良好适应内外环境，情绪稳定、人格完整、人际关系和谐，无心理疾病，且能够充分发挥自身心理潜能的良好心理状态。</p></details></article>
+<article class="question"><small class="tag">关键期</small><details class="solution"><summary>看标准答案</summary><p>个体心理发展过程中，某一心理功能、行为习惯形成的最佳时间段，该阶段个体对特定外界刺激最为敏感，错过关键期后，对应的心理能力培养难度会大幅提升。</p></details></article>
+<article class="question"><small class="tag">自我意识</small><details class="solution"><summary>看标准答案</summary><p>个体对自身身心状态、自身与他人、自身与环境关系的认知与评价，分为自我认识、自我体验、自我调控三个维度，青春期是自我意识发展的关键高峰期。</p></details></article>
+</details>
+<details class="group"><summary>第五章 心理应激 <small>· 5 条</small></summary>
+<article class="question"><small class="tag">心理应激</small><details class="solution"><summary>看标准答案</summary><p>个体察觉环境需求超过自身应对能力时，产生的一系列生理、心理、行为的整体性适应反应，是个体与环境交互作用的紧张状态，适度应激有益健康，过度应激损伤身心。</p></details></article>
+<article class="question"><small class="tag">应激源</small><details class="solution"><summary>看标准答案</summary><p>能够引发个体产生应激反应的所有内外刺激因素，分为躯体性应激源、心理性应激源、社会性应激源、文化性应激源四大类。</p></details></article>
+<article class="question"><small class="tag">认知评价</small><details class="solution"><summary>看标准答案</summary><p>应激过程核心中介变量，指个体对接收到的应激刺激进行性质、危害程度、自身应对能力的判断评估，分为初级评价、次级评价、重新评价三步，直接决定个体应激反应强弱。</p></details></article>
+<article class="question"><small class="tag">应对方式</small><details class="solution"><summary>看标准答案</summary><p>个体面对应激事件时，为缓解焦虑、消除压力、适应环境而采取的各种认知和行为策略，分为问题关注应对（直面解决问题）和情绪关注应对（调节负面情绪）两大类。</p></details></article>
+<article class="question"><small class="tag">心身反应</small><details class="solution"><summary>看标准答案</summary><p>应激状态下，个体同时出现的心理情绪反应和躯体生理反应，短期为正常适应性反应，长期持续存在可进一步发展为心身障碍、心身疾病。</p></details></article>
+</details>
+<details class="group"><summary>第八章 心理评估 <small>· 5 条</small></summary>
+<article class="question"><small class="tag">心理评估</small><details class="solution"><summary>看标准答案</summary><p>依据心理学理论和方法，通过观察、访谈、心理测验等多种手段，对个体的心理状态、人格特征、心理行为问题进行客观、全面、系统描述与鉴别的过程，是临床心理诊断、心理干预的前提。</p></details></article>
+<article class="question"><small class="tag">心理测验</small><details class="solution"><summary>看标准答案</summary><p>心理评估最核心、最标准化的工具，指经过标准化程序编制的，客观测量个体心理差异的一类工具，具备标准化、客观性、常模、信度、效度五大基本要素。</p></details></article>
+<article class="question"><small class="tag">信度</small><details class="solution"><summary>看标准答案</summary><p>心理测验的可靠性、稳定性程度，指同一测验对同一组被试多次测量，所得结果的一致性水平，信度越高，测验结果越稳定可信。</p></details></article>
+<article class="question"><small class="tag">效度</small><details class="solution"><summary>看标准答案</summary><p>心理测验的准确性程度，指测验能够准确测量出其想要测量的心理特质的程度，效度是衡量测验质量最核心的指标。</p></details></article>
+<article class="question"><small class="tag">常模</small><details class="solution"><summary>看标准答案</summary><p>心理测验的参照标准，指标准化测验中，大样本正常人群测验结果的平均得分水平，用来对比解释单个被试的测验结果，判断其心理水平处于人群中的位置。</p></details></article>
+</details>
+<details class="group"><summary>第九章 心理干预 <small>· 9 条</small></summary>
+<article class="question"><small class="tag">心理干预</small><details class="solution"><summary>看标准答案</summary><p>在心理学理论指导下，有计划、有步骤地引导、矫正、改善个体心理问题、不良行为和人格偏差，帮助个体恢复心理健康、提升适应能力的各类心理学技术与措施的总称，包含心理咨询与心理治疗两大核心板块。</p></details></article>
+<article class="question"><small class="tag">心理咨询</small><details class="solution"><summary>看标准答案</summary><p>专业心理咨询师运用心理学理论与技术，针对来访者日常心理困惑、发展性心理问题，开展一对一沟通疏导，帮助来访者自我调节、解决心理困扰，服务对象以心理正常人群为主。</p></details></article>
+<article class="question"><small class="tag">心理治疗</small><details class="solution"><summary>看标准答案</summary><p>心理治疗师针对存在心理障碍、心身疾病、异常行为的患者，运用专业心理治疗技术，矫正患者病态心理与异常行为，治疗心理疾病，服务对象为心理异常人群。</p></details></article>
+<article class="question"><small class="tag">移情</small><details class="solution"><summary>看标准答案</summary><p>精神分析治疗专有概念，患者在治疗过程中，将早年对父母或重要他人的情感、欲望，转移投射到治疗师身上，分为正移情（喜爱依赖）和负移情（抵触厌恶），移情是心理治疗的关键突破口。</p></details></article>
+<article class="question"><small class="tag">系统脱敏疗法</small><details class="solution"><summary>看标准答案</summary><p>行为疗法核心技术，核心原理为交互抑制，让患者循序渐进、由弱到强接触恐惧/焦虑刺激，同时配合放松训练，逐步消除焦虑恐惧反应，主要治疗恐怖症、焦虑症。</p></details></article>
+<article class="question"><small class="tag">厌恶疗法</small><details class="solution"><summary>看标准答案</summary><p>行为疗法技术，将患者想要戒除的不良行为，与痛苦、厌恶的刺激反复结合，让患者对不良行为产生厌恶感，从而减少并戒除不良行为，适用于成瘾行为、酗酒、强迫行为矫正。</p></details></article>
+<article class="question"><small class="tag">共情</small><details class="solution"><summary>看标准答案</summary><p>心理咨询与治疗必备核心技术，指治疗师能够设身处地站在来访者角度，感受来访者的情绪、理解来访者内心体验，并且准确反馈给来访者，区别于同情。</p></details></article>
+<article class="question"><small class="tag">放松疗法</small><details class="solution"><summary>看标准答案</summary><p>一类简便常用的行为心理干预方法，通过循序渐进的肌肉放松、呼吸调节训练，降低个体交感神经兴奋性，缓解躯体紧张、焦虑情绪，广泛用于应激障碍、失眠、广泛性焦虑的辅助治疗。</p></details></article>
+<article class="question"><small class="tag">冲击疗法</small><details class="solution"><summary>看标准答案</summary><p>又称满灌疗法，属于暴露疗法，是行为疗法常用技术。与系统脱敏疗法循序渐进的原则相反，该方法让患者直接、一次性暴露在最强烈的恐惧或焦虑刺激情境中，不给予任何放松干预，迫使焦虑情绪自行消退，快速消除恐惧焦虑症状；起效快，但刺激性强，禁用于高血压、心脏病、精神脆弱患者。</p></details></article>
+</details>
+<h2 id="cases">案例分析</h2>
+<p class="note">案例题考的是把理论套到临床情境。先自己口述三句，再展开看参考答案，比对差在哪个采分点。</p>
+<details class="group"><summary>第一章 绪论 · 案例 1 <small>· 3 问</small></summary><p>患者王某，男，45岁，企业部门主管，反复上腹部隐痛、反酸、嗳气6个月，于消化内科就诊后确诊为胃溃疡。患者遵医嘱规律服用抑酸、保护胃黏膜药物四个月，期间严格忌口辛辣生冷食物，多次复查胃镜均提示胃部溃疡病灶范围明显缩小，无幽门螺杆菌感染、无饮食及作息等躯体致病诱因，但患者胃痛、反酸等不适症状始终反复迁延，没有明显缓解。医生进一步深入问诊得知，患者近三年职场竞争压力巨大，日常频繁加班应酬，长期昼夜颠倒，习惯独自压抑烦躁、焦虑等负面情绪，夫妻沟通不畅，家庭矛盾频发，长期处于身心紧绷的状态。后续主管医生联合心理医师，对患者开展一对一情绪疏导和压力调节干预，坚持一个月后，患者焦虑情绪明显缓解，胃部躯体不适彻底消失，复查胃镜提示溃疡完全愈合。</p><article class="question"><small class="tag">问题 1</small><h3>结合本案例，说明医学心理学核心的心身统一观点。</h3><details class="solution"><summary>看参考答案</summary><p>心身统一是医学心理学最核心的基础观点，指人的躯体生理活动与心理活动相互联系、相互影响，二者不可分割。一方面，长期焦虑、压抑、高压等不良心理社会因素，可以诱发、加重躯体器质性疾病；另一方面，躯体长期病痛也会进一步加重个体烦躁、焦虑等负面情绪。本案例中心理压力诱发胃溃疡，心理干预缓解情绪后躯体疾病随之痊愈，充分印证了身心相互作用、身心一体的关系。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>分析传统生物医学模式无法彻底治愈该患者疾病的原因。</h3><details class="solution"><summary>看参考答案</summary><p>传统生物医学模式只关注人体躯体器质性病变，治疗手段仅围绕病灶开展药物治疗，单纯依靠药物修复胃部溃疡；该模式完全忽略心理压力、不良情绪、家庭关系等心理社会致病因素，割裂了心理与躯体之间的内在联系，只治疗身体病痛，没有解决根源性心理问题，因此患者躯体症状始终无法彻底好转。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>简述目前临床主流的医学模式，并说明该模式下临床诊疗的整体思路。</h3><details class="solution"><summary>看参考答案</summary><p>目前临床主流医学模式为生物-心理-社会医学模式。该模式要求临床诊疗不能只关注患者躯体病变，需要同时兼顾三个层面：一是生物层面，对症治疗患者躯体器质性疾病，缓解生理痛苦；二是心理层面，评估患者情绪状态、心理压力，及时开展心理疏导；三是社会层面，关注患者工作环境、家庭关系、社会支持系统，全方位消除疾病诱发因素，实现身心整体治疗。</p></details></article></details>
+<details class="group"><summary>第一章 绪论 · 案例 2 <small>· 3 问</small></summary><p>某三甲医院心内科收治大量冠心病、冠脉支架术后患者，科室医护人员临床观察发现，超过六成住院患者住院期间持续存在恐惧猝死、夜间失眠、过度担忧预后、情绪低落焦虑等心理问题。部分重症患者因为极度恐惧手术风险，坚决拒绝二次介入手术，还有大量患者擅自停药、漏服药物，复诊依从性极差，直接导致术后伤口恢复缓慢，心律失常、胸闷等并发症发生率居高不下。科室后续专职引入医学心理学医师，对所有心内科住院患者开展入院常规心理筛查、术前一对一心理安抚、术后长期情绪随访与健康宣教，经过半年系统化干预，患者治疗依从性大幅提升，术后并发症明显减少，整体康复速度显著加快。</p><article class="question"><small class="tag">问题 1</small><h3>结合本案例，说明心理因素对躯体疾病康复带来的双重影响。</h3><details class="solution"><summary>看参考答案</summary><p>消极心理会阻碍躯体疾病康复，焦虑、恐惧、悲观等负面情绪，会降低患者治疗依从性，加重躯体不适症状，提升术后并发症发病风险，延缓整体康复进程；积极平稳的心理状态能够辅助躯体疾病康复，乐观放松的情绪可以提升机体免疫力，提高患者医嘱配合度，减少躯体不适，有效改善疾病远期预后。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>简述医学心理学在现代临床医疗工作中的主要任务。</h3><details class="solution"><summary>看参考答案</summary><p>第一，研究心理社会因素在疾病发生、发展、转归和康复全过程中的作用；第二，及时筛查、识别临床患者各类不良心理问题；第三，针对患者负面情绪开展专业化心理干预，缓解就医恐惧与疾病焦虑；第四，优化医患沟通模式，减少医患矛盾；第五，配合临床躯体治疗，提升整体诊疗效果，助力患者全面康复。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>结合现代医疗现状，说明临床医学与医学心理学相互结合的必要性。</h3><details class="solution"><summary>看参考答案</summary><p>当下人类疾病诱因不再单一，绝大多数慢性病、心身疾病同时受到生理、心理、社会三重因素共同影响，单纯依靠躯体治疗存在明显局限；现代患者就医需求升级，除了缓解躯体疼痛，同样需要情绪关怀和心理支持；身心联合治疗能够缩短患者康复周期，提升医疗服务质量，减少医疗纠纷，符合现代整体医疗的发展要求。</p></details></article></details>
+<details class="group"><summary>第二章 主要理论流派 · 案例 3 <small>· 3 问</small></summary><p>患儿张某，男，9岁，小学三年级学生，课堂上多次走神讲话扰乱课堂纪律，被班主任当众严厉批评指责，还被要求站立听课一节课。患儿内心产生强烈的愤怒、委屈与羞愧情绪，但是畏惧老师的权威，不敢当场反驳老师，也不敢表达自身不满。放学回到家中之后，患儿没有任何诱因，反复打骂家中温顺的宠物小猫，用力摔毁自己的课本、文具发泄内心怒火。当家长耐心询问发脾气的原因时，患儿始终否认自己对老师心存不满，刻意回避自身真实情绪。</p><article class="question"><small class="tag">问题 1</small><h3>该患儿出现了哪一种心理防御机制？结合案例说明该防御机制的具体特点。</h3><details class="solution"><summary>看参考答案</summary><p>该患儿出现了转移（置换）的心理防御机制。该机制具体特点为：个体面对权威、无法反抗的对象产生负面情绪时，不能直接向原发对象发泄情绪，会在潜意识中将愤怒、委屈等不良情绪转移到弱小、安全、不会带来威胁的替代对象身上，以此缓解内心的心理冲突，个体自身往往无法察觉潜意识的真实想法。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>简述精神分析学派提出的人格三层结构以及各自运行原则。</h3><details class="solution"><summary>看参考答案</summary><p>①本我：是人格最原始的先天部分，遵循快乐原则，一味追求本能欲望的即时满足，没有道德意识和现实判断能力；②自我：是人格的执行者，遵循现实原则，负责调节本我原始冲动、外界现实环境和超我道德约束三者之间的矛盾；③超我：是人格的道德层面，遵循道德原则，包含良心、社会道德规范与理想自我，负责约束个体冲动行为。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>除转移之外，写出四种临床常见的心理防御机制，并简单区分成熟与不成熟防御机制。</h3><details class="solution"><summary>看参考答案</summary><p>常见心理防御机制包括压抑、否认、合理化、升华。其中压抑、否认、合理化属于不成熟防御机制，只能暂时逃避心理冲突，无法从根源解决心理问题；升华属于成熟的心理防御机制，可以将负面冲动转化为积极有益的行为，有利于个体心理健康发展。</p></details></article></details>
+<details class="group"><summary>第二章 主要理论流派 · 案例 4 <small>· 3 问</small></summary><p>患儿陈某，女，3岁，平素身体健康，第一次在社区医院接种疫苗时，针头穿刺皮肤带来明显疼痛感，患儿当场出现剧烈哭闹、身体挣扎、全身紧绷、心率加快的应激反应。后续每一次跟随家长进入医院，只要看到身穿白大褂、佩戴口罩和工作牌的医护人员，即便没有打针、没有任何疼痛刺激，患儿也会立刻出现大声哭闹、后退躲避、手心出汗、紧紧抱住家长不敢靠近医护人员的强烈恐惧行为。</p><article class="question"><small class="tag">问题 1</small><h3>该患儿出现的行为属于哪一类条件反射？分别指出案例中的无条件刺激和条件刺激。</h3><details class="solution"><summary>看参考答案</summary><p>该行为属于巴甫洛夫经典条件反射。无条件刺激是打针穿刺带来的生理性疼痛，该刺激与生俱来，不需要后天学习就可以引发恐惧哭闹反应；条件刺激是身穿白大褂的医护人员，白大褂原本属于中性刺激，后天反复与疼痛刺激绑定，最终单独出现即可诱发患儿恐惧情绪。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>依据行为主义理论，完整分析该患儿恐惧情绪逐步形成的全过程。</h3><details class="solution"><summary>看参考答案</summary><p>最开始白大褂属于中性刺激，患儿看到白大褂不会产生任何恐惧反应；后续反复将白大褂医护人员与打针疼痛同时呈现，让患儿建立二者之间的联结；经过多次重复配对之后，即便没有打针疼痛，仅看到白大褂医护人员，也能触发患儿恐惧哭闹反应，最终完成经典条件反射的建立。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>结合行为主义理论，制定一套适合该患儿、循序渐进消除白大褂恐惧的干预方案。</h3><details class="solution"><summary>看参考答案</summary><p>采用条件反射消退结合系统脱敏疗法开展干预。首先让患儿远距离观察白大褂医护人员，全程无任何穿刺疼痛操作，患儿配合后给予零食、玩具正向奖励；之后逐步缩短患儿与医护人员之间的距离，依旧不开展任何打针操作；最后让患儿近距离接触医护人员，彻底断开白大褂与疼痛之间的心理联结，逐步弱化并消除患儿的条件性恐惧反应。</p></details></article></details>
+<details class="group"><summary>第二章 主要理论流派 · 案例 5 <small>· 3 问</small></summary><p>来访者刘某，女，20岁，大二在校大学生，平时学习态度端正，日常学业成绩处于班级中等水平。期末考试期间，因身体不适临场发挥失常，仅有一门专业必修课考试不及格。自此之后，该学生产生极端片面的负面想法，认为自己学习能力完全不足，做任何事情都会失败，未来考研、求职都会一事无成。近两周该学生持续情绪低落，不愿参与班级社交活动，不愿意前往教室上课，整日独处胡思乱想，出现明显抑郁情绪。</p><article class="question"><small class="tag">问题 1</small><h3>该学生存在哪一种典型认知歪曲？结合案例说明具体行为表现。</h3><details class="solution"><summary>看参考答案</summary><p>该学生存在以偏概全的认知歪曲。具体表现为：仅仅发生一次单科考试失利这一件负面小事，就全盘否定自身全部能力，把单次局部的失败，无限放大为整个人生的全面失败，用单一负面事件否定自我整体价值，是典型的非理性片面思维。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>根据认知心理学理论，说明引发该学生不良情绪的根本原因。</h3><details class="solution"><summary>看参考答案</summary><p>诱发该学生低落抑郁情绪的根本原因，并不是考试失利这件客观事件本身，而是个体针对这件客观事件产生的主观歪曲认知与非理性信念。外界事件只是情绪的诱发诱因，个体自身不合理的思维评价，才是产生不良情绪和消极行为的直接原因。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>简述认知行为疗法干预该来访者负面情绪的完整操作步骤。</h3><details class="solution"><summary>看参考答案</summary><p>第一步，建立良好的咨询关系，共情接纳来访者低落情绪，让来访者充分倾诉内心压力；第二步，引导来访者自我觉察，找出自身以偏概全的错误认知；第三步，通过过往成功经历、客观事实进行合理辩论，反驳来访者片面消极的想法；第四步，帮助来访者建立客观、理性的自我评价方式，最终改善消极情绪与逃避行为。</p></details></article></details>
+<details class="group"><summary>第三章 心理学基础 · 案例 6 <small>· 3 问</small></summary><p>夜班护士独自在昏暗病房开展夜间查房，病房夜间主灯关闭，仅保留微弱床头夜灯，整体光线昏暗，物体视觉成像模糊。但护士依旧可以快速、准确分辨病床、心电监护仪、输液泵、吸氧装置等各类医疗设备，不会混淆器械用途；同时病房内患者、家属、医护人员混杂，护士可以快速区分身穿工作服的同事和便装家属，优先关注病情异常的患者，不受周围无关人员和环境干扰。</p><article class="question"><small class="tag">问题 1</small><h3>案例中护士的行为分别体现了知觉的哪两种特性？结合案例分别进行说明。</h3><details class="solution"><summary>看参考答案</summary><p>一是知觉恒常性，病房光线昏暗，物体视觉影像发生改变，但是护士依旧可以准确识别各类医疗设备，不会因为光线变化认错物品；二是知觉选择性，病房环境复杂，护士可以主动筛选工作相关的关键信息，忽略无关干扰信息，优先关注患者病情与护理工作。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>简要对比说明感觉和知觉两种基础认知过程的核心区别。</h3><details class="solution"><summary>看参考答案</summary><p>感觉是人脑对客观事物个别属性的反映，属于低级认知过程，与生俱来，不需要过往生活经验参与，几乎没有主观心理加工；知觉是人脑对客观事物整体属性的综合反映，属于高级认知过程，建立在感觉的基础之上，需要依托个人过往经验，带有明显的主观加工成分。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>完整写出知觉四大基本特性，并结合临床护理工作说明知觉的实际应用价值。</h3><details class="solution"><summary>看参考答案</summary><p>知觉四大基本特性分别为选择性、整体性、恒常性、理解性。在临床护理工作中，良好的知觉能力可以帮助护士在复杂嘈杂的病房环境中快速识别病情变化、快速分辨人员身份；夜间昏暗环境下精准完成各项护理操作，提升护理工作效率，同时规避护理差错，保障护理安全。</p></details></article></details>
+<details class="group"><summary>第三章 心理学基础 · 案例 7 <small>· 3 问</small></summary><p>患者周某，女，42岁，确诊乳腺良性结节，拟行微创乳腺手术。术前三天患者逐渐出现心神不宁、坐立不安、夜间入睡困难、夜间频繁惊醒等睡眠问题，同时伴随心慌、胸闷、手心出汗等躯体不适，反复拉住医护人员询问手术创伤大小、术中风险、术后疼痛程度等问题。临床护理观察发现，心态轻微紧张的患者可以主动配合术前备皮、禁食等准备工作，而过度紧张焦虑的患者出现血压异常升高，甚至直接拒绝上台手术。</p><article class="question"><small class="tag">问题 1</small><h3>该患者术前出现的主要负性情绪是什么？简述该种情绪的基本含义。</h3><details class="solution"><summary>看参考答案</summary><p>患者主要出现焦虑情绪。焦虑是个体面对未知潜在危险、无法确定结果的威胁事件时，产生的紧张、担忧、烦躁不安的复合型负性情绪，常常伴随心慌、出汗、失眠等自主神经功能紊乱的躯体症状，也是临床住院患者最常见的情绪问题。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>分别说明适度焦虑和过度焦虑对手术患者术前准备及术后康复带来的不同影响。</h3><details class="solution"><summary>看参考答案</summary><p>适度焦虑可以提升患者机体警觉性与注意力，促使患者主动遵从医护人员医嘱，认真完成术前各项准备工作，利于手术顺利开展；过度焦虑会造成患者自主神经剧烈紊乱，引发血压、心率异常波动，提升麻醉风险与手术风险，降低机体疼痛耐受度，同时会明显延长术后伤口愈合时间，阻碍术后康复。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>从产生起源、稳定性、外部表现三个维度，区分情绪与情感的不同。</h3><details class="solution"><summary>看参考答案</summary><p>从产生起源来看，情绪先天形成，人和动物都具备，情感是后天社会实践逐步形成，为人类独有；从稳定性来看，情绪持续时间短，波动变化快，情感持续时间长久，状态稳定不易改变；从外部表现来看，情绪外在表情、肢体动作明显，容易被他人察觉，情感更加内隐含蓄，外部很难直接观察到变化。</p></details></article></details>
+<details class="group"><summary>第三章 心理学基础 · 案例 8 <small>· 3 问</small></summary><p>患者甲、患者乙两名同龄患者，同期入院治疗急性阑尾炎，二人病情轻重程度、手术方式、病房环境完全一致。患者甲性格直率热情，情绪完全外露，伤口疼痛发作时会直接表达自身不适，情绪来得快消退也快，发脾气之后很快可以平复心情，不会记挂琐事；患者乙性格安静内敛，情绪从不外露，即便伤口剧烈疼痛也默默忍受，不主动告知医护人员，平时心思敏感多疑，总是暗自担心病情恶化、担心术后出现后遗症，夜间反复思虑难以入眠。</p><article class="question"><small class="tag">问题 1</small><h3>判断两名患者分别对应的经典气质类型。</h3><details class="solution"><summary>看参考答案</summary><p>患者甲属于胆汁质；患者乙属于抑郁质。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>为什么心理学中强调四种气质类型本身没有好坏优劣之分？</h3><details class="solution"><summary>看参考答案</summary><p>气质由个体先天高级神经活动类型决定，主要受遗传因素影响，和个人道德品行无关，因此不存在善恶、好坏之分。同时每一种气质都兼具优点和缺点：胆汁质果敢直率但是容易冲动易怒，抑郁质心思细腻共情能力强但是悲观敏感，每一种气质都适配不同生活与工作场景，无法判定哪一种气质更优。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>结合该案例，说明医护人员针对抑郁质患者，应当采取怎样的沟通与护理方式。</h3><details class="solution"><summary>看参考答案</summary><p>沟通时放慢语速、保持温和耐心的态度，避免当众批评、当众讨论患者病情，减少患者心理压力；沟通内容直白明确，不用委婉含蓄的话术，避免患者过度揣测胡思乱想；日常护理中主动观察患者病情与情绪变化，主动询问感受，不要等待患者主动倾诉；日常多给予正向鼓励与肯定，缓解患者自卑、焦虑的负面心态。</p></details></article></details>
+<details class="group"><summary>第四章 心理发展与心理健康 · 案例 9 <small>· 3 问</small></summary><p>来访者赵某，女，18岁，大一新生，入学之前一直由家人全方位照料生活起居，从未独立生活。进入大学之后，需要独自住校，无法适应集体宿舍作息差异、生活习惯不同带来的人际矛盾，同时无法适应大学自主学习模式，缺少老师督促后学业成绩大幅下滑。入学两个月以来，该学生持续感到孤独无助，情绪长期低落，厌恶课堂学习，不愿意参加班级集体活动，多次和家长沟通想要退学返乡，始终无法适应大学全新的学习与生活环境。</p><article class="question"><small class="tag">问题 1</small><h3>该来访者处于哪一个心理发展关键时期？该阶段埃里克森提出的核心心理冲突是什么？</h3><details class="solution"><summary>看参考答案</summary><p>该来访者处于青年早期（青少年晚期）。该阶段埃里克森人格发展理论提出的核心心理冲突为自我同一性对角色混乱，个体需要完成自我认知定位，适应全新社会角色，若适应不良，极易出现环境适应障碍、自我迷茫等心理问题。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>结合该案例，归纳当代青年大学生群体常见的心理健康问题。</h3><details class="solution"><summary>看参考答案</summary><p>常见心理问题主要包括：全新环境带来的生活适应障碍；集体生活中的人际交往矛盾与社交恐惧；自主学习模式转变引发的学业压力焦虑；远离家人之后产生的孤独空虚感；自我认知模糊、未来规划迷茫；情绪自我调节能力不足，负面情绪无法自行疏导。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>结合该学生的具体情况，给出四条针对性的心理健康干预措施。</h3><details class="solution"><summary>看参考答案</summary><p>第一，开展团体心理辅导活动，帮助学生掌握沟通技巧，化解宿舍人际矛盾，提升社交能力；第二，开展学业指导讲座，帮助学生建立自主学习计划，适配大学学习模式，缓解学业焦虑；第三，开展一对一个体心理咨询，疏导孤独、厌学等负面情绪；第四，加强家校联动，家人持续给予情感支持，帮助学生平稳度过适应期。</p></details></article></details>
+<details class="group"><summary>第四章 心理发展与心理健康 · 案例 10 <small>· 3 问</small></summary><p>患者孙某，男，73岁，退休机关干部，退休之前长期担任管理岗位，工作充实，自我价值感较高。退休之后彻底脱离原有工作岗位，社会身份与社会角色完全丧失，每日居家无事可做。子女均在外地工作，日常无暇顾及老人生活，老人长期独自居家生活，处于空巢状态。近半年老人出现明显心理变化：情绪持续低落，总觉得自己年老无用，记忆力进行性下降，极度害怕生病住院、害怕死亡，主动拒绝社区老年文娱活动，整日闭门居家，不愿和邻里沟通交流。</p><article class="question"><small class="tag">问题 1</small><h3>结合案例，简述老年阶段个体常见的心理变化特点。</h3><details class="solution"><summary>看参考答案</summary><p>认知功能出现退行性变化，记忆力、注意力、思维能力逐步减退；情绪变得脆弱敏感，消极低落情绪增多，情绪波动更加明显；自我价值感大幅下降，容易产生无用感、失落感；社交意愿减退，偏好独处，社交退缩明显；内心极度恐惧孤独、躯体疾病以及死亡。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>简述老年人群体最常见的三类心理危机。</h3><details class="solution"><summary>看参考答案</summary><p>第一是退休适应危机，无法适应从在岗工作到退休居家的角色转变；第二是空巢孤独危机，缺少家人陪伴，长期独处产生强烈孤独感；第三是死亡焦虑危机，面对身体机能衰退，对疾病和死亡产生强烈恐惧心理。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>结合老年人心理特点，阐述维护老年人心理健康的具体可行措施。</h3><details class="solution"><summary>看参考答案</summary><p>家人增加日常陪伴与耐心沟通，缓解老人空巢孤独感；鼓励老人参与社区文体活动、老年兴趣社团，丰富日常生活，重建自我价值；尊重老人自身想法与生活习惯，避免一味说教否定；定期开展健康科普，客观讲解老年疾病知识，缓解死亡焦虑；社区定期开展老年心理关怀服务，及时疏导负面情绪。</p></details></article></details>
+<details class="group"><summary>第五章 心理应激 · 案例 11 <small>· 3 问</small></summary><p>患者吴某，男，29岁，身体健康，日常作息规律。某日正常过马路时突发交通事故，车辆近距离撞击带来剧烈惊吓与躯体冲击。车祸发生一瞬间，患者立刻出现心跳急剧加快、全身大汗淋漓、四肢肌肉僵硬紧绷、大脑一片空白、肢体麻木无法动弹的表现。患者外伤痊愈出院一个月之后，依旧频繁夜间做车祸相关噩梦，不敢独自过马路，只要看到来往车辆就心慌紧张、浑身不适，长期处于持续性紧张警觉的应激状态。</p><article class="question"><small class="tag">问题 1</small><h3>本次车祸属于哪一种类型的应激源？该类应激源具备什么特点？</h3><details class="solution"><summary>看参考答案</summary><p>本次车祸属于创伤性灾难性应激源。该类应激源特点为：事件突发、无法提前预判、刺激强度极大，会对个体身心造成强烈冲击，不仅会引发即时急性应激反应，还容易遗留长期慢性心理创伤，诱发持续性应激障碍。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>结合案例内容，区分说明该患者出现的急性应激反应和慢性应激反应。</h3><details class="solution"><summary>看参考答案</summary><p>急性应激反应是车祸发生当下即刻出现的应激表现，包括心跳加速、大汗、肌肉僵硬、大脑空白，属于短时间内突发的生理与心理双重应激；慢性应激反应是创伤过后延迟出现的长期应激表现，包括出院后反复噩梦、惧怕过马路、见到车辆就紧张心慌，属于创伤后持续性的心理应激反应。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>完整阐述心理应激从刺激输入到最终结局的完整发生过程。</h3><details class="solution"><summary>看参考答案</summary><p>首先外界各类应激源对个体产生刺激输入；其次个体先后开展初级评价和次级评价，判断事件威胁程度与自身应对能力；随后个体产生生理、心理、行为三个维度的应激反应；之后个体采取对应的应对方式调节自身状态；最终形成三种结局：成功适应恢复健康、处于亚健康状态、长期应激诱发心身疾病。</p></details></article></details>
+<details class="group"><summary>第五章 心理应激 · 案例 12 <small>· 3 问</small></summary><p>同班两名学习基础、备考时长完全一致的学生，同时参加期末统一结业考试。学生A认为期末考试只是检测自身学习漏洞、查漏补缺的一种方式，即便考试发挥失常也可以后续弥补，心态从容平稳，考前无任何焦虑压力；学生B将考试成绩和个人前途、评优资格、未来升学完全绑定，认为一次考试失利就会毁掉自身发展，考前一周持续失眠、烦躁易怒，学习效率大幅下降，身心压力极大。</p><article class="question"><small class="tag">问题 1</small><h3>两名学生面对相同考试压力，应激反应差距极大，其核心影响因素是什么？</h3><details class="solution"><summary>看参考答案</summary><p>核心影响因素是个体之间的认知评价差异。认知评价是心理应激全过程中最关键的心理中介变量，客观应激事件本身不会直接决定应激强度，个体看待事件的主观想法与评价方式，直接决定自身应激反应的强弱程度。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>分别说明应激过程中初级评价和次级评价的具体含义。</h3><details class="solution"><summary>看参考答案</summary><p>初级评价是个体面对应激事件时的第一步判断，主要评估该事件对自身是否存在威胁、事件好坏程度以及伤害大小；次级评价是第二步判断，主要评估自身拥有的能力、外部支持资源，判断自己是否有足够能力应对本次应激威胁。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>写出心理应激两种主流应对方式，并结合本次考试压力案例分别举例说明。</h3><details class="solution"><summary>看参考答案</summary><p>第一种为问题指向应对，直接直面压力源头，采取实际行动解决问题，本案例中制定复习计划、刷题巩固知识点、补齐学习短板，都属于问题指向应对；第二种为情绪指向应对，不改变考试这件客观事件，只调节自身负面情绪，比如考前倾诉压力、深呼吸放松、运动解压，都属于情绪指向应对。</p></details></article></details>
+<details class="group"><summary>第五章 心理应激 · 案例 13 <small>· 3 问</small></summary><p>患者徐某，男，41岁，互联网企业高管，无高血压家族遗传病史，日常不抽烟、不酗酒、饮食清淡作息规律，无任何不良生活嗜好。近三年公司业务压力暴涨，患者长期高强度加班，每日精神高度紧绷，长期处于慢性心理应激状态。连续两年单位体检均确诊原发性高血压，临床动态血压监测发现：工作忙碌、考核压力大的阶段，血压会急剧升高；带薪休假、远离工作压力之后，血压可以自行回落至正常健康区间。</p><article class="question"><small class="tag">问题 1</small><h3>结合该高血压患者案例，说明心身疾病的完整定义。</h3><details class="solution"><summary>看参考答案</summary><p>心身疾病也称为心理生理疾病，是指以心理社会因素为主要发病诱因，患者躯体存在明确器质性病理改变或者持续性生理功能紊乱，并且个体情绪波动、心理压力变化和躯体病情轻重变化高度相关的一类躯体疾病。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>长期慢性心理应激主要通过哪三条生理通路损伤人体躯体健康？</h3><details class="solution"><summary>看参考答案</summary><p>长期慢性心理应激主要通过自主神经系统、神经内分泌系统、免疫系统三条通路影响躯体健康，持续紊乱三大系统功能，损伤心血管、消化、免疫等多个脏器，最终诱发各类躯体器质性病变。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>列举五种临床常见的心身疾病，并说明心身疾病临床诊疗的核心原则。</h3><details class="solution"><summary>看参考答案</summary><p>临床常见心身疾病包括原发性高血压、消化性溃疡、支气管哮喘、偏头痛、甲状腺功能亢进。心身疾病诊疗核心原则为身心同治，既要使用药物对症治疗躯体器质性病变，同时必须同步开展心理干预，缓解患者心理压力与负面情绪，从根源上减少应激刺激，避免病情反复。</p></details></article></details>
+<details class="group"><summary>第八章 心理评估 · 案例 14 <small>· 3 问</small></summary><p>患者冯某，女，46岁，因反复头晕头痛、躯体多处不适住院治疗，住院期间整日烦躁不安、焦虑多虑，夜间睡眠质量极差。主管医生想要客观评估患者当下焦虑抑郁情绪严重程度以及基础人格特质，为后续心理干预提供客观依据。测评全程采用统一标准化指导语，严格保护患者个人隐私与测评结果，如实记录所有测验数据，不凭借主观想法修改测验分数，保证评估结果客观有效。</p><article class="question"><small class="tag">问题 1</small><h3>临床开展规范心理评估，必须遵守哪三项基本原则？</h3><details class="solution"><summary>看参考答案</summary><p>必须遵守标准化原则、客观性原则、保密原则。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>分别写出两种临床常用客观人格测验、两种常用情绪自评量表。</h3><details class="solution"><summary>看参考答案</summary><p>常用客观人格测验：艾森克人格问卷EPQ、明尼苏达多相人格调查表MMPI；常用情绪自评量表：焦虑自评量表SAS、抑郁自评量表SDS。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>简述临床开展心理评估最常用的四种方法，并分别说明各自适用场景。</h3><details class="solution"><summary>看参考答案</summary><p>①观察法：医护人员日常在病房观察患者行为、表情、日常状态，适合全天候动态了解患者心理变化；②会谈法：一对一面对面访谈沟通，深入了解患者内心想法与压力来源；③心理测验法：使用标准化量表量化评估情绪、人格，结果客观统一；④调查法：通过家属、陪护人员了解患者既往长期心理状态。</p></details></article></details>
+<details class="group"><summary>第八章 心理评估 · 案例 15 <small>· 3 问</small></summary><p>患者陈某，女，50岁，腹部术后第三天，伤口疼痛逐步缓解，躯体不适明显减轻，但患者依旧整日沉默寡言，不愿和病友、医护人员交流，夜间入睡困难、早醒，对康复训练和日常饮食都没有兴趣。心理医师分别采用标准化焦虑、抑郁自评量表对患者进行测评，最终测评结果为：SDS抑郁自评量表标准分56分，SAS焦虑自评量表标准分53分。</p><article class="question"><small class="tag">问题 1</small><h3>结合临床量表分界值标准，解读该患者两份心理量表的测评结果。</h3><details class="solution"><summary>看参考答案</summary><p>按照国内常用量表评分标准，该患者SDS标准分56分，提示存在轻度抑郁情绪；SAS标准分53分，提示存在轻度焦虑情绪。综合结果可知，该腹部术后患者同时合并轻度焦虑与轻度抑郁双重负面情绪，需要及时开展基础心理疏导干预。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>简述自评心理量表应用于临床患者心理筛查的优点与不足之处。</h3><details class="solution"><summary>看参考答案</summary><p>优点：操作简单便捷、测评耗时短、成本低，适合住院患者大批量快速心理筛查，方便医护人员快速掌握患者整体情绪状态；缺点：测评作答主观性较强，容易受到患者作答态度、理解能力影响，仅能用于初步情绪筛查，不能单独作为心理疾病的确诊依据。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>临床医护人员选择合适的心理测验工具时，需要综合考虑哪些因素？</h3><details class="solution"><summary>看参考答案</summary><p>需要综合考虑本次心理评估的测评目的、患者年龄阶段、文化教育水平、当下躯体病情严重程度、量表本身信度与效度、患者理解配合能力，结合多方面因素选择适配患者的测验工具，保证测评结果真实有效。</p></details></article></details>
+<details class="group"><summary>第九章 心理干预 · 案例 15 <small>· 3 问</small></summary><p>患者黄某，男，52岁，拟行膝关节置换手术，术前完善全部检查，排除心脏、甲状腺等器质性病变，但患者术前一周出现持续性心慌气短、彻夜无法入眠、坐立难安等表现，极度恐惧手术失败和术后残疾。心理医师评估后判定患者为重度术前焦虑，无需药物治疗，每日早晚指导患者开展渐进式肌肉放松训练配合腹式呼吸训练，坚持一周系统化干预后，患者心慌失眠症状完全缓解，术前血压、心率保持平稳，可以平静配合全部术前准备工作。</p><article class="question"><small class="tag">问题 1</small><h3>本次采用的渐进式肌肉放松属于哪一类心理治疗方法？该方法的核心作用是什么？</h3><details class="solution"><summary>看参考答案</summary><p>该方法属于行为疗法中的放松训练。核心作用是通过主动调控全身肌肉紧张与放松状态，调节人体自主神经功能，缓解交感神经过度兴奋状态，降低个体紧张、焦虑水平，改善心慌、出汗、失眠等焦虑伴随的躯体症状。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>简述放松训练在临床中的主要适用人群。</h3><details class="solution"><summary>看参考答案</summary><p>主要适用于术前术后焦虑恐惧患者、慢性失眠患者、广泛性焦虑障碍人群、高血压伴随情绪紧张患者，以及各类躯体疾病伴随自主神经功能紊乱、长期身心紧绷的患者。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>写出另外四种临床常用的行为心理干预方法，并任选一种说明基础操作流程。</h3><details class="solution"><summary>看参考答案</summary><p>常用行为干预方法包括系统脱敏法、冲击疗法、阳性强化法、厌恶疗法。以系统脱敏法为例：首先划分由弱到强的焦虑等级，其次让患者配合放松训练平复情绪，最后逐级暴露在对应焦虑场景中，反复放松配合暴露，逐步消除个体恐惧焦虑情绪。</p></details></article></details>
+<details class="group"><summary>第九章 心理干预 · 案例 17 <small>· 3 问</small></summary><p>来访者女性，26岁，因长期情感矛盾、恋爱关系破裂，近期情绪彻底崩溃，整日哭泣、自我否定，无法正常工作与生活，主动前往心理咨询室寻求帮助。咨询过程中来访者倾诉大量个人情感隐私、家庭私密矛盾等不便对外公开的内容。心理咨询师全程严格保护来访者隐私，不随意评判来访者情感选择的对错，站在来访者角度共情接纳情绪，同时耐心引导来访者发现自身极端非理性想法，帮助其调整负面认知。</p><article class="question"><small class="tag">问题 1</small><h3>心理咨询工作最首要、最核心的原则是什么？该原则存在哪些特殊例外情况？</h3><details class="solution"><summary>看参考答案</summary><p>心理咨询最核心首要原则是保密原则。保密原则并非绝对，存在特殊例外：当来访者存在明确自伤、伤人计划与风险，或是涉及法定传染病、违法犯罪等危及自身或他人生命安全与公共安全的情况时，咨询师可以突破保密原则，及时上报相关部门。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>从服务对象、问题程度、干预时长三个方面，区分心理咨询与心理治疗。</h3><details class="solution"><summary>看参考答案</summary><p>服务对象：心理咨询面向心理健康、仅有一般心理困扰的正常人群；心理治疗面向确诊心理障碍、存在病理性心理问题的患者。问题严重程度：心理咨询解决适应、人际、情感等轻度发展性心理问题；心理治疗解决中重度病理性心理异常。干预时长：心理咨询多为短程单次或数次干预；心理治疗需要长程系统化干预。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>结合该来访者情感崩溃的案例，说明认知干预疗法的完整干预流程。</h3><details class="solution"><summary>看参考答案</summary><p>首先建立安全信任的咨访关系，充分接纳来访者崩溃情绪；其次耐心倾听来访者内心痛苦，挖掘其在情感事件中存在的极端非理性认知；接着通过客观事实合理辩驳错误思维，纠正片面消极想法；最后帮助来访者建立理性客观的认知模式，逐步平复崩溃情绪，恢复正常生活状态。</p></details></article></details>
+<details class="group"><summary>第十章 病人心理 · 案例 18 <small>· 3 问</small></summary><p>患者李某，男，48岁，社区获得性肺炎入院治疗，经过五天抗感染、止咳化痰对症治疗后，患者体温完全恢复正常，乏力、咳嗽等症状基本消失，肢体体力完全复原，日常生活完全可以自理。但患者依旧刻意依赖家属和护士，拒绝下床活动、拒绝自主穿衣吃饭、拒绝洗漱自理，心安理得享受全方位陪护与照料，刻意逃避自身原本的家庭角色和社会角色，不愿意出院回归正常生活。</p><article class="question"><small class="tag">问题 1</small><h3>该患者出现了哪一种病人角色适应不良？简述该种角色问题的含义。</h3><details class="solution"><summary>看参考答案</summary><p>该患者出现病人角色强化。含义是患者过度认同病人身份，即便躯体疾病已经康复，依旧不愿意脱离病人角色，过度依赖他人照料，放大自身病情不适，逃避自身原本需要承担的家庭责任与社会责任。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>写出临床上其余四种常见的病人角色适应不良类型。</h3><details class="solution"><summary>看参考答案</summary><p>病人角色缺如、病人角色冲突、病人角色减退、病人角色异常。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>简述健康人患病之后，逐步适应并接纳病人角色的正常心理发展过程。</h3><details class="solution"><summary>看参考答案</summary><p>首先内心否认自身患病事实，不愿接受生病结果；其次出现焦虑、恐惧、烦躁等负面情绪，担忧病情预后；之后被迫接纳自身病人身份，遵从医嘱配合检查与治疗；病情逐步康复后，慢慢脱离病人角色，最终回归原本健康的社会角色与家庭角色。</p></details></article></details>
+<details class="group"><summary>第十章 病人心理 · 案例 19 <small>· 3 问</small></summary><p>患者李某，女，38 岁，公司职员，因 “胆囊结石伴胆囊炎” 拟行腹腔镜胆囊切除术。术前 1 周，李某开始出现入睡困难（每晚仅睡 3-4 小时）、心慌、手心出汗，频繁向医护人员及家属询问 “手术会不会失败”“术后会不会留疤影响外观”“术后多久能上班，会不会被同事替代”。术前 1 天，李某拒绝签署手术同意书，称 “越想越害怕，不敢做手术了”，家属反复劝说无效，医护人员介入沟通。</p><article class="question"><small class="tag">问题 1</small><h3>李某术前出现的情绪问题是什么？结合案例说明该情绪问题的典型表现。</h3><details class="solution"><summary>看参考答案</summary><p>李某主要出现术前焦虑情绪。生理表现：夜间入睡困难、睡眠时长严重不足、心慌、手心出汗等自主神经紊乱症状；心理表现：过度担忧手术安全、术后疤痕影响容貌、术后工作被同事替代；行为表现：反复追问医护人员手术相关问题、抗拒手术、拒绝签署手术知情同意书。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>从医学心理学角度，分析李某产生术前焦虑的可能原因。</h3><details class="solution"><summary>看参考答案</summary><p>患者对手术流程、微创手术风险缺乏了解，对未知手术充满恐惧；在意自身外在形象，担忧术后疤痕影响美观，产生体像焦虑；担心术后休养耽误工作，害怕职场岗位被替代，存在社会角色焦虑；身处陌生病房与手术室环境，缺乏安全感，多重因素共同引发术前焦虑。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>医护人员可采用哪些有效的心理干预方法缓解李某的术前焦虑？请结合案例说明具体做法。</h3><details class="solution"><summary>看参考答案</summary><p>第一，针对性健康宣教，通俗讲解腹腔镜微创手术创伤小、成功率高的优势，耐心解答患者所有疑问，消除未知恐惧；第二，行为放松干预，指导患者开展腹式呼吸、渐进式肌肉放松，缓解心慌、失眠等躯体焦虑症状；第三，认知干预，纠正患者灾难化负面想法，说明术后疤痕微小、短期即可回归工作岗位，打消容貌与工作顾虑；第四，家庭支持干预，鼓励家属全程陪伴安抚，给予情感支撑，提升患者安全感。</p></details></article></details>
+<details class="group"><summary>第十章 病人心理 · 案例 20 <small>· 3 问</small></summary><p>患者王某，女，55岁，体检确诊2型糖尿病，医生告知患者该疾病无法彻底根治，需要终身规律服药、严格管控饮食、坚持运动控制血糖，长期血糖控制不佳还会引发眼底、肾脏、足部多种并发症。确诊初期患者无法接受患病事实，愤怒抱怨诊断结果，拒绝服药、拒绝忌口；认清疾病无法治愈后，患者陷入抑郁自卑，整日情绪低落，对生活失去兴趣；患病一年后，患者慢慢接纳自身病情，主动学习糖尿病慢病护理知识，规律服药、严控饮食，主动按时到院复查随访。</p><article class="question"><small class="tag">问题 1</small><h3>慢性病患者确诊疾病之后，一般会经历哪三个典型心理阶段？</h3><details class="solution"><summary>看参考答案</summary><p>依次经历愤怒否认期、抑郁悲观期、接纳适应期三个心理阶段。</p></details></article><article class="question"><small class="tag">问题 2</small><h3>结合糖尿病患者案例，分析慢性病患者最核心的心理压力来源。</h3><details class="solution"><summary>看参考答案</summary><p>疾病终身无法根治，需要长期终身管控；长期服药、严格忌口带来持续性身心负担；日常生活方式需要永久改变，生活舒适度下降；长期治疗带来经济压力；对远期各类并发症的恐惧与担忧。</p></details></article><article class="question"><small class="tag">问题 3</small><h3>针对这类终身性慢性病患者，医护人员可以开展哪些系统化心理护理工作？</h3><details class="solution"><summary>看参考答案</summary><p>接纳患者初期愤怒、低落等负面情绪，不强行要求患者保持乐观心态；开展专业化慢病健康宣教，纠正患者错误疾病认知；肯定患者日常饮食管控、规律服药等自我管理行为，强化治疗信心；定期开展心理随访，疏导长期慢病管理带来的疲惫感与无助感，帮助患者长期平稳管控情绪。</p></details></article></details>
+</main>
+
+</body></html>

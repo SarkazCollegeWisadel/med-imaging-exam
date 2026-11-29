@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../finals/review.css"><link rel="stylesheet" href="../learn/transfer.css">
+<script defer src="../finals/review.js"></script><script defer src="../learn/transfer.js"></script>
+<title>医学心理学 · 学习指南 · 学习台</title><style id="study-desk-theme">
+@font-face {
+  font-family: "Desk Song";
+  src: local("STSong"), local("华文宋体");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --desk-bg: #f3f0f1;
+  --desk-paper: #fffdfd;
+  --desk-ink: #2d272e;
+  --desk-muted: #625561;
+  --desk-line: #dcd1da;
+  --desk-fold: #ede4eb;
+  --desk-accent: #60475a;
+  --desk-hover: #75576e;
+  --desk-glass: linear-gradient(151deg, #fffdfdf2, #eee6eddb);
+  --desk-shadow: 0 2px 4px #392f3609, 0 8px 24px #392f3608;
+  --desk-song: "Desk Song", "STSong", "华文宋体", "Songti SC", SimSun, serif;
+  --desk-width: 820px;
+  --desk-spring: cubic-bezier(.18, 1.24, .32, 1);
+  --desk-spring-press: cubic-bezier(.2, 1.45, .47, 1);
+
+  /* Existing pages use several names for the same roles. */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --ok: #226040;
+  --okbg: #e8f4eb;
+  --bad: #922f34;
+  --badbg: #faebec;
+  --warn: #744c1b;
+  --warnbg: #f7f0e3;
+}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:desk-page-out .2s ease both}
+::view-transition-new(root){animation:desk-page-in .36s cubic-bezier(.22,1,.36,1) both}
+@keyframes desk-page-out{to{opacity:0;transform:translateY(-4px)}}
+@keyframes desk-page-in{from{opacity:0;transform:translateY(9px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+.pleats{position:absolute;z-index:-1;overflow:hidden;right:-1px;bottom:23px;width:clamp(160px,27vw,370px);height:100px;pointer-events:none;opacity:.86}
+.pleats i{position:absolute;inset:0}
+.pleats i:nth-child(1){clip-path:polygon(0 88%,42% 13%,33% 100%);background:linear-gradient(130deg,#c5b5c496,#efeaed)}
+.pleats i:nth-child(2){clip-path:polygon(33% 100%,42% 13%,62% 29%);background:linear-gradient(130deg,#c0abba,#e9e0e7)}
+.pleats i:nth-child(3){clip-path:polygon(33% 100%,62% 29%,62% 75%);background:linear-gradient(140deg,#eee5ec,#d4c4d0)}
+.pleats i:nth-child(4){clip-path:polygon(62% 29%,83% 0,62% 75%);background:linear-gradient(125deg,#c7b2c2,#eee5ec)}
+.pleats i:nth-child(5){clip-path:polygon(62% 75%,83% 0,100% 56%);background:linear-gradient(120deg,#d5c4d0,#f4eff4)}
+
+body.study-page {
+  background: radial-gradient(ellipse at 85% 0, #eee6ed, transparent 550px), var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.study-page :is(h1, h2, .stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  font-family: var(--desk-song);
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.study-page :is(h1, h2, h3, h4) { color: var(--desk-ink); }
+.study-page a { color: var(--desk-accent); }
+.study-page :is(.sub, .foot, .src, .hint, .cap, figcaption, .who) { color: var(--desk-muted); }
+.study-page :is(a, button, summary, input, textarea):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 3px;
+}
+
+.study-page .study-desk-nav {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  padding-inline: clamp(10px, 3vw, 22px);
+  border-bottom: 0;
+}
+
+.study-page .study-desk-nav::after {
+  content: "";
+  position: absolute;
+  inset: auto max(12px, calc((100% - var(--desk-width)) / 2)) 0;
+  border-bottom: 1px solid var(--desk-line);
+  pointer-events: none;
+}
+
+.study-page .study-desk-links { max-width: var(--desk-width); }
+.study-page .study-desk-links > span {
+  margin-inline-start: auto;
+  color: var(--desk-muted);
+  font-size: .83em;
+}
+
+.study-page :is(.study-desk-nav a, .btn, .bar button, .tools button, .chip, .acts button, .copy, .jump a, :where(#toTop)) {
+  min-height: 34px;
+  border: 1px solid var(--desk-line);
+  border-radius: 100px;
+  background: var(--desk-glass);
+  color: var(--desk-accent);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 5px #5034480d;
+  transition: transform .26s var(--desk-spring-press), background-color .18s, border-color .18s;
+}
+
+.study-page :is(.study-desk-nav a, .btn, .bar button, .tools button, .chip, .acts button, .copy, .jump a, :where(#toTop)):hover {
+  background: #fff;
+  border-color: #af96aa;
+}
+
+.study-page :is(.btn, .bar button, .tools button, .chip, .acts button, .copy, :where(#toTop)):active {
+  transform: scale(.965);
+}
+
+.study-page :is(.btn.on, .bar button.on, .bar button.primary, .tools button.on, .chip.on, .acts button.on) {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+.study-page :is(.btn.on, .bar button.on, .bar button.primary, .tools button.on, .chip.on, .acts button.on):hover {
+  background: var(--desk-hover);
+  color: #fff;
+}
+
+.study-page :is(.copy.done, .acts button.ok) {
+  background: var(--okbg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.study-page :is(.acts button.bad, .acts button.wrong) {
+  background: var(--badbg);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.study-page button:disabled { opacity: .55; }
+
+.study-page > :is(header, .top),
+.study-page .study-hero,
+.study-page[data-desk-page="premed-quiz"] > .bar {
+  position: relative;
+  isolation: isolate;
+  z-index: auto;
+  max-width: var(--desk-width);
+  margin: 10px auto 14px;
+  padding: clamp(16px, 3vw, 27px);
+  border: 1px solid var(--desk-line);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fffdfd 46%, #f0e8ef);
+  box-shadow: var(--desk-shadow);
+}
+
+/* A fold on the heading surface leaves the exercise and source areas quiet. */
+.study-page > :is(header, .top)::after,
+.study-page .study-hero::after,
+.study-page[data-desk-page="premed-quiz"] > .bar::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(33%, 185px);
+  height: 100%;
+  background: linear-gradient(142deg, #d5c3d1 13%, #eee5ed 13% 38%, #d9c8d5 38% 51%, #f1eaf0 51%);
+  clip-path: polygon(66% 0, 100% 0, 100% 82%, 59% 100%, 0 100%, 42% 61%);
+  border-radius: 0 13px 13px 0;
+  opacity: .53;
+  pointer-events: none;
+}
+
+.study-page > :is(header, .top) h1,
+.study-page .study-hero h1,
+.study-page[data-desk-page="premed-quiz"] .bar h1 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  color: var(--desk-ink);
+  font: 400 clamp(26px, 4.8vw, 43px)/1.2 var(--desk-song);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.study-page > header .wrap { padding-inline: 0; }
+.study-page > :is(header, .top, .study-hero) :is(.sub, p) { color: var(--desk-muted); }
+.study-page .study-hero .sub { margin-bottom: 0; }
+.study-page .wrap { max-width: var(--desk-width); }
+.study-page .study-course-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.study-page .study-course-links a {
+  padding: 7px 10px;
+  background: #fffdfd99;
+  border: 1px solid var(--desk-line);
+  border-radius: 7px;
+  color: var(--desk-accent);
+  font-size: .82em;
+  text-decoration: none;
+}
+.study-page .study-course-links a:hover { background: var(--desk-fold); }
+
+.study-page .bar,
+.study-page .tools,
+.study-page .filters,
+.study-page > nav:not(.study-desk-nav),
+.study-page .jump,
+.study-page #score.score {
+  position: static;
+  inset: auto;
+  z-index: auto;
+}
+
+.study-page :is(.bar, .tools, .filters, .jump) { color: var(--desk-muted); }
+.study-page :is(.tools, .filters, .jump) { align-items: center; }
+.study-page .tools { margin-top: 12px; }
+.study-page .filters { padding-block: 9px; }
+.study-page .bar {
+  background: var(--desk-glass);
+  backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--desk-line);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+.study-page .bar .score { color: var(--ok); font-family: system-ui, sans-serif; letter-spacing: 0; }
+.study-page .bar .sc { color: var(--desk-ink); }
+.study-page header .bar { margin-top: 12px; }
+.study-page > nav:not(.study-desk-nav) {
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  background: transparent;
+  border-color: var(--desk-line);
+}
+.study-page > nav:not(.study-desk-nav) a {
+  background: var(--desk-fold);
+  color: var(--desk-accent);
+  border: 1px solid var(--desk-line);
+}
+.study-page > nav:not(.study-desk-nav) a:hover,
+.study-page > nav:not(.study-desk-nav) a.hl {
+  background: var(--desk-accent);
+  color: #fff;
+}
+.study-page .jump {
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 8px auto 0;
+  padding-inline: 14px;
+}
+.study-page .study-section-jump { margin-top: 12px; padding: 0; }
+.study-page .jump a { display: inline-flex; align-items: center; }
+.study-page #toTop {
+  position: static;
+  justify-content: center;
+  margin: 12px auto;
+}
+
+.study-page :is(.qi, .card, .b1box, .essay, .hero, .q:has(> .qh), details.sec, details.honesty, #toc) {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: 13px;
+  box-shadow: var(--desk-shadow);
+}
+.study-page .sec .card { border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
+.study-page :is(.qi img, .imgs img, .card > img) { border-color: var(--desk-line); }
+.study-page :is(.stem, .st, .ask, .card header h3) {
+  font-size: clamp(17px, 2.35vw, 20px);
+  line-height: 1.48;
+}
+.study-page :is(.tag:not(.warn, .ok, .n, .g, .bad), .b.sub) {
+  background: var(--desk-fold);
+  color: var(--desk-accent);
+  border-color: #d8c9d6;
+}
+.study-page :is(.tag.warn, .noimg, .b.warn) {
+  background: var(--warnbg);
+  color: var(--warn);
+  border-color: #d7bd91;
+}
+.study-page :is(.tag.g, .tag.ok, .b.exam) { background: var(--okbg); color: var(--ok); }
+.study-page :is(.tag.bad, .tag.n) { background: var(--badbg); color: var(--bad); }
+.study-page .opt {
+  background: #fdfafb;
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+}
+.study-page :is(.opt.sel, button.opt:hover):not(.right, .wrong, .wrongpick) { background: var(--desk-fold); }
+.study-page .opt :is(.lb, .k) { color: var(--desk-accent); }
+/* Masked pages answer nothing until the card is opened: data-desk-mask="on". */
+.study-page:not([data-desk-mask="on"]) .opt.right,
+.study-page .card.ans-on .opt.right {
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+.study-page:not([data-desk-mask="on"]) .opt.right :is(.k, .lb),
+.study-page .card.ans-on .opt.right :is(.k, .lb) { color: var(--ok); }
+.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick) {
+  background: var(--badbg);
+  border-color: var(--bad);
+}
+.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick) :is(.k, .lb) { color: var(--bad); }
+/* Missed a correct option on a wrong answer: amber, distinct from the answer green. */
+.study-page .card.ans-on .opt.missed {
+  background: var(--warnbg);
+  border-color: var(--warn);
+}
+.study-page .card.ans-on .opt.missed :is(.k, .lb) { color: var(--warn); }
+.study-page .opt.mine:not(.right, .wrong, .wrongpick) { background: var(--warnbg); border-color: var(--warn); }
+.study-page .card.ok { border-left: 3px solid var(--ok); }
+.study-page .card.wrong { border-left: 3px solid var(--bad); }
+.study-page .ans {
+  background: linear-gradient(148deg, #fbf5f9, var(--desk-fold));
+  border-color: #bca3b6;
+  color: var(--desk-ink);
+  transform-origin: top center;
+}
+.study-page .ans.warn { background: var(--warnbg); border-color: var(--warn); }
+.study-page .ansline b { color: var(--ok); }
+.study-page .mine { color: var(--desk-muted); }
+.study-page :is(.note.srcbox, .note.mid, .note.none, .ans .src, .src.no, .card .src:not(span), .prompt, .b1lead) {
+  background: #f4eef3;
+  color: var(--desk-muted);
+  border-color: #cdbac9;
+}
+.study-page .note.srcbox code {
+  background: #e8dce6;
+  color: #493646;
+  overflow-wrap: anywhere;
+}
+.study-page .src::before,
+.study-page .src.no::before { color: var(--desk-muted); }
+.study-page :is(details pre, code, th) { background: #f2ebf0; }
+.study-page :is(th, td) { border-color: var(--desk-line); }
+.study-page :is(h2.part, article h2) {
+  background: linear-gradient(113deg, var(--desk-fold) 64%, transparent 64%);
+  border-color: #aa8fa3;
+}
+
+.study-page[data-desk-page="premed-guide"] :is(main p, main li, td, strong) { color: var(--desk-ink); }
+.study-page[data-desk-page="premed-guide"] :is(blockquote, blockquote p, th) { color: var(--desk-muted); }
+.study-page[data-desk-page="premed-guide"] :is(blockquote, tr:nth-child(even) td) { background: #f4edf2; border-color: var(--desk-line); }
+.study-page[data-desk-page="premed-guide"] :is(code, hr, .foot) { border-color: var(--desk-line); }
+.study-page[data-desk-page="premed-guide"] code { color: var(--desk-accent); }
+.study-page[data-desk-page="premed-guide"] .go a { background: var(--desk-accent); color: #fff; }
+.study-page[data-desk-page="premed-guide"] .go a:hover { background: var(--desk-hover); }
+
+.study-page[data-desk-page="premed-quiz"] .q {
+  font-size: clamp(17px, 2.35vw, 20px);
+  line-height: 1.48;
+}
+.study-page[data-desk-page="premed-quiz"] .bar h1 {
+  display: flex;
+  flex-wrap: wrap;
+}
+.study-page[data-desk-page="premed-quiz"] .bar h1 span {
+  color: var(--desk-muted);
+  font-family: system-ui, sans-serif;
+}
+.study-page[data-desk-page="premed-quiz"] .bar h1 .score { color: var(--ok); }
+.study-page[data-desk-page="premed-quiz"] .hd { color: var(--desk-muted); }
+.study-page[data-desk-page="premed-quiz"] button.show {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fff;
+}
+.study-page[data-desk-page="premed-quiz"] button.show:hover { background: var(--desk-hover); }
+.study-page[data-desk-page="odontogenic"] #score {
+  max-width: var(--desk-width);
+  margin: 0 auto 12px;
+  background: var(--desk-glass);
+  border: 1px solid var(--desk-line);
+  border-radius: 11px;
+}
+.study-page[data-desk-page="odontogenic"] .card > .q { font-size: 20px; }
+.study-page.hide-ans[data-desk-page="imaging-list"] .ans b { background: #d9ccd6; color: transparent; }
+.study-page[data-desk-page="imaging-quiz"] :is(.prompt b, summary) { color: var(--desk-accent); }
+.study-page[data-desk-page="imaging-quiz"] details { background: #f5eef4; border-color: var(--desk-line); }
+.study-page[data-desk-page="imaging-quiz"] details .ans { background: transparent; color: var(--desk-accent); font-family: var(--desk-song); font-size: 18px; }
+.study-page[data-desk-page="pharm"] details { border: 1px solid var(--desk-line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold .34s cubic-bezier(.19, 1, .36, 1) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: .28; transform: perspective(460px) rotateX(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .study-page > :is(header, .top),
+  .study-page[data-desk-page="premed-quiz"] > .bar { margin-inline: 12px; }
+  .study-page[data-desk-page="odontogenic"] #score { margin-inline: 14px; }
+}
+
+@media (max-width: 540px) {
+  .pleats { height: 65px; width: 155px; opacity: .65; bottom: 27px; }
+}
+
+@media (max-width: 520px) {
+  .study-page .study-desk-links { gap: 5px 9px; }
+  .study-page .study-desk-links > span { margin-inline-start: 0; }
+  .study-page > :is(header, .top),
+  .study-page .study-hero,
+  .study-page[data-desk-page="premed-quiz"] > .bar { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-page :is(a, button) { transition: none !important; }
+}
+
+/* Standalone study pages that use the shared navigation without a local shell. */
+.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  text-decoration: none;
+}
+.study-page[data-desk-page="premed-environment"] { margin: 0; line-height: 1.65; }
+.study-page[data-desk-page="premed-environment"] main {
+  box-sizing: border-box;
+  max-width: var(--desk-width);
+  margin: auto;
+  padding: 12px 16px 28px;
+}
+.study-page[data-desk-page="premed-environment"] .card { padding: 12px 15px; margin-block: 10px; }
+.study-page[data-desk-page="premed-environment"] .card h3 { margin: 0; font-size: 18px; }
+.study-page[data-desk-page="premed-environment"] summary { cursor: pointer; padding: 4px 0; color: var(--desk-accent); }
+.study-page[data-desk-page="patho"] .card.key { border-inline-start: 3px solid var(--desk-accent); }
+.study-page[data-desk-page="patho"] .card > .q { font-family: var(--desk-song); }
+.study-page[data-desk-page="patho"] .bar button.primary { color: var(--desk-paper); }
+.study-page:is([data-desk-page="pharm-endodontic"], [data-desk-page="pharm-perio"]) :is(.card .body th, .numt th) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+</style>
+</head>
+<body data-course="psych" class="study-page" data-desk-page="psych-guide">
+<div class="study-desk-nav"><nav class="study-desk-links"><a href="../learn/">← 帮学总入口</a><a href="index.html">医学心理学</a></nav></div>
+<main class="desk"><header class="study-hero"><h1>医学心理学 · 学习指南</h1>
+<p class="sub">先看考法，再看内容。本校没有正式教学大纲，所以用「执医考纲结构 + 本校 9 章目录」两把尺子对着量。</p></header>
+<nav class="actions"><a class="btn" href="index.html">回学科首页</a><a class="btn" href="practice.html">去抽查</a><a class="btn" href="terms.html">名词与案例</a></nav>
+
+<h2 id="weight">一、先把分数结构搞清楚</h2>
+<p>教师课件第一份（绪论）第 2 页原文：</p>
+<div class="note"><p><strong>成绩构成：1. 形成性评价成绩 30%；2. 期末考试成绩 70%。</strong>（课件 第一章 绪论 · 第 2 页）</p></div>
+<p>也就是说期末是大头，且这门课<strong>没有平台作业、没有平台考试</strong>（作业区 0/0、考试区为空，本轮实测）。所以你手里能拿来练的，只有资料区那几套题——这正是下面排顺序的依据。</p>
+
+<h2 id="map">二、执医考纲 ↔ 本校章节对照</h2>
+<p>本校平台给的是「执医考纲 + 执医核心考点」，不是本校教学大纲。两者章节号不同，内容能对上：</p>
+<table><thead><tr><th>执医考纲单元</th><th>本校对应章</th><th>主要内容</th><th class="num">执医真题命中</th></tr></thead><tbody>
+<tr><td>一、医学心理学总论</td><td>第一章 绪论</td><td>概念与性质、医学模式转化、任务与基本观点、研究方法</td><td class="num">0</td></tr>
+<tr><td>二、医学心理学基础</td><td>第三章 心理学基础</td><td>心理现象分类、认识过程、情绪情感、意志、需要动机、人格</td><td class="num">0</td></tr>
+<tr><td>三、心理健康</td><td>第四章 心理发展与心理健康</td><td>心理健康标准、各年龄阶段心理卫生</td><td class="num">0</td></tr>
+<tr><td>四、心理应激与心身疾病</td><td>第五章 心理应激</td><td>应激源、中介机制、应激反应、心身疾病</td><td class="num">0</td></tr>
+<tr><td>五、心理评估</td><td>第八章 心理评估</td><td>评估程序、测验分类与原则、信效度常模、智测人格测验、评定量表</td><td class="num">0</td></tr>
+<tr><td>六、心理治疗与心理咨询</td><td>第九章 心理干预</td><td>四大流派理论、主要疗法、治疗原则、临床心理咨询</td><td class="num">0</td></tr>
+<tr><td>七、医患关系与医患沟通</td><td>第十章 病人心理</td><td>医患关系模式、交往形式与水平、沟通技术</td><td class="num">0</td></tr>
+<tr><td>八、患者的心理问题</td><td>第十章 病人心理</td><td>患者角色与求医行为、患者一般心理问题、不同年龄与特殊患者</td><td class="num">0</td></tr>
+</tbody></table>
+<p class="note">注意编号错位：执医考纲的「二、医学心理学基础」对应本校<strong>第三章</strong>；「六、心理治疗与心理咨询」对应本校<strong>第九章 心理干预</strong>；「七、医患关系」「八、患者心理问题」在本校合并进<strong>第十章 病人心理</strong>。别按编号硬套。</p>
+
+<h2 id="rank">三、复习顺序：按考出来的密度排</h2>
+<p>历年真题最细的颗粒在这里（同一题只归一个节，不重复计数）：</p>
+<table><thead><tr><th>节</th><th class="num">真题题数</th></tr></thead><tbody>
+<tr><td>认知过程</td><td class="num">17</td></tr>
+<tr><td>心理治疗的主要方法及其应用</td><td class="num">15</td></tr>
+<tr><td>医学心理学的概述</td><td class="num">12</td></tr>
+<tr><td>心理应激</td><td class="num">10</td></tr>
+<tr><td>需要与动机</td><td class="num">8</td></tr>
+<tr><td>心理治疗的理论基础</td><td class="num">8</td></tr>
+<tr><td>心理治疗的原则</td><td class="num">8</td></tr>
+<tr><td>人格</td><td class="num">7</td></tr>
+<tr><td>应用心理测验的一般原则</td><td class="num">6</td></tr>
+<tr><td>情绪过程</td><td class="num">5</td></tr>
+<tr><td>心理健康概述</td><td class="num">5</td></tr>
+<tr><td>心身疾病</td><td class="num">4</td></tr>
+<tr><td>心理评估的概述</td><td class="num">4</td></tr>
+<tr><td>意志过程</td><td class="num">3</td></tr>
+<tr><td>临床心理咨询</td><td class="num">3</td></tr>
+<tr><td>(未标节)</td><td class="num">3</td></tr>
+</tbody></table>
+
+<h3>四档安排</h3>
+<details class="group" open><summary>第一档 · 必须拿下（约占六成）</summary>
+<ul>
+<li><strong>认知过程</strong>（真题 17 题，最高）：感觉与知觉的区别、知觉四特性、记忆三过程与遗忘曲线、思维间接性概括性、注意。</li>
+<li><strong>需要与动机 / 人格</strong>（8 + 7 题）：马斯洛层次、动机冲突四型（双趋/双避/趋避/双重趋避）、气质四型与希波克拉底、性格是人格核心、人格形成标志＝自我意识确立＋社会化。</li>
+<li><strong>情绪过程</strong>（5 题）：心境/激情/应激三状态辨析、情绪与情感的区别、沙赫特认知理论。</li>
+<li><strong>心理治疗的主要方法及其应用</strong>（15 题，第二高）：精神分析（自由联想/移情/阻抗）、行为疗法（系统脱敏/厌恶/放松）、人本（来访者中心）、认知（ABC）。<strong>要能「看疗法选流派、看流派选疗法」双向对应。</strong></li>
+<li><strong>心理治疗的理论基础 / 原则</strong>（8 + 8 题）：四大流派代表人物与核心主张；治疗原则（保密、中立、回避、标准化别混）。</li>
+</ul></details>
+
+<details class="group"><summary>第二档 · 性价比最高（题型固定、答案唯一）</summary>
+<ul>
+<li><strong>心理评估</strong>（执医 12 题；本校章节练习 19 题，占 15.4%）：信度/效度/常模三个定义必背；测验分类四把尺子；应用原则三条；韦氏/瑞文/MMPI/EPQ/16PF 各自测什么。</li>
+<li><strong>心理应激</strong>（10 题）：应激源分类、中介机制（认知评价、应对方式、社会支持）、应激反应三层面、心身疾病范围与 A 型行为。</li>
+</ul></details>
+
+<details class="group"><summary>第三档 · 本校可能更爱考（平台练习权重高）</summary>
+<ul>
+<li><strong>医患关系与医患沟通</strong>：执医只 1 题，但<strong>本校章节练习有 12 题（占 9.8%）</strong>。三种基本模式（主动-被动、指导-合作、共同参与）与萨斯-荷伦德分类要清楚。</li>
+<li><strong>患者的心理问题</strong>：执医 3 题，本校练习 8 题。患者角色转化（角色缺如/冲突/强化/异常/消退）是高频陷阱。</li>
+</ul></details>
+
+<details class="group"><summary>第四档 · 过一遍即可</summary>
+<ul>
+<li><strong>医学心理学总论</strong>（12 题，但多是记忆型）：研究对象、五个基本观点、六大研究方法、医学模式演变（神灵主义→自然哲学→生物医学→生物-心理-社会，恩格尔 1977）。</li>
+<li><strong>心理健康</strong>（执医 7 题，本校仅 5 题）：心理健康标准、各年龄阶段常见问题。</li>
+</ul></details>
+
+<h2 id="trap">四、这门课最爱挖的坑（都是真题原形）</h2>
+<ul>
+<li><strong>感觉 vs 知觉</strong>：感觉＝个别属性；知觉＝整体属性。题干给「红色、圆形」是感觉；给「这是个苹果」是知觉。</li>
+<li><strong>知觉四特性</strong>：「入芝兰之室久闻不知其香」是<strong>感觉适应</strong>（不是感觉减退）；「白雪在晚霞下仍知是白」是<strong>恒常性</strong>；医生凭症状汇总诊断是<strong>整体性</strong>；看蜘蛛痣想到肝病是<strong>理解性</strong>。</li>
+<li><strong>再认 vs 回忆</strong>：事物重新出现能认出＝再认；不在眼前仍想起＝回忆。</li>
+<li><strong>心境 vs 激情 vs 应激</strong>：微弱持久有渲染性＝心境；迅猛爆发短暂＝激情；出乎意料的紧张状态＝应激。</li>
+<li><strong>气质 vs 性格</strong>：气质天生、无好坏；性格是<strong>人格核心</strong>、有社会评价。希波克拉底四型里<strong>没有「神经质」</strong>——那是干扰项。</li>
+<li><strong>动机冲突</strong>：既想参赛又怕被笑＝趋避冲突（同一目标）；两个都想要＝双趋；两个都不想要＝双避。</li>
+<li><strong>医学模式</strong>：提出者一律是<strong>恩格尔（Engel）</strong>，1977 年，不是弗洛伊德也不是希波克拉底。</li>
+<li><strong>心理治疗原则</strong>：拒收礼物/不与患者建立双重关系＝<strong>回避原则</strong>，别答成保密原则。</li>
+</ul>
+
+<h2 id="material">五、材料怎么用</h2>
+<table><thead><tr><th>材料</th><th>题量</th><th>怎么用</th></tr></thead><tbody>
+<tr><td>平台章节练习（8 份 PDF）</td><td class="num">123</td><td>最先做。按教材章排，带【答案解析】，适合建立第一遍印象。</td></tr>
+<tr><td>执医历年真题（2010–2025）</td><td class="num">124</td><td>第二做。按年排，最接近「执医怎么问」，用来查漏。</td></tr>
+<tr><td>2026 执医培训精选真题</td><td class="num">50</td><td>第三做。50 题最精炼，适合考前一轮速过。</td></tr>
+<tr><td>重点名词解释</td><td class="num">49</td><td>主观题用。定义＋提出者＋关键特征三件套。</td></tr>
+<tr><td>案例分析（20 个案例 / 60 问）</td><td class="num">60</td><td>案例题用。练「把理论套到临床情境」的表述。</td></tr>
+<tr><td>课件第二版（8 份 / 844 页）</td><td class="num">844</td><td>查原文用。已转 Markdown，逐页保留页码，可回查原页。</td></tr>
+<tr><td>心理测验原件（MMPI / 16PF / EPQ / 瑞文）</td><td class="num">4</td><td>对照用。心理评估那章提到量表时，看一眼真实条目长什么样。</td></tr>
+</tbody></table>
+
+<h2 id="order">六、如果只剩三天</h2>
+<ol>
+<li><strong>第一天</strong>：章节练习里「第二章 医生个人的心理能力」32 题 + 「第一章 总论」13 题。这两章是地基，且题最多。</li>
+<li><strong>第二天</strong>：「第六章 心理治疗与心理咨询」24 题 + 「第五章 心理评估」19 题。治疗流派与评估工具是第二大块。</li>
+<li><strong>第三天</strong>：历年真题 124 题整套过一遍，错的进回练；再看名词 49 条和案例 60 问的答案结构。</li>
+</ol>
+<p class="note">本校卷子具体题型未知（平台无样卷）。按执医的 A1/A2 单选 + 本校材料里出现的名词解释/案例分析两类主观题准备，覆盖面最稳。</p>
+
+<h2 id="bound">七、边界（如实说明）</h2>
+<ul>
+<li><strong>本校无正式教学大纲</strong>。平台上有的是执医考纲与执医核心考点，属「非本校大纲」。所以上面的章对照是按内容推的，不是官方映射。</li>
+<li><strong>没有平台作业与考试样本</strong>，作业区 0/0、考试区空。因此「本校老师怎么出题」缺乏直接证据，侧重依据是执医真题密度 + 平台练习册的章节分布。</li>
+<li>课件 844 页中 <strong>10 页为纯图片</strong>（无文字层），已在 Markdown 里逐页标注，需翻原件。</li>
+<li>历年真题原件有 <strong>5 道题选项被 OCR 粘连</strong>，未替你切分，做题时请对照原件。</li>
+</ul>
+</main>
+
+</body></html>
