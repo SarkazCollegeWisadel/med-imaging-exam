@@ -32,9 +32,8 @@ p{margin:7px 0}
 table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
 th,td{padding:6px 8px;border-bottom:1px solid #e9e1e7;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:630;font-size:12.5px;border-bottom-color:var(--line)}
-td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar{background:#eee7ec;border-radius:100px;height:7px;overflow:hidden;min-width:60px}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:100px;opacity:.8}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.topic-summary{display:block;margin-top:3px;color:var(--desk-muted);font-size:13px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .acts a{display:inline-flex;align-items:center;min-height:38px;padding:5px 14px;border:1px solid #8d718b60;border-radius:100px;background:#ffffffc4;color:var(--accent);text-decoration:none;font-size:14px;box-shadow:0 2px 7px #4e334310}
 .acts a:hover{background:#fff}
@@ -525,71 +524,75 @@ body.study-page {
 <header class="hero">
 <div class="fold" aria-hidden="true"></div>
 <h1>临床流行病学</h1>
-<p>8 场阶段测试 · 236 道真题 · 平台标准答案</p>
+<p>考试复习总题库 · 8 场 · 236 题</p>
 </header>
 
-<section class="lede">
-<p><b>这门课和影像学、预防医学都不是一种考试。</b>影像学靠看图认征象，预防医学靠记类别与别名；流行病学靠<em>把题干关键词映射到研究设计类型，再套那个设计对应的指标与偏倚</em>。题干往往就是一句定义或一个小情境，答案是「哪个设计」「哪个指标」「哪个偏倚」。</p>
-<p>本次全部材料来自 OCS「考试 → 已完成 → 查看试卷详情」，是<em>真实考过的卷子</em>，含我的作答与标准答案。不是教辅模拟题，也不是作业。</p>
+<section class="lede" aria-labelledby="scope">
+<h2 id="scope">原卷核对</h2>
+<p>以学习通「考试」里的 8 场已批阅测试为复习总范围。按场次和题号逐题比对，站内 <b>236/236</b> 题均能定位到原卷，原卷 <b>0 题漏收</b>，站内 <b>0 题额外加入</b>。题干、选项、题型、分值与平台答案核对一致。</p>
+<p><b>192 道单选、44 道多选。</b>循证医学与 Meta 分析的 6 道题也出现在原卷，全部计入复习范围。</p>
+<div class="acts">
+<a href="./quiz.html">按考试侧重开始</a>
+<a href="./quiz.html?order=paper">按原卷顺序</a>
+<a href="./quiz.html?view=wrong">练原卷失分题</a>
+</div>
 </section>
 
-<h2>一、这 8 场到底是什么</h2>
-<table>
-<thead><tr><th>场次</th><th class="num">题量</th><th class="num">得分</th><th class="num">得分率%</th></tr></thead>
-<tbody><tr><td>阶段测试P-1</td><td class="num">30</td><td class="num">87.0</td><td class="num">87.0</td></tr><tr><td>阶段测试D-1</td><td class="num">30</td><td class="num">94.0</td><td class="num">94.0</td></tr><tr><td>阶段测试X-1</td><td class="num">30</td><td class="num">100.0</td><td class="num">100.0</td></tr><tr><td>阶段测试 Z-1</td><td class="num">30</td><td class="num">98.0</td><td class="num">98.0</td></tr><tr><td>阶段测试P-2</td><td class="num">30</td><td class="num">94.5</td><td class="num">94.5</td></tr><tr><td>阶段测试D-2</td><td class="num">30</td><td class="num">98.0</td><td class="num">98.0</td></tr><tr><td>阶段测试X-2</td><td class="num">30</td><td class="num">100.0</td><td class="num">100.0</td></tr><tr><td>阶段测试 Z-2</td><td class="num">26</td><td class="num">80.4</td><td class="num">80.4</td></tr></tbody>
+<h2 id="priority" class="part">按考试侧重排复习顺序</h2>
+<p>每题按主要设问计入一个专题。按题数排序，同题数时依次比较覆盖场次、原卷总题分。同一题干跨场出现，重点顺序会在该专题内优先展示。</p>
+<table aria-labelledby="priority">
+<thead><tr><th scope="col">专题</th><th scope="col" class="num">题数</th><th scope="col" class="num">占比</th><th scope="col" class="num">场次</th></tr></thead>
+<tbody>
+<tr><td><a href="./quiz.html?topic=case-control">1. 病例对照研究</a><span class="topic-summary">按结局选病例和对照，辨认 OR、对照来源、匹配与常见偏倚。</span></td><td class="num">36</td><td class="num">15.3%</td><td class="num">6/8</td></tr>
+<tr><td><a href="./quiz.html?topic=cohort">2. 队列研究</a><span class="topic-summary">按暴露分组，区分前瞻性与历史性队列，练 RR、AR、AR% 及失访。</span></td><td class="num">27</td><td class="num">11.4%</td><td class="num">6/8</td></tr>
+<tr><td><a href="./quiz.html?topic=diagnosis">3. 筛检与诊断试验</a><span class="topic-summary">先写分母，再区分灵敏度、特异度、预测值及串联、并联。</span></td><td class="num">24</td><td class="num">10.2%</td><td class="num">5/8</td></tr>
+<tr><td><a href="./quiz.html?topic=experiment">4. 实验流行病学</a><span class="topic-summary">辨认人为干预、随机分组、盲法、对照类型和研究对象。</span></td><td class="num">24</td><td class="num">10.2%</td><td class="num">5/8</td></tr>
+<tr><td><a href="./quiz.html?topic=infection">5. 传染病流行过程与控制</a><span class="topic-summary">区分个体的传染过程与人群的流行过程，连起来复习传播、传染期、潜伏期和疫源地。</span></td><td class="num">24</td><td class="num">10.2%</td><td class="num">4/8</td></tr>
+<tr><td><a href="./quiz.html?topic=descriptive">6. 描述性研究与现况调查</a><span class="topic-summary">区分普查、抽样调查和个案调查，理解现况研究用途与因果限制。</span></td><td class="num">23</td><td class="num">9.7%</td><td class="num">7/8</td></tr>
+<tr><td><a href="./quiz.html?topic=frequency">7. 疾病频率指标</a><span class="topic-summary">把发病、患病、死亡、病死和罹患率逐个按分子、分母、时段区分。</span></td><td class="num">17</td><td class="num">7.2%</td><td class="num">5/8</td></tr>
+<tr><td><a href="./quiz.html?topic=distribution">8. 疾病分布与流行强度</a><span class="topic-summary">区分三间分布，以及散发、暴发、流行、大流行和地方性。</span></td><td class="num">13</td><td class="num">5.5%</td><td class="num">6/8</td></tr>
+<tr><td><a href="./quiz.html?topic=introduction">9. 流行病学绪论</a><span class="topic-summary">记定义、研究对象、三阶段任务、研究方法和群体观点。</span></td><td class="num">13</td><td class="num">5.5%</td><td class="num">5/8</td></tr>
+<tr><td><a href="./quiz.html?topic=sampling">10. 随机抽样</a><span class="topic-summary">按抽取单位区分整群、分层、系统与单纯随机抽样。</span></td><td class="num">11</td><td class="num">4.7%</td><td class="num">7/8</td></tr>
+<tr><td><a href="./quiz.html?topic=causality">11. 病因与因果推断</a><span class="topic-summary">区分病因模型，先查时间先后，再判断其余支持证据。</span></td><td class="num">11</td><td class="num">4.7%</td><td class="num">5/8</td></tr>
+<tr><td><a href="./quiz.html?topic=evidence">12. 循证医学与 Meta 分析</a><span class="topic-summary">区分最佳证据、统计异质性与漏斗图提示。</span></td><td class="num">6</td><td class="num">2.5%</td><td class="num">3/8</td></tr>
+<tr><td><a href="./quiz.html?topic=prevention">13. 三级预防</a><span class="topic-summary">按作用时期区分病因预防、早发现早诊治与减少并发症和残疾。</span></td><td class="num">5</td><td class="num">2.1%</td><td class="num">2/8</td></tr>
+<tr><td><a href="./quiz.html?topic=bias">14. 偏倚通论</a><span class="topic-summary">先分辨系统误差和随机误差，再结合各设计复习偏倚。</span></td><td class="num">2</td><td class="num">0.8%</td><td class="num">1/8</td></tr>
+</tbody>
 </table>
-<p>题型只有两种：单选 <span class="k">192</span> 道、多选 <span class="k">44</span> 道，满分均为 100。8 场合计 <span class="k">236</span> 题，按题干指纹去重后是 <span class="k">190</span> 个考点，<b>重复率 19.5%</b>。</p>
-
-<h2 class="part">二、重复率说明了什么</h2>
-<p>37 组题干在多场出现，其中 9 组横跨 3 场。最集中的是 <b>D-2 与 X-2</b>（重复 6 题）、<b>P-1 / D-1 / Z-1</b> 三个「-1」场次之间也有成簇重复。</p>
-<p>这不代表会继续考原题，而是说明<b>出题池有限、考点集中在少数几类设计上</b>。把这 190 个唯一考点吃透，比刷三百道教辅题有用。</p>
-
-<h2 class="part">三、考点分布（可重叠归类）</h2>
-<table>
-<thead><tr><th>考点</th><th class="num">题数</th><th class="num">占比</th><th>相对量</th></tr></thead>
-<tbody><tr><td>暴发与流行调查</td><td class="num">61</td><td class="num">25.8%</td><td><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>病例对照研究</td><td class="num">36</td><td class="num">15.3%</td><td><div class="bar"><i style="width:59%"></i></div></td></tr><tr><td>队列研究</td><td class="num">27</td><td class="num">11.4%</td><td><div class="bar"><i style="width:44%"></i></div></td></tr><tr><td>疾病频率指标</td><td class="num">19</td><td class="num">8.1%</td><td><div class="bar"><i style="width:31%"></i></div></td></tr><tr><td>筛检与诊断试验</td><td class="num">15</td><td class="num">6.4%</td><td><div class="bar"><i style="width:25%"></i></div></td></tr><tr><td>抽样方法与样本量</td><td class="num">15</td><td class="num">6.4%</td><td><div class="bar"><i style="width:25%"></i></div></td></tr><tr><td>因果推断</td><td class="num">14</td><td class="num">5.9%</td><td><div class="bar"><i style="width:23%"></i></div></td></tr><tr><td>临床试验与实验流行病学</td><td class="num">14</td><td class="num">5.9%</td><td><div class="bar"><i style="width:23%"></i></div></td></tr><tr><td>现况调查与普查</td><td class="num">10</td><td class="num">4.2%</td><td><div class="bar"><i style="width:16%"></i></div></td></tr><tr><td>偏倚及其控制</td><td class="num">10</td><td class="num">4.2%</td><td><div class="bar"><i style="width:16%"></i></div></td></tr><tr><td>描述性研究与个案</td><td class="num">8</td><td class="num">3.4%</td><td><div class="bar"><i style="width:13%"></i></div></td></tr><tr><td>三级预防与防制策略</td><td class="num">5</td><td class="num">2.1%</td><td><div class="bar"><i style="width:8%"></i></div></td></tr><tr><td>循证与Meta分析</td><td class="num">5</td><td class="num">2.1%</td><td><div class="bar"><i style="width:8%"></i></div></td></tr></tbody>
-</table>
-<p>前四位——病例对照、队列、暴发调查、疾病频率指标——合计占了一半以上。另有 31 题未落入以上类目。</p>
-
-<h2 class="part">四、出题偏好：老师怎么问</h2>
-<table>
-<thead><tr><th>句式</th><th class="num">题数</th><th class="num">占比</th></tr></thead>
-<tbody><tr><td>「属于／包括」正面归类</td><td class="num">38</td><td class="num">16.1%</td></tr><tr><td>「不属于／不包括／错误的是」反向排除</td><td class="num">24</td><td class="num">10.2%</td></tr><tr><td>「是指／含义／概念」定义题</td><td class="num">30</td><td class="num">12.7%</td></tr><tr><td>「最」字最佳答案</td><td class="num">20</td><td class="num">8.5%</td></tr><tr><td>数字／指标计算</td><td class="num">8</td><td class="num">3.4%</td></tr><tr><td>情境病例（人物+时间+地点）</td><td class="num">12</td><td class="num">5.1%</td></tr></tbody>
-</table>
-<p>三条最该记住：</p>
+<h3>三轮复习</h3>
 <ol>
-<li><b>定义题占三成</b>（是指／含义／概念）。这类题不能靠感觉，必须能一字不差说出「暴露」「结局」「传染期」「筛检」的确切含义。</li>
-<li><b>反向排除题（不属于／不包括／错误的是）</b>比正向归类题更常见。看到「不包括」要立刻警觉——四个对的一个错，与四个错的一个对，思维方向相反。</li>
-<li><b>多选题是丢分主因</b>：9 道错的多选里，<b>漏选 3 道</b>、错选或换选 6 道。错选与换选更多，说明是边界判断不清，要回到定义本身。</li>
+<li><b>先做前五个专题，共 135 题。</b>病例对照和队列放在一起辨认分组依据、各自的指标和偏倚。随后过筛检四格表、试验设计和传染病流行过程。</li>
+<li><b>接着覆盖余下 101 题。</b>描述性研究虽排在第六，出现在 7 场。连同随机抽样、疾病频率和流行强度一起复习。最后过绪论、病因、循证、三级预防和偏倚通论。</li>
+<li><b>用混合顺序收尾。</b>先复盘 15 道原卷失分题，再切换随机顺序，把每道错题的分母、分组依据或适用条件说出来。</li>
 </ol>
+<p>按题干统一全半角并去空白后，共 193 个不同题干，其中 33 个出现在至少两场。每个原卷记录都可练习，包含同场重复及不同场的选项顺序。</p>
 
-<h2 class="part">五、我的错题与修正</h2>
-<p>共 <span class="k">15</span> 道。左是我当时的作答，右是标准答案。</p>
-<table>
-<thead><tr><th>位置</th><th>型</th><th>题干</th><th class="num">我 → 对</th></tr></thead>
-<tbody><tr><td> Z-1·27</td><td>多选</td><td>病例对照研究的优点是：</td><td class="num">AB → ABD</td></tr><tr><td> Z-2·3</td><td>单选</td><td>在研究抗心律不齐药物的药效时，选择研究对象正确的是</td><td class="num">B → A</td></tr><tr><td> Z-2·13</td><td>单选</td><td>下列哪项是病因的最确切含义</td><td class="num">B → E</td></tr><tr><td> Z-2·18</td><td>多选</td><td>病例对照研究中的信息偏倚的来源主要有：</td><td class="num">ABDE → ADE</td></tr><tr><td> Z-2·20</td><td>多选</td><td>临床试验的对照类型有</td><td class="num">ABCDE → ABDE</td></tr><tr><td> Z-2·24</td><td>多选</td><td>下列可出现暴发的疾病是</td><td class="num">ACE → ACD</td></tr><tr><td>D-1·4</td><td>单选</td><td>抽样单位为群体，再从群体中随机抽样的方法称为</td><td class="num">D → E</td></tr><tr><td>D-1·7</td><td>单选</td><td>病例对照研究中，比值比的含义是</td><td class="num">C → E</td></tr><tr><td>D-2·28</td><td>多选</td><td>临床试验的对照类型有</td><td class="num">ABCDE → ABDE</td></tr><tr><td>P-1·4</td><td>单选</td><td>在吸烟与某病关系的研究中，吸烟组的死亡率是5%，不吸烟组的死亡率是2%。 吸烟的归因危险度是</td><td class="num">D → B</td></tr><tr><td>P-1·26</td><td>多选</td><td>现况调查的目的和用途有</td><td class="num">AB → ABD</td></tr><tr><td>P-1·27</td><td>多选</td><td>临床试验的对照类型有</td><td class="num">BCDE → ABDE</td></tr><tr><td>P-1·30</td><td>多选</td><td>病例对照研究的优点是：</td><td class="num">ABDE → ABD</td></tr><tr><td>P-2·22</td><td>单选</td><td>下列哪项是流行病学的核心观点</td><td class="num">A → D</td></tr><tr><td>P-2·30</td><td>多选</td><td>病例对照研究中常见的偏倚有</td><td class="num">ABE → ABCE</td></tr></tbody>
+<h2 id="corrections" class="part">订正与辨析</h2>
+<p>61 道题随答案附有方法、计算或题面辨析。题卡标明「平台答案」，原题口径有歧义的在同一位置说明。</p>
+<ul>
+<li><a href="./quiz.html?order=paper#q-D-1-4">D-1 第 4 题</a>。区分抽到群后调查全群，还是再抽群内下一级单位。</li>
+<li><a href="./quiz.html?order=paper#q-D-1-26">D-1 第 26 题</a>。匹配变量的选择与匹配后分析都影响混杂控制。</li>
+<li><a href="./quiz.html?order=paper#q-P-2-27">P-2 第 27 题</a>。练习题面改用多选措辞，按原卷题型和答案练习预测值。</li>
+<li><a href="./quiz.html?order=paper#q-Z-2-18">Z-2 第 18 题</a>。依诊断错误发生的环节，辨认错分和入选偏倚。</li>
+<li><a href="./quiz.html?order=paper#q-X-2-29">X-2 第 29 题</a>。漏斗图的对称程度只是判断发表偏倚的一条线索。</li>
+</ul>
+<div class="acts"><a href="./quiz.html?view=review">练全部订正与辨析</a></div>
+
+<h2 id="sources" class="part">场次与核对依据</h2>
+<table aria-labelledby="sources">
+<thead><tr><th scope="col">学习通考试</th><th scope="col" class="num">原卷题数</th><th scope="col" class="num">已核对</th></tr></thead>
+<tbody>
+<tr><td>阶段测试 P-1</td><td class="num">30</td><td class="num">30/30</td></tr>
+<tr><td>阶段测试 D-1</td><td class="num">30</td><td class="num">30/30</td></tr>
+<tr><td>阶段测试 X-1</td><td class="num">30</td><td class="num">30/30</td></tr>
+<tr><td>阶段测试 Z-1</td><td class="num">30</td><td class="num">30/30</td></tr>
+<tr><td>阶段测试 P-2</td><td class="num">30</td><td class="num">30/30</td></tr>
+<tr><td>阶段测试 D-2</td><td class="num">30</td><td class="num">30/30</td></tr>
+<tr><td>阶段测试 X-2</td><td class="num">30</td><td class="num">30/30</td></tr>
+<tr><td>阶段测试 Z-2</td><td class="num">26</td><td class="num">26/26</td></tr>
+</tbody>
 </table>
-
-<h2 class="part">六、怎么用这份材料</h2>
-<div class="acts">
-<a href="./quiz.html">进入 236 题抽查版 →</a>
-<a href="../learn/index.html">返回帮学总入口</a>
-</div>
-<ol>
-<li><b>先按场次过一遍</b>，不遮答案，看清每题问的是哪类设计、哪个指标。</li>
-<li><b>再只练错题</b>（抽查页有筛选按钮），15 道过两轮。</li>
-<li><b>最后打乱全量做</b>，检验是否能稳定认出设计类型。</li>
-</ol>
-
-<div class="gap">
-<b>客观边界，说清楚：</b>
-这 8 场是<b>阶段性测试</b>，不是期末卷。考试时间窗显示 2026-11-16 至 11-28，已全部交卷。期末是否同池出题<b>无法证实</b>——只能说同一位老师、同一课程、同一批考点，重复概率高。材料不含任何教辅或外推题，全部逐字取自平台。
-</div>
-
-<footer class="foot">
-数据来源：OCS 学习通《临床流行病学》(courseid 233766960) · 考试 → 已完成 → 查看试卷详情<br>
-抓取时间 2026-11-27 · 题干、选项、我的答案、正确答案均逐字保留 · 断网可用
-</footer>
+<p>题源为学习通《临床流行病学》「考试 → 已完成 → 查看试卷详情」，2026-11-30 复核。知识点辨析使用沈洪兵主编《流行病学》第 10 版纸书页码，并参照 <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e10-choice-control-group-and-related-issues-clinical-trials">ICH E10 对照组选择</a>、<a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane 手册第 10 章</a>及<a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13">第 13 章</a>。</p>
 </main>
 </body>
 </html>
