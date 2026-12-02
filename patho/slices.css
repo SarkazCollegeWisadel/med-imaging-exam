@@ -1,0 +1,59 @@
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body.study-page { margin: 0; line-height: 1.62; }
+.study-desk-links, .patho-desk { max-width: var(--desk-width); margin-inline: auto; }
+.study-desk-links, .slice-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.study-desk-links { padding-block: .75rem; }
+.study-desk-links a, .slice-tools .btn { display: inline-flex; align-items: center; min-height: 42px; padding: .45rem .9rem; text-decoration: none; }
+.patho-desk { padding: 0 1rem 3rem; }
+.slice-hero, .slice-panel { margin-block: 1rem; padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--desk-line); border-radius: 18px; background: var(--desk-paper); box-shadow: var(--desk-shadow); }
+.slice-hero { position: relative; isolation: isolate; overflow: hidden; }
+.slice-hero h1 { margin: 0 0 .45rem; font-size: clamp(1.9rem, 6vw, 3.15rem); line-height: 1.15; }
+.slice-hero p { margin: .4rem 0; }
+.slice-panel h2 { margin: 0 0 .55rem; font-size: 1.55rem; }
+.slice-panel p { margin-top: .5rem; }
+.slice-panel > *:last-child { margin-bottom: 0; }
+.slice-panel, .slice-card { scroll-margin-top: 1rem; }
+.src { font-size: .87rem; }
+.slice-tools { margin-block: .75rem; }
+.slice-tools .btn { font: inherit; cursor: pointer; }
+.slice-tools .btn:disabled { opacity: .55; cursor: default; }
+.slice-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.catalog-controls { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.slice-filters label, #answer-form label { display: block; font-size: .92rem; }
+.patho-desk :is(input, select) { display: block; width: 100%; padding: .55rem .65rem; min-height: 44px; margin-top: .25rem; font: inherit; color: var(--desk-ink); border: 1px solid var(--desk-line); border-radius: 9px; background: var(--desk-paper); }
+.patho-desk select:focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 3px; }
+#practice-status:empty { margin: 0; }
+.quiz-question { margin-top: .7rem; padding: 1rem; }
+.quiz-question h3 { margin: 0 0 .55rem; }
+.slice-photo { margin: .7rem 0; }
+.slice-photo img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(70vh, 660px); object-fit: contain; margin-inline: auto; border-radius: 4px; }
+.slice-photo figcaption { margin-top: .5rem; font-size: .9rem; overflow-wrap: anywhere; }
+#feedback { margin-top: .85rem; padding: .8rem .9rem; border-inline-start: 4px solid var(--desk-line); background: var(--desk-fold); border-radius: 8px; }
+#feedback[data-result="right"] { border-color: var(--ok); background: var(--okbg); }
+#feedback[data-result="wrong"] { border-color: var(--bad); background: var(--badbg); }
+#feedback p { margin: .35rem 0; }
+.slice-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: .75rem; font-size: .93rem; }
+.slice-table :is(th, td) { padding: .55rem .4rem; border-bottom: 1px solid var(--desk-line); text-align: start; overflow-wrap: anywhere; }
+.slice-table th:first-child { width: 3rem; }
+.slice-table th:nth-child(3) { width: 5.35rem; }
+.slice-table th:nth-child(4) { width: 6.7rem; }
+.slice-table .slice-group th { width: auto; background: var(--desk-fold); font-weight: 600; }
+.slice-card-list { display: grid; gap: .55rem; }
+.slice-card { border: 1px solid var(--desk-line); border-radius: 11px; padding: .7rem .85rem; background: var(--desk-paper); }
+.slice-card summary { cursor: pointer; padding-block: .1rem; }
+.slice-card summary strong { overflow-wrap: anywhere; }
+.slice-card dl { margin-bottom: .65rem; }
+.slice-card dt { font-weight: 650; }
+.slice-card dd { margin: 0 0 .65rem; }
+.slice-card h4 { margin-bottom: .25rem; }
+@media (max-width: 560px) {
+  .study-desk-links > span { display: none; }
+  .slice-filters { grid-template-columns: minmax(0, 1fr); }
+  .catalog-controls { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .slice-table { font-size: .84rem; }
+  .slice-table :is(th, td) { padding-inline: .25rem; }
+  .slice-table th:first-child { width: 2.25rem; }
+  .slice-table th:nth-child(3) { width: 4.15rem; }
+  .slice-table th:nth-child(4) { width: 4.6rem; }
+}

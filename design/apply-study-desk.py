@@ -25,6 +25,7 @@ PAGES = {
     "阅片速记.html": "imaging-notes",
     "quiz/index.html": "imaging-quiz",
     "patho/index.html": "patho",
+    "patho/lab-review.html": "patho",
     "odontogenic/index.html": "odontogenic",
     "premed/index.html": "premed-guide",
     "premed/quiz.html": "premed-quiz",
