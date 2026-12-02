@@ -149,9 +149,11 @@
 
   function photoFigure(row, inQuiz) {
     const figure = el('figure', '', 'slice-photo');
+    const lightbox = el('div', '', 'panel lightbox');
     const img = el('img');
     img.alt = inQuiz ? '本题的原始显微视野' : `${row.name}的原始显微视野`;
-    figure.append(img);
+    lightbox.append(img);
+    figure.append(lightbox);
     if (!inQuiz) {
       const caption = el('figcaption', photoSource(row));
       const full = el('a', '打开大图');

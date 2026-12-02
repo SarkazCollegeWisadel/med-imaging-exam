@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f2eb">
 <meta name="description" content="医学影像、诊断学、心电、口腔与英语的学习入口。">
-<title>学习台 · 帮学总入口</title>
+<title>学习台 · 总入口</title>
 <style>
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -13,154 +13,81 @@ body {
   margin: 0;
   min-height: 100dvh;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 a { color: var(--desk-accent); text-decoration: none; }
 
 .hub-shell {
-  width: min(100% - 32px, 1040px);
+  width: min(100% - 28px, 860px);
   margin: 0 auto;
-  padding: 20px 0 56px;
+  padding: 14px 0 48px;
 }
 
-.hub-hero {
-  padding: 12px 2px 18px;
-}
-.hub-hero h1 {
-  margin: 0;
-  font-size: clamp(1.85rem, 4.2vw, 2.65rem);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-.hub-hero p {
-  margin: 6px 0 0;
-  color: var(--desk-muted);
-  font-size: 0.94rem;
-}
-
-/* Warm Resume Card ("迈出一小步") */
-.resume-card {
+/* Slim 1-Row Resume Strip (zero essay bloat) */
+.resume-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 16px 20px;
-  margin-bottom: 18px;
-  border-radius: var(--radius-xl);
+  gap: 12px;
+  padding: 10px 14px 10px 16px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-lg);
   background: var(--desk-paper);
   border: 1px solid var(--desk-line-strong);
-  box-shadow: var(--desk-shadow);
-  transition: transform 0.3s var(--desk-spring), box-shadow 0.25s ease;
+  box-shadow: var(--desk-shadow-xs);
 }
-.resume-card:hover {
-  box-shadow: var(--desk-shadow-hover);
-}
-.resume-meta {
-  min-width: 0;
-  flex: 1 1 260px;
-}
-.resume-eyebrow {
-  display: inline-flex;
+.resume-left {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--desk-accent-ink);
-  margin-bottom: 4px;
+  gap: 10px;
+  min-width: 0;
 }
-.resume-eyebrow::before {
-  content: "";
+.resume-dot {
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--desk-accent);
 }
-.resume-title {
-  margin: 0;
-  font-family: var(--desk-display);
-  font-size: 1.24rem;
-  font-weight: 600;
+.resume-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
   color: var(--desk-ink);
-  line-height: 1.3;
 }
-.resume-sub {
-  margin: 4px 0 0;
-  font-size: 13px;
+.resume-text span {
   color: var(--desk-muted);
+  margin-right: 6px;
+  font-size: 12.5px;
 }
 .resume-cta {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 34px;
+  padding: 0 14px;
   border-radius: var(--radius-pill);
   background: var(--desk-accent);
   color: #fcfbf7;
-  font-size: 14px;
-  font-weight: 620;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
-  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s;
+  transition: transform 0.26s var(--desk-spring-press), background-color 0.2s;
 }
-.resume-cta:hover {
-  background: var(--desk-hover);
-  color: #fcfbf7;
-}
+.resume-cta:hover { background: var(--desk-hover); color: #fcfbf7; }
 .resume-cta:active { transform: scale(0.95); }
 
-/* Quick Filter Pills + Calm Search */
-.hub-toolbar {
+/* Quiet Search Row */
+.search-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 14px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
-.kind-filters {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.kind-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--desk-line);
-  background: var(--desk-paper);
-  color: var(--desk-ink-secondary);
-  font-size: 13.5px;
-  font-weight: 540;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.26s var(--desk-spring-press);
-}
-.kind-pill:hover {
-  background: var(--desk-fold);
-  color: var(--desk-ink);
-}
-.kind-pill:active { transform: scale(0.95); }
-.kind-pill[aria-pressed="true"] {
-  background: var(--desk-ink);
-  border-color: var(--desk-ink);
-  color: var(--desk-bg);
-  font-weight: 600;
-}
-
-.searchbar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 1 1 220px;
-  max-width: 340px;
-}
-.searchbar label { flex: 1; }
-.searchbar input {
+.search-row label { flex: 1; }
+.search-row input {
   width: 100%;
   min-height: 38px;
   padding: 6px 14px;
@@ -170,11 +97,10 @@ a { color: var(--desk-accent); text-decoration: none; }
   color: var(--desk-ink);
   font: inherit;
   font-size: 13.5px;
-  transition: border-color 0.2s, box-shadow 0.2s;
 }
-.searchbar input::placeholder { color: var(--desk-muted); }
-.searchbar button {
-  min-height: 36px;
+.search-row input::placeholder { color: var(--desk-muted); }
+.search-row button {
+  min-height: 34px;
   padding: 0 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--desk-line);
@@ -194,111 +120,118 @@ a { color: var(--desk-accent); text-decoration: none; }
   white-space: nowrap;
 }
 
-/* Subject Grid */
+/* Priority Exam Subjects (Open, Crisp 1-Line Rows) */
+.section-kicker {
+  margin: 16px 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.04em;
+}
+
 .groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  align-items: start;
+  gap: 10px;
 }
-.subject {
+
+.subject-drawer {
   background: var(--desk-paper);
   border: 1px solid var(--desk-line);
   border-radius: var(--radius-lg);
-  padding: 16px 18px 12px;
-  box-shadow: var(--desk-shadow-xs);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.subject.is-priority {
+.subject-drawer.is-priority {
   border-color: var(--desk-line-strong);
-  box-shadow: var(--desk-shadow);
+  box-shadow: var(--desk-shadow-xs);
 }
-.subject header {
+.subject-drawer > summary {
+  list-style: none;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding-bottom: 10px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--desk-line);
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 16px;
+  cursor: pointer;
+  user-select: none;
 }
-.subject h2 {
+.subject-drawer > summary::-webkit-details-marker { display: none; }
+.subj-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.subj-head h2 {
   margin: 0;
-  font-size: 1.28rem;
+  font-size: 1.08rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--desk-ink);
 }
-.subject .sub-note {
-  margin: 4px 0 0;
-  width: 100%;
-  font-size: 12.5px;
+.subj-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--desk-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.subj-chevron {
+  transition: transform 0.24s var(--desk-spring);
+  font-size: 12px;
+}
+.subject-drawer[open] .subj-chevron {
+  transform: rotate(90deg);
 }
 
 .resources {
   list-style: none;
-  padding: 0;
+  padding: 2px 10px 10px;
   margin: 0;
+  border-top: 1px solid var(--desk-line);
+  animation: desk-unfold 0.22s var(--desk-ease-out) both;
 }
 .resources li + li {
   border-top: 1px solid var(--desk-line);
 }
 .resources a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 9px 8px;
-  margin: 2px -8px;
-  border-radius: var(--radius-sm);
-  transition: background-color 0.18s var(--desk-ease-out), transform 0.26s var(--desk-spring-press);
-}
-.resources a:hover {
-  background: var(--desk-surface-subtle);
-}
-.resources a:active {
-  transform: scale(0.988);
-}
-.res-title-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.16s ease, transform 0.24s var(--desk-spring-press);
+}
+.resources a:hover { background: var(--desk-surface-subtle); }
+.resources a:active { transform: scale(0.99); }
+.res-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   flex-wrap: wrap;
 }
 .resources strong {
   color: var(--desk-ink);
-  font-size: 14.5px;
-  font-weight: 600;
-}
-.resources small {
-  display: block;
-  margin-top: 2px;
-  color: var(--desk-muted);
-  font-size: 12.5px;
-  line-height: 1.45;
+  font-size: 14px;
+  font-weight: 560;
 }
 .resources .arrow {
   color: var(--desk-muted);
-  font-size: 15px;
-  transition: transform 0.22s var(--desk-spring), color 0.2s;
+  font-size: 14px;
+  flex: none;
+  transition: transform 0.2s var(--desk-spring), color 0.18s;
 }
 .resources a:hover .arrow {
   transform: translateX(3px);
   color: var(--desk-accent);
 }
 
-/* Archive Jar Items */
-.archive-jar .resources a {
-  min-height: 44px;
-  padding: 7px 6px;
-  margin: 1px -6px;
-}
-.archive-jar .resources strong {
-  font-size: 13.5px;
-  font-weight: 560;
+.archive-jar .resources {
+  padding: 2px 2px 4px;
 }
 
 .foot {
@@ -306,11 +239,11 @@ a { color: var(--desk-accent); text-decoration: none; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 28px;
-  padding-top: 14px;
+  margin-top: 26px;
+  padding-top: 12px;
   border-top: 1px solid var(--desk-line);
   color: var(--desk-muted);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 .foot a {
   color: var(--desk-muted);
@@ -318,17 +251,11 @@ a { color: var(--desk-accent); text-decoration: none; }
   text-underline-offset: 3px;
 }
 .foot a:hover { color: var(--desk-accent); }
+#empty { padding: 24px 0; text-align: center; color: var(--desk-muted); font-size: 14px; }
 
-#empty {
-  padding: 24px 0;
-  text-align: center;
-  color: var(--desk-muted);
-}
-
-@media (max-width: 720px) {
-  .hub-shell { width: calc(100% - 24px); padding-top: 14px; }
-  .groups { grid-template-columns: 1fr; }
-  .searchbar { max-width: none; }
+@media (max-width: 540px) {
+  .hub-shell { width: calc(100% - 20px); }
+  .subj-hint { display: none; }
 }
 </style>
 <link rel="stylesheet" href="../learn/transfer.css">
@@ -617,6 +544,90 @@ body.study-page {
   outline: 2px solid var(--desk-accent);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--desk-accent-ring);
+}
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 12px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 16px 2px;
+  border-top: 1px solid var(--desk-line);
+  animation: desk-unfold 0.24s var(--desk-ease-out) both;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
 }
 
 /* ==========================================================================
@@ -1479,7 +1490,6 @@ body.study-page {
 }
 
 .study-page > :is(header:not(.desk-topbar), .top:not(button)),
-.study-page .study-hero,
 .study-page[data-desk-page="premed-quiz"] > .bar,
 .study-page[data-desk-page="epi-quiz"] > .bar {
   position: relative;
@@ -1723,34 +1733,36 @@ body.study-page {
 })();
 </script>
 </head>
-<body class="study-page" data-desk-page="learn" data-desk-title="帮学总入口">
+<body class="study-page" data-desk-page="learn" data-desk-title="总入口">
 <header class="desk-topbar" role="banner">
   <div class="desk-topbar-inner">
     <div class="desk-topbar-left">
       <span class="desk-brand-title">学习台</span>
     </div>
     <div class="desk-topbar-center">
-      <div class="desk-segment" role="group" aria-label="快捷视角">
-        <button type="button" data-quick-tab="all" aria-pressed="true">主线</button>
-        <button type="button" data-quick-tab="quiz" aria-pressed="false">只看刷题</button>
+      <div class="desk-segment" role="group" aria-label="按方式筛选">
+        <button type="button" data-kind-filter="all" aria-pressed="true">全部</button>
+        <button type="button" data-kind-filter="quiz" aria-pressed="false">刷题</button>
+        <button type="button" data-kind-filter="atlas" aria-pressed="false">看图</button>
+        <button type="button" data-kind-filter="guide" aria-pressed="false">指南</button>
       </div>
     </div>
     <div class="desk-topbar-right">
-      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式"></button>
       <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="hub-popover" aria-label="更多设置与记录">⋯</button>
       <div class="desk-popover" id="hub-popover" data-desk-popover hidden>
         <div class="desk-popover-group">
-          <span class="desk-popover-label">屏幕外观（iPad / OLED 护眼）</span>
+          <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
           <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
-            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随系统</button>
-            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸日间</button>
-            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">OLED 暖炭</button>
+            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随</button>
+            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
           </div>
         </div>
         <div class="desk-popover-group">
           <span class="desk-popover-label">记录与审阅</span>
           <div class="desk-popover-actions" data-desk-transfer-slot>
-            <a href="https://github.com/SarkazCollegeWisadel/med-imaging-exam/blob/main/design/帮学入口与审阅.md"><span>学习内容审阅记录</span><span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/SarkazCollegeWisadel/med-imaging-exam/blob/main/design/帮学入口与审阅.md"><span>内容核验记录</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -1759,192 +1771,172 @@ body.study-page {
 </header>
 
 <main class="hub-shell">
-  <header class="hub-hero">
-    <h1>今天先翻哪一页</h1>
-    <p>只摆当前主线与已核验入口；刷题、看图、指南一眼分清，旧版收在底部封存盒里。</p>
-  </header>
-
-  <section class="resume-card" id="resume-card" aria-label="快速继续">
-    <div class="resume-meta">
-      <div class="resume-eyebrow" id="resume-eyebrow">最近考试 · 推荐从这里迈出一小步</div>
-      <h2 class="resume-title" id="resume-title">口腔材料学 · 重点原题</h2>
-      <p class="resume-sub" id="resume-sub">12 月 4 日考 · 打开直接做 10 题心流小轮，点选即看解析</p>
+  <section class="resume-strip" id="resume-card" aria-label="快速继续">
+    <div class="resume-left">
+      <span class="resume-dot" aria-hidden="true"></span>
+      <div class="resume-text" id="resume-text"><span>近期推荐</span>口腔材料学 · 重点原题（10 题）</div>
     </div>
-    <a class="resume-cta" id="resume-link" href="../dental-materials/quiz.html?scope=teacher">先刷 10 题 →</a>
+    <a class="resume-cta" id="resume-link" href="../dental-materials/quiz.html?scope=teacher">去刷 10 题 →</a>
   </section>
 
-  <div class="hub-toolbar">
-    <div class="kind-filters" role="group" aria-label="按学习方式筛选">
-      <button type="button" class="kind-pill" data-kind-filter="all" aria-pressed="true">全部主线</button>
-      <button type="button" class="kind-pill" data-kind-filter="quiz" aria-pressed="false">刷题</button>
-      <button type="button" class="kind-pill" data-kind-filter="atlas" aria-pressed="false">看图与图谱</button>
-      <button type="button" class="kind-pill" data-kind-filter="guide" aria-pressed="false">指南与背诵</button>
-    </div>
-    <div class="searchbar" id="searchbar" hidden>
-      <label><span class="visually-hidden">搜索学习资源</span><input type="search" id="search" placeholder="搜科目、考点或题库"></label>
-      <button type="button" id="clear" hidden>清除</button>
-    </div>
+  <div class="search-row" id="searchbar" hidden>
+    <label><span class="visually-hidden">搜索科目或题库</span><input type="search" id="search" placeholder="搜科目、考点或题库…"></label>
+    <button type="button" id="clear" hidden>清除</button>
   </div>
 
   <div class="groups" id="main-groups">
-    <section class="subject is-priority" data-keywords="口腔材料 材料学 印模 石膏 基托 水门汀 根充 树脂 陶瓷 期末">
-      <header>
-        <h2>口腔材料学</h2>
-        <span class="desk-tag" data-status="exam">12-04 考</span>
-        <p class="sub-note">已按最新考前通知更新 10 章 23 项重点</p>
-      </header>
+    <!-- 近期考试：默认展开，一眼直达 -->
+    <details class="subject-drawer is-priority" open data-default-open="true" data-keywords="口腔材料 材料学 印模 石膏 基托 水门汀 根充 树脂 陶瓷 期末">
+      <summary>
+        <span class="subj-head"><h2>口腔材料学</h2><span class="desk-tag" data-status="exam">12-04 考</span></span>
+        <span class="subj-right"><span class="subj-hint">2 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="quiz"><a href="../dental-materials/quiz.html?scope=teacher"><span><span class="res-title-row"><strong>重点原题 · 心流刷题</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核验</span></span><small>新考点优先 · 打开即做 10 题小轮，支持错题回练</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide"><a href="../dental-materials/"><span><span class="res-title-row"><strong>期末复习指南</strong><span class="desk-tag" data-kind="guide">指南</span><span class="desk-tag" data-status="latest">最新</span></span><small>新通知 10 章 23 项、教材页码与重点回忆</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../dental-materials/quiz.html?scope=teacher"><span class="res-left"><strong>重点原题 · 心流刷题</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide"><a href="../dental-materials/"><span class="res-left"><strong>期末复习指南（23 项重点）</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
 
-    <section class="subject is-priority" data-keywords="组织 病理 口腔 切片 牙源 成釉 肿瘤">
-      <header>
-        <h2>口腔组织病理学</h2>
-        <span class="desk-tag" data-status="exam">12-09 考</span>
-        <p class="sub-note">切片认片 + 期末作业主线</p>
-      </header>
+    <details class="subject-drawer is-priority" open data-default-open="true" data-keywords="组织 病理 口腔 切片 牙源 成釉 肿瘤">
+      <summary>
+        <span class="subj-head"><h2>口腔组织病理学</h2><span class="desk-tag" data-status="exam">12-09 考</span></span>
+        <span class="subj-right"><span class="subj-hint">3 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="atlas"><a href="../patho/index.html"><span><span class="res-title-row"><strong>全部切片总复习</strong><span class="desk-tag" data-kind="atlas">看图</span><span class="desk-tag" data-status="verified">✓ 已核验</span></span><small>70 个标准切片名、鉴别卡与认片错题回练</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="quiz"><a href="../oral-finals/practice.html"><span><span class="res-title-row"><strong>期末题库刷题</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核验</span></span><small>83 道平台作业 + 79 道暑假练习</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide"><a href="../oral-finals/"><span><span class="res-title-row"><strong>口组病期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><small>课件背诵重点与复习资料入口</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="atlas"><a href="../patho/index.html"><span class="res-left"><strong>全部切片总复习（70 项）</strong><span class="desk-tag" data-kind="atlas">看图</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../oral-finals/practice.html"><span class="res-left"><strong>期末题库刷题</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide"><a href="../oral-finals/"><span class="res-left"><strong>口组病期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
 
-    <section class="subject" data-keywords="心理 医学心理 心理治疗 心理咨询 心身 应激 评估 名词 案例">
-      <header>
-        <h2>医学心理学</h2>
-        <span class="desk-tag" data-status="latest">主线</span>
-        <p class="sub-note">心理学基础与心理治疗占六成</p>
-      </header>
+    <!-- 其余学科：默认轻折叠，点哪科展开哪科 -->
+    <details class="subject-drawer" data-keywords="心理 医学心理 心理治疗 心理咨询 心身 应激 评估 名词 案例">
+      <summary>
+        <span class="subj-head"><h2>医学心理学</h2></span>
+        <span class="subj-right"><span class="subj-hint">刷题 · 名词 · 总览</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="quiz"><a href="../psych/practice.html"><span><span class="res-title-row"><strong>题目抽查</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核验</span></span><small>章节练习 123 + 历年真题 124 · 判分与回练</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide"><a href="../psych/terms.html"><span><span class="res-title-row"><strong>名词与案例分析</strong><span class="desk-tag" data-kind="recall">背诵</span></span><small>49 条名词 · 20 个案例 60 问 · 遮答自评</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide"><a href="../psych/index.html"><span><span class="res-title-row"><strong>心理学总览与指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><small>297 题常考侧重、四档顺序与八处易错坑</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../psych/practice.html"><span class="res-left"><strong>题目抽查（247 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide"><a href="../psych/terms.html"><span class="res-left"><strong>名词与案例分析</strong><span class="desk-tag" data-kind="recall">背诵</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide"><a href="../psych/index.html"><span class="res-left"><strong>心理学总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
 
-    <section class="subject" data-keywords="流行病 流病 epi 队列 病例对照 偏倚 筛检 发病率 患病率 暴发 临床流行病学">
-      <header>
-        <h2>临床流行病学</h2>
-        <span class="desk-tag" data-status="verified">✓ 8 场原卷</span>
-        <p class="sub-note">阶段测试真题按考点和错题练</p>
-      </header>
+    <details class="subject-drawer" data-keywords="流行病 流病 epi 队列 病例对照 偏倚 筛检 临床流行病学">
+      <summary>
+        <span class="subj-head"><h2>临床流行病学</h2></span>
+        <span class="subj-right"><span class="subj-hint">236 题 · 指南</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="quiz"><a href="../epi/quiz.html"><span><span class="res-title-row"><strong>流行病学考试题库</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核验</span></span><small>236 题 · 按专题练习 · 订正与辨析</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide"><a href="../epi/index.html"><span><span class="res-title-row"><strong>流行病学学习指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><small>8 场原卷核对、考试侧重与三轮复习顺序</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../epi/quiz.html"><span class="res-left"><strong>流行病学考试题库（236 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide"><a href="../epi/index.html"><span class="res-left"><strong>流行病学学习指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
 
-    <section class="subject" data-keywords="影像 读片 放射 CT X线 MRI">
-      <header>
-        <h2>医学影像学</h2>
-        <span class="desk-tag" data-status="latest">平级学科</span>
-        <p class="sub-note">先过教师重点阅片，再刷 92 张片库和真题</p>
-      </header>
+    <details class="subject-drawer" data-keywords="影像 读片 放射 CT X线 MRI">
+      <summary>
+        <span class="subj-head"><h2>医学影像学</h2></span>
+        <span class="subj-right"><span class="subj-hint">灯箱 · 重点 · 真题</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="quiz"><a href="../quiz/index.html"><span><span class="res-title-row"><strong>重点阅片与课件复习</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 重点</span></span><small>22 道《最重要》阅片 · 16 道章节回练</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="atlas"><a href="../index.html"><span><span class="res-title-row"><strong>阅片灯箱工作台</strong><span class="desk-tag" data-kind="atlas">看图</span></span><small>92 张课件影像 · 暗室观片 + 翻开自测</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="quiz"><a href="../真题卡片.html"><span><span class="res-title-row"><strong>平台真题卡片</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 原题</span></span><small>40 道原题 · 可按侧重或原卷顺序练习</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../quiz/index.html"><span class="res-left"><strong>重点阅片与课件复习</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 重点</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="atlas"><a href="../index.html"><span class="res-left"><strong>阅片灯箱（92 张）</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../真题卡片.html"><span class="res-left"><strong>平台真题卡片（40 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
 
-    <section class="subject" data-keywords="诊断 ECG 心电 心脏 脑神经 牵涉痛">
-      <header>
-        <h2>诊断学与心电</h2>
-        <span class="desk-tag" data-status="latest">主线</span>
-        <p class="sub-note">结构、通路、3D 心向量与期末练习</p>
-      </header>
+    <details class="subject-drawer" data-keywords="诊断 ECG 心电 心脏 脑神经 牵涉痛">
+      <summary>
+        <span class="subj-head"><h2>诊断学与心电</h2></span>
+        <span class="subj-right"><span class="subj-hint">刷题 · 3D心电 · 图谱</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="quiz"><a href="../diagnostics-finals/practice.html"><span><span class="res-title-row"><strong>诊断学期末刷题</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核验</span></span><small>48 道平台作业 + 15 道心电图课堂题</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/xinxiang-ecg-learning/"><span><span class="res-title-row"><strong>心向 · 三维心电向量</strong><span class="desk-tag" data-kind="atlas">看图</span></span><small>十二导联、三维向量环与参数化病例</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/"><span><span class="res-title-row"><strong>诊断学随身图谱</strong><span class="desk-tag" data-kind="atlas">看图</span></span><small>脑神经分层与牵涉痛交互图谱</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide"><a href="../diagnostics-finals/"><span><span class="res-title-row"><strong>诊断学期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><small>3 份教师教案与复习清单</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../diagnostics-finals/practice.html"><span class="res-left"><strong>诊断学期末刷题</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/xinxiang-ecg-learning/"><span class="res-left"><strong>心向 · 三维心电向量</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/"><span class="res-left"><strong>诊断学随身图谱</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide"><a href="../diagnostics-finals/"><span class="res-left"><strong>诊断学期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
 
-    <section class="subject" data-keywords="口腔 临床 药理 药物">
-      <header>
-        <h2>口腔临床药物学</h2>
-        <p class="sub-note">先看范围，再抽查作业原题和模拟卷</p>
-      </header>
+    <details class="subject-drawer" data-keywords="口腔 临床 药理 药物">
+      <summary>
+        <span class="subj-head"><h2>口腔临床药物学</h2></span>
+        <span class="subj-right"><span class="subj-hint">抽查 · 模拟卷 · 指南</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="quiz"><a href="../pharm/index.html"><span><span class="res-title-row"><strong>药物学抽查</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 原题</span></span><small>110 题 · 6 套作业与课件原题</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="quiz"><a href="../pharm/mock/index.html"><span><span class="res-title-row"><strong>药物学模拟试卷</strong><span class="desk-tag" data-kind="quiz">刷题</span></span><small>单选、填空、配伍题、案例与论述</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide"><a href="../pharm/guide/index.html"><span><span class="res-title-row"><strong>药物学学习指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><small>课程重点、学时和出题范围</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../pharm/index.html"><span class="res-left"><strong>药物学抽查（110 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 原题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz"><a href="../pharm/mock/index.html"><span class="res-left"><strong>药物学模拟试卷</strong><span class="desk-tag" data-kind="quiz">刷题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide"><a href="../pharm/guide/index.html"><span class="res-left"><strong>药物学学习指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
 
-    <section class="subject" data-keywords="预防 公卫 公共卫生 营养 食品 环境 英语 English EforGla CET 四级 六级 语之恋">
-      <header>
-        <h2>预防医学与英语</h2>
-        <p class="sub-note">其余学科与日常英语记忆</p>
-      </header>
+    <details class="subject-drawer" data-keywords="预防 公卫 公共卫生 英语 English EforGla CET 四级 六级 语之恋">
+      <summary>
+        <span class="subj-head"><h2>预防医学与英语</h2></span>
+        <span class="subj-right"><span class="subj-hint">77 题 · EforGla</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+      </summary>
       <ul class="resources">
-        <li data-kind="quiz" data-keywords="预防 公卫 作业"><a href="../premed/quiz.html"><span><span class="res-title-row"><strong>预防医学题目抽查</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 作业</span></span><small>77 道 · 第一章与第六章作业</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="guide" data-keywords="预防 指南"><a href="../premed/index.html"><span><span class="res-title-row"><strong>预防医学学习指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><small>大纲范围、已有作业与复习顺序</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-        <li data-kind="quiz" data-keywords="英语 English EforGla CET 单词"><a href="https://sarkazcollegewisadel.github.io/EforGla/"><span><span class="res-title-row"><strong>EforGla · 语之恋</strong><span class="desk-tag" data-kind="recall">背诵</span></span><small>英语词汇、闪卡与复习台</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz" data-keywords="预防 公卫 作业"><a href="../premed/quiz.html"><span class="res-left"><strong>预防医学题目抽查（77 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="guide" data-keywords="预防 指南"><a href="../premed/index.html"><span class="res-left"><strong>预防医学学习指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li data-kind="quiz" data-keywords="英语 English EforGla CET 单词"><a href="https://sarkazcollegewisadel.github.io/EforGla/"><span class="res-left"><strong>EforGla · 语之恋</strong><span class="desk-tag" data-kind="recall">背诵</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
       </ul>
-    </section>
+    </details>
   </div>
 
-  <!-- 封存盒：旧版、重复专题与补充入口，按学科收在折叠小罐子里 -->
+  <!-- 封存盒：旧版与补充入口（盒子里套小罐子，双层默认折叠） -->
   <details class="archive-box" id="archive-box">
-    <summary>
-      <span>封存盒 · 历史版本、分项图谱与补充入口</span>
-    </summary>
+    <summary><span>封存盒 · 历史版本与补充入口</span></summary>
     <div class="archive-jars">
       <details class="archive-jar" data-keywords="影像 阅片 速记 列表 历史 旧版">
-        <summary><span>医学影像 · 速记与全片旧列表</span><span class="jar-count">2 项</span></summary>
+        <summary><span>医学影像 · 旧列表与速记</span><span class="jar-count">2 项</span></summary>
         <ul class="resources">
-          <li data-kind="guide"><a href="../阅片速记.html"><span><span class="res-title-row"><strong>阅片速记</strong><span class="desk-tag" data-status="legacy">旧列表</span></span><small>题干、答案和课件原文纯文本</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="atlas"><a href="../阅片列表.html"><span><span class="res-title-row"><strong>全片列表</strong><span class="desk-tag" data-status="legacy">旧列表</span></span><small>按章节连续浏览全部片子</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="guide"><a href="../阅片速记.html"><span class="res-left"><strong>阅片速记</strong><span class="desk-tag" data-status="legacy">旧版</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="atlas"><a href="../阅片列表.html"><span class="res-left"><strong>全片列表</strong><span class="desk-tag" data-status="legacy">旧版</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </details>
 
       <details class="archive-jar" data-keywords="口腔 组织 病理 牙源 肿瘤 计划 旧版">
-        <summary><span>口组病 · 早期专题与日程页</span><span class="jar-count">3 项</span></summary>
+        <summary><span>口组病 · 早期专题与计划</span><span class="jar-count">3 项</span></summary>
         <ul class="resources">
-          <li data-kind="atlas"><a href="../odontogenic/index.html"><span><span class="res-title-row"><strong>牙源性肿瘤切片抽查</strong><span class="desk-tag" data-status="legacy">早期专题</span></span><small>已并入全部切片总复习，保留作单专题抽查</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="atlas"><a href="../patho/lab-review.html"><span><span class="res-title-row"><strong>口组病实验课切片回顾</strong><span class="desk-tag" data-status="legacy">旧专题</span></span><small>早期实验切片复习页</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="guide"><a href="../oral-finals/plan.html"><span><span class="res-title-row"><strong>口组病 10 天独立复习计划</strong><span class="desk-tag" data-status="legacy">计划表</span></span><small>按天勾选进度</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="atlas"><a href="../odontogenic/index.html"><span class="res-left"><strong>牙源性肿瘤切片抽查</strong><span class="desk-tag" data-status="legacy">早期</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="atlas"><a href="../patho/lab-review.html"><span class="res-left"><strong>实验课切片回顾</strong><span class="desk-tag" data-status="legacy">旧专题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="guide"><a href="../oral-finals/plan.html"><span class="res-left"><strong>10 天独立复习计划</strong><span class="desk-tag" data-status="legacy">计划</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </details>
 
       <details class="archive-jar" data-keywords="诊断 计划 脑神经 牵涉痛 分项">
-        <summary><span>诊断学 · 日程与分项图谱直达</span><span class="jar-count">3 项</span></summary>
+        <summary><span>诊断学 · 计划与分项图谱</span><span class="jar-count">3 项</span></summary>
         <ul class="resources">
-          <li data-kind="guide"><a href="../diagnostics-finals/plan.html"><span><span class="res-title-row"><strong>诊断学 8 天复习计划</strong><span class="desk-tag" data-status="legacy">计划表</span></span><small>按本课进度独立勾选</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/cranial.html"><span><span class="res-title-row"><strong>脑神经分层图谱（直达）</strong><span class="desk-tag" data-kind="atlas">看图</span></span><small>已收在诊断学随身图谱内</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/referred-pain.html"><span><span class="res-title-row"><strong>牵涉痛图谱（直达）</strong><span class="desk-tag" data-kind="atlas">看图</span></span><small>体表分布、机制与自测</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="guide"><a href="../diagnostics-finals/plan.html"><span class="res-left"><strong>8 天复习计划</strong><span class="desk-tag" data-status="legacy">计划</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/cranial.html"><span class="res-left"><strong>脑神经分层图谱</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/referred-pain.html"><span class="res-left"><strong>牵涉痛图谱</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </details>
 
       <details class="archive-jar" data-keywords="口腔 药物 牙体 牙髓 牙周 黏膜 补题">
-        <summary><span>口腔药物学 · 专项与开源补题</span><span class="jar-count">2 项</span></summary>
+        <summary><span>口腔药物 · 专项与补题</span><span class="jar-count">2 项</span></summary>
         <ul class="resources">
-          <li data-kind="quiz"><a href="../pharm/endodontic/index.html"><span><span class="res-title-row"><strong>牙体牙髓用药速通</strong><span class="desk-tag" data-status="legacy">专项</span></span><small>实验课前要点与 20 道练习</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="quiz"><a href="../pharm/perio/index.html"><span><span class="res-title-row"><strong>牙周与黏膜用药补题</strong><span class="desk-tag" data-status="legacy">补充题库</span></span><small>开源题库 197 道 · 非校内原卷</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="quiz"><a href="../pharm/endodontic/index.html"><span class="res-left"><strong>牙体牙髓用药速通</strong><span class="desk-tag" data-status="legacy">专项</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="quiz"><a href="../pharm/perio/index.html"><span class="res-left"><strong>牙周黏膜开源补题</strong><span class="desk-tag" data-status="legacy">补题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </details>
 
       <details class="archive-jar" data-keywords="预防 环境 心理 指南 本地 Study Desk">
         <summary><span>其他专项与本机工具</span><span class="jar-count">3 项</span></summary>
         <ul class="resources">
-          <li data-kind="guide"><a href="../premed/environment.html"><span><span class="res-title-row"><strong>预防 · 环境相关疾病自测</strong><span class="desk-tag" data-status="legacy">专项</span></span><small>5 个大纲回忆与案例练习</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="guide"><a href="../psych/guide.html"><span><span class="res-title-row"><strong>医学心理学 · 详细考纲对照</strong><span class="desk-tag" data-status="legacy">展开版</span></span><small>执医考纲对照本校 9 章详细版</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          <li data-kind="guide"><a href="https://github.com/SarkazCollegeWisadel/study-desk#快速开始"><span><span class="res-title-row"><strong>Study Desk · 本机知识库</strong><span class="desk-tag" data-status="legacy">本机版</span></span><small>需要本机服务与离线资料</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="guide"><a href="../premed/environment.html"><span class="res-left"><strong>预防 · 环境疾病自测</strong><span class="desk-tag" data-status="legacy">专项</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="guide"><a href="../psych/guide.html"><span class="res-left"><strong>心理学 · 考纲对照版</strong><span class="desk-tag" data-status="legacy">详版</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          <li data-kind="guide"><a href="https://github.com/SarkazCollegeWisadel/study-desk#快速开始"><span class="res-left"><strong>Study Desk 本机版</strong><span class="desk-tag" data-status="legacy">本机</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </details>
     </div>
   </details>
 
-  <p id="empty" role="status" hidden>没有找到对应的学习入口，换个关键词或切回「全部主线」试试。</p>
+  <p id="empty" role="status" hidden>没有匹配项，换个关键词或切回「全部」。</p>
 
   <footer class="foot">
-    <span>每科练习与错题进度自动保存在本机浏览器。</span>
-    <a href="https://github.com/SarkazCollegeWisadel/med-imaging-exam/blob/main/design/帮学入口与审阅.md">内容核验与审阅记录</a>
+    <span>进度保存在本机浏览器</span>
+    <a href="https://github.com/SarkazCollegeWisadel/med-imaging-exam/blob/main/design/帮学入口与审阅.md">内容核验记录</a>
   </footer>
 </main>
 
@@ -1952,56 +1944,42 @@ body.study-page {
 (() => {
   const field = document.getElementById('search');
   const clear = document.getElementById('clear');
-  const mainSubjects = [...document.querySelectorAll('#main-groups .subject')];
+  const mainSubjects = [...document.querySelectorAll('#main-groups .subject-drawer')];
   const archiveBox = document.getElementById('archive-box');
   const archiveJars = [...document.querySelectorAll('.archive-jar')];
   const kindButtons = [...document.querySelectorAll('[data-kind-filter]')];
-  const quickTabs = [...document.querySelectorAll('[data-quick-tab]')];
   let activeKind = 'all';
 
-  // Populate warm "Continue where you left off" card from localStorage
   const last = window.StudyDeskShell?.getLastVisit?.();
   if (last?.href && last?.title) {
-    const eyebrow = document.getElementById('resume-eyebrow');
-    const title = document.getElementById('resume-title');
-    const sub = document.getElementById('resume-sub');
+    const text = document.getElementById('resume-text');
     const link = document.getElementById('resume-link');
-    eyebrow.textContent = '继续上次 · 接着这一小步';
-    title.textContent = last.subject ? `${last.subject} · ${last.title}` : last.title;
-    const when = last.at ? new Date(last.at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-    sub.textContent = when ? `上次停在这里（${when}），点一下直接继续` : '点一下回到上次停留的学习台';
+    const label = last.subject ? `${last.subject} · ${last.title}` : last.title;
+    text.replaceChildren();
+    const tag = document.createElement('span');
+    tag.textContent = '继续上次';
+    text.append(tag, document.createTextNode(label));
     link.href = last.href;
-    link.textContent = last.kind === 'quiz' ? '继续刷题 →' : '继续这里 →';
-  }
-
-  function setKind(kind) {
-    activeKind = kind;
-    for (const btn of kindButtons) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.kindFilter === kind));
-    }
-    for (const tab of quickTabs) {
-      tab.setAttribute('aria-pressed', String(
-        (tab.dataset.quickTab === 'quiz' && kind === 'quiz') ||
-        (tab.dataset.quickTab === 'all' && kind !== 'quiz')
-      ));
-    }
-    filter();
+    link.textContent = last.kind === 'quiz' ? '继续刷题 →' : '继续 →';
   }
 
   for (const btn of kindButtons) {
-    btn.addEventListener('click', () => setKind(btn.dataset.kindFilter));
-  }
-  for (const tab of quickTabs) {
-    tab.addEventListener('click', () => setKind(tab.dataset.quickTab));
+    btn.addEventListener('click', () => {
+      activeKind = btn.dataset.kindFilter;
+      for (const other of kindButtons) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+      filter();
+    });
   }
 
   function matchesKind(li) {
-    if (activeKind === 'all') return true;
-    return li.dataset.kind === activeKind;
+    return activeKind === 'all' || li.dataset.kind === activeKind;
   }
 
   function filter() {
     const terms = field.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    const filtering = activeKind !== 'all' || terms.length > 0;
     let mainTotal = 0;
     let archiveTotal = 0;
 
@@ -2015,6 +1993,8 @@ body.study-page {
         if (show) count++;
       }
       subject.hidden = count === 0;
+      if (filtering && count > 0) subject.open = true;
+      else if (!filtering) subject.open = subject.dataset.defaultOpen === 'true';
       mainTotal += count;
     }
 
@@ -2034,11 +2014,8 @@ body.study-page {
     }
 
     archiveBox.hidden = archiveTotal === 0;
-    if (terms.length && archiveTotal > 0 && mainTotal === 0) {
-      archiveBox.open = true;
-    } else if (!terms.length) {
-      archiveBox.open = false;
-    }
+    if (terms.length && archiveTotal > 0 && mainTotal === 0) archiveBox.open = true;
+    else if (!terms.length) archiveBox.open = false;
 
     clear.hidden = terms.length === 0;
     document.getElementById('empty').hidden = (mainTotal + archiveTotal) > 0;

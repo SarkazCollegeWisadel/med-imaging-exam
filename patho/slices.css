@@ -1,16 +1,25 @@
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
 body.study-page { margin: 0; line-height: 1.65; }
-.study-desk-links, .patho-desk { max-width: var(--desk-width, 860px); margin-inline: auto; }
-.study-desk-links, .slice-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.study-desk-links { padding-block: 0.4rem; }
-.study-desk-links a, .slice-tools .btn {
+.patho-desk { max-width: var(--desk-width, 860px); margin-inline: auto; }
+.patho-desk a { color: var(--desk-accent-ink); }
+.slice-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.slice-tools .btn {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0.42rem 0.95rem;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-pill, 999px);
+  color: var(--desk-ink);
+  background: var(--desk-paper);
   text-decoration: none;
+  transition: transform 0.26s var(--desk-spring-press), background-color 0.2s, border-color 0.2s;
 }
+.slice-tools .btn:active:not(:disabled) { transform: scale(0.96); }
+.slice-tools .btn.on { background: var(--desk-accent); border-color: var(--desk-accent); color: #fcfbf7; font-weight: 600; }
+.slice-tools .btn.on:hover:not(:disabled) { background: var(--desk-hover); border-color: var(--desk-hover); }
 .patho-desk { padding: 0 1rem 3.5rem; }
 .slice-hero, .slice-panel {
   margin-block: 1rem;
@@ -24,16 +33,6 @@ body.study-page { margin: 0; line-height: 1.65; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(400px 200px at 100% 0%, rgba(27, 110, 243, 0.08), rgba(124, 58, 237, 0.04) 55%, transparent 75%),
-    var(--desk-paper);
-}
-.slice-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--desk-gemini-bar);
 }
 .slice-hero h1 {
   margin: 0 0 0.45rem;
@@ -75,6 +74,7 @@ body.study-page { margin: 0; line-height: 1.65; }
 }
 .quiz-question h3 { margin: 0 0 0.55rem; }
 .slice-photo { margin: 0.75rem 0; }
+.slice-photo .lightbox { margin: 0; }
 .slice-photo img {
   display: block;
   width: auto;
@@ -84,8 +84,8 @@ body.study-page { margin: 0; line-height: 1.65; }
   object-fit: contain;
   margin-inline: auto;
   border-radius: var(--radius-sm, 10px);
-  border: 1px solid var(--desk-line);
-  background: #ffffff;
+  border: 1px solid var(--desk-lightbox-line);
+  background: var(--desk-lightbox-bg);
 }
 .slice-photo figcaption { margin-top: 0.5rem; font-size: 0.88rem; overflow-wrap: anywhere; }
 #feedback {
@@ -124,7 +124,6 @@ body.study-page { margin: 0; line-height: 1.65; }
 .slice-card h4 { margin-bottom: 0.25rem; }
 
 @media (max-width: 560px) {
-  .study-desk-links > span { display: none; }
   .slice-filters { grid-template-columns: minmax(0, 1fr); }
   .catalog-controls { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .slice-table { font-size: 0.84rem; }

@@ -41,7 +41,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["复习指南", null], ["心流刷题", "quiz.html?scope=teacher"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "index.html",
@@ -111,8 +111,8 @@
       "kind": "atlas",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["切片总复习", null], ["期末刷题", "../oral-finals/practice.html"], ["总览", "../oral-finals/"]],
-      "v3_migrated": false
+      "segmentedPeers": [["总览", "../oral-finals/"], ["刷题", "../oral-finals/practice.html"], ["切片", null]],
+      "v3_migrated": true
     },
     {
       "path": "patho/lab-review.html",
@@ -146,7 +146,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["总览", null], ["刷题", "practice.html"], ["切片", "../patho/index.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "oral-finals/practice.html",
@@ -158,7 +158,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["总览", "index.html"], ["刷题", null], ["切片", "../patho/index.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "oral-finals/materials.html",
@@ -192,7 +192,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["总览", null], ["刷题", "practice.html"], ["名词案例", "terms.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "psych/practice.html",
@@ -204,7 +204,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["总览", "index.html"], ["刷题", null], ["名词案例", "terms.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "psych/terms.html",
@@ -216,7 +216,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["总览", "index.html"], ["刷题", "practice.html"], ["名词案例", null]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "psych/guide.html",

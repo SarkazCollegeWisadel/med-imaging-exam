@@ -45,6 +45,7 @@ PAGES = {
 }
 STYLE_BLOCK = re.compile(r'<style id="study-desk-theme">.*?</style>\n?', re.S)
 SHELL_BLOCK = re.compile(r'<script id="study-desk-shell">.*?</script>\n?', re.S)
+REVIEW_FLOW_BLOCK = re.compile(r'<script id="study-desk-review-flow">.*?</script>\n?', re.S)
 BODY = re.compile(r"<body\b([^>]*)>")
 
 
@@ -61,16 +62,18 @@ def mark_body(match, page_id):
     return "<body" + attrs + ">"
 
 
-def apply_theme(source, page_id, theme, shell):
+def apply_theme(source, page_id, theme, shell, review_flow):
     source = STYLE_BLOCK.sub("", source, count=1)
     source = SHELL_BLOCK.sub("", source, count=1)
+    source = REVIEW_FLOW_BLOCK.sub("", source, count=1)
     source, bodies = BODY.subn(lambda match: mark_body(match, page_id), source, count=1)
     if bodies != 1 or "</head>" not in source:
         raise ValueError(f"{page_id}: expected a complete HTML document")
-    return source.replace("</head>", theme + shell + "</head>", 1)
+    flow = review_flow if 'data-desk-flow="review"' in BODY.search(source)[1] else ""
+    return source.replace("</head>", theme + shell + flow + "</head>", 1)
 
 
-def verify_v3_contract(pages):
+def verify_v3_contract(pages, *, candidates=False):
     """Verify v3 Warm Paper / OLED Charcoal UX guardrails for Codex migrations."""
     errors = []
     manifest_path = DESIGN / "pages-manifest.json"
@@ -86,7 +89,7 @@ def verify_v3_contract(pages):
             errors.append(f"{name}: missing <style id='study-desk-theme'>")
         if '<script id="study-desk-shell">' not in text:
             errors.append(f"{name}: missing <script id='study-desk-shell'>")
-        if meta.get("v3_migrated"):
+        if meta.get("v3_migrated") or (candidates and meta):
             if 'class="desk-topbar"' not in text:
                 errors.append(f"{name}: v3_migrated page missing minimalist .desk-topbar")
             if 'data-desk-theme-toggle' not in text:
@@ -115,6 +118,14 @@ def main():
     js = (DESIGN / "study-desk-shell.js").read_text(encoding="utf-8").strip()
     theme = f'<style id="study-desk-theme">\n{css}\n</style>\n'
     shell = f'<script id="study-desk-shell">\n{js}\n</script>\n'
+    review = (ROOT / "finals" / "review.js").read_text(encoding="utf-8").strip()
+    flow = (DESIGN / "review-flow.js").read_text(encoding="utf-8").strip()
+    review_flow = (
+        '<script id="study-desk-review-flow">\n'
+        'document.addEventListener("DOMContentLoaded", () => {\n'
+        f'{review}\n{flow}\n'
+        '}, { once: true });\n</script>\n'
+    )
     stale = []
     pages = args.page if args.page else list(PAGES.keys())
     for name in pages:
@@ -122,7 +133,7 @@ def main():
         before = file.read_bytes()
         source = before.decode("utf-8")
         newline = "\r\n" if "\r\n" in source else "\n"
-        updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell)
+        updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, review_flow)
         after = updated.replace("\n", newline).encode("utf-8")
         if before != after:
             stale.append(name)
@@ -131,7 +142,7 @@ def main():
     for name in stale:
         print(name)
     if args.verify:
-        errors = verify_v3_contract(pages)
+        errors = verify_v3_contract(pages, candidates=bool(args.page))
         for err in errors:
             print("VERIFY FAIL:", err)
         if errors or stale:

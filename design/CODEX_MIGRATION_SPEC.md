@@ -19,6 +19,7 @@
 | **零前置刷题（心流）** | 打开刷题页**第一眼就是第 1 题**；默认 10 题一小轮；筛选折叠进胶囊 | 禁止在第一题上方平铺一排筛选下拉框；禁止默认“全部 200 题一次做完再交卷” |
 | **判题停顿与安全网** | **默认答对后也停住看解析**；`答对自动下一题` 开关收在 `⋯` 菜单且**默认关闭**；答对后底部浮岛提供 `有点蒙 · 记错题` | 禁止默认答对自动跳题；禁止把开关散落在题干区制造干扰 |
 | **历史旧版封存** | 总入口旧版/重复/补题收在底部 `<details class="archive-box">` 里的按学科 `<details class="archive-jar">` | 禁止把旧版入口和主线入口平铺混排 |
+| **克制与渐进展开（v3.1 新增）** | 页面首屏保持留白：大段方法论、统计表、70 行切片总表、章节卡片列表一律收进 `<details class="desk-fold">` 默认折叠，点进去才展开；同学科所有页面的 `.desk-segment` 顺序与标签必须 **100% 一致** | **禁止在 `.desk-topbar` 下方保留重复的 `nav.actions` 按钮条**；禁止重复筛选条；禁止未点击就铺开满屏文字和表格 |
 | **数据零污染** | 内嵌题库 JSON、图片 base64、切片名、判分真值**逐字节不得改动** | 禁止删改题干、答案、解析、本地存储 key（保持既有进度不丢） |
 
 ---
@@ -75,25 +76,24 @@ Codex 动每一类页面前，**先读对应黄金样板页**，不要凭空写 
 
 ---
 
-## 四、每迁移一页的强制验收门禁（缺一不可）
+## 四、一次性完整交付与强制验收门禁（禁止中途丢截图打断用户）
 
-每次改完 1~3 页，Codex **必须**依次执行下面 4 步，全部绿灯才允许标记 `pages-manifest.json` 里该页 `"v3_migrated": true` 并提交：
+**交付铁律**：不要每做完一小批就停下来向用户丢几十张静态截图。请一次性连续完成 **Batch 2 + Batch 3 + Batch 4** 全部剩余迁移，并自行过完下列全部门禁后**直接提交、推送并交付可点击的线上活页链接**（若改动涉及高风险视觉结构，可先通过 `quad-agent-bridge` 发给 Antigravity 复核截图，**不要把 `_qa_v3/` 里的 PNG 列表发给用户**）：
 
 ```powershell
-# 1. 注入最新 v3 CSS 与 Shell（并确保离线单文件自包含）
-python D:\tool\med-imaging-exam-review\design\apply-study-desk.py --page <相对路径>
+# 1. 注入最新 v3.1 CSS 与 Shell（并确保离线单文件自包含）
+python D:\tool\med-imaging-exam-review\design\apply-study-desk.py
 
 # 2. 跑契约静态检查（页眉无阅片越权、含 theme toggle、quiz 含 dock 与 auto-advance 开关）
-python D:\tool\med-imaging-exam-review\design\apply-study-desk.py --verify --page <相对路径>
+python D:\tool\med-imaging-exam-review\design\apply-study-desk.py --verify
 
-# 3. 跑桌面 (1440×900) + iPad WebKit (820×1180) 双主题自动实测并截图
-node D:\tool\med-imaging-exam-review\design\verify-desk-v3.mjs --page <相对路径>
+# 3. 跑全量双端（Desktop 1440×900 + iPad 820×1180）+ 双主题 + 跨页点击跳转与无重复导航自动实测
+node D:\tool\med-imaging-exam-review\design\verify-desk-v3.mjs --no-screenshots
 
-# 4. 字节核对：确认内嵌题库 JSON / 图片数据与迁移前 100% 一致
-#    然后把 _qa_v3/ 下截图交由 Antigravity（或用户）目视复审，确认后再删除 _qa_v3/ 并提交推送。
+# 4. 字节核对所有内嵌题库 JSON / 图片数据与迁移前 100% 一致，清理任何临时截图目录，提交并推送 origin/main
 ```
 
-> **提交前切记**：不要把临时截图目录 `_qa_v3/` 提交进 Git 仓库。
+> **提交前切记**：清理 `_qa_v3/`，绝不把临时截图提交进 Git 仓库；汇报时直接给出**可点开的线上 HTML 页面链接**与简洁改动表。
 
 ---
 
