@@ -1,0 +1,143 @@
+# Study Desk Design System v3 · Codex 批量部署与新项目接入范式
+
+> **分工铁律**：
+> - **Antigravity（本范式作者）**负责：视觉审美定调、暖纸/OLED 色彩令牌、交互原型、3 个黄金样板页与最终截图视觉复审。
+> - **Codex（GPT-6.2-Sol Max）**负责：严格按本文档与 `design/pages-manifest.json` 逐页机械迁移、保持 100% 题库/答案/判分数据零改动、跑通 `apply-study-desk.py --verify` 与 `verify-desk-v3.mjs` 并产出 `_qa_v3/` 截图供验收。
+> - **严禁自由发挥审美**：不要自创配色、不要加渐变光带、不要改圆角/字阶、不要把多按钮塞回页眉。
+
+---
+
+## 一、核心视觉与认知负荷铁律（红线表）
+
+| 维度 | 强制规范（DO） | 严禁项（DO NOT） |
+| :--- | :--- | :--- |
+| **日间暖纸（iPad）** | 画布 `#F5F2EB`、卡片 `#FCFBF7`、主文 `#292522`、主强调暖陶土 `#C4623F` | 禁止冷蓝灰底 `#F6F8FC`、刺眼纯白 `#FFFFFF` 大底、高饱和科技蓝 `#1B6EF3` |
+| **夜间 OLED 暖炭** | 画布 `#1A1816`、卡片 `#23201D`、主文 `#EBE5DB`、主强调 `#D97757` | **禁止纯黑 `#000000`**（OLED 紫黑拖影）、**禁止纯白 `#FFFFFF`**（文字光晕） |
+| **医学影像/切片暗室** | `.lightbox` / `.image-area` / 切片容器始终用 `--desk-lightbox-bg`（`#171513`） | 禁止在日间模式下把 X 线/CT/切片底框变成浅色 |
+| **判题情绪缓冲** | 答对用鼠尾草绿 `--ok/#387050`；答错用暖珊瑚棕 `--bad/#B05636` + 柔底 | **禁止警报红 `#FF0000` / `#C5221F`**；禁止责备式文案 |
+| **极简 App 顶栏** | 单行 52px `.desk-topbar`：左 `‹ 总入口` + 学科名；中 2~3 项 `.desk-segment`；右 `☾/☀` + `⋯` | **禁止在非医学影像学页面的页眉出现「阅片工作台」**；禁止超过 3 个顶栏按钮 |
+| **零前置刷题（心流）** | 打开刷题页**第一眼就是第 1 题**；默认 10 题一小轮；筛选折叠进胶囊 | 禁止在第一题上方平铺一排筛选下拉框；禁止默认“全部 200 题一次做完再交卷” |
+| **判题停顿与安全网** | **默认答对后也停住看解析**；`答对自动下一题` 开关收在 `⋯` 菜单且**默认关闭**；答对后底部浮岛提供 `有点蒙 · 记错题` | 禁止默认答对自动跳题；禁止把开关散落在题干区制造干扰 |
+| **历史旧版封存** | 总入口旧版/重复/补题收在底部 `<details class="archive-box">` 里的按学科 `<details class="archive-jar">` | 禁止把旧版入口和主线入口平铺混排 |
+| **数据零污染** | 内嵌题库 JSON、图片 base64、切片名、判分真值**逐字节不得改动** | 禁止删改题干、答案、解析、本地存储 key（保持既有进度不丢） |
+
+---
+
+## 二、三个已验收黄金样板页（唯一真源，直接照抄结构）
+
+Codex 动每一类页面前，**先读对应黄金样板页**，不要凭空写 DOM：
+
+1. **Hub 范式（总入口）**：`learn/index.html`
+   - 顶栏：`.desk-topbar`（左 `学习台`，中 `主线 | 只看刷题`，右 `data-desk-theme-toggle` + `⋯` 菜单含 `data-desk-transfer-slot`）。
+   - 顶部续学卡：`#resume-card` 自动读 `window.StudyDeskShell.getLastVisit()`。
+   - 每行资源必带两类徽章：`.desk-tag[data-kind="quiz|atlas|recall|guide"]` + `.desk-tag[data-status="verified|latest|exam|legacy"]`。
+   - 封存盒：`#archive-box` > `.archive-jars` > `.archive-jar`（默认全折）。
+2. **Flow-Quiz 范式（所有选择题 / 刷题页）**：`dental-materials/quiz.html`
+   - 顶栏：`.desk-topbar`（`‹ 总入口` + 学科名 + 本科 `.desk-segment` + `☾/☀` + `⋯` 弹窗）。
+   - `⋯` 弹窗固定 4 组：① `刷题模式（心流单题 | 整卷模拟）`、② `判题节奏（input#pref-auto-advance[data-flow-auto-advance] 默认 unchecked）`、③ `屏幕外观（跟随 | 暖纸 | 暖炭）`、④ `快捷动作（只练历史错题 + data-desk-transfer-slot）`。
+   - 顶部进度：`.flow-progress-wrap`（4px 细条 + `第 1 / 10 题` + 右侧筛选折叠胶囊 `#filter-toggle`）。
+   - 底部拇指浮岛：`.flow-dock`（左 `‹ 上一题` + `标待复习 / 有点蒙 · 记错题`，右主按钮 `下一题 →`）。
+   - 10 题小结：`.flow-summary`（温和得分环 + `趁热重练错题` + `再来下一轮 10 题` + `切整卷看全部解析`）。
+   - 键盘支持：`1–5` / `A–E` 选答案，`Space` / `Enter` 下一题，`←` 上一题。
+3. **Atlas & Recall 范式（阅片 / 切片 / 图谱 / 翻卡自测页）**：`index.html`
+   - 顶栏：`.desk-topbar`（`‹ 总入口` + 学科名 + 同科 `.desk-segment` + `☾/☀` + `⋯`）。
+   - 影像/切片容器：`.panel.lightbox` 锁定暗室底色 `--desk-lightbox-bg`，文字与翻卡区使用暖纸/暖炭双主题。
+
+---
+
+## 三、既有 6 仓批量迁移作业顺序（Codex 执行清单）
+
+完整页面元数据、所属范式、同科分段按钮与归档罐子定义全部在 **`design/pages-manifest.json`** 中，**按以下顺序逐批推进，改坏单页即回滚单页**：
+
+### Batch 1 · `med-imaging-exam` 优先考试学科（先做马上要考的）
+1. `dental-materials/index.html`（`guide` 范式，对接 `dental-materials/quiz.html` 的分段顶栏）
+2. `patho/index.html`（`atlas-recall` 范式，切片图保持暗室底框）
+3. `oral-finals/practice.html`（`flow-quiz` 范式）→ `oral-finals/index.html`（`guide`）
+4. `psych/practice.html`（`flow-quiz`）→ `psych/terms.html`（`atlas-recall`）→ `psych/index.html`（`guide`）
+
+### Batch 2 · `med-imaging-exam` 其余主线学科
+5. `epi/quiz.html`（`flow-quiz`）→ `epi/index.html`（`guide`）
+6. `diagnostics-finals/practice.html`（`flow-quiz`）→ `diagnostics-finals/index.html`（`guide`）
+7. `quiz/index.html`（`atlas-recall`）→ `真题卡片.html`（`flow-quiz`）
+8. `pharm/index.html`、`pharm/mock/index.html`（`flow-quiz`）→ `pharm/guide/index.html`（`guide`）
+9. `premed/quiz.html`（`flow-quiz`）→ `premed/index.html`（`guide`）
+
+### Batch 3 · `med-imaging-exam` 封存盒内旧版与补充页
+10. `阅片速记.html`、`阅片列表.html`、`patho/lab-review.html`、`odontogenic/index.html`、`oral-finals/plan.html`、`oral-finals/materials.html`、`diagnostics-finals/plan.html`、`diagnostics-finals/materials.html`、`pharm/endodontic/index.html`、`pharm/perio/index.html`、`premed/environment.html`、`psych/guide.html`
+    - 只需换上 `.desk-topbar`（加一枚柔和 `历史/补充版` 角标）+ 跑 `apply-study-desk.py` 注入 v3 CSS/Shell，不动原业务逻辑。
+
+### Batch 4 · 其余 5 个学习台仓库（按 `pages-manifest.json` 的 `companion_repos`）
+11. `diagnostics-atlas`：替换 3 页 `<style>` 为 v3 暖纸 + OLED 暖炭变量，保留 430KB 内嵌 WebP 与全部交互 JS；图谱画布暗室对比度不降。
+12. `xinxiang-ecg-learning`：将 `src/style.css`、`src/anatomy.css`、`src/detail.css` 切到 v3 暖纸/暖炭变量，保持 3D 心脏与 12 导联波形清晰；必跑 `npm test`（16/16）与 `npm run build`。
+13. `deepseek-quick-drill`：仅改 `app/assets/index.html` 的 `<style>` 接入 v3 暖纸/暖炭；**绝对不要碰 `probe/src/.../NativeDrillPage.java` 及本地未提交的 0.6.3 进度分享 WIP**。
+14. `EforGla`：更新 `styles.css` 令牌与浮层到 v3 暖纸/暖炭，保留教室背景与黑板高对比；必跑 `node --test tests/regression.test.cjs`（19/19）。
+15. `study-desk`：更新开源仓 `kb/web/index.html` 末尾覆盖层为 v3 暖纸/暖炭，保持 `#pointer-guide-canvas` 隐藏，同步至本机运行态 `D:\文献\AAA\大三\kb\web\index.html`；必跑 51 项 Python `unittest`。
+
+---
+
+## 四、每迁移一页的强制验收门禁（缺一不可）
+
+每次改完 1~3 页，Codex **必须**依次执行下面 4 步，全部绿灯才允许标记 `pages-manifest.json` 里该页 `"v3_migrated": true` 并提交：
+
+```powershell
+# 1. 注入最新 v3 CSS 与 Shell（并确保离线单文件自包含）
+python D:\tool\med-imaging-exam-review\design\apply-study-desk.py --page <相对路径>
+
+# 2. 跑契约静态检查（页眉无阅片越权、含 theme toggle、quiz 含 dock 与 auto-advance 开关）
+python D:\tool\med-imaging-exam-review\design\apply-study-desk.py --verify --page <相对路径>
+
+# 3. 跑桌面 (1440×900) + iPad WebKit (820×1180) 双主题自动实测并截图
+node D:\tool\med-imaging-exam-review\design\verify-desk-v3.mjs --page <相对路径>
+
+# 4. 字节核对：确认内嵌题库 JSON / 图片数据与迁移前 100% 一致
+#    然后把 _qa_v3/ 下截图交由 Antigravity（或用户）目视复审，确认后再删除 _qa_v3/ 并提交推送。
+```
+
+> **提交前切记**：不要把临时截图目录 `_qa_v3/` 提交进 Git 仓库。
+
+---
+
+## 五、新项目 / 新学习台从 0 到 1 接入指南（未来所有新课照此执行）
+
+以后不管新建哪一门新课、新刷题站或新独立仓库，**开工前先套这套模板，别从空白 CSS 写起**：
+
+1. **直接复用共享样式与壳层**：
+   - 在 `med-imaging-exam` 仓内新建页面：在 `apply-study-desk.py` 的 `PAGES` 和 `design/pages-manifest.json` 登记新页，HTML 只写语义骨架 + 极简局部布局，`<style id="study-desk-theme">` 与 `<script id="study-desk-shell">` 一律由 `apply-study-desk.py` 自动注入。
+   - 在独立新仓库新建项目：直接拷贝 `med-imaging-exam/design/study-desk.css` 和 `study-desk-shell.js` 作为底层令牌与主题壳（或将其 CSS 变量段原样粘贴进 `<style>`），并在 `README.md` 标明 `Design System: Study Desk v3`。
+2. **HTML `<body` 必写 4 个元属性**（让总入口「继续上次」自动接管）：
+   ```html
+   <body class="study-page"
+         data-desk-page="<唯一ID>"
+         data-desk-subject="<学科名>"
+         data-desk-title="<页面短标题>"
+         data-desk-kind="quiz|atlas|recall|guide">
+   ```
+3. **顶栏直接复制 `.desk-topbar` 标准骨架**（严禁自创导航栏）：
+   ```html
+   <header class="desk-topbar" role="banner">
+     <div class="desk-topbar-inner">
+       <div class="desk-topbar-left">
+         <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+         <span class="desk-brand-title">学科名</span>
+       </div>
+       <div class="desk-topbar-center">
+         <nav class="desk-segment" aria-label="学科内切换">
+           <a href="index.html">指南</a>
+           <span aria-current="page">刷题</span>
+         </nav>
+       </div>
+       <div class="desk-topbar-right">
+         <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式"></button>
+         <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
+         <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+           <!-- 外观 3 档 +（刷题页加模式/自动切题开关）+ data-desk-transfer-slot -->
+         </div>
+       </div>
+     </div>
+   </header>
+   ```
+4. **总入口登记规则**：
+   - 主线页面挂在 `learn/index.html` 对应学科卡片下，必加类型标（`刷题`/`看图`/`背诵`/`指南`）与核验标（`✓ 已核验`/`最新`）。
+   - 任何被新版替代的旧页、专项补题、独立日程页，一律移入底部 `#archive-box` 对应学科的 `.archive-jar` 中，**不删文件、不污染主视线**。
+5. **收工视觉双检**：
+   - Codex 写完逻辑与单测后，务必跑 `verify-desk-v3.mjs` 生成日间暖纸 + OLED 暖炭 + iPad 竖屏截图，交由 Antigravity 做多模态审美复核后再上线。

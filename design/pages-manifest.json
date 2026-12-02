@@ -1,0 +1,433 @@
+{
+  "schema_version": "3.0",
+  "design_system": "Claude Warm Paper × OLED Warm Charcoal × Apple Fluidity",
+  "golden_prototypes": [
+    "learn/index.html",
+    "dental-materials/quiz.html",
+    "index.html"
+  ],
+  "med_imaging_exam": [
+    {
+      "path": "learn/index.html",
+      "pageId": "learn",
+      "subject": "总入口",
+      "title": "帮学总入口",
+      "archetype": "hub",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "v3_migrated": true
+    },
+    {
+      "path": "dental-materials/quiz.html",
+      "pageId": "dental-materials-quiz",
+      "subject": "口腔材料学",
+      "title": "重点原题 · 心流刷题",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["复习指南", "index.html"], ["心流刷题", null]],
+      "immutablePayloads": ["script#bank"],
+      "v3_migrated": true
+    },
+    {
+      "path": "dental-materials/index.html",
+      "pageId": "dental-materials-guide",
+      "subject": "口腔材料学",
+      "title": "期末复习指南",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["复习指南", null], ["心流刷题", "quiz.html?scope=teacher"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "index.html",
+      "pageId": "imaging-desk",
+      "subject": "医学影像学",
+      "title": "阅片灯箱工作台",
+      "archetype": "atlas-recall",
+      "kind": "atlas",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["阅片灯箱", null], ["重点阅片", "./quiz/index.html"], ["真题卡片", "./真题卡片.html"]],
+      "immutablePayloads": ["script#case-data"],
+      "v3_migrated": true
+    },
+    {
+      "path": "quiz/index.html",
+      "pageId": "imaging-quiz",
+      "subject": "医学影像学",
+      "title": "重点阅片与课件复习",
+      "archetype": "atlas-recall",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["阅片灯箱", "../index.html"], ["重点阅片", null], ["真题卡片", "../真题卡片.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "真题卡片.html",
+      "pageId": "imaging-exam",
+      "subject": "医学影像学",
+      "title": "平台真题卡片",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["阅片灯箱", "./index.html"], ["重点阅片", "./quiz/index.html"], ["真题卡片", null]],
+      "v3_migrated": false
+    },
+    {
+      "path": "阅片速记.html",
+      "pageId": "imaging-notes",
+      "subject": "医学影像学",
+      "title": "阅片速记",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "legacy",
+      "archiveJar": "医学影像 · 速记与全片旧列表",
+      "v3_migrated": false
+    },
+    {
+      "path": "阅片列表.html",
+      "pageId": "imaging-list",
+      "subject": "医学影像学",
+      "title": "全片列表",
+      "archetype": "atlas-recall",
+      "kind": "atlas",
+      "status": "legacy",
+      "archiveJar": "医学影像 · 速记与全片旧列表",
+      "v3_migrated": false
+    },
+    {
+      "path": "patho/index.html",
+      "pageId": "patho",
+      "subject": "口腔组织病理学",
+      "title": "全部切片总复习",
+      "archetype": "atlas-recall",
+      "kind": "atlas",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["切片总复习", null], ["期末刷题", "../oral-finals/practice.html"], ["总览", "../oral-finals/"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "patho/lab-review.html",
+      "pageId": "patho",
+      "subject": "口腔组织病理学",
+      "title": "实验课切片回顾",
+      "archetype": "atlas-recall",
+      "kind": "atlas",
+      "status": "legacy",
+      "archiveJar": "口组病 · 早期专题与日程页",
+      "v3_migrated": false
+    },
+    {
+      "path": "odontogenic/index.html",
+      "pageId": "odontogenic",
+      "subject": "口腔组织病理学",
+      "title": "牙源性肿瘤切片抽查",
+      "archetype": "atlas-recall",
+      "kind": "atlas",
+      "status": "legacy",
+      "archiveJar": "口组病 · 早期专题与日程页",
+      "v3_migrated": false
+    },
+    {
+      "path": "oral-finals/index.html",
+      "pageId": "oral-index",
+      "subject": "口腔组织病理学",
+      "title": "口组病期末总览",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", null], ["刷题", "practice.html"], ["切片", "../patho/index.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "oral-finals/practice.html",
+      "pageId": "oral-practice",
+      "subject": "口腔组织病理学",
+      "title": "期末题库刷题",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", "index.html"], ["刷题", null], ["切片", "../patho/index.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "oral-finals/materials.html",
+      "pageId": "oral-materials",
+      "subject": "口腔组织病理学",
+      "title": "口组病资料页",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "legacy",
+      "archiveJar": "口组病 · 早期专题与日程页",
+      "v3_migrated": false
+    },
+    {
+      "path": "oral-finals/plan.html",
+      "pageId": "oral-plan",
+      "subject": "口腔组织病理学",
+      "title": "10 天复习计划",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "legacy",
+      "archiveJar": "口组病 · 早期专题与日程页",
+      "v3_migrated": false
+    },
+    {
+      "path": "psych/index.html",
+      "pageId": "psych-index",
+      "subject": "医学心理学",
+      "title": "心理学总览与指南",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", null], ["刷题", "practice.html"], ["名词案例", "terms.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "psych/practice.html",
+      "pageId": "psych-practice",
+      "subject": "医学心理学",
+      "title": "题目抽查",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", "index.html"], ["刷题", null], ["名词案例", "terms.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "psych/terms.html",
+      "pageId": "psych-terms",
+      "subject": "医学心理学",
+      "title": "名词与案例分析",
+      "archetype": "atlas-recall",
+      "kind": "recall",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", "index.html"], ["刷题", "practice.html"], ["名词案例", null]],
+      "v3_migrated": false
+    },
+    {
+      "path": "psych/guide.html",
+      "pageId": "psych-guide",
+      "subject": "医学心理学",
+      "title": "详细考纲对照",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "legacy",
+      "archiveJar": "其他专项与本机工具",
+      "v3_migrated": false
+    },
+    {
+      "path": "epi/index.html",
+      "pageId": "epi-guide",
+      "subject": "临床流行病学",
+      "title": "流行病学学习指南",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["学习指南", null], ["题库刷题", "quiz.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "epi/quiz.html",
+      "pageId": "epi-quiz",
+      "subject": "临床流行病学",
+      "title": "流行病学考试题库",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["学习指南", "index.html"], ["题库刷题", null]],
+      "v3_migrated": false
+    },
+    {
+      "path": "diagnostics-finals/index.html",
+      "pageId": "diagnosis-index",
+      "subject": "诊断学",
+      "title": "诊断学期末总览",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", null], ["期末刷题", "practice.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "diagnostics-finals/practice.html",
+      "pageId": "diagnosis-practice",
+      "subject": "诊断学",
+      "title": "诊断学期末刷题",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", "index.html"], ["期末刷题", null]],
+      "v3_migrated": false
+    },
+    {
+      "path": "diagnostics-finals/materials.html",
+      "pageId": "diagnosis-materials",
+      "subject": "诊断学",
+      "title": "诊断学资料页",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "legacy",
+      "archiveJar": "诊断学 · 日程与分项图谱直达",
+      "v3_migrated": false
+    },
+    {
+      "path": "diagnostics-finals/plan.html",
+      "pageId": "diagnosis-plan",
+      "subject": "诊断学",
+      "title": "8 天复习计划",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "legacy",
+      "archiveJar": "诊断学 · 日程与分项图谱直达",
+      "v3_migrated": false
+    },
+    {
+      "path": "pharm/index.html",
+      "pageId": "pharm",
+      "subject": "口腔临床药物学",
+      "title": "药物学抽查",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["抽查", null], ["模拟卷", "mock/index.html"], ["指南", "guide/index.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "pharm/mock/index.html",
+      "pageId": "pharm-mock",
+      "subject": "口腔临床药物学",
+      "title": "药物学模拟试卷",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["抽查", "../index.html"], ["模拟卷", null], ["指南", "../guide/index.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "pharm/guide/index.html",
+      "pageId": "pharm-guide",
+      "subject": "口腔临床药物学",
+      "title": "药物学学习指南",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["抽查", "../index.html"], ["模拟卷", "../mock/index.html"], ["指南", null]],
+      "v3_migrated": false
+    },
+    {
+      "path": "pharm/endodontic/index.html",
+      "pageId": "pharm-endodontic",
+      "subject": "口腔临床药物学",
+      "title": "牙体牙髓用药速通",
+      "archetype": "guide",
+      "kind": "quiz",
+      "status": "legacy",
+      "archiveJar": "口腔药物学 · 专项与开源补题",
+      "v3_migrated": false
+    },
+    {
+      "path": "pharm/perio/index.html",
+      "pageId": "pharm-perio",
+      "subject": "口腔临床药物学",
+      "title": "牙周与黏膜用药补题",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "legacy",
+      "archiveJar": "口腔药物学 · 专项与开源补题",
+      "v3_migrated": false
+    },
+    {
+      "path": "premed/index.html",
+      "pageId": "premed-guide",
+      "subject": "预防医学",
+      "title": "预防医学学习指南",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["学习指南", null], ["题目抽查", "quiz.html"]],
+      "v3_migrated": false
+    },
+    {
+      "path": "premed/quiz.html",
+      "pageId": "premed-quiz",
+      "subject": "预防医学",
+      "title": "预防医学题目抽查",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["学习指南", "index.html"], ["题目抽查", null]],
+      "v3_migrated": false
+    },
+    {
+      "path": "premed/environment.html",
+      "pageId": "premed-environment",
+      "subject": "预防医学",
+      "title": "环境相关疾病自测",
+      "archetype": "atlas-recall",
+      "kind": "guide",
+      "status": "legacy",
+      "archiveJar": "其他专项与本机工具",
+      "v3_migrated": false
+    }
+  ],
+  "companion_repos": [
+    {
+      "repo": "diagnostics-atlas",
+      "local_path": "D:\\文献\\AAA\\大三\\诊断学\\02_其他内容\\github-pages-diagnostics",
+      "files": ["index.html", "cranial.html", "referred-pain.html"],
+      "archetype": "atlas-recall",
+      "notes": "Keep 430KB inline WebP assets untouched; apply v3 tokens + OLED dark toggle + darkroom container around diagrams."
+    },
+    {
+      "repo": "xinxiang-ecg-learning",
+      "local_path": "D:\\tool\\ecg-vector-learning\\github-backup",
+      "files": ["index.html", "src/style.css", "src/anatomy.css", "src/detail.css"],
+      "archetype": "atlas-recall",
+      "notes": "Keep WebGL 3D heart & 12-lead ECG canvas high contrast; sync warm paper / OLED charcoal chrome; run npm test && npm run build."
+    },
+    {
+      "repo": "deepseek-quick-drill",
+      "local_path": "D:\\tool\\deepseek-quick-drill",
+      "files": ["app/assets/index.html"],
+      "archetype": "flow-quiz",
+      "notes": "DO NOT touch probe/src/.../NativeDrillPage.java or uncommitted 0.6.3 WIP; update Web style to v3 tokens + OLED charcoal."
+    },
+    {
+      "repo": "EforGla",
+      "local_path": "D:\\AI CC\\poject\\english and gla",
+      "files": ["styles.css"],
+      "archetype": "atlas-recall",
+      "notes": "Keep classroom scene & chalkboard legibility; shift UI chrome/sheets/cards from cold cobalt to v3 warm paper & OLED charcoal; run node --test tests/regression.test.cjs."
+    },
+    {
+      "repo": "study-desk",
+      "local_path": "D:\\文献\\AAA\\study-desk-open-source",
+      "files": ["kb/web/index.html"],
+      "archetype": "hub",
+      "notes": "Update appended CSS override layer to v3 warm paper & OLED charcoal; keep #pointer-guide-canvas hidden; sync to D:\\文献\\AAA\\大三\\kb\\web\\index.html; run unittest (51/51)."
+    }
+  ]
+}

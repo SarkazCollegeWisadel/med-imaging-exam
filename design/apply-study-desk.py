@@ -1,7 +1,7 @@
-"""Inline the approved desk theme into the standalone help pages."""
+"""Inline the approved v3 Warm Paper × OLED Charcoal desk theme & shell into standalone pages."""
 
 import argparse
-import html
+import json
 import re
 from pathlib import Path
 
@@ -44,6 +44,7 @@ PAGES = {
     "psych/terms.html": "psych-terms",
 }
 STYLE_BLOCK = re.compile(r'<style id="study-desk-theme">.*?</style>\n?', re.S)
+SHELL_BLOCK = re.compile(r'<script id="study-desk-shell">.*?</script>\n?', re.S)
 BODY = re.compile(r"<body\b([^>]*)>")
 
 
@@ -60,37 +61,83 @@ def mark_body(match, page_id):
     return "<body" + attrs + ">"
 
 
-def apply_theme(source, page_id, theme):
+def apply_theme(source, page_id, theme, shell):
     source = STYLE_BLOCK.sub("", source, count=1)
+    source = SHELL_BLOCK.sub("", source, count=1)
     source, bodies = BODY.subn(lambda match: mark_body(match, page_id), source, count=1)
     if bodies != 1 or "</head>" not in source:
         raise ValueError(f"{page_id}: expected a complete HTML document")
-    return source.replace("</head>", theme + "</head>", 1)
+    return source.replace("</head>", theme + shell + "</head>", 1)
+
+
+def verify_v3_contract(pages):
+    """Verify v3 Warm Paper / OLED Charcoal UX guardrails for Codex migrations."""
+    errors = []
+    manifest_path = DESIGN / "pages-manifest.json"
+    manifest = {}
+    if manifest_path.exists():
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = {p["path"]: p for p in data.get("med_imaging_exam", [])}
+
+    for name in pages:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        meta = manifest.get(name, {})
+        if '<style id="study-desk-theme">' not in text:
+            errors.append(f"{name}: missing <style id='study-desk-theme'>")
+        if '<script id="study-desk-shell">' not in text:
+            errors.append(f"{name}: missing <script id='study-desk-shell'>")
+        if meta.get("v3_migrated"):
+            if 'class="desk-topbar"' not in text:
+                errors.append(f"{name}: v3_migrated page missing minimalist .desk-topbar")
+            if 'data-desk-theme-toggle' not in text:
+                errors.append(f"{name}: v3_migrated page missing OLED/Day theme toggle")
+            # Imaging desk must NEVER hog non-imaging page headers
+            if meta.get("subject") != "医学影像学":
+                topbar_m = re.search(r'<header class="desk-topbar".*?</header>', text, re.S)
+                if topbar_m and "阅片工作台" in topbar_m.group(0):
+                    errors.append(f"{name}: non-imaging header still contains '阅片工作台'")
+            # Quiz pages must not block first question behind uncollapsed controls
+            if meta.get("archetype") == "flow-quiz":
+                if 'class="flow-dock"' not in text:
+                    errors.append(f"{name}: flow-quiz missing iPad thumb .flow-dock")
+                if 'data-flow-auto-advance' not in text:
+                    errors.append(f"{name}: flow-quiz missing auto-advance preference toggle")
+    return errors
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Fail if a page needs regeneration")
-    parser.add_argument("--page", choices=PAGES, help="Regenerate one page instead of all pages")
+    parser.add_argument("--check", action="store_true", help="Fail if any target page needs regeneration")
+    parser.add_argument("--verify", action="store_true", help="Run v3 UX contract checks on target pages")
+    parser.add_argument("--page", action="append", choices=PAGES, help="Regenerate/verify specific page(s)")
     args = parser.parse_args()
     css = (DESIGN / "study-desk.css").read_text(encoding="utf-8").strip()
+    js = (DESIGN / "study-desk-shell.js").read_text(encoding="utf-8").strip()
     theme = f'<style id="study-desk-theme">\n{css}\n</style>\n'
+    shell = f'<script id="study-desk-shell">\n{js}\n</script>\n'
     stale = []
-    pages = [args.page] if args.page else PAGES
+    pages = args.page if args.page else list(PAGES.keys())
     for name in pages:
         file = ROOT / name
         before = file.read_bytes()
-        # Retain original newlines for untouched source and existing payloads.
         source = before.decode("utf-8")
         newline = "\r\n" if "\r\n" in source else "\n"
-        updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme)
+        updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell)
         after = updated.replace("\n", newline).encode("utf-8")
         if before != after:
             stale.append(name)
-            if not args.check:
+            if not args.check and not args.verify:
                 file.write_bytes(after)
     for name in stale:
         print(name)
+    if args.verify:
+        errors = verify_v3_contract(pages)
+        for err in errors:
+            print("VERIFY FAIL:", err)
+        if errors or stale:
+            return 1
+        print(f"VERIFY OK ({len(pages)} pages)")
+        return 0
     return int(args.check and bool(stale))
 
 

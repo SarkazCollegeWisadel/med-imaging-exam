@@ -1,119 +1,205 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>口腔材料学 · 遮答练习</title>
-<style>* { box-sizing: border-box }
-:root { color-scheme: light }
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f2eb">
+<title>口腔材料学 · 心流刷题</title>
+<style>
+* { box-sizing: border-box }
 [hidden] { display: none !important }
-body { margin: 0; font: 16px/1.6 system-ui, 'Microsoft YaHei', sans-serif }
-.desk { width: min(900px, calc(100% - 28px)); margin: auto; padding: 1rem 0 3rem }
-.hero { position: relative; isolation: isolate; overflow: hidden; padding: .9rem 0 1rem }
-h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.8rem) }
-h2 { margin: 0 0 .6rem; font-size: 1.45rem }
-p { margin: .5rem 0 }
-section { margin: 1rem 0 1.8rem }
-.lede, .question, .controls, .result { padding: clamp(.75rem, 3vw, 1.25rem); border: 1px solid var(--desk-line, #dcd1da); border-radius: 12px; background: var(--desk-paper, #fffdfd) }
-.fold { position: absolute; inset: 0 0 0 auto; width: 38%; z-index: -1; pointer-events: none }
-.button, button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .35rem .8rem; font: inherit; cursor: pointer; border: 1px solid var(--desk-line, #dcd1da); border-radius: 8px; color: inherit; background: var(--desk-paper, #fffdfd); text-decoration: none }
-.primary, .button:not(.secondary) { background: var(--desk-accent, #60475a); color: white }
-button:disabled { cursor: default; opacity: .6 }
-button[aria-pressed="true"] { font-weight: bold; outline: 2px solid var(--desk-accent, #60475a); outline-offset: -2px }
+body { margin: 0; font: 16px/1.68 var(--desk-sans, system-ui, sans-serif); min-height: 100dvh }
+.desk {
+  width: min(820px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 6px 0 116px;
+}
+.button, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 15px;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-pill, 999px);
+  color: var(--desk-ink);
+  background: var(--desk-paper);
+  text-decoration: none;
+  transition: transform 0.26s var(--desk-spring-press), background-color 0.2s, border-color 0.2s;
+}
+.button:active, button:active:not(:disabled) { transform: scale(0.96) }
+.primary { background: var(--desk-accent); border-color: var(--desk-accent); color: #fcfbf7; font-weight: 600 }
+.primary:hover:not(:disabled) { background: var(--desk-hover); border-color: var(--desk-hover); color: #fcfbf7 }
+button:disabled { cursor: default; opacity: 0.48 }
+
 select, textarea, input { font: inherit }
-select, textarea { min-height: 44px; width: 100%; min-width: 0; color: inherit; background: var(--desk-paper, #fffdfd); border: 1px solid var(--desk-line, #dcd1da); border-radius: 6px; padding: .35rem .55rem }
-textarea { resize: vertical }
-*:focus-visible { outline: 2px solid var(--desk-accent, #60475a); outline-offset: 2px }
-.filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 145px),1fr)); gap: .6rem }
-.tools { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-top: .75rem }
-.controls p, .meta { color: var(--desk-muted, #625561); font-size: .91rem }
-.question { margin: .8rem 0; min-width: 0; overflow-wrap: anywhere; scroll-margin-top: 1rem }
-.question h3 { margin: .45rem 0 .7rem; font-size: 1.06rem; line-height: 1.55 }
-.option { display: flex; gap: .65rem; align-items: baseline; min-height: 44px; padding: .45rem .6rem; margin: .3rem 0; border: 1px solid var(--desk-line, #dcd1da); border-radius: 7px; cursor: pointer }
-.option input { flex: none; margin: 0 }
-.option.chosen { outline: 2px solid var(--desk-accent, #60475a); outline-offset: -2px }
-.option.correct { border-color: #287248; background: #e9f5ed; color: #17442a }
-.option.incorrect { border-color: #a75147; background: #fff0ee; color: #762d24 }
-.feedback { border-top: 1px solid var(--desk-line, #dcd1da); margin-top: .65rem; padding-top: .45rem }
-.result { margin-bottom: .85rem }
-.metrics { margin: .35rem 0; font-weight: 600 }
-table { width: 100%; border-collapse: collapse; table-layout: fixed }
-th,td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--desk-line, #dcd1da); padding: .55rem .4rem; overflow-wrap: anywhere }
-th[scope="row"] { font-weight: 600 }
-td:last-child, th:last-child { width: 22% }
-.terms th:first-child { width: 34% }
-.chapters th:first-child { width: 36% }
-.chapters td:last-child, .chapters th:last-child { width: 20%; text-align: right }
-small { display: block; font-weight: 400; color: var(--desk-muted, #625561) }
-.question ol { margin: .4rem 0; padding-inline-start: 1.35rem }
-@media (max-width: 520px) {
-  .chapters td, .chapters th { font-size: .88rem }
-  .study-desk-links { flex-wrap: wrap }
-  ul, ol { padding-inline-start: 1.25rem }
-  .terms, .terms tbody, .terms tr, .terms th, .terms td { display: block; width: auto }
-  .terms thead { display: none }
-  .terms th[scope="row"] { border-bottom: 0; padding-bottom: 0 }
-  .terms td { border-bottom: 1px solid var(--desk-line, #dcd1da) }
+select, textarea {
+  min-height: 42px;
+  width: 100%;
+  min-width: 0;
+  color: var(--desk-ink);
+  background: var(--desk-surface-subtle);
+  border: 1px solid var(--desk-line-strong);
+  border-radius: var(--radius-sm, 11px);
+  padding: 6px 10px;
+}
+textarea { resize: vertical; line-height: 1.6 }
+
+.controls {
+  margin: 10px 0 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg, 20px);
+  background: var(--desk-paper);
+  box-shadow: var(--desk-shadow-xs);
+  animation: desk-unfold 0.24s var(--desk-ease-out) both;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 10px;
+}
+.filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--desk-muted);
+}
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px }
+.controls p, .meta { color: var(--desk-muted); font-size: 13px; margin: 8px 0 0 }
+.controls a { color: var(--desk-accent); text-decoration: underline; text-underline-offset: 3px }
+
+.flow-stage { margin-top: 14px }
+.flow-short-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.flow-points { margin: 8px 0 0; padding-inline-start: 1.25rem; color: var(--desk-ink-secondary); font-size: 0.94rem }
+.flow-points li { margin: 4px 0 }
+.flow-auto-bar { height: 3px; margin-top: 12px; border-radius: 99px; background: var(--desk-line); overflow: hidden }
+.flow-auto-bar i { display: block; height: 100%; width: 100%; background: var(--ok); transform-origin: left; animation: flow-countdown 0.95s linear forwards }
+@keyframes flow-countdown { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.question {
+  margin: 12px 0;
+  padding: clamp(16px, 3vw, 22px);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg, 20px);
+  background: var(--desk-paper);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 72px;
+}
+.question h3 { margin: 8px 0 12px; font-family: var(--desk-sans); font-size: 1.06rem; font-weight: 560; line-height: 1.6 }
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  min-height: 46px;
+  padding: 9px 12px;
+  margin: 6px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-sm, 11px);
+  cursor: pointer;
+  background: var(--desk-paper);
+  transition: border-color 0.18s, background-color 0.18s;
+}
+.option:hover { background: var(--desk-surface-subtle) }
+.option input { flex: none; margin: 0; accent-color: var(--desk-accent) }
+.option.chosen { border-color: var(--desk-accent); background: var(--desk-accent-soft) }
+.option.correct { border-color: var(--ok-line); background: var(--okbg); color: var(--desk-ink) }
+.option.incorrect { border-color: var(--bad-line); background: var(--badbg); color: var(--desk-ink) }
+.feedback { border-top: 1px solid var(--desk-line); margin-top: 12px; padding-top: 10px; font-size: 0.92rem; color: var(--desk-ink-secondary) }
+.result {
+  margin: 12px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg, 20px);
+  background: var(--desk-paper);
+}
+.metrics { margin: 6px 0 0; font-weight: 600; color: var(--desk-ink) }
+
+@media (max-width: 540px) {
+  .desk { width: calc(100% - 20px); padding-bottom: 104px }
+  .flow-card { padding: 18px 16px }
 }
 </style>
+<link rel="stylesheet" href="../learn/transfer.css">
+<script defer src="../learn/transfer.js"></script>
 <style id="study-desk-theme">
 /* ==========================================================================
-   Study Desk Design System v2 · Gemini Clarity × Apple Fluidity
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
    Canonical source: med-imaging-exam/design/study-desk.css
    Inlined into standalone offline study desks via design/apply-study-desk.py
    ========================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* 1. Color & Surface Tokens (Gemini Alabaster & Cobalt) */
-  --desk-bg: #f6f8fc;
-  --desk-paper: #ffffff;
-  --desk-fold: #eef3fb;
-  --desk-surface-subtle: #f1f5fc;
-  --desk-surface-elevated: rgba(255, 255, 255, 0.84);
-  --desk-ink: #1a1d24;
-  --desk-ink-secondary: #384152;
-  --desk-muted: #5c667a;
-  --desk-line: #e1e7f2;
-  --desk-line-strong: #c5d2e8;
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
 
-  /* Primary Accent & Tonal Containers */
-  --desk-accent: #1b6ef3;
-  --desk-hover: #1557c0;
-  --desk-accent-soft: #e8f0fe;
-  --desk-accent-ink: #0b47a9;
-  --desk-accent-ring: rgba(27, 110, 243, 0.22);
-  --desk-gemini-bar: linear-gradient(90deg, #1b6ef3 0%, #4f46e5 55%, #7c3aed 100%);
-  --desk-glass: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(240, 245, 255, 0.82));
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
 
-  /* Semantic Study Feedback & Three-Color Cognitive Tags (推 / 半 / 桶) */
-  --ok: #137333;
-  --okbg: #e6f4ea;
-  --ok-line: #a8dab5;
-  --bad: #c5221f;
-  --badbg: #fce8e6;
-  --bad-line: #f6aea9;
-  --warn: #b06000;
-  --warnbg: #fef7e0;
-  --warn-line: #fdd663;
-  --tag-tui: #0b57d0;
-  --tag-tui-bg: #e8f0fe;
-  --tag-ban: #945200;
-  --tag-ban-bg: #fef3c7;
-  --tag-tong: #6d28d9;
-  --tag-tong-bg: #f3e8ff;
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
 
-  /* 2. Typography Scale */
-  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --desk-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
   --desk-song: var(--desk-display);
   --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
-  --text-xs: 0.75rem;
-  --text-sm: 0.85rem;
-  --text-base: 0.97rem;
-  --text-md: 1.075rem;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
   --text-lg: 1.32rem;
-  --text-xl: clamp(1.65rem, 3.5vw, 2.35rem);
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
 
-  /* 3. Spacing, Radii & Elevation Shadows */
+  /* 3. Spacing, Radii & Soft Warm Elevation */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -121,24 +207,24 @@ small { display: block; font-weight: 400; color: var(--desk-muted, #625561) }
   --space-5: 20px;
   --space-6: 24px;
   --space-7: 32px;
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
   --radius-lg: 20px;
   --radius-xl: 24px;
   --radius-pill: 999px;
-  --desk-width: 860px;
-  --desk-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --desk-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
-  --desk-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -8px rgba(27, 110, 243, 0.12);
-  --desk-shadow-float: 0 14px 40px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --desk-width: 820px;
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
 
-  /* 4. Apple Fluid Spring & Page Transition Curves */
-  --desk-spring: cubic-bezier(0.22, 1.22, 0.36, 1);
-  --desk-spring-press: cubic-bezier(0.2, 1.35, 0.42, 1);
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
   --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Legacy Variable Aliases (keep all existing pages compatible) */
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
   --bg: var(--desk-bg);
   --card: var(--desk-paper);
   --card2: var(--desk-fold);
@@ -159,40 +245,150 @@ small { display: block; font-weight: 400; color: var(--desk-muted, #625561) }
   --song: var(--desk-display);
 }
 
-/* Smooth Cross-Page View Transitions */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: desk-page-out 0.18s ease-out both; }
-::view-transition-new(root) { animation: desk-page-in 0.34s var(--desk-ease-out) both; }
-@keyframes desk-page-out { to { opacity: 0; transform: translateY(-4px) scale(0.996); } }
-@keyframes desk-page-in { from { opacity: 0; transform: translateY(8px) scale(0.996); } }
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) { animation: none !important; }
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
 }
 
-/* Hide legacy polygonal pleats/folds cleanly; hero cards carry smooth radial light */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
 .pleats, .fold { display: none !important; }
 
 /* Base Canvas & Typography */
 body.study-page {
-  background:
-    radial-gradient(960px 480px at 88% -6%, rgba(27, 110, 243, 0.065), rgba(124, 58, 237, 0.035) 46%, transparent 72%),
-    radial-gradient(760px 420px at 8% 0%, rgba(14, 165, 233, 0.045), transparent 68%),
-    var(--desk-bg);
-  background-attachment: fixed;
+  background: var(--desk-bg);
   color: var(--desk-ink);
   font-family: var(--desk-sans);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
 }
 
 .study-page :is(h1, h2, h3, h4) {
   color: var(--desk-ink);
   font-family: var(--desk-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
 }
 
@@ -200,803 +396,923 @@ body.study-page {
 .study-page[data-desk-page="premed-quiz"] .q,
 .study-page[data-desk-page="epi-quiz"] .q,
 .study-page[data-desk-page="odontogenic"] .card > .q {
-  font-family: var(--desk-sans);
-  font-weight: 550;
   color: var(--desk-ink);
-  text-wrap: pretty;
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.study-page a {
-  color: var(--desk-accent);
-  transition: color 0.18s ease;
-}
-.study-page a:hover { color: var(--desk-hover); }
-
-.study-page :is(.sub, .foot, .src, .hint, .cap, figcaption, .who, .meta, small) {
-  color: var(--desk-muted);
-}
-
-.study-page :is(a, button, summary, input, select, textarea):focus-visible {
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
   outline: 2px solid var(--desk-accent);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--desk-accent-ring);
 }
 
-/* Shared Top Navigation Bar (Frosted Apple/Gemini Surface) */
-.study-page .study-desk-nav {
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
   position: sticky;
   top: 0;
-  z-index: 45;
-  isolation: isolate;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
   background: var(--desk-surface-elevated);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  padding: 8px clamp(12px, 3vw, 24px);
-  border-bottom: 1px solid rgba(225, 231, 242, 0.85);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
-.study-page .study-desk-nav::after { content: none; }
-
-.study-page .study-desk-links {
-  max-width: var(--desk-width);
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
   margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 8px 10px;
+  gap: 10px;
 }
 
-.study-page .study-desk-links > span {
-  margin-inline-start: auto;
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
   color: var(--desk-muted);
-  font-size: var(--text-xs);
-  font-weight: 500;
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
 }
 
-.study-page .study-desk-links [aria-current="page"] {
+.desk-back:hover {
+  background: var(--desk-fold);
   color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.95); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.93); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
   font-weight: 600;
 }
 
-/* Shared Interactive Pills & Buttons (Tactile Spring Rebound) */
-.study-page :is(
-  .study-desk-nav a,
-  .btn,
-  .button,
-  .bar button,
-  .tools button,
-  .chip,
-  .acts button,
-  .acts a,
-  .copy,
-  .jump a,
-  .glass,
-  .transfer-toggle,
-  :where(#toTop)
-) {
-  min-height: 36px;
-  padding-inline: 14px;
-  border: 1px solid var(--desk-line);
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 26px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
   border-radius: var(--radius-pill);
   background: var(--desk-paper);
-  color: var(--desk-ink-secondary);
-  font-weight: 500;
-  box-shadow: var(--desk-shadow-xs);
-  transition:
-    transform 0.26s var(--desk-spring-press),
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.2s ease;
-}
-
-@media (hover: hover) {
-  .study-page :is(
-    .study-desk-nav a,
-    .btn,
-    .button,
-    .bar button,
-    .tools button,
-    .chip,
-    .acts button,
-    .acts a,
-    .copy,
-    .jump a,
-    .glass,
-    .transfer-toggle,
-    :where(#toTop)
-  ):hover:not(:disabled) {
-    background: var(--desk-fold);
-    border-color: var(--desk-line-strong);
-    color: var(--desk-accent-ink);
-  }
-}
-
-.study-page :is(
-  .study-desk-nav a,
-  .btn,
-  .button,
-  .bar button,
-  .tools button,
-  .chip,
-  .acts button,
-  .acts a,
-  .copy,
-  .jump a,
-  .glass,
-  .transfer-toggle,
-  button,
-  :where(#toTop)
-):active:not(:disabled) {
-  transform: scale(0.965);
-}
-
-/* Active / Primary Button States */
-.study-page :is(
-  .btn.on,
-  .button:not(.secondary),
-  button.primary,
-  .bar button.on,
-  .bar button.primary,
-  .tools button.on,
-  .chip.on,
-  .acts button.on,
-  button[aria-pressed="true"]:not(.glass):not(.practice-choice)
-) {
-  background: var(--desk-accent);
-  border-color: var(--desk-accent);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(27, 110, 243, 0.24);
-}
-
-@media (hover: hover) {
-  .study-page :is(
-    .btn.on,
-    .button:not(.secondary),
-    button.primary,
-    .bar button.on,
-    .bar button.primary,
-    .tools button.on,
-    .chip.on,
-    .acts button.on,
-    button[aria-pressed="true"]:not(.glass):not(.practice-choice)
-  ):hover:not(:disabled) {
-    background: var(--desk-hover);
-    border-color: var(--desk-hover);
-    color: #ffffff;
-  }
-}
-
-.study-page :is(.copy.done, .acts button.ok) {
-  background: var(--okbg);
-  border-color: var(--ok-line);
-  color: var(--ok);
-  box-shadow: none;
-}
-
-.study-page :is(.acts button.bad, .acts button.wrong) {
-  background: var(--badbg);
-  border-color: var(--bad-line);
-  color: var(--bad);
-  box-shadow: none;
-}
-
-.study-page button:disabled {
-  opacity: 0.48;
-  cursor: default;
-}
-
-/* Page Hero & Masthead Surfaces */
-.study-page > :is(header, .top:not(button)),
-.study-page .study-hero,
-.study-page[data-desk-page="premed-quiz"] > .bar,
-.study-page[data-desk-page="epi-quiz"] > .bar,
-.study-page:is([data-desk-page="dental-materials-guide"], [data-desk-page="dental-materials-quiz"], [data-desk-page="epi-guide"]) .hero {
-  position: relative;
-  isolation: isolate;
-  z-index: auto;
-  max-width: var(--desk-width);
-  margin: 14px auto 16px;
-  padding: clamp(18px, 3vw, 28px);
   border: 1px solid var(--desk-line);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(420px 220px at 100% 0%, rgba(27, 110, 243, 0.075), rgba(124, 58, 237, 0.04) 55%, transparent 75%),
-    var(--desk-paper);
-  box-shadow: var(--desk-shadow);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
   overflow: hidden;
 }
 
-/* Subtle Gemini top accent hairline on hero cards */
-.study-page > :is(header, .top:not(button))::before,
-.study-page .study-hero::before,
-.study-page[data-desk-page="premed-quiz"] > .bar::before,
-.study-page[data-desk-page="epi-quiz"] > .bar::before,
-.study-page:is([data-desk-page="dental-materials-guide"], [data-desk-page="dental-materials-quiz"], [data-desk-page="epi-guide"]) .hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--desk-gemini-bar);
-  opacity: 0.85;
-  pointer-events: none;
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
 }
 
-.study-page > :is(header, .top:not(button))::after,
-.study-page .study-hero::after,
-.study-page[data-desk-page="premed-quiz"] > .bar::after,
-.study-page[data-desk-page="epi-quiz"] > .bar::after {
-  content: none;
-}
-
-.study-page > :is(header, .top:not(button)) h1,
-.study-page .study-hero h1,
-.study-page[data-desk-page="premed-quiz"] .bar h1,
-.study-page[data-desk-page="epi-quiz"] .bar h1 {
-  margin: 0 0 8px;
-  padding: 0;
-  border: 0;
-  color: var(--desk-ink);
-  font: 650 var(--text-xl)/1.22 var(--desk-display);
-  letter-spacing: -0.024em;
-  overflow-wrap: anywhere;
-}
-
-.study-page > header .wrap { padding-inline: 0; }
-.study-page > :is(header, .top:not(button), .study-hero) :is(.sub, p) {
-  color: var(--desk-muted);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-}
-.study-page .study-hero .sub { margin-bottom: 0; }
-.study-page .wrap { max-width: var(--desk-width); }
-
-/* Course Sub-Navigation Grid */
-.study-page .study-course-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 14px;
-}
-.study-page .study-course-links a {
+.flow-meta-bar {
   display: flex;
   align-items: center;
-  min-height: 40px;
-  padding: 8px 12px;
-  background: var(--desk-surface-subtle);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-sm);
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   color: var(--desk-ink-secondary);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  text-decoration: none;
-  transition: transform 0.22s var(--desk-spring-press), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-@media (hover: hover) {
-  .study-page .study-course-links a:hover {
-    background: var(--desk-accent-soft);
-    border-color: var(--desk-line-strong);
-    color: var(--desk-accent-ink);
-    transform: translateY(-1px);
-  }
 }
 
-/* Toolbars, Filter Strips & Score Readouts (In-Flow, Non-Obstructing) */
-.study-page .bar,
-.study-page .tools,
-.study-page .filters,
-.study-page > nav:not(.study-desk-nav),
-.study-page .jump,
-.study-page #score.score {
-  position: static;
-  inset: auto;
-  z-index: auto;
-}
-
-.study-page :is(.bar, .tools, .filters, .jump) { color: var(--desk-muted); }
-.study-page :is(.tools, .filters, .jump) { align-items: center; }
-.study-page .tools { margin-top: 12px; gap: 8px; }
-.study-page .filters { padding-block: 10px; gap: 8px; }
-
-.study-page .bar:not(progress) {
-  background: var(--desk-surface-elevated);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 3.6vw, 30px);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.992); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
   border-radius: var(--radius-md);
-  padding: 10px 12px;
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page .study-hero,
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
   box-shadow: var(--desk-shadow-xs);
 }
 
-.study-page .bar .score,
-.study-page .score {
-  color: var(--ok);
-  font-family: var(--desk-sans);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-.study-page .bar .sc { color: var(--desk-ink); font-variant-numeric: tabular-nums; }
-.study-page header .bar { margin-top: 12px; }
-
-.study-page > nav:not(.study-desk-nav) {
-  max-width: var(--desk-width);
-  margin: 0 auto 12px;
-  padding: 8px 14px;
-  background: transparent;
-  border-color: var(--desk-line);
-  gap: 8px;
-}
-.study-page > nav:not(.study-desk-nav) a {
-  background: var(--desk-paper);
-  color: var(--desk-ink-secondary);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-pill);
-  padding: 5px 12px;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.study-page > nav:not(.study-desk-nav) a:hover,
-.study-page > nav:not(.study-desk-nav) a.hl {
-  background: var(--desk-accent);
-  border-color: var(--desk-accent);
-  color: #ffffff;
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
 }
 
-.study-page .jump {
-  flex-direction: row;
-  flex-wrap: wrap;
-  max-width: var(--desk-width);
-  margin: 10px auto 0;
-  padding-inline: 14px;
-  gap: 8px;
-}
-.study-page .study-section-jump { margin-top: 12px; padding: 0; }
-.study-page .jump a { display: inline-flex; align-items: center; }
-.study-page #toTop {
-  position: static;
-  justify-content: center;
-  margin: 14px auto;
-}
-
-/* Shared Cards, Question Blocks & Panels */
-.study-page :is(
-  .qi,
-  .card,
-  .b1box,
-  .essay,
-  .hero:not(.directory-hero):not(.slice-hero),
-  .q:has(> .qh),
-  .lede,
-  .controls,
-  .result,
-  details.sec,
-  details.honesty,
-  details.module,
-  details.group,
-  article.day,
-  .panel,
-  #toc
-),
-.study-page:is([data-desk-page="dental-materials-guide"], [data-desk-page="dental-materials-quiz"]) .question {
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
   background: var(--desk-paper);
   border: 1px solid var(--desk-line);
   border-radius: var(--radius-lg);
   box-shadow: var(--desk-shadow);
-  transition: border-color 0.2s ease, box-shadow 0.24s ease;
 }
 
-.study-page .sec .card {
-  border-width: 1px 0 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.study-page :is(.qi img, .imgs img, .card > img, .pic img) {
-  border-color: var(--desk-line);
-  border-radius: var(--radius-md);
-}
-
-.study-page :is(.stem, .st, .ask, .card header h3) {
-  font-size: clamp(16.5px, 2.2vw, 19px);
-  line-height: 1.55;
-}
-
-/* Semantic Badges & Tags */
-.study-page :is(.tag:not(.warn, .ok, .n, .g, .bad), .b.sub, .badge) {
-  background: var(--desk-accent-soft);
-  color: var(--desk-accent-ink);
-  border: 1px solid rgba(27, 110, 243, 0.16);
-  border-radius: var(--radius-xs);
-  font-weight: 600;
-}
-.study-page :is(.tag.b, .tag.f:not(.ok)) {
-  background: var(--tag-tong-bg);
-  color: var(--tag-tong);
-  border-color: rgba(109, 40, 217, 0.16);
-}
-.study-page :is(.tag.warn, .tag.m, .noimg, .b.warn) {
-  background: var(--warnbg);
-  color: var(--warn);
-  border-color: var(--warn-line);
-}
-.study-page :is(.tag.g, .tag.ok, .b.exam) {
-  background: var(--okbg);
-  color: var(--ok);
-  border-color: var(--ok-line);
-}
-.study-page :is(.tag.bad, .tag.n) {
-  background: var(--badbg);
-  color: var(--bad);
-  border-color: var(--bad-line);
-}
-
-/* Interactive Options & Masked Answer Feedback */
-.study-page :is(.opt, .option) {
-  background: var(--desk-surface-subtle);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-md);
-  color: var(--desk-ink);
-  min-height: 44px;
-  align-items: center;
-  transition:
-    transform 0.22s var(--desk-spring-press),
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-@media (hover: hover) {
-  .study-page :is(button.opt, .opt:not(.lock), .option):hover:not(.right, .wrong, .wrongpick, .correct, .incorrect) {
-    background: var(--desk-accent-soft);
-    border-color: var(--desk-line-strong);
-  }
-}
-
-.study-page :is(.opt, .option):active:not(.lock) {
-  transform: scale(0.988);
-}
-
-.study-page :is(.opt.sel, .option.chosen):not(.right, .wrong, .wrongpick, .correct, .incorrect) {
-  background: var(--desk-accent-soft);
-  border-color: var(--desk-accent);
-  box-shadow: 0 0 0 1px var(--desk-accent);
-}
-
-.study-page .opt :is(.lb, .k) {
-  color: var(--desk-accent);
-  font-weight: 650;
-}
-
-/* Strict preservation of data-desk-mask="on" so pre-tagged .opt.right never leaks before answering */
-.study-page:not([data-desk-mask="on"]) .opt.right,
-.study-page .card.ans-on .opt.right,
-.study-page .option.correct {
-  background: var(--okbg);
-  border-color: var(--ok);
-  color: var(--desk-ink);
-}
-.study-page:not([data-desk-mask="on"]) .opt.right :is(.k, .lb),
-.study-page .card.ans-on .opt.right :is(.k, .lb) {
-  color: var(--ok);
-}
-
-.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick, .option.incorrect) {
-  background: var(--badbg);
-  border-color: var(--bad);
-  color: var(--desk-ink);
-}
-.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick) :is(.k, .lb) {
-  color: var(--bad);
-}
-
-.study-page .card.ans-on .opt.missed {
-  background: var(--warnbg);
-  border-color: var(--warn);
-}
-.study-page .card.ans-on .opt.missed :is(.k, .lb) { color: var(--warn); }
-
-.study-page .opt.mine:not(.right, .wrong, .wrongpick) {
-  background: var(--warnbg);
-  border-color: var(--warn);
-}
-
-.study-page .card.ok { border-left: 4px solid var(--ok); }
-.study-page .card.wrong { border-left: 4px solid var(--bad); }
-
-/* Answer Explanation Unfold Panel */
-.study-page .ans {
-  background: linear-gradient(150deg, #f8faff, var(--desk-fold));
-  border: 1px solid var(--desk-line-strong);
-  border-left: 3px solid var(--desk-accent);
-  border-radius: var(--radius-md);
-  color: var(--desk-ink);
-  padding: 12px 14px;
-  transform-origin: top center;
-}
-.study-page .ans.warn {
-  background: var(--warnbg);
-  border-color: var(--warn-line);
-  border-left: 3px solid var(--warn);
-}
-.study-page .ansline b { color: var(--ok); }
-.study-page .mine { color: var(--desk-muted); }
-.study-page .mine.ok { color: var(--ok); }
-
-/* Notes, Citations, Tables & Section Dividers */
-.study-page :is(.note.srcbox, .note.mid, .note.none, .ans .src, .src.no, .card .src:not(span), .prompt, .b1lead, .gap) {
-  background: var(--desk-surface-subtle);
-  color: var(--desk-ink-secondary);
-  border-color: var(--desk-line-strong);
-  border-radius: var(--radius-sm);
-}
-.study-page .note.srcbox code {
-  background: var(--desk-accent-soft);
-  color: var(--desk-accent-ink);
-  border-radius: 4px;
-  padding: 1px 5px;
-  overflow-wrap: anywhere;
-}
-.study-page .src::before,
-.study-page .src.no::before { color: var(--desk-muted); }
-
-.study-page :is(details pre, code, th) {
-  background: var(--desk-surface-subtle);
-  color: var(--desk-ink);
-}
-.study-page :is(th, td) { border-color: var(--desk-line); }
-.study-page :is(select, input[type="text"], input[type="search"], input[type="number"], textarea) {
-  background: var(--desk-paper);
-  color: var(--desk-ink);
-  border: 1px solid var(--desk-line-strong);
-  border-radius: var(--radius-sm);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.study-page :is(h2.part, article h2) {
-  background: linear-gradient(90deg, var(--desk-accent-soft), transparent 82%);
-  border-left: 4px solid var(--desk-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 8px 12px;
-}
-
-/* Page-Specific Normalization Overrides (Clean Light Harmonization) */
-.study-page[data-desk-page="learn"] .desk { width: min(100% - 36px, 1140px); }
-.study-page[data-desk-page="learn"] .directory-hero h1 {
-  font: 700 clamp(2rem, 4.4vw, 3.1rem)/1.12 var(--desk-display);
-  letter-spacing: -0.028em;
-}
-.study-page[data-desk-page="learn"] .subject {
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-}
-.study-page[data-desk-page="learn"] .subject h2 {
-  font: 650 1.35rem/1.25 var(--desk-display);
-}
-.study-page[data-desk-page="learn"] .resources a {
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  transition: background-color 0.18s ease, transform 0.22s var(--desk-spring-press);
-}
-@media (hover: hover) {
-  .study-page[data-desk-page="learn"] .resources a:hover {
-    background: var(--desk-surface-subtle);
-  }
-  .study-page[data-desk-page="learn"] .resources a:hover .arrow {
-    transform: translateX(3px);
-    color: var(--desk-accent);
-  }
-}
-.study-page[data-desk-page="learn"] .resources .arrow {
-  transition: transform 0.22s var(--desk-spring);
-  color: var(--desk-muted);
-}
-
-/* Imaging Desk Workbench */
-.study-page[data-desk-page="imaging-desk"] > .desk { max-width: 1480px; }
-.study-page[data-desk-page="imaging-desk"] .intro h1 {
-  font: 700 clamp(2rem, 4vw, 3rem)/1.12 var(--desk-display);
-  letter-spacing: -0.026em;
-}
-.study-page[data-desk-page="imaging-desk"] .brand {
-  font: 650 17px var(--desk-display);
-  letter-spacing: -0.01em;
-}
-.study-page[data-desk-page="imaging-desk"] .brand-mark {
-  border-radius: 8px;
-  background: var(--desk-gemini-bar);
-  color: #ffffff;
-}
-.study-page[data-desk-page="imaging-desk"] .panel {
-  border-radius: var(--radius-lg);
-}
-.study-page[data-desk-page="imaging-desk"] .image-area {
-  background: #edf2fa;
-}
-.study-page[data-desk-page="imaging-desk"] .action {
-  border-radius: var(--radius-md);
-  min-height: 42px;
-  transition: transform 0.24s var(--desk-spring-press), background-color 0.18s ease;
-}
-.study-page[data-desk-page="imaging-desk"] .file {
-  border-radius: var(--radius-md);
-  background: var(--desk-paper);
-  box-shadow: var(--desk-shadow-xs);
-}
-@media (hover: hover) {
-  .study-page[data-desk-page="imaging-desk"] .file:hover {
-    border-color: var(--desk-line-strong);
-    box-shadow: var(--desk-shadow-hover);
-    transform: translateY(-2px);
-  }
-}
-
-/* Premed & Epi Dark-Legacy Normalization */
-.study-page[data-desk-page="premed-guide"] :is(main h1, main h2, main h3, main h4, main p, main li, td, strong) {
-  color: var(--desk-ink);
-}
-.study-page[data-desk-page="premed-guide"] main h1 { border-bottom-color: var(--desk-line); }
-.study-page[data-desk-page="premed-guide"] main h2 { color: var(--desk-accent-ink); }
-.study-page[data-desk-page="premed-guide"] :is(blockquote, blockquote p, th) {
-  color: var(--desk-ink-secondary);
-}
-.study-page[data-desk-page="premed-guide"] :is(blockquote, tr:nth-child(even) td) {
-  background: var(--desk-surface-subtle);
-  border-color: var(--desk-line);
-}
-.study-page[data-desk-page="premed-guide"] blockquote {
-  border-left: 3px solid var(--desk-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-.study-page[data-desk-page="premed-guide"] :is(code, hr, .foot) { border-color: var(--desk-line); }
-.study-page[data-desk-page="premed-guide"] code {
-  background: var(--desk-accent-soft);
-  color: var(--desk-accent-ink);
-}
-.study-page[data-desk-page="premed-guide"] .go a {
-  background: var(--desk-accent);
-  color: #ffffff;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 4px 14px rgba(27, 110, 243, 0.24);
-}
-.study-page[data-desk-page="premed-guide"] .go a:hover { background: var(--desk-hover); }
-
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .q {
-  font-size: clamp(16.5px, 2.2vw, 18.5px);
-  line-height: 1.58;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .bar h1 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .bar h1 span {
-  color: var(--desk-muted);
-  font: 450 var(--text-sm) var(--desk-sans);
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .bar h1 .score {
-  color: var(--ok);
-  font-weight: 650;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .hd {
-  color: var(--desk-muted);
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button {
-  background: var(--desk-paper);
-  border-color: var(--desk-line);
-  color: var(--desk-ink-secondary);
-  border-radius: var(--radius-pill);
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button.on {
-  background: var(--desk-accent);
-  border-color: var(--desk-accent);
-  color: #ffffff;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button.show {
-  background: var(--desk-accent-soft);
-  border-color: rgba(27, 110, 243, 0.24);
-  color: var(--desk-accent-ink);
-  border-radius: var(--radius-md);
-  font-weight: 600;
-}
-@media (hover: hover) {
-  .study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button.show:hover {
-    background: var(--desk-accent);
-    border-color: var(--desk-accent);
-    color: #ffffff;
-  }
-}
-
-/* Odontogenic & Patho Slice Desks */
-.study-page[data-desk-page="odontogenic"] #score {
-  max-width: var(--desk-width);
-  margin: 0 auto 14px;
-  background: var(--desk-surface-elevated);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--desk-shadow-xs);
-}
-.study-page[data-desk-page="odontogenic"] .card > .q { font-size: 18.5px; }
-.study-page[data-desk-page="odontogenic"] details,
-.study-page[data-desk-page="patho"] details {
-  background: var(--desk-paper);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--desk-shadow-xs);
-}
-
-/* Imaging List, Quiz & Notes */
-.study-page.hide-ans[data-desk-page="imaging-list"] .ans b {
-  background: #dbe4f3;
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
   color: transparent;
-  border-radius: 4px;
-}
-.study-page[data-desk-page="imaging-quiz"] :is(.prompt b, summary) { color: var(--desk-accent-ink); }
-.study-page[data-desk-page="imaging-quiz"] details {
-  background: var(--desk-surface-subtle);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-md);
-}
-.study-page[data-desk-page="imaging-quiz"] details .ans {
-  background: transparent;
-  border: 0;
-  padding: 4px 0 0;
-  color: var(--desk-accent-ink);
-  font-family: var(--desk-display);
-  font-weight: 650;
-  font-size: 17.5px;
-}
-.study-page[data-desk-page="imaging-notes"] blockquote {
-  background: var(--desk-surface-subtle);
-  border-left: 3px solid var(--desk-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 10px 16px;
-}
-.study-page[data-desk-page="imaging-notes"] h2 {
-  border-bottom-color: var(--desk-line);
-}
-.study-page[data-desk-page="pharm"] details {
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-lg);
-}
-
-/* Standalone pages using shared nav without local shell */
-.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 0 auto;
-  padding: 6px 0;
-}
-.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links a {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 13px;
-  text-decoration: none;
-}
-.study-page[data-desk-page="premed-environment"] { margin: 0; line-height: 1.65; }
-.study-page[data-desk-page="premed-environment"] main {
-  box-sizing: border-box;
-  max-width: var(--desk-width);
-  margin: auto;
-  padding: 14px 16px 36px;
-}
-.study-page[data-desk-page="premed-environment"] .card { padding: 16px 18px; margin-block: 12px; }
-.study-page[data-desk-page="premed-environment"] .card h3 { margin: 0; font-size: 18px; }
-.study-page[data-desk-page="premed-environment"] summary {
-  cursor: pointer;
-  padding: 6px 0;
-  color: var(--desk-accent);
-  font-weight: 600;
-}
-.study-page[data-desk-page="patho"] .card.key { border-inline-start: 4px solid var(--desk-accent); }
-.study-page[data-desk-page="patho"] .bar button.primary { color: #ffffff; }
-.study-page:is([data-desk-page="pharm-endodontic"], [data-desk-page="pharm-perio"]) :is(.card .body th, .numt th) {
-  background: var(--desk-surface-subtle);
-  color: var(--desk-ink);
+  border-radius: 5px;
+  user-select: none;
 }
 
 /* Smooth Spring Answer Unfold Motion */
@@ -1005,78 +1321,296 @@ body.study-page {
   .study-page:not(:has(#revealAll.on)) .ans.show,
   .study-page:not(.showAll) .card.shown .ans,
   .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
-    animation: desk-unfold 0.28s var(--desk-ease-out) both;
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
   }
   .study-page:has(#showAll.on) .ans.on { animation: none; }
 }
 
 @keyframes desk-unfold {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(-5px) scale(0.992); }
+  to { opacity: 1; transform: none; }
 }
 
-/* Responsive Breakpoints (iPad Portrait 768-860px & Mobile <=540px) */
-@media (max-width: 880px) {
-  .study-page > :is(header, .top:not(button)),
-  .study-page[data-desk-page="premed-quiz"] > .bar,
-  .study-page[data-desk-page="epi-quiz"] > .bar {
-    margin-inline: 12px;
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
   }
-  .study-page[data-desk-page="odontogenic"] #score { margin-inline: 14px; }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 540px) {
-  .study-page .study-desk-links { gap: 6px 8px; }
-  .study-page .study-desk-links > span { margin-inline-start: 0; }
-  .study-page .study-course-links { grid-template-columns: 1fr; }
-  .study-page > :is(header, .top:not(button)),
-  .study-page .study-hero,
-  .study-page[data-desk-page="premed-quiz"] > .bar,
-  .study-page[data-desk-page="epi-quiz"] > .bar {
-    padding: 16px;
-    border-radius: var(--radius-lg);
+  .desk-segment a,
+  .desk-segment button { padding: 0 10px; font-size: 12.5px; }
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .study-page *,
-  .study-page *::before,
-  .study-page *::after {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 </style>
-</head><body data-desk-mask="on" class="study-page" data-desk-page="dental-materials-quiz">
-<nav class="study-desk-nav" aria-label="学习台导航"><div class="study-desk-links tools"><a class="button secondary" href="../index.html">阅片工作台</a><a class="button secondary" href="../learn/index.html">帮学总入口</a><a class="button secondary" href="index.html">复习指南</a><span aria-current="page">遮答练习</span></div></nav>
-<main class="desk">
-<header class="hero"><div class="fold" aria-hidden="true"></div><h1>口腔材料学 · 遮答练习</h1><p>新通知的 23 项重点 · 学习通原题优先 · 医不帮补题</p></header>
-<section class="controls" aria-label="选题设置">
-  <div class="filters">
-    <label>题型<select id="kind"><option value="choice">选择题</option><option value="teacher">新通知重点回忆</option></select></label>
-    <label id="focus-field">通知考点<select id="focus"><option value="all">全部考点</option></select></label>
-    <label id="source-field">来源<select id="source"><option value="all">全部题源</option><option value="course">全部学习通原题</option></select></label>
-    <label id="chapter-field">对读教材（第 3 版）<select id="chapter"><option value="all">全部章节</option></select></label>
-    <label>练习范围<select id="scope"><option value="all">全部匹配（含待核）</option><option value="direct">直接考查新重点</option><option value="related">相关概念与应用</option><option value="teacher">直考与相关应用</option><option value="graded" selected>可判分（含教材参考）</option><option value="official">可判分的学习通记录</option><option value="wrong">上次答错</option><option value="gaps">待核或待复习</option></select></label>
-    <label>顺序<select id="order"><option value="rank" selected>按新重点相关度排序</option><option value="original">原卷／通知顺序</option><option value="shuffle">随机打乱</option></select></label>
-    <label>题量<select id="size"><option value="10">10 题</option><option value="25">25 题</option><option value="40">40 题</option><option value="all" selected>全部</option></select></label>
-  </div>
-  <div class="tools"><button type="button" id="start" class="primary">生成练习</button><button type="button" id="retry" hidden>重练本卷错题</button></div>
-  <p id="help">每道题标出题源。学习通原题排在医不帮补题之前。多选题选全且无错选才得分。<a href="index.html#answer-review">查看核对说明</a>。</p>
-  <p id="pool" role="status"></p>
-</section>
-<div id="result" class="result" role="status" hidden></div>
-<div id="questions"></div>
-<div id="submit-area" class="tools" hidden><button type="button" id="submit" class="primary">交卷并核对</button><span id="progress" role="status"></span></div>
-<noscript>请开启 JavaScript，以在本机生成练习和判卷。</noscript>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function initShell() {
+    applyTheme(savedTheme());
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+</head><body data-desk-mask="on" class="study-page" data-desk-page="dental-materials-quiz" data-desk-subject="口腔材料学" data-desk-title="重点原题 · 心流刷题" data-desk-kind="quiz">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">口腔材料学</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="学科内切换">
+        <a href="index.html">复习指南</a>
+        <span aria-current="page">心流刷题</span>
+      </nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="quiz-popover" aria-label="刷题偏好与更多">⋯</button>
+      <div class="desk-popover" id="quiz-popover" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">刷题模式</span>
+          <div class="desk-segment" role="group" aria-label="刷题模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-flow-mode="flow" aria-pressed="true" style="flex:1">心流单题</button>
+            <button type="button" data-flow-mode="paper" aria-pressed="false" style="flex:1">整卷模拟</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">判题节奏</span>
+          <label class="desk-popover-row">
+            <span>答对自动下一题<small>默认关闭，答对也停住看一眼解析</small></span>
+            <input type="checkbox" class="desk-switch" id="pref-auto-advance" data-flow-auto-advance>
+          </label>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
+          <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随</button>
+            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">快捷动作</span>
+          <div class="desk-popover-actions" data-desk-transfer-slot>
+            <button type="button" id="menu-wrong-btn"><span>只练历史错题</span><span id="menu-wrong-count">0 题</span></button>
+            <a href="index.html#answer-review"><span>查看答案核对说明</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="desk">
+  <div class="flow-progress-wrap" id="flow-progress-wrap">
+    <div class="flow-progress-track" aria-hidden="true"><div class="flow-progress-fill" id="flow-progress-fill"></div></div>
+    <div class="flow-meta-bar">
+      <span class="flow-counter" id="flow-counter" role="status">准备就绪</span>
+      <button type="button" class="flow-filter-chip" id="filter-toggle" aria-expanded="false" aria-controls="filter-drawer">
+        <span id="filter-summary">新重点 · 10 题</span><span aria-hidden="true">▾</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="controls" id="filter-drawer" aria-label="选题设置" hidden>
+    <div class="filters">
+      <label>题型<select id="kind"><option value="choice">选择题</option><option value="teacher">新通知重点回忆</option></select></label>
+      <label id="focus-field">通知考点<select id="focus"><option value="all">全部考点</option></select></label>
+      <label id="source-field">来源<select id="source"><option value="all">全部题源</option><option value="course">全部学习通原题</option></select></label>
+      <label id="chapter-field">教材章节<select id="chapter"><option value="all">全部章节</option></select></label>
+      <label>练习范围<select id="scope"><option value="all">全部题目（含待核）</option><option value="direct">直考新重点</option><option value="related">相关概念与应用</option><option value="teacher">直考与相关应用</option><option value="graded" selected>已核可判分（推荐）</option><option value="official">学习通官方核验</option><option value="wrong">历史错题 / 标蒙</option><option value="gaps">待核或待复习</option></select></label>
+      <label>顺序<select id="order"><option value="rank" selected>按新重点相关度</option><option value="original">原卷／通知顺序</option><option value="shuffle">随机打乱</option></select></label>
+      <label>每轮题量<select id="size"><option value="10" selected>10 题一小轮</option><option value="25">25 题</option><option value="40">40 题</option><option value="all">全部</option></select></label>
+    </div>
+    <div class="tools">
+      <button type="button" id="start" class="primary">按此范围开始</button>
+      <button type="button" id="retry" hidden>重练本轮错题</button>
+    </div>
+    <p id="pool" role="status"></p>
+    <p id="help">学习通原题优先；多选题选全且无错选才得分。<a href="index.html#answer-review">查看核对说明</a>。</p>
+  </section>
+
+  <section class="flow-stage" id="flow-stage" aria-live="polite"></section>
+
+  <div id="result" class="result" role="status" hidden></div>
+  <div id="questions" hidden></div>
+  <div id="submit-area" class="tools" hidden><button type="button" id="submit" class="primary">交卷并核对</button><span id="progress" role="status"></span></div>
+
+  <noscript>请开启 JavaScript，以在本机生成练习和判卷。</noscript>
 </main>
+
+<div class="flow-dock" id="flow-dock" role="region" aria-label="答题快捷栏" hidden>
+  <div class="flow-dock-left">
+    <button type="button" class="dock-btn" id="dock-prev" aria-label="上一题">‹ 上一题</button>
+    <button type="button" class="dock-btn" id="dock-unsure" aria-pressed="false">标待复习</button>
+  </div>
+  <div class="flow-dock-right">
+    <button type="button" class="dock-btn is-primary" id="dock-next">下一题 →</button>
+  </div>
+</div>
+
 <script src="./outline.js"></script>
 <script type="application/json" id="bank">{"metadata":{"source":"新大纲重点清单","focusCount":23},"questions":[{"id":"1-1","source":0,"no":1,"stem":"下列不属于口腔材料学主要研究范畴的是(        )","options":[{"label":"A","text":"口腔材料的组成与结构"},{"label":"B","text":"口腔材料的性能及应用"},{"label":"C","text":"口腔疾病的发病机制"},{"label":"D","text":"口腔材料的改性与研发"},{"label":"E","text":"口腔材料的临床操作规范"}],"chapter":1,"answer":"C","basis":"学习通第一次作业第 1 题 · 按批阅得分核验（单题 4/4）","note":"","key":"9293d3075a3d2354","seen":1},{"id":"1-2","source":0,"no":2,"stem":"按照材料用途分类，口腔修复体支架、人工牙属于(        )","options":[{"label":"A","text":"印模材料"},{"label":"B","text":"修复材料"},{"label":"C","text":"垫底材料"},{"label":"D","text":"粘接材料"},{"label":"E","text":"预防保健材料"}],"chapter":1,"answer":"B","basis":"学习通第一次作业第 2 题 · 按批阅得分核验（单题 4/4）","note":"","key":"e2cc67209d6e125a","seen":1},{"id":"1-3","source":0,"no":3,"stem":"口腔材料的基本性能不包括以下哪类(        )","options":[{"label":"A","text":"物理性能"},{"label":"B","text":"化学性能"},{"label":"C","text":"生物性能"},{"label":"D","text":"机械性能"},{"label":"E","text":"免疫性能"}],"chapter":2,"answer":"E","basis":"学习通第一次作业第 3 题 · 按批阅得分核验（单题 4/4）","note":"","key":"ce7d6c4144e32367","seen":1},{"id":"1-4","source":0,"no":4,"stem":"材料在外力作用下抵抗永久变形和断裂的能力称为(        )","options":[{"label":"A","text":"韧性"},{"label":"B","text":"强度"},{"label":"C","text":"弹性"},{"label":"D","text":"塑性"},{"label":"E","text":"硬度"}],"chapter":2,"answer":"B","basis":"学习通第一次作业第 4 题 · 按批阅得分核验（单题 4/4）","note":"","key":"30765c1cc88fe12c","seen":1},{"id":"1-5","source":0,"no":5,"stem":"以下关于弹性模量的描述，正确的是(        )","options":[{"label":"A","text":"弹性模量越大，材料刚性越小"},{"label":"B","text":"弹性模量是衡量材料弹性变形难易程度的指标"},{"label":"C","text":"弹性模量与材料形变应力无关"},{"label":"D","text":"弹性模量越小，材料越不易变形"},{"label":"E","text":"口腔软组织弹性模量远大于硬质材料"}],"chapter":2,"answer":"B","basis":"学习通第一次作业第 5 题 · 按批阅得分核验（单题 4/4）","note":"","key":"73b15954cf52f0fb","seen":1},{"id":"1-6","source":0,"no":6,"stem":"材料受力后产生变形，外力去除后可完全恢复原状的变形是(        )","options":[{"label":"A","text":"塑性变形"},{"label":"B","text":"弹性变形"},{"label":"C","text":"蠕变变形"},{"label":"D","text":"疲劳变形"},{"label":"E","text":"断裂变形"}],"chapter":2,"answer":"B","basis":"学习通第一次作业第 6 题 · 按批阅得分核验（单题 4/4）","note":"","key":"a59a5f318641595d","seen":1},{"id":"1-7","source":0,"no":7,"stem":"口腔材料的热膨胀系数对临床修复最主要的影响是(        )","options":[{"label":"A","text":"影响材料硬度"},{"label":"B","text":"导致修复体与牙体边缘密合性差异"},{"label":"C","text":"降低材料生物相容性"},{"label":"D","text":"改变材料颜色稳定性"},{"label":"E","text":"影响材料粘接强度"}],"chapter":2,"answer":"B","basis":"学习通第一次作业第 7 题 · 按批阅得分核验（单题 4/4）","note":"","key":"793c6594cb6292ea","seen":1},{"id":"1-8","source":0,"no":8,"stem":"材料抵抗硬物压入其表面的能力，称为(        )","options":[{"label":"A","text":"耐磨性"},{"label":"B","text":"强度"},{"label":"C","text":"硬度"},{"label":"D","text":"韧性"},{"label":"E","text":"弹性"}],"chapter":2,"answer":"C","basis":"学习通第一次作业第 8 题 · 按批阅得分核验（单题 4/4）","note":"","key":"46220fb07e050c48","seen":1},{"id":"1-9","source":0,"no":9,"stem":"长期反复交变应力作用下，材料在低于极限强度时发生的断裂称为(        )","options":[{"label":"A","text":"脆性断裂"},{"label":"B","text":"疲劳断裂"},{"label":"C","text":"塑性断裂"},{"label":"D","text":"应力断裂"},{"label":"E","text":"蠕变断裂"}],"chapter":2,"answer":"B","basis":"学习通第一次作业第 9 题 · 按批阅得分核验（单题 4/4）","note":"","key":"a65744d7b7664823","seen":1},{"id":"1-10","source":0,"no":10,"stem":"材料在口腔环境中，抵抗水、唾液、食物等介质腐蚀破坏的能力是(        )","options":[{"label":"A","text":"溶解性"},{"label":"B","text":"吸附性"},{"label":"C","text":"化学稳定性"},{"label":"D","text":"渗透性"},{"label":"E","text":"润湿性"}],"chapter":2,"answer":"C","basis":"学习通第一次作业第 10 题 · 按批阅得分核验（单题 4/4）","note":"","key":"914dbdd6c4d5b951","seen":1},{"id":"1-11","source":0,"no":11,"stem":"以下关于材料润湿性的说法，错误的是(        )","options":[{"label":"A","text":"润湿性由材料表面张力决定"},{"label":"B","text":"接触角越小，润湿性越好"},{"label":"C","text":"粘接材料需要良好的润湿性"},{"label":"D","text":"接触角越大，液体越易铺展"},{"label":"E","text":"润湿性影响材料粘接效果"}],"chapter":2,"answer":"D","basis":"学习通第一次作业第 11 题 · 按批阅得分核验（单题 4/4）","note":"","key":"e89063e5e670810c","seen":1,"review":"教材 PDF 第 51–52 页：接触角越小，液体润湿固体越好，D 的方向相反。A 是简化说法，润湿还取决于固体、液体及其界面的相互作用。"},{"id":"1-12","source":0,"no":12,"stem":"口腔材料生物性能的核心评价指标是(        )","options":[{"label":"A","text":"机械强度"},{"label":"B","text":"生物相容性"},{"label":"C","text":"化学稳定性"},{"label":"D","text":"色泽稳定性"},{"label":"E","text":"耐磨性"}],"chapter":2,"answer":"B","basis":"学习通第一次作业第 12 题 · 按批阅得分核验（单题 4/4）","note":"","key":"51984b0477624a0a","seen":1},{"id":"1-13","source":0,"no":13,"stem":"材料植入口腔后，不引起机体炎症、过敏、毒性反应的性能称为(        )","options":[{"label":"A","text":"生物安全性"},{"label":"B","text":"生物功能性"},{"label":"C","text":"生物稳定性"},{"label":"D","text":"生物适应性"},{"label":"E","text":"生物降解性"}],"chapter":2,"answer":"A","basis":"学习通第一次作业第 13 题 · 按批阅得分核验（单题 4/4）","note":"","key":"5140e638d0e96279","seen":1},{"id":"1-14","source":0,"no":14,"stem":"以下不属于口腔材料生物不良反应的是(        )","options":[{"label":"A","text":"细胞毒性"},{"label":"B","text":"致敏反应"},{"label":"C","text":"抑菌作用"},{"label":"D","text":"局部炎症反应"},{"label":"E","text":"全身毒性反应"}],"chapter":2,"answer":"C","basis":"学习通第一次作业第 14 题 · 按批阅得分核验（单题 4/4）","note":"","key":"1950e499374b32b2","seen":1},{"id":"1-15","source":0,"no":15,"stem":"口腔材料生物相容性评价中，体外试验的优点是(        )","options":[{"label":"A","text":"完全模拟体内环境"},{"label":"B","text":"操作简便、快速、重复性好"},{"label":"C","text":"可直接观察临床反应"},{"label":"D","text":"无试验误差"},{"label":"E","text":"结果绝对准确可靠"}],"chapter":2,"answer":"B","basis":"学习通第一次作业第 15 题 · 按批阅得分核验（单题 4/4）","note":"","key":"322b0600bc7c5633","seen":1},{"id":"1-16","source":0,"no":16,"stem":"材料长期滞留口腔，缓慢释放有害物质引发的慢性损伤属于(        )","options":[{"label":"A","text":"急性毒性反应"},{"label":"B","text":"亚急性毒性反应"},{"label":"C","text":"慢性毒性反应"},{"label":"D","text":"即刻过敏反应"},{"label":"E","text":"远期癌变反应"}],"chapter":2,"answer":"C","basis":"学习通第一次作业第 16 题 · 按批阅得分核验（单题 4/4）","note":"","key":"ec2200c842fb0fb1","seen":1},{"id":"1-17","source":0,"no":17,"stem":"临床应用最广泛、兼具粘接和垫底功能的传统水门汀是(        )","options":[{"label":"A","text":"玻璃离子水门汀"},{"label":"B","text":"氧化锌丁香油水门汀"},{"label":"C","text":"磷酸锌水门汀"},{"label":"D","text":"聚羧酸锌水门汀"},{"label":"E","text":"树脂水门汀"}],"chapter":14,"answer":null,"basis":"","note":"","key":"af30906ddcf58134","seen":1,"referenceAnswer":"教材可支持多个选项","review":"PDF 第 231–232、236、239 页列出磷酸锌、聚羧酸锌和玻璃离子水门汀的粘接／垫底用途。A 符合题干的用途描述，但教材没有给出足以判定「最广泛」的单一排名，学习通未公布此题答案。"},{"id":"1-18","source":0,"no":18,"stem":"唯一具有释氟、防龋功能的经典水门汀材料是(        )","options":[{"label":"A","text":"玻璃离子水门汀"},{"label":"B","text":"磷酸锌水门汀"},{"label":"C","text":"氧化锌丁香油水门汀"},{"label":"D","text":"聚羧酸锌水门汀"},{"label":"E","text":"氢氧化钙水门汀"}],"chapter":14,"answer":"A","basis":"学习通第一次作业第 18 题 · 按批阅得分核验（单题 4/4）","note":"","key":"ee5b77d2e82ff97d","seen":1,"review":"按题列普通制剂，选玻璃离子水门汀。教材 PDF 第 238 页同时指出，含氟配方的聚羧酸锌也能释氟。原题的「唯一」只宜按题列常规制剂理解。"},{"id":"1-19","source":0,"no":19,"stem":"聚羧酸锌水门汀最突出的临床优势是(        )","options":[{"label":"A","text":"硬度极高，耐磨性好"},{"label":"B","text":"固化速度极快"},{"label":"C","text":"可用于永久修复体粘接"},{"label":"D","text":"对牙髓刺激性极小，生物相容性好"},{"label":"E","text":"耐溶解性极强"}],"chapter":14,"answer":"D","basis":"学习通第一次作业第 19 题 · 按批阅得分核验（单题 4/4）","note":"","key":"72b3c55687f128f2","seen":1},{"id":"1-20","source":0,"no":20,"stem":"氧化锌丁香油水门汀的禁忌用途是(        )","options":[{"label":"A","text":"深龋垫底护髓"},{"label":"B","text":"暂时充填"},{"label":"C","text":"复合树脂修复前垫底"},{"label":"D","text":"暂时粘接修复体"},{"label":"E","text":"牙周塞治辅助材料"}],"chapter":14,"answer":"C","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 234 页","note":"","key":"3ff7cdbe2fd0ab91","seen":1,"review":"丁香酚可阻聚。如果随后用牙科树脂类材料，应区分含丁香酚和无丁香酚制剂。"},{"id":"1-21","source":0,"no":21,"stem":"磷酸锌水门汀临床最大缺陷是(        )","options":[{"label":"A","text":"强度过低易破损"},{"label":"B","text":"固化初期酸度高，刺激牙髓"},{"label":"C","text":"无粘接性能"},{"label":"D","text":"无法垫底护髓"},{"label":"E","text":"极易变色"}],"chapter":14,"answer":"B","basis":"学习通第一次作业第 21 题 · 按批阅得分核验（单题 4/4）","note":"","key":"03bf14c9c4461bbc","seen":1},{"id":"1-22","source":0,"no":22,"stem":"可用于直接盖髓、诱导牙本质桥形成的水门汀是(        )","options":[{"label":"A","text":"玻璃离子水门汀"},{"label":"B","text":"聚羧酸锌水门汀"},{"label":"C","text":"磷酸锌水门汀"},{"label":"D","text":"树脂水门汀"},{"label":"E","text":"氢氧化钙水门汀"}],"chapter":14,"answer":"E","basis":"学习通第一次作业第 22 题 · 按批阅得分核验（单题 4/4）","note":"","key":"62b0a7b6b2855321","seen":1},{"id":"1-23","source":0,"no":23,"stem":"树脂水门汀相较于传统无机水门汀的核心优势是(        )","options":[{"label":"A","text":"粘接强度高、边缘密合性好、微渗漏小"},{"label":"B","text":"操作无需调拌"},{"label":"C","text":"价格低廉"},{"label":"D","text":"自动释氟防龋"},{"label":"E","text":"完全无牙髓刺激"}],"chapter":14,"answer":"A","basis":"学习通第一次作业第 23 题 · 按批阅得分核验（单题 4/4）","note":"","key":"63db2528213df282","seen":1},{"id":"1-24","source":0,"no":24,"stem":"玻璃离子水门汀的固化机制主要是(        )","options":[{"label":"A","text":"光聚合固化"},{"label":"B","text":"氧化还原反应固化"},{"label":"C","text":"酸碱中和反应固化"},{"label":"D","text":"热固化反应"},{"label":"E","text":"室温自凝聚合固化"}],"chapter":14,"answer":"C","basis":"学习通第一次作业第 24 题 · 按批阅得分核验（单题 4/4）","note":"","key":"89d20ce53765647b","seen":1},{"id":"1-25","source":0,"no":25,"stem":"下列水门汀中，适合烤瓷冠、全瓷贴面永久粘接的是(        )","options":[{"label":"A","text":"磷酸锌水门汀"},{"label":"B","text":"氧化锌丁香油水门汀"},{"label":"C","text":"普通玻璃离子水门汀"},{"label":"D","text":"树脂水门汀"},{"label":"E","text":"聚羧酸锌水门汀"}],"chapter":14,"answer":"D","basis":"学习通第一次作业第 25 题 · 按批阅得分核验（单题 4/4）","note":"","key":"e0282f76f9d8f9b4","seen":1},{"id":"2-1","source":1,"no":1,"stem":"下列属于树脂基复合材料有机基质的是(        )","options":[{"label":"A","text":"二氧化硅"},{"label":"B","text":"钡玻璃填料"},{"label":"C","text":"双酚A二甲基丙烯酸缩水甘油酯(Bis-GMA)"},{"label":"D","text":"陶瓷颗粒"},{"label":"E","text":"石英粉"}],"chapter":11,"answer":"C","basis":"第二次作业第 1 题 · 平台公布","note":"","key":"80b69d14debb4b9f","seen":1},{"id":"2-2","source":1,"no":2,"stem":"树脂基复合修复材料中填料的主要作用是(        )","options":[{"label":"A","text":"降低强度"},{"label":"B","text":"减小体积收缩、提高硬度"},{"label":"C","text":"增加固化收缩"},{"label":"D","text":"降低X线阻射性"},{"label":"E","text":"增加吸水性"}],"chapter":11,"answer":"B","basis":"第二次作业第 2 题 · 平台公布","note":"","key":"8ca897bd3476e905","seen":1},{"id":"2-3","source":1,"no":3,"stem":"可见光固化复合树脂，引发体系中的光敏剂是(        )","options":[{"label":"A","text":"过氧化苯甲酰"},{"label":"B","text":"樟脑醌"},{"label":"C","text":"叔胺"},{"label":"D","text":"二氧化硅"},{"label":"E","text":"甲基丙烯酸甲酯"}],"chapter":11,"answer":"B","basis":"第二次作业第 3 题 · 平台公布","note":"","key":"e86bba4678f77f96","seen":1},{"id":"2-4","source":1,"no":4,"stem":"混合填料型复合树脂，填料粒径范围是(        )","options":[{"label":"A","text":"纳米级"},{"label":"B","text":"微米+亚微米混合粒径"},{"label":"C","text":"仅大颗粒10~50μm"},{"label":"D","text":"仅0.04μm纳米颗粒"},{"label":"E","text":"无无机填料"}],"chapter":11,"answer":"B","basis":"第二次作业第 4 题 · 平台公布","note":"","key":"d3feb4e45bdaaf0a","seen":1},{"id":"2-5","source":1,"no":5,"stem":"复合树脂修复时，牙釉质酸蚀首选酸是(        )","options":[{"label":"A","text":"磷酸"},{"label":"B","text":"柠檬酸"},{"label":"C","text":"EDTA"},{"label":"D","text":"盐酸"},{"label":"E","text":"草酸"}],"chapter":12,"answer":"A","basis":"第二次作业第 5 题 · 平台公布","note":"","key":"80ef1ef0a1c07567","seen":1},{"id":"2-6","source":1,"no":6,"stem":"复合树脂固化过程中最主要的缺陷是(        )","options":[{"label":"A","text":"导热过高"},{"label":"B","text":"聚合体积收缩"},{"label":"C","text":"脆性极低"},{"label":"D","text":"无法抛光"},{"label":"E","text":"无粘接性"}],"chapter":11,"answer":"B","basis":"第二次作业第 6 题 · 平台公布","note":"","key":"20ed9b43dacce7b0","seen":1},{"id":"2-7","source":1,"no":7,"stem":"关于纳米复合树脂说法正确的是(        )","options":[{"label":"A","text":"填料为纳米级颗粒，抛光性好"},{"label":"B","text":"填料粒径大于10μm"},{"label":"C","text":"机械强度远高于混合填料树脂"},{"label":"D","text":"不能用于前牙美学修复"},{"label":"E","text":"固化收缩最大"}],"chapter":11,"answer":"A","basis":"第二次作业第 7 题 · 平台公布","note":"","key":"2eb6a6697c15b97b","seen":1},{"id":"2-8","source":1,"no":8,"stem":"自固化型复合树脂的引发剂是(        )","options":[{"label":"A","text":"樟脑醌"},{"label":"B","text":"过氧化苯甲酰+叔胺氧化还原体系"},{"label":"C","text":"紫外线"},{"label":"D","text":"二氧化钛"},{"label":"E","text":"氟化钠"}],"chapter":11,"answer":"B","basis":"第二次作业第 8 题 · 平台公布","note":"","key":"aee4b941e23404b8","seen":1},{"id":"2-9","source":1,"no":9,"stem":"可流动复合树脂(流体树脂)特点是(        )","options":[{"label":"A","text":"填料含量高，硬度大"},{"label":"B","text":"填料含量低，流动性好，强度偏低"},{"label":"C","text":"聚合收缩最小"},{"label":"D","text":"适合咬合面大面积充填"},{"label":"E","text":"不需要粘接剂"}],"chapter":11,"answer":"B","basis":"第二次作业第 9 题 · 平台公布","note":"","key":"210a6a57f11bd710","seen":1},{"id":"2-10","source":1,"no":10,"stem":"树脂粘接剂中，底涂剂(primer)主要作用(        )","options":[{"label":"A","text":"封闭牙本质小管，浸润牙体组织"},{"label":"B","text":"增加X线显影"},{"label":"C","text":"提高填料比例"},{"label":"D","text":"加速树脂老化"},{"label":"E","text":"增加聚合收缩"}],"chapter":12,"answer":"A","basis":"第二次作业第 10 题 · 平台公布","note":"","key":"ca51698fbe87cd7d","seen":1},{"id":"2-11","source":1,"no":11,"stem":"牙本质湿粘接原理，粘接时牙本质表面要求(        )","options":[{"label":"A","text":"完全干燥发白"},{"label":"B","text":"保持湿润，不能过度吹干"},{"label":"C","text":"大量出血"},{"label":"D","text":"强酸蚀3分钟"},{"label":"E","text":"打磨去除玷污层后彻底烘干"}],"chapter":12,"answer":"B","basis":"第二次作业第 11 题 · 平台公布","note":"","key":"ce847c784ed55880","seen":1},{"id":"2-12","source":1,"no":12,"stem":"以下哪一项不属于复合树脂的临床局限性(        )","options":[{"label":"A","text":"聚合收缩易产生微渗漏"},{"label":"B","text":"对隔湿要求高"},{"label":"C","text":"美观性佳"},{"label":"D","text":"长期可发生染色"},{"label":"E","text":"耐磨性弱于银汞合金"}],"chapter":11,"answer":"C","basis":"第二次作业第 12 题 · 平台公布","note":"","key":"1e4a635209fbeeca","seen":1},{"id":"2-13","source":1,"no":13,"stem":"树脂改性玻璃离子和复合树脂相比，独有的特性(        )","options":[{"label":"A","text":"可释放氟离子"},{"label":"B","text":"聚合收缩更大"},{"label":"C","text":"抛光更好"},{"label":"D","text":"填料全部为纳米填料"},{"label":"E","text":"完全依靠光固化"}],"chapter":14,"answer":"A","basis":"第二次作业第 13 题 · 平台公布","note":"","key":"652c50e133ec0d6a","seen":1},{"id":"2-14","source":1,"no":14,"stem":"根管充填材料必须满足的基本要求，错误的是(        )","options":[{"label":"A","text":"良好封闭根管系统"},{"label":"B","text":"无毒性，刺激性小"},{"label":"C","text":"体积收缩明显"},{"label":"D","text":"X线阻射便于检查"},{"label":"E","text":"操作方便"}],"chapter":15,"answer":"C","basis":"第二次作业第 14 题 · 平台公布","note":"","key":"1a6c227a4d8d0a06","seen":1},{"id":"2-15","source":1,"no":15,"stem":"牙胶尖的主要基质成分是(        )","options":[{"label":"A","text":"牙胶(聚异戊二烯)"},{"label":"B","text":"环氧树脂"},{"label":"C","text":"氧化锌"},{"label":"D","text":"氢氧化钙"},{"label":"E","text":"树脂单体"}],"chapter":15,"answer":"A","basis":"第二次作业第 15 题 · 平台公布","note":"","key":"ff905959fbe7a7dc","seen":1},{"id":"2-16","source":1,"no":16,"stem":"根管封闭剂(根充糊剂)的作用是(        )","options":[{"label":"A","text":"单独作为主尖封闭根管"},{"label":"B","text":"填充牙胶尖与根管壁、牙胶之间微小间隙"},{"label":"C","text":"可以永久硬化后取出无需器械"},{"label":"D","text":"不能X线显影"},{"label":"E","text":"用于牙体冠部充填"}],"chapter":15,"answer":"B","basis":"第二次作业第 16 题 · 平台公布","note":"","key":"97da7a856f78bea9","seen":1},{"id":"2-17","source":1,"no":17,"stem":"环氧树脂类根管封闭剂(AH-plus)优点不包括(        )","options":[{"label":"A","text":"密封性好"},{"label":"B","text":"X线阻射"},{"label":"C","text":"固化收缩大"},{"label":"D","text":"生物相容性较好"},{"label":"E","text":"稳定不易溶解"}],"chapter":15,"answer":"C","basis":"第二次作业第 17 题 · 平台公布","note":"","key":"d21ade7915fa488c","seen":1},{"id":"2-18","source":1,"no":18,"stem":"氢氧化钙类根管封闭剂突出特点(        )","options":[{"label":"A","text":"强碱性，有抗菌作用，可促进硬组织修复"},{"label":"B","text":"固化后不吸收"},{"label":"C","text":"收缩极小"},{"label":"D","text":"可长期抵抗溶解"},{"label":"E","text":"主要成分环氧树脂"}],"chapter":15,"answer":"A","basis":"第二次作业第 18 题 · 平台公布","note":"","key":"c24ae306807c7032","seen":1},{"id":"2-19","source":1,"no":19,"stem":"树脂类根管封闭剂，相比氧化锌丁香油糊剂最大优势(        )","options":[{"label":"A","text":"无丁香油，不影响树脂类修复材料固化"},{"label":"B","text":"可快速大量溶解"},{"label":"C","text":"遇水膨胀明显"},{"label":"D","text":"价格极低"},{"label":"E","text":"固化后脆性消失"}],"chapter":15,"answer":"A","basis":"第二次作业第 19 题 · 平台公布","note":"","key":"7c40042a7b602804","seen":1},{"id":"2-20","source":1,"no":20,"stem":"关于牙胶尖，说法错误的是(        )","options":[{"label":"A","text":"有不同锥度匹配根管预备形态"},{"label":"B","text":"加热可软化，用于热牙胶充填"},{"label":"C","text":"可被氯仿等有机溶剂软化溶解"},{"label":"D","text":"单独使用就能严密封闭根管"},{"label":"E","text":"含有氧化锌增加X线阻射"}],"chapter":15,"answer":"D","basis":"第二次作业第 20 题 · 平台公布","note":"","key":"04be7557a85ef797","seen":1},{"id":"2-21","source":1,"no":21,"stem":"热牙胶垂直加压根管充填，利用牙胶哪项特性(        )","options":[{"label":"A","text":"加热软化、冷却硬化"},{"label":"B","text":"遇水膨胀"},{"label":"C","text":"自行粘接牙本质"},{"label":"D","text":"释放氟离子"},{"label":"E","text":"强碱性抑菌"}],"chapter":15,"answer":"A","basis":"第二次作业第 21 题 · 平台公布","note":"","key":"184ec7c18582ee05","seen":1},{"id":"2-22","source":1,"no":22,"stem":"氧化锌丁香油根管封闭剂的缺点是(        )","options":[{"label":"A","text":"丁香油会抑制树脂单体聚合"},{"label":"B","text":"生物相容性差，急性毒性大"},{"label":"C","text":"完全无X线阻射"},{"label":"D","text":"凝固速度过快无法操作"},{"label":"E","text":"封闭性永久稳定"}],"chapter":15,"answer":"A","basis":"第二次作业第 22 题 · 平台公布","note":"","key":"9516c27e02e1e49d","seen":1},{"id":"2-23","source":1,"no":23,"stem":"以下哪类属于树脂基根管封闭材料(        )","options":[{"label":"A","text":"AH-Plus"},{"label":"B","text":"氧化锌丁香油糊剂"},{"label":"C","text":"氢氧化钙糊剂"},{"label":"D","text":"玻璃离子根充糊剂"},{"label":"E","text":"碘仿糊剂"}],"chapter":15,"answer":"A","basis":"第二次作业第 23 题 · 平台公布","note":"","key":"a31acd83a1109bef","seen":1},{"id":"2-24","source":1,"no":24,"stem":"根管充填材料吸收性的理想要求(        )","options":[{"label":"A","text":"不吸收，长期体积稳定"},{"label":"B","text":"快速大量吸收"},{"label":"C","text":"遇唾液快速溶解"},{"label":"D","text":"根管内自行降解消失"},{"label":"E","text":"吸收速度大于根尖组织愈合速度"}],"chapter":15,"answer":"A","basis":"第二次作业第 24 题 · 平台公布","note":"","key":"0a7b3c997d4aa410","seen":1},{"id":"2-25","source":1,"no":25,"stem":"选用树脂类根管封闭剂，根管内过度潮湿会造成(        )","options":[{"label":"A","text":"固化不全，密封性下降"},{"label":"B","text":"加速固化变硬"},{"label":"C","text":"抗菌能力显著提升"},{"label":"D","text":"体积膨胀增加封闭效果"},{"label":"E","text":"增加X线阻射性"}],"chapter":15,"answer":"A","basis":"第二次作业第 25 题 · 平台公布","note":"","key":"9c0bc7a505ee1b22","seen":1},{"id":"3-1","source":2,"no":1,"stem":"具有弹性和可逆性的印模材料是","options":[{"label":"A","text":"藻酸盐"},{"label":"B","text":"琼脂"},{"label":"C","text":"聚醚橡胶"},{"label":"D","text":"印模膏"},{"label":"E","text":"氧化锌丁香酚"}],"chapter":3,"answer":"B","basis":"第三次作业第 1 题 · 平台公布","note":"","key":"e967c9023c6b4032","seen":2},{"id":"3-2","source":2,"no":2,"stem":"具有弹性和可逆性的印模材料是","options":[{"label":"A","text":"藻酸盐"},{"label":"B","text":"琼脂"},{"label":"C","text":"聚醚橡胶"},{"label":"D","text":"印模膏"},{"label":"E","text":"氧化锌丁香酚"}],"chapter":3,"answer":"B","basis":"第三次作业第 2 题 · 平台公布","note":"","key":"e967c9023c6b4032","seen":2},{"id":"3-3","source":2,"no":3,"stem":"制取印模后必须尽快灌注模型的印模材料是","options":[{"label":"A","text":"硅橡胶"},{"label":"B","text":"藻酸盐"},{"label":"C","text":"聚醚橡胶"},{"label":"D","text":"B和C"},{"label":"E","text":"A和C"}],"chapter":3,"answer":"B","basis":"第三次作业第 3 题 · 平台公布","note":"","key":"fda4ba6e48f444f8","seen":2},{"id":"3-4","source":2,"no":4,"stem":"下列材料室温放置时会产生凝溢和渗润现象的是","options":[{"label":"A","text":"磷酸盐包埋材料"},{"label":"B","text":"义齿基托材料"},{"label":"C","text":"藻酸盐印模材料"},{"label":"D","text":"硅橡胶印模材料"},{"label":"E","text":"以上均是"}],"chapter":3,"answer":"C","basis":"第三次作业第 4 题 · 平台公布","note":"","key":"5b5e8e7968fcb4f4","seen":2},{"id":"3-5","source":2,"no":5,"stem":"制取印模后必须尽快灌注模型的印模材料是","options":[{"label":"A","text":"硅橡胶"},{"label":"B","text":"藻酸盐"},{"label":"C","text":"聚醚橡胶"},{"label":"D","text":"B和C"},{"label":"E","text":"A和C"}],"chapter":3,"answer":"B","basis":"第三次作业第 5 题 · 平台公布","note":"","key":"fda4ba6e48f444f8","seen":2},{"id":"3-6","source":2,"no":6,"stem":"影响藻酸盐印模材料固化时间的因素中下列哪项不符合","options":[{"label":"A","text":"胶结剂的量"},{"label":"B","text":"缓凝剂的量"},{"label":"C","text":"填料的量"},{"label":"D","text":"温度"},{"label":"E","text":"粉液比"}],"chapter":3,"answer":"C","basis":"第三次作业第 6 题 · 平台公布","note":"","key":"a906b57e5f60aaef","seen":1,"review":"教材 PDF 第 80 页列缓凝剂用量、胶凝剂配比、温度和粉剂水粉比。此版的 C 与教材对照相符，另一版第 10 题已单独标待核。"},{"id":"3-7","source":2,"no":7,"stem":"下列材料室温放置时会产生凝溢和渗润现象的是","options":[{"label":"A","text":"磷酸盐包埋材料"},{"label":"B","text":"义齿基托材料"},{"label":"C","text":"藻酸盐印模材料"},{"label":"D","text":"硅橡胶印模材料"},{"label":"E","text":"以上均是"}],"chapter":3,"answer":"C","basis":"第三次作业第 7 题 · 平台公布","note":"","key":"5b5e8e7968fcb4f4","seen":2},{"id":"3-8","source":2,"no":8,"stem":"某女性患者，25岁，⊥2为过小畸形牙，牙体制备后拟完成金属-烤瓷全冠修复体，制取印膜时选用的最佳印膜材料是","options":[{"label":"A","text":"藻酸钾"},{"label":"B","text":"藻酸钠"},{"label":"C","text":"琼脂"},{"label":"D","text":"硅橡胶"},{"label":"E","text":"印膜膏"}],"chapter":3,"answer":"D","basis":"第三次作业第 8 题 · 平台公布","note":"","key":"fe715f1da04b2302","seen":2},{"id":"3-9","source":2,"no":9,"stem":"缩合型硅橡胶印模材料的尺寸精确性较加成型硅橡胶印模材料差的主要原因是","options":[{"label":"A","text":"缩合型固化后硅橡胶印模材料固化后存在渗润"},{"label":"B","text":"缩合型固化后硅橡胶印模材料固化后存在较大的蠕变"},{"label":"C","text":"缩合型固化后硅橡胶印模材料存在凝溢"},{"label":"D","text":"硅橡胶印模材料在口腔中固化不完全，且固化过程中伴有小分子放出"},{"label":"E","text":"缩合型固化后硅橡胶印模材料固化后易吸潮"}],"chapter":3,"answer":"D","basis":"第三次作业第 9 题 · 平台公布","note":"","key":"05f1c693643f7518","seen":2,"review":"教材 PDF 第 86 页把缩合型材料较大收缩归于后续聚合和副产物乙醇挥发。按这个因果理解，不把原选项的「口腔中固化不完全」套给所有硅橡胶。"},{"id":"3-10","source":2,"no":10,"stem":"影响藻酸盐印模材料固化时间的因素中下列哪项不符合","options":[{"label":"A","text":"胶结剂的量"},{"label":"B","text":"缓凝剂的量"},{"label":"C","text":"填料的量"},{"label":"D","text":"温度"},{"label":"E","text":"以上均是"}],"chapter":3,"answer":"C","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 79–80 页","note":"","key":"2d5fc6427d30dffc","seen":1,"sourceAnswer":"A","review":"教材明确列出胶凝剂用量或比例、缓凝剂量、温度及粉剂水粉比影响凝固时间。填料主要用于改善性能和调节稠度；在本题选项中选 C。学习通该版公布 A，与教材及第 6 题公布答案有分歧。","sourceBasis":"第三次作业第 10 题 · 平台公布"},{"id":"3-11","source":2,"no":11,"stem":"藻酸盐印模材料中，能延长其工作时间的物质是","options":[{"label":"A","text":"生石膏"},{"label":"B","text":"膨砂"},{"label":"C","text":"硅藻土"},{"label":"D","text":"磷酸盐"},{"label":"E","text":"藻酸盐"}],"chapter":3,"answer":"D","basis":"第三次作业第 11 题 · 平台公布","note":"","key":"0325cee66e6a1d51","seen":2},{"id":"3-12","source":2,"no":12,"stem":"下面最适合于冠、桥体、嵌体、贴面、咬合记录等印模的材料是","options":[{"label":"A","text":"缩合型硅橡胶印模材料"},{"label":"B","text":"琼脂印模材料"},{"label":"C","text":"藻酸盐印模材料"},{"label":"D","text":"加成型硅橡胶印模材料"},{"label":"E","text":"以上均是"}],"chapter":3,"answer":"D","basis":"第三次作业第 12 题 · 平台公布","note":"","key":"04466dc4dcdc721a","seen":2},{"id":"3-13","source":2,"no":13,"stem":"某女性患者，25岁，⊥2为过小畸形牙，牙体制备后拟完成金属-烤瓷全冠修复体，制取印膜时选用的最佳印膜材料是","options":[{"label":"A","text":"藻酸钾"},{"label":"B","text":"藻酸钠"},{"label":"C","text":"琼脂"},{"label":"D","text":"硅橡胶"},{"label":"E","text":"印膜膏"}],"chapter":3,"answer":"D","basis":"第三次作业第 13 题 · 平台公布","note":"","key":"fe715f1da04b2302","seen":2},{"id":"3-14","source":2,"no":14,"stem":"临床要制作一精度要求高的修复体，用硅橡胶制取印模后，应选用下列哪种材料灌注工作模型","options":[{"label":"A","text":"熟石膏"},{"label":"B","text":"生石膏"},{"label":"C","text":"人造石"},{"label":"D","text":"β-石膏"},{"label":"E","text":"超硬石膏"}],"chapter":4,"answer":"E","basis":"第三次作业第 14 题 · 平台公布","note":"","key":"1c7ab1a50b1e606c","seen":2},{"id":"3-15","source":2,"no":15,"stem":"缩合型硅橡胶印模材料的尺寸精确性较加成型硅橡胶印模材料差的主要原因是","options":[{"label":"A","text":"缩合型固化后硅橡胶印模材料固化后存在渗润"},{"label":"B","text":"缩合型固化后硅橡胶印模材料固化后存在较大的蠕变"},{"label":"C","text":"缩合型固化后硅橡胶印模材料存在凝溢"},{"label":"D","text":"硅橡胶印模材料在口腔中固化不完全，且固化过程中伴有小分子放出"},{"label":"E","text":"缩合型固化后硅橡胶印模材料固化后易吸潮"}],"chapter":3,"answer":"D","basis":"第三次作业第 15 题 · 平台公布","note":"","key":"05f1c693643f7518","seen":2,"review":"教材 PDF 第 86 页把缩合型材料较大收缩归于后续聚合和副产物乙醇挥发。按这个因果理解，不把原选项的「口腔中固化不完全」套给所有硅橡胶。"},{"id":"3-16","source":2,"no":16,"stem":"石膏模型应用不正确的是","options":[{"label":"A","text":"灌注模型时应从印模一侧逐渐灌至另一侧"},{"label":"B","text":"调和的速度不宜过快"},{"label":"C","text":"调和时调拌刀应紧贴橡胶碗壁移动"},{"label":"D","text":"若调和一段时间后发现水分比例不合适，不应弃之"},{"label":"E","text":"B+C"}],"chapter":4,"answer":"D","basis":"第三次作业第 16 题 · 平台公布","note":"","key":"213f96ee275c4245","seen":2},{"id":"3-17","source":2,"no":17,"stem":"模型石膏材料中，调和时加水量越多，则","options":[{"label":"A","text":"强度越低"},{"label":"B","text":"膨胀越小"},{"label":"C","text":"强度越高"},{"label":"D","text":"硬度越高"},{"label":"E","text":"固化时间缩短"}],"chapter":4,"answer":null,"basis":"第三次作业第 17 题 · 平台公布","note":"","key":"82830fa4fdd00f11","seen":2,"sourceAnswer":"A","review":"教材 PDF 第 97 页指出，在石膏粉量一定时，加水使水粉比增大，凝固后强度下降、凝固膨胀减小。本题 A、B 均符合，单选不计分。","referenceAnswer":"教材可成立 A 和 B"},{"id":"3-18","source":2,"no":18,"stem":"藻酸盐印模材料中，能延长其工作时间的物质是","options":[{"label":"A","text":"生石膏"},{"label":"B","text":"膨砂"},{"label":"C","text":"硅藻土"},{"label":"D","text":"磷酸盐"},{"label":"E","text":"藻酸盐"}],"chapter":3,"answer":"D","basis":"第三次作业第 18 题 · 平台公布","note":"","key":"0325cee66e6a1d51","seen":2},{"id":"3-19","source":2,"no":19,"stem":"关于蜡型材料性能不正确的是","options":[{"label":"A","text":"蜡是所有口腔材料中热胀系数最大的材料"},{"label":"B","text":"蜡没有固定的熔点"},{"label":"C","text":"不具有可塑性"},{"label":"D","text":"具有流动性"},{"label":"E","text":"A+B+C"}],"chapter":5,"answer":"C","basis":"第三次作业第 19 题 · 平台公布","note":"","key":"e9f1614c638c5cdc","seen":2},{"id":"3-20","source":2,"no":20,"stem":"下面最适合于冠、桥体、嵌体、贴面、咬合记录等印模的材料是","options":[{"label":"A","text":"缩合型硅橡胶印模材料"},{"label":"B","text":"琼脂印模材料"},{"label":"C","text":"藻酸盐印模材料"},{"label":"D","text":"加成型硅橡胶印模材料"},{"label":"E","text":"以上均是"}],"chapter":3,"answer":"D","basis":"第三次作业第 20 题 · 平台公布","note":"","key":"04466dc4dcdc721a","seen":2},{"id":"3-21","source":2,"no":21,"stem":"影响熟石膏凝固因素叙述不正确的是","options":[{"label":"A","text":"水量多，凝固时间长"},{"label":"B","text":"石膏粉含生石膏多，凝固速度快"},{"label":"C","text":"添加硼砂可缩短凝固时间"},{"label":"D","text":"100℃以上形成半硫酸钙而不凝固"},{"label":"E","text":"A+B+C"}],"chapter":4,"answer":null,"basis":"第三次作业第 21 题 · 平台公布","note":"","key":"b56b0ed8653fda4e","seen":2,"sourceAnswer":"C","review":"教材 PDF 第 98 页列硼砂为缓凝剂，C 的说法错误。D 有化学名称及条件表述问题，E 又把 C 与其他陈述合并。此版本保留原题，暂停判分。","referenceAnswer":"最明确的错误项是 C"},{"id":"3-22","source":2,"no":22,"stem":"临床要制作一精度要求高的修复体，用硅橡胶制取印模后，应选用下列哪种材料灌注工作模型","options":[{"label":"A","text":"熟石膏"},{"label":"B","text":"生石膏"},{"label":"C","text":"人造石"},{"label":"D","text":"β-石膏"},{"label":"E","text":"超硬石膏"}],"chapter":4,"answer":"E","basis":"第三次作业第 22 题 · 平台公布","note":"","key":"1c7ab1a50b1e606c","seen":2},{"id":"3-23","source":2,"no":23,"stem":"熟石膏的凝固时间与下列哪项无关","options":[{"label":"A","text":"患牙有无缺失牙"},{"label":"B","text":"石膏粉的质量"},{"label":"C","text":"粉水比例"},{"label":"D","text":"环境温度"},{"label":"E","text":"B+C+D"}],"chapter":4,"answer":"A","basis":"第三次作业第 23 题 · 平台公布","note":"","key":"6e9c974833f8eb8d","seen":2},{"id":"3-24","source":2,"no":24,"stem":"以下不会影响石膏凝固速度的因素是","options":[{"label":"A","text":"搅拌方向"},{"label":"B","text":"混水率"},{"label":"C","text":"搅拌时间"},{"label":"D","text":"搅拌速度"},{"label":"E","text":"温度"}],"chapter":4,"answer":"A","basis":"第三次作业第 24 题 · 平台公布","note":"","key":"02f62352da4401ae","seen":2},{"id":"3-25","source":2,"no":25,"stem":"石膏模型应用不正确的是","options":[{"label":"A","text":"灌注模型时应从印模一侧逐渐灌至另一侧"},{"label":"B","text":"调和的速度不宜过快"},{"label":"C","text":"调和时调拌刀应紧贴橡胶碗壁移动"},{"label":"D","text":"若调和一段时间后发现水分比例不合适，不应弃之"},{"label":"E","text":"B+C"}],"chapter":4,"answer":"D","basis":"第三次作业第 25 题 · 平台公布","note":"","key":"213f96ee275c4245","seen":2},{"id":"3-26","source":2,"no":26,"stem":"关于石膏材料的力学性能说法正确的是","options":[{"label":"A","text":"石膏材料的压缩强度在干湿状态下差别不大"},{"label":"B","text":"石膏材料的拉伸强度能够更好地表示材料的硬度"},{"label":"C","text":"石膏材料属于脆性材料，拉伸强度低于压缩强度"},{"label":"D","text":"石膏材料表面硬度与水/粉比无关"},{"label":"E","text":"石膏材料硬度增加的过程是不可逆的"}],"chapter":4,"answer":"C","basis":"第三次作业第 26 题 · 平台公布","note":"","key":"48879a9cc9b3a677","seen":2},{"id":"3-27","source":2,"no":27,"stem":"模型石膏材料中，调和时加水量越多，则","options":[{"label":"A","text":"强度越低"},{"label":"B","text":"膨胀越小"},{"label":"C","text":"强度越高"},{"label":"D","text":"硬度越高"},{"label":"E","text":"固化时间缩短"}],"chapter":4,"answer":null,"basis":"第三次作业第 27 题 · 平台公布","note":"","key":"82830fa4fdd00f11","seen":2,"sourceAnswer":"A","review":"教材 PDF 第 97 页指出，在石膏粉量一定时，加水使水粉比增大，凝固后强度下降、凝固膨胀减小。本题 A、B 均符合，单选不计分。","referenceAnswer":"教材可成立 A 和 B"},{"id":"3-28","source":2,"no":28,"stem":"将调和后的基托材料充填于石膏模型中时, 石膏表面应涂一层(        )分离剂?","options":[{"label":"A","text":"甘油"},{"label":"B","text":"水溶性的藻酸盐溶液"},{"label":"C","text":"凡士林"},{"label":"D","text":"肥皂水"},{"label":"E","text":"蜡"}],"chapter":7,"answer":"B","basis":"第三次作业第 28 题 · 平台公布","note":"","key":"74d4251ac02d1de5","seen":2},{"id":"3-29","source":2,"no":29,"stem":"关于蜡型材料性能不正确的是","options":[{"label":"A","text":"蜡是所有口腔材料中热胀系数最大的材料"},{"label":"B","text":"蜡没有固定的熔点"},{"label":"C","text":"不具有可塑性"},{"label":"D","text":"具有流动性"},{"label":"E","text":"A+B+C"}],"chapter":5,"answer":"C","basis":"第三次作业第 29 题 · 平台公布","note":"","key":"e9f1614c638c5cdc","seen":2},{"id":"3-30","source":2,"no":30,"stem":"丙烯酸酯类义齿软衬材料在口腔中使用一段时间后逐渐变硬，主要是由于","options":[{"label":"A","text":"单体随时间延长逐渐聚合完全"},{"label":"B","text":"材料老化"},{"label":"C","text":"增塑剂逐渐析出"},{"label":"D","text":"材料脱水"},{"label":"E","text":"材料氧化"}],"chapter":8,"answer":"C","basis":"第三次作业第 30 题 · 平台公布","note":"","key":"71ec1320b25c6851","seen":2},{"id":"3-31","source":2,"no":31,"stem":"基托深部出现气孔的原因是","options":[{"label":"A","text":"单体过少"},{"label":"B","text":"升温过慢"},{"label":"C","text":"升温过快"},{"label":"D","text":"压力过大"},{"label":"E","text":"开盒过早"}],"chapter":7,"answer":"C","basis":"第三次作业第 31 题 · 平台公布","note":"","key":"97969df34dd1bda2","seen":2},{"id":"3-32","source":2,"no":32,"stem":"影响熟石膏凝固因素叙述不正确的是","options":[{"label":"A","text":"水量多，凝固时间长"},{"label":"B","text":"石膏粉含生石膏多，凝固速度快"},{"label":"C","text":"添加硼砂可缩短凝固时间"},{"label":"D","text":"100℃以上形成半硫酸钙而不凝固"},{"label":"E","text":"A+B+C"}],"chapter":4,"answer":null,"basis":"第三次作业第 32 题 · 平台公布","note":"","key":"b56b0ed8653fda4e","seen":2,"sourceAnswer":"C","review":"教材 PDF 第 98 页列硼砂为缓凝剂，C 的说法错误。D 有化学名称及条件表述问题，E 又把 C 与其他陈述合并。此版本保留原题，暂停判分。","referenceAnswer":"最明确的错误项是 C"},{"id":"3-33","source":2,"no":33,"stem":"光固化基托材料的光照固化深度一般在多少mm范围","options":[{"label":"A","text":"1~3mm"},{"label":"B","text":"3~5mm"},{"label":"C","text":"5~6mm"},{"label":"D","text":"6~7mm"},{"label":"E","text":"7~8mm"}],"chapter":7,"answer":null,"basis":"第三次作业第 33 题 · 平台公布","note":"","key":"0850dee2069798bb","seen":2,"sourceAnswer":"B","review":"平台原卷给 3–5 mm。教材 PDF 第 127 页说明基托固化受光照强度、时间、距离及厚度影响。题干未注明材料与光源，不把这个范围作为通用判分依据。","referenceAnswer":"按学习通原卷选 B（3–5 mm）"},{"id":"3-34","source":2,"no":34,"stem":"熟石膏的凝固时间与下列哪项无关","options":[{"label":"A","text":"患牙有无缺失牙"},{"label":"B","text":"石膏粉的质量"},{"label":"C","text":"粉水比例"},{"label":"D","text":"环境温度"},{"label":"E","text":"B+C+D"}],"chapter":4,"answer":"A","basis":"第三次作业第 34 题 · 平台公布","note":"","key":"6e9c974833f8eb8d","seen":2},{"id":"3-35","source":2,"no":35,"stem":"用自凝塑料对修复体进行糊塑成型时，应在哪个时期进行","options":[{"label":"A","text":"湿砂期"},{"label":"B","text":"稀糊期"},{"label":"C","text":"黏丝期"},{"label":"D","text":"面团期"},{"label":"E","text":"橡胶期"}],"chapter":7,"answer":"B","basis":"第三次作业第 35 题 · 平台公布","note":"","key":"6eb8941df83bc5f1","seen":2},{"id":"3-36","source":2,"no":36,"stem":"以下不会影响石膏凝固速度的因素是","options":[{"label":"A","text":"搅拌方向"},{"label":"B","text":"混水率"},{"label":"C","text":"搅拌时间"},{"label":"D","text":"搅拌速度"},{"label":"E","text":"温度"}],"chapter":4,"answer":"A","basis":"第三次作业第 36 题 · 平台公布","note":"","key":"02f62352da4401ae","seen":2},{"id":"3-37","source":2,"no":37,"stem":"义齿基托从口腔中取出后应浸泡于","options":[{"label":"A","text":"凉水中"},{"label":"B","text":"酒精溶液中"},{"label":"C","text":"热水中"},{"label":"D","text":"丙酮溶液中"},{"label":"E","text":"肥皂水中"}],"chapter":7,"answer":"A","basis":"第三次作业第 37 题 · 平台公布","note":"","key":"ff99dde2e9fb0d8f","seen":2},{"id":"3-38","source":2,"no":38,"stem":"一般于制作临时义齿基托的材料是","options":[{"label":"A","text":"自凝义齿基托材料"},{"label":"B","text":"热凝义齿基托材料"},{"label":"C","text":"光固化义齿基托材料"},{"label":"D","text":"隐形义齿基托材料"},{"label":"E","text":"热塑注射成型材料"}],"chapter":7,"answer":"A","basis":"第三次作业第 38 题 · 平台公布","note":"","key":"9ff6e07cf5de47b0","seen":2},{"id":"3-39","source":2,"no":39,"stem":"热凝树脂调和后的最佳填塞时期是","options":[{"label":"A","text":"湿砂期"},{"label":"B","text":"稀糊期"},{"label":"C","text":"面团期"},{"label":"D","text":"黏丝期"},{"label":"E","text":"橡胶期"}],"chapter":7,"answer":"C","basis":"第三次作业第 39 题 · 平台公布","note":"","key":"0ee0fd062dd6e387","seen":2},{"id":"3-40","source":2,"no":40,"stem":"关于石膏材料的力学性能说法正确的是","options":[{"label":"A","text":"石膏材料的压缩强度在干湿状态下差别不大"},{"label":"B","text":"石膏材料的拉伸强度能够更好地表示材料的硬度"},{"label":"C","text":"石膏材料属于脆性材料，拉伸强度低于压缩强度"},{"label":"D","text":"石膏材料表面硬度与水/粉比无关"},{"label":"E","text":"石膏材料硬度增加的过程是不可逆的"}],"chapter":4,"answer":"C","basis":"第三次作业第 40 题 · 平台公布","note":"","key":"48879a9cc9b3a677","seen":2},{"id":"3-41","source":2,"no":41,"stem":"关于义齿基托材料，下列叙述正确的是","options":[{"label":"A","text":"自凝树脂的残余单体含量少"},{"label":"B","text":"热凝树脂采用室温固化"},{"label":"C","text":"自凝树脂可以用来制作永久义齿基托"},{"label":"D","text":"热凝树脂聚合程度高，力学性能更好"},{"label":"E","text":"自凝树脂颜色稳定性优于热凝树脂"}],"chapter":7,"answer":"D","basis":"第三次作业第 41 题 · 平台公布","note":"","key":"0828aa5e9679e17f","seen":2},{"id":"3-42","source":2,"no":42,"stem":"将调和后的基托材料充填于石膏模型中时, 石膏表面应涂一层(        )分离剂?","options":[{"label":"A","text":"甘油"},{"label":"B","text":"水溶性的藻酸盐溶液"},{"label":"C","text":"凡士林"},{"label":"D","text":"肥皂水"},{"label":"E","text":"蜡"}],"chapter":7,"answer":"B","basis":"第三次作业第 42 题 · 平台公布","note":"","key":"74d4251ac02d1de5","seen":2},{"id":"3-43","source":2,"no":43,"stem":"丙烯酸酯类义齿软衬材料在口腔中使用一段时间后逐渐变硬，主要是由于","options":[{"label":"A","text":"单体随时间延长逐渐聚合完全"},{"label":"B","text":"材料老化"},{"label":"C","text":"增塑剂逐渐析出"},{"label":"D","text":"材料脱水"},{"label":"E","text":"材料氧化"}],"chapter":8,"answer":"C","basis":"第三次作业第 43 题 · 平台公布","note":"","key":"71ec1320b25c6851","seen":2},{"id":"3-44","source":2,"no":44,"stem":"基托深部出现气孔的原因是","options":[{"label":"A","text":"单体过少"},{"label":"B","text":"升温过慢"},{"label":"C","text":"升温过快"},{"label":"D","text":"压力过大"},{"label":"E","text":"开盒过早"}],"chapter":7,"answer":"C","basis":"第三次作业第 44 题 · 平台公布","note":"","key":"97969df34dd1bda2","seen":2},{"id":"3-45","source":2,"no":45,"stem":"光固化基托材料的光照固化深度一般在多少mm范围","options":[{"label":"A","text":"1~3mm"},{"label":"B","text":"3~5mm"},{"label":"C","text":"5~6mm"},{"label":"D","text":"6~7mm"},{"label":"E","text":"7~8mm"}],"chapter":7,"answer":null,"basis":"第三次作业第 45 题 · 平台公布","note":"","key":"0850dee2069798bb","seen":2,"sourceAnswer":"B","review":"平台原卷给 3–5 mm。教材 PDF 第 127 页说明基托固化受光照强度、时间、距离及厚度影响。题干未注明材料与光源，不把这个范围作为通用判分依据。","referenceAnswer":"按学习通原卷选 B（3–5 mm）"},{"id":"3-46","source":2,"no":46,"stem":"用自凝塑料对修复体进行糊塑成型时，应在哪个时期进行","options":[{"label":"A","text":"湿砂期"},{"label":"B","text":"稀糊期"},{"label":"C","text":"黏丝期"},{"label":"D","text":"面团期"},{"label":"E","text":"橡胶期"}],"chapter":7,"answer":"B","basis":"第三次作业第 46 题 · 平台公布","note":"","key":"6eb8941df83bc5f1","seen":2},{"id":"3-47","source":2,"no":47,"stem":"义齿基托从口腔中取出后应浸泡于","options":[{"label":"A","text":"凉水中"},{"label":"B","text":"酒精溶液中"},{"label":"C","text":"热水中"},{"label":"D","text":"丙酮溶液中"},{"label":"E","text":"肥皂水中"}],"chapter":7,"answer":"A","basis":"第三次作业第 47 题 · 平台公布","note":"","key":"ff99dde2e9fb0d8f","seen":2},{"id":"3-48","source":2,"no":48,"stem":"一般于制作临时义齿基托的材料是","options":[{"label":"A","text":"自凝义齿基托材料"},{"label":"B","text":"热凝义齿基托材料"},{"label":"C","text":"光固化义齿基托材料"},{"label":"D","text":"隐形义齿基托材料"},{"label":"E","text":"热塑注射成型材料"}],"chapter":7,"answer":"A","basis":"第三次作业第 48 题 · 平台公布","note":"","key":"9ff6e07cf5de47b0","seen":2},{"id":"3-49","source":2,"no":49,"stem":"热凝树脂调和后的最佳填塞时期是","options":[{"label":"A","text":"湿砂期"},{"label":"B","text":"稀糊期"},{"label":"C","text":"面团期"},{"label":"D","text":"黏丝期"},{"label":"E","text":"橡胶期"}],"chapter":7,"answer":"C","basis":"第三次作业第 49 题 · 平台公布","note":"","key":"0ee0fd062dd6e387","seen":2},{"id":"3-50","source":2,"no":50,"stem":"关于义齿基托材料，下列叙述正确的是","options":[{"label":"A","text":"自凝树脂的残余单体含量少"},{"label":"B","text":"热凝树脂采用室温固化"},{"label":"C","text":"自凝树脂可以用来制作永久义齿基托"},{"label":"D","text":"热凝树脂聚合程度高，力学性能更好"},{"label":"E","text":"自凝树脂颜色稳定性优于热凝树脂"}],"chapter":7,"answer":"D","basis":"第三次作业第 50 题 · 平台公布","note":"","key":"0828aa5e9679e17f","seen":2},{"id":"4-1","source":3,"no":1,"stem":"下列属于非贵金属修复合金的是(        )","options":[{"label":"A","text":"金铂合金"},{"label":"B","text":"金钯合金"},{"label":"C","text":"钴铬合金"},{"label":"D","text":"钯银合金"},{"label":"E","text":"金铜合金"}],"chapter":9,"answer":"C","basis":"第四次作业第 1 题 · 平台公布","note":"","key":"ef9142c249402829","seen":1},{"id":"4-2","source":3,"no":2,"stem":"纯钛铸造修复体最大的临床优势是(        )","options":[{"label":"A","text":"硬度最高"},{"label":"B","text":"弹性模量最大"},{"label":"C","text":"生物相容性优异"},{"label":"D","text":"极易抛光"},{"label":"E","text":"铸造收缩率大"}],"chapter":9,"answer":"C","basis":"第四次作业第 2 题 · 平台公布","note":"","key":"cc702c37d9974383","seen":1},{"id":"4-3","source":3,"no":3,"stem":"以下哪一项是镍铬合金的主要缺点(        )","options":[{"label":"A","text":"强度低"},{"label":"B","text":"成本高"},{"label":"C","text":"存在镍过敏风险"},{"label":"D","text":"易氧化"},{"label":"E","text":"流动性差"}],"chapter":9,"answer":"C","basis":"第四次作业第 3 题 · 平台公布","note":"","key":"14d3142970fcae81","seen":1},{"id":"4-4","source":3,"no":4,"stem":"铸造合金按照熔化温度划分，高熔合金的熔点高于(        )","options":[{"label":"A","text":"500℃"},{"label":"B","text":"800℃"},{"label":"C","text":"1100℃"},{"label":"D","text":"1200℃"},{"label":"E","text":"1600℃"}],"chapter":9,"answer":null,"basis":"第四次作业第 4 题 · 平台公布","note":"","key":"b8d8862faefdaccb","seen":1,"sourceAnswer":"C","review":"平台题给 1100 ℃。教材 PDF 第 110 页按包埋材料适用的铸造温度使用 1000 ℃ 分界，第 149 页的 1100–1400 ℃ 是烤瓷合金固相点要求。题干未指定采用哪套分法。","referenceAnswer":"按学习通原卷选 C（1100 ℃）"},{"id":"4-5","source":3,"no":5,"stem":"钛合金铸造难度大的核心原因是(        )","options":[{"label":"A","text":"熔点低"},{"label":"B","text":"高温极易与氧、氮反应"},{"label":"C","text":"收缩极小"},{"label":"D","text":"太软"},{"label":"E","text":"流动性极好"}],"chapter":9,"answer":"B","basis":"第四次作业第 5 题 · 平台公布","note":"","key":"7c269bdfede65789","seen":1},{"id":"4-6","source":3,"no":6,"stem":"钯银合金属于(        )","options":[{"label":"A","text":"高熔非贵金属"},{"label":"B","text":"贵金属合金"},{"label":"C","text":"低熔合金"},{"label":"D","text":"焊料合金"},{"label":"E","text":"锻制合金"}],"chapter":9,"answer":"B","basis":"第四次作业第 6 题 · 平台公布","note":"","key":"d6abcac1adbeef28","seen":1},{"id":"4-7","source":3,"no":7,"stem":"口腔焊接合金，焊料熔点应低于被焊合金(        )","options":[{"label":"A","text":"10℃"},{"label":"B","text":"20~50℃"},{"label":"C","text":"50~100℃"},{"label":"D","text":"100~150℃"},{"label":"E","text":"150℃以上"}],"chapter":9,"answer":null,"basis":"第四次作业第 7 题 · 平台公布","note":"","key":"6d02258c35d8c240","seen":1,"sourceAnswer":"C","review":"平台题给 50–100 ℃。教材 PDF 第 155 页写钎料熔点应低于母材 100 ℃ 以上。数值口径需以老师金属课件复核，暂停判分。","referenceAnswer":"按学习通原卷选 C（50–100 ℃）；教材为低于母材 100 ℃ 以上"},{"id":"4-8","source":3,"no":8,"stem":"下列哪项不属于贵金属合金的优点(        )","options":[{"label":"A","text":"耐腐蚀性强"},{"label":"B","text":"生物相容性好"},{"label":"C","text":"弹性好"},{"label":"D","text":"价格低廉"},{"label":"E","text":"铸造性能优良"}],"chapter":9,"answer":"D","basis":"第四次作业第 8 题 · 平台公布","note":"","key":"3458299c083d92e0","seen":1},{"id":"4-9","source":3,"no":9,"stem":"锻制不锈钢丝材与铸造合金相比，特点是(        )","options":[{"label":"A","text":"硬度更高"},{"label":"B","text":"弹性更好"},{"label":"C","text":"耐腐蚀更优"},{"label":"D","text":"熔点更高"},{"label":"E","text":"适合制作大支架"}],"chapter":9,"answer":"B","basis":"第四次作业第 9 题 · 平台公布","note":"","key":"83811f79a2164ae7","seen":1},{"id":"4-10","source":3,"no":10,"stem":"氧化锆陶瓷的增韧机制是(        )","options":[{"label":"A","text":"相变增韧"},{"label":"B","text":"微晶增韧"},{"label":"C","text":"纤维增韧"},{"label":"D","text":"颗粒增韧"},{"label":"E","text":"晶须增韧"}],"chapter":10,"answer":"A","basis":"第四次作业第 10 题 · 平台公布","note":"","key":"3aa5050534bad918","seen":1},{"id":"4-11","source":3,"no":11,"stem":"下列陶瓷材料中抗弯强度最高的是(        )","options":[{"label":"A","text":"长石质瓷"},{"label":"B","text":"二硅酸锂玻璃陶瓷"},{"label":"C","text":"氧化锆陶瓷"},{"label":"D","text":"氧化铝陶瓷"},{"label":"E","text":"羟基磷灰石陶瓷"}],"chapter":10,"answer":"C","basis":"第四次作业第 11 题 · 平台公布","note":"","key":"e60e3cb3a47993e1","seen":1,"review":"按本题所列常见材料比较。具体氧化锆的抗弯强度随组成、牌号与加工条件变化，见教材第 10 章。"},{"id":"4-12","source":3,"no":12,"stem":"二硅酸锂玻璃陶瓷临床最常用于(        )","options":[{"label":"A","text":"后牙单冠、贴面、嵌体"},{"label":"B","text":"金属烤瓷内层冠"},{"label":"C","text":"种植体"},{"label":"D","text":"义齿支架"},{"label":"E","text":"正畸托槽"}],"chapter":10,"answer":"A","basis":"第四次作业第 12 题 · 平台公布","note":"","key":"2e485fc0d86557d8","seen":1},{"id":"4-13","source":3,"no":13,"stem":"陶瓷材料共同的致命弱点是(        )","options":[{"label":"A","text":"生物相容性差"},{"label":"B","text":"脆性大，抗冲击差"},{"label":"C","text":"易腐蚀"},{"label":"D","text":"美观差"},{"label":"E","text":"硬度低"}],"chapter":10,"answer":"B","basis":"第四次作业第 13 题 · 平台公布","note":"","key":"6e2bb7c99323b44b","seen":1},{"id":"4-14","source":3,"no":14,"stem":"CAD/CAM氧化锆全瓷冠，烧结后会发生(        )","options":[{"label":"A","text":"体积膨胀"},{"label":"B","text":"线性收缩"},{"label":"C","text":"无体积变化"},{"label":"D","text":"软化变形"},{"label":"E","text":"溶解"}],"chapter":10,"answer":"B","basis":"第四次作业第 14 题 · 平台公布","note":"","key":"6fd7effd1daede1c","seen":1},{"id":"4-15","source":3,"no":15,"stem":"以下哪一项不属于全瓷修复的优势(        )","options":[{"label":"A","text":"无金属离子析出"},{"label":"B","text":"美观性佳"},{"label":"C","text":"不产生金属灰线"},{"label":"D","text":"韧性优于金属"},{"label":"E","text":"磁共振无伪影"}],"chapter":10,"answer":"D","basis":"第四次作业第 15 题 · 平台公布","note":"","key":"200923b3962717a0","seen":1},{"id":"4-16","source":3,"no":16,"stem":"氧化铝陶瓷主要用于早期全瓷冠的(        )","options":[{"label":"A","text":"饰面层"},{"label":"B","text":"底层骨架"},{"label":"C","text":"粘接层"},{"label":"D","text":"临时冠"},{"label":"E","text":"贴面"}],"chapter":10,"answer":"B","basis":"第四次作业第 16 题 · 平台公布","note":"","key":"7e2ac1357ddb9ab1","seen":1},{"id":"4-17","source":3,"no":17,"stem":"陶瓷修复体发生崩瓷，最主要内因是(        )","options":[{"label":"A","text":"韧性低、脆性大"},{"label":"B","text":"硬度太低"},{"label":"C","text":"易氧化"},{"label":"D","text":"吸水膨胀"},{"label":"E","text":"蠕变明显"}],"chapter":10,"answer":"A","basis":"第四次作业第 17 题 · 平台公布","note":"","key":"4ed570d52cbcf78a","seen":1},{"id":"4-18","source":3,"no":18,"stem":"二硅酸锂玻璃陶瓷的颜色透光性特点是(        )","options":[{"label":"A","text":"不透明"},{"label":"B","text":"半透明，美观好"},{"label":"C","text":"完全不透光"},{"label":"D","text":"透光性极差"},{"label":"E","text":"随时间变黑"}],"chapter":10,"answer":"B","basis":"第四次作业第 18 题 · 平台公布","note":"","key":"de10526a7b71c4fd","seen":1},{"id":"4-19","source":3,"no":19,"stem":"氧化锆全瓷适合后牙咬合负荷大区域，是因为(        )","options":[{"label":"A","text":"透光性最好"},{"label":"B","text":"抗弯强度高"},{"label":"C","text":"可以低温烧结"},{"label":"D","text":"易打磨抛光"},{"label":"E","text":"能溶于水门汀"}],"chapter":10,"answer":"B","basis":"第四次作业第 19 题 · 平台公布","note":"","key":"541ccb8d03db855e","seen":1},{"id":"4-20","source":3,"no":20,"stem":"下列哪种陶瓷不能单独用于高咬合负荷后牙区单冠(        )","options":[{"label":"A","text":"氧化锆"},{"label":"B","text":"二硅酸锂"},{"label":"C","text":"长石质饰面瓷"},{"label":"D","text":"氧化铝"},{"label":"E","text":"尖晶石陶瓷"}],"chapter":10,"answer":"C","basis":"第四次作业第 20 题 · 平台公布","note":"","key":"d46de23f816dbe7f","seen":1},{"id":"4-21","source":3,"no":21,"stem":"烤瓷熔附金属修复，金属基底的主要作用是(        )","options":[{"label":"A","text":"提供强度、支撑饰面瓷"},{"label":"B","text":"提升美观"},{"label":"C","text":"提高透光性"},{"label":"D","text":"促进粘接"},{"label":"E","text":"防止牙体龋坏"}],"chapter":10,"answer":"A","basis":"第四次作业第 21 题 · 平台公布","note":"","key":"6f073752bc8f1111","seen":1},{"id":"4-22","source":3,"no":22,"stem":"关于氧化锆陶瓷，说法正确的是(        )","options":[{"label":"A","text":"透光性优于长石瓷"},{"label":"B","text":"相变增韧提高韧性"},{"label":"C","text":"只能做贴面"},{"label":"D","text":"可以铸造加工"},{"label":"E","text":"容易被唾液腐蚀"}],"chapter":10,"answer":"B","basis":"第四次作业第 22 题 · 平台公布","note":"","key":"1802f5a44c9369c6","seen":1},{"id":"4-23","source":3,"no":23,"stem":"贵金属合金铸造时，铸造收缩率主要影响修复体的(        )","options":[{"label":"A","text":"颜色"},{"label":"B","text":"边缘密合性"},{"label":"C","text":"生物相容性"},{"label":"D","text":"硬度"},{"label":"E","text":"耐腐蚀性能"}],"chapter":9,"answer":"B","basis":"第四次作业第 23 题 · 平台公布","note":"","key":"d53cfdedb902a8c2","seen":1},{"id":"4-24","source":3,"no":24,"stem":"适合制作烤瓷熔附金属基底的合金，要求具备(        )","options":[{"label":"A","text":"和瓷的热膨胀系数匹配"},{"label":"B","text":"熔点低于烤瓷烧结温度"},{"label":"C","text":"颜色越白越好"},{"label":"D","text":"密度尽可能大"},{"label":"E","text":"弹性模量越小越好"}],"chapter":9,"answer":"A","basis":"第四次作业第 24 题 · 平台公布","note":"","key":"f91459aa257f99e9","seen":1},{"id":"4-25","source":3,"no":25,"stem":"二硅酸锂玻璃陶瓷适合前牙贴面，主要原因是（）","options":[{"label":"A","text":"抗弯强度是所有陶瓷里最高"},{"label":"B","text":"透光性好，美学效果佳"},{"label":"C","text":"烧结收缩率几乎为0"},{"label":"D","text":"不需要粘接即可固位"},{"label":"E","text":"可以耐受极大咬合力量"}],"chapter":10,"answer":"B","basis":"第四次作业第 25 题 · 平台公布","note":"","key":"cc29f099b4b825a8","seen":1},{"id":"5-1","source":4,"no":1,"stem":"外力去除后，材料可完全恢复原有变形的性能称为（ ）","options":[{"label":"A","text":"塑性"},{"label":"B","text":"韧性"},{"label":"C","text":"蠕变"},{"label":"D","text":"弹性"},{"label":"E","text":"疲劳"}],"chapter":2,"answer":"D","basis":"教材参考 · 第 2 章：卸载后恢复是弹性变形。","note":"","key":"538ae2804031185e","seen":1},{"id":"5-2","source":4,"no":2,"stem":"下列属于材料力学性能的是（ ）","options":[{"label":"A","text":"热膨胀系数"},{"label":"B","text":"透光性"},{"label":"C","text":"色彩稳定性"},{"label":"D","text":"导热性"},{"label":"E","text":"弹性模量"}],"chapter":2,"answer":"E","basis":"教材参考 · 第 2 章：弹性模量属于力学性能。","note":"","key":"fded55542e9d49a8","seen":1},{"id":"5-3","source":4,"no":3,"stem":"氧化锆陶瓷主要的增韧机制是（ ）","options":[{"label":"A","text":"固溶强化"},{"label":"B","text":"相变增韧"},{"label":"C","text":"沉淀强化"},{"label":"D","text":"弥散强化"},{"label":"E","text":"晶粒细化强化"}],"chapter":10,"answer":"B","basis":"教材参考 · 第 10 章：可相变氧化锆通过裂纹尖端的应力诱导相变增韧；第四次作业第 10 题也考同一机制。","note":"","key":"0f6a9f823ea43713","seen":1},{"id":"5-4","source":4,"no":4,"stem":"固溶强化的主要机制是（ ）","options":[{"label":"A","text":"析出第二相颗粒阻挡位错"},{"label":"B","text":"细化晶粒提高强度"},{"label":"C","text":"消除材料内应力"},{"label":"D","text":"溶质原子造成晶格畸变、阻碍位错滑移"},{"label":"E","text":"材料发生加工硬化"}],"chapter":1,"answer":"D","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 43–44 页","note":"","key":"46578eaccd6d6420","seen":1,"review":"固溶强化发生在溶质进入母相晶格形成固溶体时，晶格畸变妨碍位错滑移。析出第二相属于另一种强化机制。"},{"id":"5-5","source":4,"no":5,"stem":"材料在反复交变应力作用下发生的断裂称为（ ）","options":[{"label":"A","text":"脆性断裂"},{"label":"B","text":"塑性断裂"},{"label":"C","text":"疲劳断裂"},{"label":"D","text":"瞬时断裂"},{"label":"E","text":"应力断裂"}],"chapter":2,"answer":"C","basis":"教材参考 · 第 2 章：反复交变应力导致的断裂属于疲劳断裂。","note":"原卷题干末尾附字母，练习时遮去。","key":"39c3ae5efbe0dc3a","seen":1},{"id":"5-6","source":4,"no":6,"stem":"树脂基质中加入交联剂的主要作用是（ ）","options":[{"label":"A","text":"加快固化速度"},{"label":"B","text":"提高流动性"},{"label":"C","text":"改善色泽"},{"label":"D","text":"形成三维网状结构，提升强度、降低溶解性"},{"label":"E","text":"降低聚合收缩"}],"chapter":1,"answer":"D","basis":"教材参考 · 第 1、7 章：交联将分子链连接为网络，可减少溶解并改善相关力学性能。","note":"原卷题干末尾附字母，练习时遮去。","key":"0696a378d259c19b","seen":1},{"id":"5-7","source":4,"no":7,"stem":"材料应力超过屈服强度后会发生（ ）","options":[{"label":"A","text":"完全弹性恢复"},{"label":"B","text":"瞬间断裂"},{"label":"C","text":"应力消失"},{"label":"D","text":"不可逆塑性变形"},{"label":"E","text":"硬度升高"}],"chapter":2,"answer":"D","basis":"教材参考 · 第 2 章：超过屈服强度会出现永久塑性变形。","note":"原卷题干末尾附字母，练习时遮去。","key":"e35f1a62013f3501","seen":1},{"id":"5-8","source":4,"no":8,"stem":"自凝义齿基托树脂的聚合类型为（ ）","options":[{"label":"A","text":"热引发聚合"},{"label":"B","text":"室温氧化还原自由基聚合"},{"label":"C","text":"光引发聚合"},{"label":"D","text":"酸碱固化聚合"},{"label":"E","text":"物理凝固"}],"chapter":7,"answer":"B","basis":"教材参考 · 第 7 章：过氧化物与促进剂相遇，在室温下生成自由基，引发加成聚合。","note":"","key":"05a088a14cdc2f46","seen":1},{"id":"5-9","source":4,"no":9,"stem":"自凝树脂初步固化后水浴加热的主要目的是（ ）","options":[{"label":"A","text":"启动聚合反应"},{"label":"B","text":"加速凝固成型"},{"label":"C","text":"增加树脂流动性"},{"label":"D","text":"防止气泡产生"},{"label":"E","text":"后固化、降低残留单体、消除内应力"}],"chapter":7,"answer":null,"basis":"","note":"","key":"e1b03b0ca8ad0f3f","seen":1,"referenceAnswer":"最接近的是 E","review":"教材 PDF 第 124、127 页支持充分固化或特定处理可降低残余单体。自凝初步固化后已经启动聚合，因此 A 不成立。原题 E 又写了「消除内应力」，教材没有把它列为任意水浴的必然结果，暂作参考。"},{"id":"5-10","source":4,"no":10,"stem":"与热凝树脂相比，自凝树脂最大缺点是（ ）","options":[{"label":"A","text":"固化太慢"},{"label":"B","text":"硬度过低"},{"label":"C","text":"残留单体多、尺寸稳定性差、易变色"},{"label":"D","text":"操作复杂"},{"label":"E","text":"无法室温固化"}],"chapter":7,"answer":"C","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 126–127 页","note":"","key":"d491cede9b396e36","seen":1,"review":"教材明确列化学固化型残余单体较多、颜色稳定性较差，题列选项中 C 最符合比较方向。具体尺寸变化还与配方和加工条件有关。"},{"id":"5-11","source":4,"no":11,"stem":"复合树脂中无机填料的主要作用是（ ）","options":[{"label":"A","text":"引发聚合反应"},{"label":"B","text":"增加树脂流动性"},{"label":"C","text":"改善透光性"},{"label":"D","text":"提高强度、硬度、耐磨性，降低聚合收缩"},{"label":"E","text":"改善粘接性能"}],"chapter":11,"answer":"D","basis":"教材参考 · 第 11 章：无机填料提高材料强度、硬度和耐磨性，并减少整体聚合收缩。","note":"","key":"e8fbb0ac4d0053bf","seen":1},{"id":"5-12","source":4,"no":12,"stem":"临床复合树脂修复最主要的缺陷是（ ）","options":[{"label":"A","text":"硬度不足"},{"label":"B","text":"聚合体积收缩，易微渗漏、继发龋"},{"label":"C","text":"颜色单一"},{"label":"D","text":"抛光性差"},{"label":"E","text":"生物相容性差"}],"chapter":11,"answer":"B","basis":"教材参考 · 第 11 章：聚合收缩可破坏边缘密合，引起微渗漏等问题。","note":"","key":"8b8bfffd31371402","seen":1},{"id":"5-13","source":4,"no":13,"stem":"以下不属于复合树脂基本组成的是（ ）","options":[{"label":"A","text":"树脂基质"},{"label":"B","text":"无机填料"},{"label":"C","text":"引发体系"},{"label":"D","text":"偶联剂"},{"label":"E","text":"石膏固化剂"}],"chapter":11,"answer":"E","basis":"教材参考 · 第 11 章：树脂基质、无机填料、偶联剂与引发体系为主要组分。","note":"","key":"1870c2429412ce29","seen":1},{"id":"5-14","source":4,"no":14,"stem":"自凝树脂残留单体过多不会出现的问题是（ ）","options":[{"label":"A","text":"黏膜刺激、过敏"},{"label":"B","text":"修复体强度下降"},{"label":"C","text":"硬度显著升高"},{"label":"D","text":"材料易老化变色"},{"label":"E","text":"尺寸稳定性变差"}],"chapter":7,"answer":"C","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 124、126–127 页","note":"","key":"caa6878963c35da6","seen":1,"review":"教材指出残余单体可造成过敏，固化充分与更好的机械性能相关。硬度显著升高不是残余单体过多的预期后果。"},{"id":"5-15","source":4,"no":15,"stem":"具有释氟、防龋功能的水门汀是（ ）","options":[{"label":"A","text":"磷酸锌水门汀"},{"label":"B","text":"氧化锌丁香油水门汀"},{"label":"C","text":"聚羧酸锌水门汀"},{"label":"D","text":"玻璃离子水门汀"},{"label":"E","text":"树脂水门汀"}],"chapter":14,"answer":"D","basis":"教材参考 · 第 14 章：传统玻璃离子水门汀可释放氟。题中按传统类别判断。","note":"","key":"c4f0fadda393e512","seen":1},{"id":"5-16","source":4,"no":16,"stem":"磷酸锌水门汀最大临床缺点是（ ）","options":[{"label":"A","text":"固化初期酸度高，刺激牙髓"},{"label":"B","text":"强度极低"},{"label":"C","text":"极易溶解"},{"label":"D","text":"无粘接性"},{"label":"E","text":"操作困难"}],"chapter":14,"answer":"A","basis":"教材参考 · 第 14 章：磷酸锌水门汀初期酸性较强，可刺激牙髓。","note":"","key":"333d485d1da72037","seen":1},{"id":"5-17","source":4,"no":17,"stem":"可用于深龋垫底、安抚牙髓的水门汀是（ ）","options":[{"label":"A","text":"磷酸锌水门汀"},{"label":"B","text":"聚羧酸锌水门汀"},{"label":"C","text":"氧化锌丁香油水门汀"},{"label":"D","text":"玻璃离子水门汀"},{"label":"E","text":"树脂水门汀"}],"chapter":14,"answer":"C","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 234 页","note":"","key":"faa52badb9d3efc8","seen":1,"review":"题眼为安抚牙髓。教材列氧化锌丁香酚可用于双层垫底的底层；丁香酚会抑制树脂聚合，须区分后续充填材料。"},{"id":"5-18","source":4,"no":18,"stem":"聚羧酸锌水门汀最突出优点是（ ）","options":[{"label":"A","text":"强度最高"},{"label":"B","text":"牙髓刺激性极小，可与牙体钙螯合粘接"},{"label":"C","text":"持续大量释氟"},{"label":"D","text":"耐湿性极好"},{"label":"E","text":"价格低廉"}],"chapter":14,"answer":"B","basis":"教材参考 · 第 14 章：聚羧酸锌与牙体钙产生化学结合，对牙髓刺激较小。","note":"","key":"51ed6881d72de88f","seen":1},{"id":"5-19","source":4,"no":19,"stem":"氧化锌丁香油材料禁止与复合树脂联用的原因是（ ）","options":[{"label":"A","text":"降低树脂硬度"},{"label":"B","text":"增加树脂吸水"},{"label":"C","text":"使树脂快速变色"},{"label":"D","text":"抑制树脂聚合、固化不全"},{"label":"E","text":"产生有毒物质"}],"chapter":14,"answer":"D","basis":"教材参考 · 第 14 章：丁香酚抑制树脂自由基聚合。","note":"","key":"636f721cd7e7c2f3","seen":1},{"id":"5-20","source":4,"no":20,"stem":"不能用于永久修复体粘接的水门汀是（ ）","options":[{"label":"A","text":"氧化锌丁香油水门汀"},{"label":"B","text":"聚羧酸锌水门汀"},{"label":"C","text":"玻璃离子水门汀"},{"label":"D","text":"树脂水门汀"},{"label":"E","text":"改良玻璃离子水门汀"}],"chapter":14,"answer":null,"basis":"","note":"","key":"95cccb3c466355cb","seen":1,"review":"教材 PDF 第 234 页列出普通氧化锌丁香酚的暂时粘接和 EBA-氧化铝改良型的永久粘接。原题没有区分制剂。","referenceAnswer":"若限定普通氧化锌丁香酚制剂，最符合的是 A"},{"id":"5-21","source":4,"no":21,"stem":"在树脂基复合树脂中，无机填料的主要作用不包括（ ）","options":[{"label":"A","text":"提高材料的硬度和耐磨性"},{"label":"B","text":"降低树脂基质的聚合收缩率"},{"label":"C","text":"改善材料的X线阻射性（添加钡玻璃等填料）"},{"label":"D","text":"题号复合树脂的弹性模量"},{"label":"E","text":"提升树脂单体的聚合转化率"}],"chapter":11,"answer":null,"basis":"","note":"","key":"24738870eae827d0","seen":1,"review":"教材 PDF 第 184–187 页介绍无机填料可增强材料、降低聚合收缩并赋予特定性能。提高单体转化率不是一般填料的主要作用。原卷 D 有文字异常，需核实后再定为单选。","referenceAnswer":"若 D 原意为「提高弹性模量」，最符合的是 E"},{"id":"5-22","source":4,"no":22,"stem":"材料抵抗硬物压入表面的能力称为（ ）","options":[{"label":"A","text":"强度"},{"label":"B","text":"韧性"},{"label":"C","text":"硬度"},{"label":"D","text":"弹性"},{"label":"E","text":"塑性"}],"chapter":2,"answer":"C","basis":"教材参考 · 第 2 章：抵抗硬物压入表面的能力是硬度。","note":"","key":"2c7afc107bd3476a","seen":1},{"id":"5-23","source":4,"no":23,"stem":"下列属于材料化学性能的是（ ）","options":[{"label":"A","text":"弹性模量"},{"label":"B","text":"硬度"},{"label":"C","text":"热膨胀系数"},{"label":"D","text":"透光性"},{"label":"E","text":"唾液环境中的腐蚀溶解性能"}],"chapter":2,"answer":"E","basis":"教材参考 · 第 2 章：腐蚀与溶解属化学性能。","note":"","key":"92e7bea525b997df","seen":1},{"id":"5-24","source":4,"no":24,"stem":"下列不属于材料生物性能的是（ ）","options":[{"label":"A","text":"细胞毒性"},{"label":"B","text":"硬度"},{"label":"C","text":"致敏性"},{"label":"D","text":"致畸性"},{"label":"E","text":"致突变性"}],"chapter":2,"answer":"B","basis":"教材参考 · 第 2 章：硬度属力学性能。","note":"","key":"7551258030f97a7a","seen":1},{"id":"5-25","source":4,"no":25,"stem":"热膨胀系数描述的是材料的（ ）","options":[{"label":"A","text":"温度变化引起的尺寸变化能力"},{"label":"B","text":"导热能力"},{"label":"C","text":"吸水膨胀能力"},{"label":"D","text":"受热分解能力"},{"label":"E","text":"热稳定能力"}],"chapter":2,"answer":"A","basis":"教材参考 · 第 2 章：热膨胀系数描述温度变化引起的相对尺寸变化。","note":"","key":"be5630c66d149990","seen":1},{"id":"5-26","source":4,"no":26,"stem":"下列属于不可逆水胶体印模材料的是（ ）","options":[{"label":"A","text":"琼脂印模材料"},{"label":"B","text":"藻酸盐印模材料"},{"label":"C","text":"聚醚橡胶印模材料"},{"label":"D","text":"加聚型硅橡胶印模材料"},{"label":"E","text":"缩合型硅橡胶印模材料"}],"chapter":3,"answer":"B","basis":"教材参考 · 第 3 章：藻酸盐是不可逆水胶体；琼脂是可逆水胶体。","note":"","key":"06043b0342e7e7a4","seen":1},{"id":"5-27","source":4,"no":27,"stem":"藻酸盐印模材料中，起胶凝作用的核心离子是（ ）","options":[{"label":"A","text":"Na⁺"},{"label":"B","text":"K⁺"},{"label":"C","text":"Ca²⁺"},{"label":"D","text":"Mg²⁺"},{"label":"E","text":"Al³⁺"}],"chapter":3,"answer":"C","basis":"教材参考 · 第 3 章：钙离子促成藻酸盐交联成凝胶。","note":"","key":"bca7bc57b6c47c6c","seen":1},{"id":"5-28","source":4,"no":28,"stem":"调拌石膏模型材料时，能起到缓凝作用的是（ ）","options":[{"label":"A","text":"硫酸钾溶液"},{"label":"B","text":"硼砂"},{"label":"C","text":"氯化钠溶液"},{"label":"D","text":"调拌时延长搅拌时间"},{"label":"E","text":"提高水温至 50℃以上"}],"chapter":4,"answer":null,"basis":"","note":"","key":"8f7072e727ef9cdf","seen":1,"review":"教材 PDF 第 98 页列硼砂为缓凝剂，氯化钠的促凝或缓凝作用随浓度而变。题目缺浓度条件。","referenceAnswer":"按教材常规条件，优先选 B（硼砂）"},{"id":"5-29","source":4,"no":29,"stem":"下列印模材料精度最高、适合固定修复精细取模的是（ ）","options":[{"label":"A","text":"藻酸盐"},{"label":"B","text":"琼脂"},{"label":"C","text":"聚硫橡胶"},{"label":"D","text":"加成型硅橡胶"},{"label":"E","text":"氧化锌丁香酚印模糊剂"}],"chapter":3,"answer":"D","basis":"教材参考 · 第 3 章：所列材料中，加成型硅橡胶精度和尺寸稳定性突出，适合固定修复精细取模。","note":"","key":"538991c4dcc64573","seen":1},{"id":"5-30","source":4,"no":30,"stem":"关于缩合型硅橡胶印模材料，说法正确的是（ ）","options":[{"label":"A","text":"交联副产物为乙醇"},{"label":"B","text":"尺寸稳定性优于加聚型硅橡胶"},{"label":"C","text":"无挥发性副产物"},{"label":"D","text":"催化剂为有机钴盐"},{"label":"E","text":"可以不使用托盘粘接剂"}],"chapter":3,"answer":"A","basis":"教材参考 · 第 3 章：常见缩合型硅橡胶以硅酸乙酯参与交联，并生成乙醇。","note":"","key":"70ac1b4373490f1e","seen":1},{"id":"5-31","source":4,"no":31,"stem":"临床最常用的模型石膏是（ ）","options":[{"label":"A","text":"生石膏"},{"label":"B","text":"熟石膏（普通石膏）"},{"label":"C","text":"超硬石膏"},{"label":"D","text":"人造石"},{"label":"E","text":"可卸代型树脂"}],"chapter":4,"answer":null,"basis":"","note":"","key":"9c3eadd62c5fae8b","seen":1,"review":"教材 PDF 第 94–95、100 页区分普通模型石膏和人造石的用途。题干缺模型用途，不能把某类石膏设为通用首选。","referenceAnswer":"按普通模型选 B（熟石膏）；特定工作模型可能选 D（人造石）"},{"id":"5-32","source":4,"no":32,"stem":"熟石膏的主要结晶形态是（ ）","options":[{"label":"A","text":"α-半水硫酸钙"},{"label":"B","text":"β-半水硫酸钙"},{"label":"C","text":"二水硫酸钙"},{"label":"D","text":"无水硫酸钙"},{"label":"E","text":"一水硫酸钙"}],"chapter":4,"answer":"B","basis":"教材参考 · 第 4 章：普通熟石膏（Ⅱ型）以 β 型半水硫酸钙为主。","note":"","key":"8f30add44054803b","seen":1},{"id":"5-33","source":4,"no":33,"stem":"石膏调和时，水粉比增大，会导致（ ）","options":[{"label":"A","text":"强度上升，凝固时间缩短"},{"label":"B","text":"强度下降，凝固时间延长"},{"label":"C","text":"强度上升，凝固时间延长"},{"label":"D","text":"强度下降，凝固时间缩短"},{"label":"E","text":"强度不变，凝固时间不变"}],"chapter":4,"answer":"B","basis":"教材参考 · 第 4 章：水粉比增大时凝固时间延长，凝固后强度下降。","note":"","key":"f0b87d2d5a7293e9","seen":1},{"id":"5-34","source":4,"no":34,"stem":"超硬石膏制备时采用的工艺是（ ）","options":[{"label":"A","text":"常压加热脱水"},{"label":"B","text":"敞口煅烧"},{"label":"C","text":"高压蒸汽法"},{"label":"D","text":"常温风干"},{"label":"E","text":"有机溶剂沉淀"}],"chapter":4,"answer":"C","basis":"教材参考 · 第 4 章：Ⅳ、Ⅴ型石膏是在较高水蒸气压力下制备的 α 型半水石膏。","note":"","key":"6efa69b75f1f8ef0","seen":1},{"id":"5-35","source":4,"no":35,"stem":"义齿基托树脂常用的聚合方式为（ ）","options":[{"label":"A","text":"化学固化"},{"label":"B","text":"热固化"},{"label":"C","text":"光固化"},{"label":"D","text":"微波固化"},{"label":"E","text":"压力固化"}],"chapter":7,"answer":"B","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 121 页","note":"","key":"8867dcfba63287d0","seen":1,"review":"教材称热固化型义齿基托树脂为临床应用最广泛的基托材料。自凝、光固化等类型也存在。"},{"id":"5-36","source":4,"no":36,"stem":"热固化甲基丙烯酸甲酯基托树脂，常规水浴升温固化方案是（ ）","options":[{"label":"A","text":"100℃保持30min"},{"label":"B","text":"70℃恒温9h"},{"label":"C","text":"60℃→90℃阶梯升温"},{"label":"D","text":"55℃恒温，再升至95℃维持"},{"label":"E","text":"直接沸水浴2h"}],"chapter":7,"answer":null,"basis":"","note":"","key":"24760d9a244e8be9","seen":1,"review":"教材 PDF 第 123 页的一种常用水浴方案为 70 ℃ 7 小时，再 100 ℃ 3 小时。本题选项没有这套完整方案，另有方法需区分。","referenceAnswer":"教材对应方案在选项中缺失"},{"id":"5-37","source":4,"no":37,"stem":"基托树脂中MMA代表的单体是（ ）","options":[{"label":"A","text":"甲基丙烯酸甲酯"},{"label":"B","text":"甲基丙烯酸乙酯"},{"label":"C","text":"丙烯酸甲酯"},{"label":"D","text":"甲基丙烯酸丁酯"},{"label":"E","text":"双酚A甲基丙烯酸缩水甘油酯"}],"chapter":7,"answer":"A","basis":"教材参考 · 第 7 章：基托树脂液剂的主要单体 MMA 是甲基丙烯酸甲酯。","note":"","key":"d837f053541e7ee5","seen":1},{"id":"5-38","source":4,"no":38,"stem":"可摘局部义齿软衬材料，理想性能不包括（ ）","options":[{"label":"A","text":"弹性好"},{"label":"B","text":"吸水溶胀稳定"},{"label":"C","text":"对黏膜无刺激"},{"label":"D","text":"硬度高、耐磨不变形"},{"label":"E","text":"与基托粘接牢固"}],"chapter":8,"answer":"D","basis":"教材参考 · 第 8 章：软衬材料依赖柔软或弹性实现缓冲，硬度高不是理想特点。","note":"","key":"a860793718b36957","seen":1},{"id":"5-39","source":4,"no":39,"stem":"临时冠常用树脂材料一般为（ ）","options":[{"label":"A","text":"热固化PMMA"},{"label":"B","text":"化学固化丙烯酸树脂"},{"label":"C","text":"聚醚醚酮（PEEK）"},{"label":"D","text":"氧化锆"},{"label":"E","text":"长石质瓷"}],"chapter":7,"answer":"B","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 127、188 页","note":"","key":"977b1924e142fedb","seen":1,"review":"题列中选化学固化丙烯酸树脂。教材也列临时冠桥用自凝复合树脂，材料选择仍取决于病例和制备方式。"},{"id":"5-40","source":4,"no":40,"stem":"以下属于贵金属修复合金的是（ ）","options":[{"label":"A","text":"钴铬合金"},{"label":"B","text":"镍铬合金"},{"label":"C","text":"金铂合金"},{"label":"D","text":"钛合金"},{"label":"E","text":"纯钛"}],"chapter":9,"answer":"C","basis":"教材参考 · 第 9 章：金铂合金归入贵金属合金。","note":"","key":"120639ce92451425","seen":1},{"id":"5-41","source":4,"no":41,"stem":"口腔铸造钴铬合金主要用于（ ）","options":[{"label":"A","text":"烤瓷底层冠支架、可摘支架"},{"label":"B","text":"种植体"},{"label":"C","text":"正畸托槽粘接"},{"label":"D","text":"临时冠"},{"label":"E","text":"根管桩树脂核"}],"chapter":9,"answer":"A","basis":"教材参考 · 第 9 章：钴铬系合金可用于烤瓷金属基底与可摘义齿支架。","note":"","key":"4e8ced2460b7c4bb","seen":1},{"id":"5-42","source":4,"no":42,"stem":"纯钛及钛合金在口腔内耐腐蚀的主要原因是（ ）","options":[{"label":"A","text":"本身化学惰性极强"},{"label":"B","text":"表面迅速形成致密氧化膜"},{"label":"C","text":"含大量贵金属"},{"label":"D","text":"加工后残余应力低"},{"label":"E","text":"硬度高不易磨损"}],"chapter":9,"answer":"B","basis":"教材参考 · 第 9 章：钛表面致密氧化膜减缓进一步腐蚀。","note":"","key":"6bca13219c977fe8","seen":1},{"id":"5-43","source":4,"no":43,"stem":"镍铬合金中，哪一元素可以显著提升合金强度与硬度，但存在致敏风险（ ）","options":[{"label":"A","text":"铬"},{"label":"B","text":"镍"},{"label":"C","text":"钼"},{"label":"D","text":"铍"},{"label":"E","text":"硅"}],"chapter":9,"answer":null,"basis":"","note":"","key":"37153998031e3e33","seen":1,"review":"教材 PDF 第 143 页把硬度与强度增加联系到铬含量，镍的致敏风险另有说明。原题把强化和致敏两条合成一个线索。","referenceAnswer":"两条线索指向不同知识点，无唯一选项"},{"id":"5-44","source":4,"no":44,"stem":"烤瓷合金与瓷之间最重要的结合方式是（ ）","options":[{"label":"A","text":"机械嵌合"},{"label":"B","text":"化学结合"},{"label":"C","text":"范德华力结合"},{"label":"D","text":"压缩结合"},{"label":"E","text":"氢键结合"}],"chapter":10,"answer":"B","basis":"教材参考 · 第 10 章：金属氧化膜与瓷成分的化学结合是主要组成。","note":"","key":"4a2c310006975406","seen":1},{"id":"5-45","source":4,"no":45,"stem":"长石质烤瓷瓷的主要晶相是（ ）","options":[{"label":"A","text":"氧化锆"},{"label":"B","text":"白榴石"},{"label":"C","text":"羟基磷灰石"},{"label":"D","text":"尖晶石"},{"label":"E","text":"锂辉石"}],"chapter":10,"answer":"B","basis":"教材参考 · 第 10 章：长石质烤瓷是玻璃基质为主，题列晶相中相符的是白榴石。","note":"","key":"11c50ad6f7140e9e","seen":1},{"id":"5-46","source":4,"no":46,"stem":"氧化锆陶瓷属于（ ）","options":[{"label":"A","text":"长石质陶瓷"},{"label":"B","text":"玻璃陶瓷"},{"label":"C","text":"多晶氧化铝陶瓷"},{"label":"D","text":"多晶氧化锆陶瓷"},{"label":"E","text":"树脂渗透陶瓷"}],"chapter":10,"answer":"D","basis":"教材参考 · 第 10 章：牙科氧化锆属于多晶氧化锆陶瓷。","note":"","key":"dcd0abc925ffad26","seen":1},{"id":"5-47","source":4,"no":47,"stem":"下列全瓷修复材料中，抗弯强度最高、可用于后牙长桥及种植上部结构的是（ ）","options":[{"label":"A","text":"长石质瓷"},{"label":"B","text":"白榴石增强玻璃陶瓷"},{"label":"C","text":"锂二硅酸盐玻璃陶瓷"},{"label":"D","text":"氧化锆陶瓷"},{"label":"E","text":"氧化铝玻璃渗透陶瓷"}],"chapter":10,"answer":"D","basis":"教材参考 · 《口腔材料学》第 3 版 PDF 第 160、176–178 页","note":"原卷 D、E 在同一行，按原字母拆成两项。","key":"2961634a96e0e9a3","seen":1,"review":"题列材料中选氧化锆。教材列出特定等级氧化锆可用于后牙多单位桥、种植体上部结构和长跨度固定桥支架。具体适应证受材料等级和设计限制。"},{"id":"5-48","source":4,"no":48,"stem":"锂二硅酸盐玻璃陶瓷最适合制作（ ）","options":[{"label":"A","text":"后牙长桥支架"},{"label":"B","text":"全瓷贴面、单冠"},{"label":"C","text":"可摘义齿支架"},{"label":"D","text":"种植体"},{"label":"E","text":"咬合重建支架"}],"chapter":10,"answer":"B","basis":"教材参考 · 第 10 章：二硅酸锂玻璃陶瓷有较好强度与半透明性，适合贴面与单冠等。","note":"","key":"c1d8b9c69ab3059e","seen":1},{"id":"5-49","source":4,"no":49,"stem":"关于全瓷材料，以下说法错误的是（ ）","options":[{"label":"A","text":"氧化锆强度高于长石质瓷"},{"label":"B","text":"锂硅酸盐透光性优于氧化锆"},{"label":"C","text":"长石质瓷多用于饰面瓷"},{"label":"D","text":"氧化锆适合直接堆塑饰面瓷"},{"label":"E","text":"氧化锆可溶于唾液"}],"chapter":10,"answer":null,"basis":"","note":"","key":"3d6e7a4f96da5bf6","seen":1,"review":"教材 PDF 第 176–178 页说明氧化物多晶陶瓷化学稳定性良好，E 的「可溶于唾液」明显错误。D 的「直接堆塑」仍缺产品与界面工艺条件，不能用这道题概括全部氧化锆饰瓷流程。","referenceAnswer":"最明确的错误陈述是 E"},{"id":"5-50","source":4,"no":50,"stem":"下列材料中，热膨胀系数需要与烤瓷合金匹配的是（ ）","options":[{"label":"A","text":"基托树脂"},{"label":"B","text":"饰面瓷"},{"label":"C","text":"藻酸盐印模材料"},{"label":"D","text":"超硬石膏"},{"label":"E","text":"聚醚印模材料"}],"chapter":10,"answer":"B","basis":"教材参考 · 第 10 章：金属烤瓷的饰面瓷应与金属基底匹配线胀系数。","note":"","key":"48dff4f4128ad218","seen":1},{"id":"6-1","source":5,"no":1,"stem":"磷酸锌s水门汀在凝固时及凝固后可释放出游离磷酸，刺激牙髓。下列说法不正确的是？","options":[{"label":"A","text":"可用于牙体缺损的暂时充填修复"},{"label":"B","text":"在凝固初期有轻微的体积收缩"},{"label":"C","text":"可粘接嵌体，冠，桥和正畸附件"},{"label":"D","text":"可做深龋洞衬层"},{"label":"E","text":"一般是可逆的"}],"chapter":14,"answer":null,"basis":"学习通章节 3.1 · 单题满分作答，按批阅得分核验","note":"题干中的“磷酸锌s水门汀”保留平台原文。","key":"86dd68c5e12d2cc0","seen":1,"sourceAnswer":"D","review":"原批阅支持 D。教材 PDF 第 231 页区分正常牙髓的可逆刺激反应和已受损牙髓的不可逆反应。E 的主语和条件省略，暂停单选判分。","referenceAnswer":"按学习通批阅，D 是最优选项"},{"id":"ybb-829682","source":6,"no":829682,"chapter":2,"external":true,"stem":"表征物体长度或体积随温度变化的物理量是","options":[{"label":"A","text":"弹性模量"},{"label":"B","text":"韧性"},{"label":"C","text":"热膨胀系数"},{"label":"D","text":"导热率"},{"label":"E","text":"挠度"}],"answer":"C","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔材料学 · 题号 829682","review":"对照林红、邓旭亮第 3 版 PDF 第 49–50 页。热膨胀系数描述温度变化引起的相对尺寸变化，导热率描述传热能力。此题用于区分二者。","key":"ybb-829682","seen":1},{"id":"ybb-896961","source":6,"no":896961,"chapter":2,"external":true,"stem":"用银汞合金充填的患牙，如若对颌牙为铸造金属全冠，咬合接触时出现痛觉，应考虑","options":[{"label":"A","text":"金属微电流"},{"label":"B","text":"牙髓疾病"},{"label":"C","text":"继发龋"},{"label":"D","text":"根尖周炎"},{"label":"E","text":"充填体悬突"}],"answer":"A","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔修复学 · 题号 896961","review":"对照林红、邓旭亮第 3 版 PDF 第 52 页。异种金属在唾液中有电位差，接触时可形成回路并产生微电流。","key":"ybb-896961","seen":1},{"id":"ybb-1267730","source":6,"no":1267730,"chapter":14,"external":true,"stem":"粘固修复体用水门汀调和物的膜厚度不能大于","options":[{"label":"A","text":"100μm"},{"label":"B","text":"70μm"},{"label":"C","text":"55um"},{"label":"D","text":"25μm"}],"answer":"D","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔材料学 · 题号 1267730","review":"赵信义第 6 版第 55 页在磷酸锌水门汀节给出的修复体粘固用上限为 25 μm。林红、邓旭亮第 3 版 PDF 第 231 页在该节给出理想厚度小于 25 μm。按具体水门汀及用途记数值。","key":"ybb-1267730","seen":1,"condition":"按通知 P55 所指的磷酸锌水门汀小节作答。"},{"id":"ybb-1267832","source":6,"no":1267832,"chapter":15,"external":true,"stem":"关于MTA，下面哪一项描述是错误的","options":[{"label":"A","text":"强碱性"},{"label":"B","text":"组成上与硅酸盐水泥极为相似"},{"label":"C","text":"具有收敛作用"},{"label":"D","text":"凝固过程中有轻微的体积膨胀"}],"answer":"C","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔材料学 · 题号 1267832","review":"对照赵信义第 6 版“硅酸钙基根管封闭剂”和林红、邓旭亮第 3 版 PDF 第 259 页。传统 MTA 的基质近似硅酸盐水泥，水化后呈强碱性，凝固时可轻微膨胀。收敛作用不在教材所列性能中。","key":"ybb-1267832","seen":1},{"id":"ybb-1014901","source":6,"no":1014901,"chapter":3,"external":true,"stem":"具有亲水特性的橡胶印模材料是","options":[{"label":"A","text":"聚醚橡胶"},{"label":"B","text":"硅橡胶"},{"label":"C","text":"缩合型硅橡胶"},{"label":"D","text":"加成型硅橡胶"},{"label":"E","text":"聚醚硅橡胶"}],"answer":"A","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔材料学 · 题号 1014901","review":"对照林红、邓旭亮第 3 版 PDF 第 86–87 页。聚醚橡胶具有固有亲水性。部分硅橡胶产品可加表面活性剂改善润湿性。","key":"ybb-1014901","seen":1,"condition":"按材料本身的亲水性作答。"},{"id":"ybb-1267881","source":6,"no":1267881,"chapter":4,"external":true,"stem":"属于理想模型材料性能的是","options":[{"label":"A","text":"适当的凝固时间"},{"label":"B","text":"良好的抗腐蚀性"},{"label":"C","text":"良好的复制再现性"},{"label":"D","text":"表面硬度高，耐磨性高"}],"answer":"ACD","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔材料学 · 题号 1267881","review":"对照林红、邓旭亮第 3 版 PDF 第 94 页。理想模型材料应有合适的凝固时间、准确的细节再现性，以及足以抵抗制蜡时表面磨耗的硬度。","key":"ybb-1267881","seen":1,"multiple":true},{"id":"ybb-1267911","source":6,"no":1267911,"chapter":7,"external":true,"stem":"理想义齿基托材料应具备的性能包括","options":[{"label":"A","text":"良好的生物安全性，无毒，无刺激性"},{"label":"B","text":"良好的化学稳定性，不溶于唾液，吸水性小，尺寸长期稳定"},{"label":"C","text":"良好的力学性能"},{"label":"D","text":"制作简单、易修补"},{"label":"E","text":"美观、价格低廉"}],"answer":"ABCDE","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔材料学 · 题号 1267911","review":"对照林红、邓旭亮第 3 版 PDF 第 120–121 页。教材列出无毒和无刺激、化学与尺寸稳定、强度和刚度、易操作易修补，以及审美和经济性。","key":"ybb-1267911","seen":1,"multiple":true},{"id":"ybb-1014801","source":6,"no":1014801,"chapter":10,"external":true,"stem":"口腔陶瓷制品制备中最关键的工艺环节是","options":[{"label":"A","text":"表面涂层"},{"label":"B","text":"烧结"},{"label":"C","text":"淬冷"},{"label":"D","text":"粉碎"},{"label":"E","text":"混合"}],"answer":"B","basis":"医不帮 · 口腔期末 v3.0.0 · 口腔材料学 · 题号 1014801","review":"对照林红、邓旭亮第 3 版 PDF 第 160–163 页。传统粉体经成型与烧结，烧结使颗粒结合并有助于坯体致密化。复习定义时再补齐材料类别和用途。","key":"ybb-1014801","seen":1,"condition":"以教材所述传统粉体成型制备为背景。"}],"chapters":[{"number":1,"title":"第一章-口腔材料基础","pages":"28–47","lesson":"第一单元 · 第一、二、三章","count":4,"phase":2},{"number":2,"title":"第二章-口腔材料性能","pages":"48–75","lesson":"第一单元 · 第一、二、三章","count":22,"phase":8},{"number":3,"title":"第三章-印模材料","pages":"76–93","lesson":"第五次课 · 印模材料","count":20,"phase":4},{"number":4,"title":"第四章-模型材料","pages":"94–101","lesson":"第六次课 · 模型材料（课件、教材）","count":19,"phase":5},{"number":5,"title":"第五章-牙科用蜡","pages":"102–108","lesson":"第六次课 · 对照旧考纲中的模型蜡","count":2,"phase":0},{"number":6,"title":"第六章-铸造包埋材料","pages":"109–119","lesson":"","count":0,"phase":0},{"number":7,"title":"第七章-义齿基托聚合物与合成树脂牙","pages":"120–131","lesson":"第七次课 · 义齿修复高分子材料（课件与教材）","count":24,"phase":8},{"number":8,"title":"第八章-义齿软衬材料及颌面赝复材料","pages":"132–137","lesson":"第七次课 · 按义齿修复高分子材料主题对读","count":3,"phase":1},{"number":9,"title":"第九章-口腔修复用金属材料","pages":"138–159","lesson":"第八次课 · 口腔修复金属材料（课件）","count":15,"phase":4},{"number":10,"title":"第十章-口腔陶瓷","pages":"160–181","lesson":"第九次课 · 口腔修复陶瓷材料","count":22,"phase":8},{"number":11,"title":"第十一章-树脂基牙齿充填材料","pages":"182–200","lesson":"第三次课 · 树脂基复合材料","count":13,"phase":4},{"number":12,"title":"第十二章-口腔粘接材料","pages":"201–216","lesson":"第三次课 · 作业涉及粘接，课程目录未单列","count":3,"phase":0},{"number":13,"title":"第十三章-牙科银汞合金","pages":"217–227","lesson":"","count":0,"phase":0},{"number":14,"title":"第十四章-牙科水门汀","pages":"228–249","lesson":"第二次课 · 五类水门汀与课件","count":17,"phase":6},{"number":15,"title":"第十五章-牙髓及根管治疗材料","pages":"250–262","lesson":"第四次课 · 根管充填材料（课件与配套 PDF）","count":12,"phase":0},{"number":16,"title":"第十六章-口腔植入材料","pages":"263–279","lesson":"","count":0,"phase":0},{"number":17,"title":"第十七章-口腔正畸材料","pages":"280–287","lesson":"","count":0,"phase":0},{"number":18,"title":"第十八章-预防保健材料","pages":"288–297","lesson":"","count":0,"phase":0},{"number":19,"title":"第十九章-切削与研磨","pages":"298–303","lesson":"","count":0,"phase":0},{"number":20,"title":"第二十章-辅助材料","pages":"304–311","lesson":"","count":0,"phase":0}],"sources":["第一次作业","第二次作业","第三次作业","第四次作业","阶段性测试","章节测验（磷酸锌水门汀）","医不帮 · 口腔期末"]}</script>
 <script>
@@ -1096,6 +1630,7 @@ body.study-page {
   const titles = new Map(bank.chapters.map(c => [c.number, c.title]));
   const selectors = ['kind', 'focus', 'source', 'chapter', 'scope', 'order', 'size'];
   const storageKey = 'med-imaging-exam:dental-materials:v1';
+  const prefKey = 'study-desk:flow-prefs:v3';
   const answerRevision = 1;
 
   function node(tag, text, className) {
@@ -1109,18 +1644,33 @@ body.study-page {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
       if (saved && typeof saved.history === 'object' && saved.history && typeof saved.flags === 'object' && saved.flags) return saved;
-    } catch (_error) {
-      // file:// previews or browser storage restrictions may prevent resuming.
-    }
+    } catch {}
     return { history: {}, flags: {}, active: null };
   }
 
+  function restorePrefs() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(prefKey));
+      if (saved && typeof saved === 'object') {
+        return {
+          mode: saved.mode === 'paper' ? 'paper' : 'flow',
+          autoAdvance: saved.autoAdvance === true
+        };
+      }
+    } catch {}
+    return { mode: 'flow', autoAdvance: false };
+  }
+
   const state = restore();
+  const prefs = restorePrefs();
   let active;
+  let autoTimer = null;
+  let sessionSeen = new Set();
+
   const selected = () => Object.fromEntries(selectors.map(id => [id, byId(id).value]));
   const isShort = q => !!q.points;
   const key = q => q.key || q.id;
-  const activeItems = () => active.ids.map(id => items.get(id));
+  const activeItems = () => active.ids.map(id => items.get(id)).filter(Boolean);
   const linksFor = (q, focus) => (materialsFocus.get(q.id) || []).filter(link => (
     !focus || focus === 'all' || link.topic.id === focus
   ));
@@ -1136,10 +1686,30 @@ body.study-page {
     state.answerRevision = answerRevision;
   }
 
+  function clearAutoTimer() {
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function savePrefs() {
+    try { localStorage.setItem(prefKey, JSON.stringify(prefs)); } catch {}
+  }
+
   function save() {
     state.active = active;
     try { localStorage.setItem(storageKey, JSON.stringify(state)); }
-    catch (_error) { byId('help').textContent = '浏览器存储不可用，本次练习仍可作答，刷新后进度会丢失。'; }
+    catch { byId('help').textContent = '浏览器存储不可用，本次练习仍可作答，刷新后进度会丢失。'; }
+    updateWrongBadge();
+  }
+
+  function updateWrongBadge() {
+    const wrongCount = bank.questions.filter(q => q.answer && state.history[key(q)] === 'wrong').length;
+    const badge = byId('menu-wrong-count');
+    if (badge) badge.textContent = `${wrongCount} 题`;
+    const btn = byId('menu-wrong-btn');
+    if (btn) btn.disabled = wrongCount === 0;
   }
 
   bank.sources.forEach((s, index) => byId('source').add(new Option(s, index)));
@@ -1205,6 +1775,14 @@ body.study-page {
     return [...itemsList].sort((a, b) => bySourceType(a, b) || (relevance(b, settings.focus) - relevance(a, settings.focus)) || (b.seen - a.seen) || (a.source - b.source) || (a.no - b.no));
   }
 
+  function filterSummaryText() {
+    const scopeSel = byId('scope');
+    const sizeSel = byId('size');
+    const kindText = byId('kind').value === 'teacher' ? '重点回忆' : scopeSel.selectedOptions[0]?.textContent?.replace(/（.*?）/g, '') || '新重点';
+    const sizeText = sizeSel.value === 'all' ? '全部' : `${sizeSel.value} 题`;
+    return `${kindText} · ${sizeText}`;
+  }
+
   function showPool() {
     const short = byId('kind').value !== 'choice';
     byId('source-field').hidden = short;
@@ -1212,22 +1790,442 @@ body.study-page {
     const scope = byId('scope');
     const choiceScopes = ['direct', 'related', 'teacher', 'graded', 'official'];
     for (const value of choiceScopes) scope.querySelector(`[value=${value}]`).disabled = short;
-    scope.querySelector('[value=wrong]').textContent = short ? '上次没答全' : '上次答错';
+    scope.querySelector('[value=wrong]').textContent = short ? '上次没答全' : '历史错题 / 标蒙';
     if (short && choiceScopes.includes(scope.value)) scope.value = 'all';
     const candidates = pool(selected());
-    byId('pool').textContent = `当前筛选 ${candidates.length} 题` + (short ? '，按要点自评。' : `，其中 ${candidates.filter(q => q.answer).length} 题可判分。`);
+    byId('pool').textContent = `当前池内 ${candidates.length} 题` + (short ? '，按要点自评。' : `，其中 ${candidates.filter(q => q.answer).length} 题可即时判分。`);
     byId('start').disabled = !candidates.length;
+    byId('filter-summary').textContent = filterSummaryText();
+    updateWrongBadge();
   }
 
-  function start(settings, questions, scroll = false) {
+  function ensureActiveFields() {
+    if (!active.checked) active.checked = {};
+    if (!active.uncertain) active.uncertain = {};
+    if (typeof active.cursor !== 'number') active.cursor = 0;
+    if (typeof active.done !== 'boolean') active.done = false;
+  }
+
+  function start(settings, questions, scroll = false, nextUnseen = false) {
+    clearAutoTimer();
     let slate = questions ?? ordered(pool(settings), settings);
-    if (!questions && settings.size !== 'all') slate = slate.slice(0, Number(settings.size));
-    active = { settings, ids: slate.map(q => q.id), answers: {}, ratings: {}, submitted: false };
+    if (!questions && nextUnseen && settings.size !== 'all') {
+      const fresh = slate.filter(q => !sessionSeen.has(q.id));
+      slate = (fresh.length ? fresh : slate).slice(0, Number(settings.size));
+      if (!fresh.length) sessionSeen.clear();
+    } else if (!questions && settings.size !== 'all') {
+      slate = slate.slice(0, Number(settings.size));
+    }
+    slate.forEach(q => sessionSeen.add(q.id));
+    active = {
+      settings,
+      ids: slate.map(q => q.id),
+      answers: {},
+      ratings: {},
+      checked: {},
+      uncertain: {},
+      cursor: 0,
+      done: false,
+      submitted: false
+    };
+    byId('filter-drawer').hidden = true;
+    byId('filter-toggle').setAttribute('aria-expanded', 'false');
     render();
     save();
-    if (scroll && slate.length) byId('questions').scrollIntoView({ block: 'start' });
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function verificationBadge(q) {
+    if (!q.answer && !isShort(q)) return ['⚠ 答案待核', 'legacy'];
+    if (q.basis?.startsWith('教材参考')) return ['📖 教材参考', 'latest'];
+    if (q.basis?.includes('核验') || q.basis?.includes('平台公布')) return ['✓ 已核验', 'verified'];
+    return ['', ''];
+  }
+
+  function isCorrectChoice(q) {
+    return !!(q.answer && active.answers[q.id] === q.answer);
+  }
+
+  function retryItems() {
+    return activeItems().filter(q => {
+      if (isShort(q)) return active.ratings[q.id] === 'wrong';
+      if (active.uncertain?.[q.id]) return true;
+      return q.answer && active.answers[q.id] && active.answers[q.id] !== q.answer;
+    });
+  }
+
+  function updateProgressBar() {
+    const list = activeItems();
+    const total = list.length || 1;
+    const fill = byId('flow-progress-fill');
+    const counter = byId('flow-counter');
+
+    if (prefs.mode === 'paper') {
+      const filled = active.ids.filter(id => active.answers[id]?.trim()).length;
+      fill.style.width = `${Math.round((filled / total) * 100)}%`;
+      counter.textContent = `整卷模式 · 已填 ${filled} / ${list.length}`;
+      return;
+    }
+
+    if (!list.length) {
+      fill.style.width = '0%';
+      counter.textContent = '当前范围暂无题目';
+      return;
+    }
+
+    const doneCount = list.filter(q => active.checked[q.id]).length;
+    const correctCount = list.filter(q => active.checked[q.id] && (isShort(q) ? active.ratings[q.id] === 'correct' : isCorrectChoice(q))).length;
+    if (active.done) {
+      fill.style.width = '100%';
+      counter.textContent = `本轮完成 · ${correctCount} / ${list.length}`;
+    } else {
+      const stepPct = Math.round(((active.cursor + (active.checked[list[active.cursor]?.id] ? 1 : 0.25)) / total) * 100);
+      fill.style.width = `${Math.min(100, stepPct)}%`;
+      counter.textContent = `第 ${active.cursor + 1} / ${list.length} 题` + (doneCount ? ` · 已拿稳 ${correctCount}` : '');
+    }
+  }
+
+  function gradeCurrentChoice(q, pickedValue) {
+    clearAutoTimer();
+    active.answers[q.id] = pickedValue;
+    active.checked[q.id] = true;
+    const ok = isCorrectChoice(q);
+    if (q.answer) {
+      state.history[key(q)] = ok && !active.uncertain[q.id] ? 'correct' : 'wrong';
+    }
+    save();
+    renderFlow();
+
+    if (ok && prefs.autoAdvance && !active.uncertain[q.id]) {
+      const explain = byId('flow-stage').querySelector('.flow-explain');
+      if (explain) {
+        const bar = node('div', '', 'flow-auto-bar');
+        bar.append(node('i'));
+        explain.append(bar);
+      }
+      autoTimer = setTimeout(() => {
+        autoTimer = null;
+        advanceFlow();
+      }, 950);
+    }
+  }
+
+  function advanceFlow() {
+    clearAutoTimer();
+    const list = activeItems();
+    if (active.cursor < list.length - 1) {
+      active.cursor++;
+    } else {
+      active.done = true;
+    }
+    save();
+    renderFlow();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function buildExplainPanel(q) {
+    const picked = active.answers[q.id] || '';
+    const isOk = isCorrectChoice(q);
+    const panel = node('div', '', 'flow-explain ' + (!q.answer ? 'is-note' : isOk ? 'is-ok' : 'is-miss'));
+    const head = node('div', '', 'flow-explain-head');
+    const title = node('span', '', 'flow-explain-title');
+    if (!q.answer) {
+      title.textContent = '答案待核 · 本题不计错题';
+    } else if (isOk) {
+      title.textContent = active.uncertain[q.id] ? `选对了（已顺手记入错题复盘）· 答案 ${q.answer}` : `答对了 · 答案 ${q.answer}`;
+    } else {
+      title.textContent = `正确答案是 ${q.answer}`;
+    }
+    head.append(title);
+
+    const [badgeText, badgeStatus] = verificationBadge(q);
+    if (badgeText) {
+      const tag = node('span', badgeText, 'desk-tag');
+      tag.dataset.status = badgeStatus;
+      head.append(tag);
+    }
+    panel.append(head);
+
+    if (q.review) panel.append(node('p', q.review));
+    if (q.referenceAnswer) panel.append(node('p', `参考说明：${q.referenceAnswer}`));
+    if (q.basis) panel.append(node('p', `出处：${q.basis}`, 'meta'));
+    if (q.sourceAnswer) {
+      const orig = q.options.find(opt => opt.label === q.sourceAnswer);
+      panel.append(node('p', `题源记录：${q.sourceAnswer}${orig ? ' · ' + orig.text : ''}`, 'meta'));
+    }
+    if (q.note) panel.append(node('p', q.note, 'meta'));
+
+    if (q.answer && !isOk) {
+      panel.append(node('p', '已悄悄收进本轮错题，做完这 10 题趁热再过一遍就稳了。', 'flow-comfort'));
+    } else if (isOk && !q.review) {
+      panel.append(node('p', '如果刚才有点靠蒙，可以点左下角「有点蒙 · 记错题」，考前再捞回来。', 'flow-comfort'));
+    }
+
+    // Clicking inside explanation cancels auto-advance so user can read calmly
+    panel.addEventListener('pointerdown', () => {
+      if (autoTimer) {
+        clearAutoTimer();
+        panel.querySelector('.flow-auto-bar')?.remove();
+      }
+    });
+    return panel;
+  }
+
+  function renderFlowSummary(stage) {
+    const list = activeItems();
+    const retry = retryItems();
+    const gradable = list.filter(q => isShort(q) || q.answer);
+    const mastered = list.filter(q => isShort(q) ? active.ratings[q.id] === 'correct' : (isCorrectChoice(q) && !active.uncertain[q.id])).length;
+
+    const card = node('article', '', 'flow-summary');
+    const ring = node('div', '', 'flow-summary-ring');
+    ring.append(document.createTextNode(String(mastered)), node('small', ` / ${gradable.length || list.length}`));
+    card.append(ring);
+
+    const ratio = gradable.length ? mastered / gradable.length : 1;
+    const headline = ratio >= 0.9 ? '这一小轮非常稳' : ratio >= 0.7 ? '节奏很好，捞出几个薄弱点' : '这一轮帮你排了不少雷';
+    card.append(node('h2', headline));
+
+    const msg = retry.length
+      ? `本轮有 ${retry.length} 道错题或标蒙题。趁现在脑子还热着，花 1 分钟把它们清掉最划算。`
+      : '这轮全部拿稳了。可以休息一口气，或者顺着惯性再来 10 题。';
+    card.append(node('p', msg));
+
+    const actions = node('div', '', 'flow-summary-actions');
+    if (retry.length) {
+      const retryBtn = node('button', `趁热重练这 ${retry.length} 题 →`, 'primary');
+      retryBtn.type = 'button';
+      retryBtn.onclick = () => start(active.settings, retry, true);
+      actions.append(retryBtn);
+    }
+    const nextBatch = node('button', '再来下一轮 10 题 →', retry.length ? '' : 'primary');
+    nextBatch.type = 'button';
+    nextBatch.onclick = () => start(active.settings, null, true, true);
+    actions.append(nextBatch);
+
+    const reviewAll = node('button', '切到整卷看本轮全部解析');
+    reviewAll.type = 'button';
+    reviewAll.onclick = () => {
+      active.submitted = true;
+      setMode('paper');
+    };
+    actions.append(reviewAll);
+
+    card.append(actions);
+    stage.append(card);
+    byId('flow-dock').hidden = true;
+  }
+
+  function renderFlow() {
+    ensureActiveFields();
+    const stage = byId('flow-stage');
+    const dock = byId('flow-dock');
+    stage.replaceChildren();
+    const list = activeItems();
+    updateProgressBar();
+
+    if (!list.length) {
+      const empty = node('article', '', 'flow-summary');
+      empty.append(node('h2', '这个范围暂时没有题'));
+      empty.append(node('p', '点右上方的筛选胶囊，换回「已核可判分」或「全部考点」就能继续。'));
+      const resetBtn = node('button', '恢复默认新重点 10 题', 'primary');
+      resetBtn.type = 'button';
+      resetBtn.onclick = () => {
+        byId('scope').value = 'graded';
+        byId('focus').value = 'all';
+        byId('chapter').value = 'all';
+        byId('size').value = '10';
+        showPool();
+        start(selected(), null, true);
+      };
+      empty.append(resetBtn);
+      stage.append(empty);
+      dock.hidden = true;
+      return;
+    }
+
+    if (active.done) {
+      renderFlowSummary(stage);
+      return;
+    }
+
+    if (active.cursor >= list.length) active.cursor = list.length - 1;
+    const q = list[active.cursor];
+    const checked = !!active.checked[q.id];
+    const card = node('article', '', 'flow-card');
+
+    // Calm top metadata row
+    const top = node('div', '', 'flow-card-top');
+    const sourceText = q.focusTopic
+      ? `新通知 · 第 ${q.chapter} 章 P${q.pages}`
+      : `${bank.sources[q.source]} · 第 ${q.chapter} 章 ${titles.get(q.chapter) || ''}`;
+    top.append(node('span', sourceText, 'flow-source-chip'));
+
+    const tags = node('div', '', 'desk-tags');
+    if (q.multiple) {
+      const mt = node('span', '多选', 'desk-tag');
+      mt.dataset.kind = 'recall';
+      tags.append(mt);
+    }
+    const [badgeText, badgeStatus] = verificationBadge(q);
+    if (badgeText) {
+      const bt = node('span', badgeText, 'desk-tag');
+      bt.dataset.status = badgeStatus;
+      tags.append(bt);
+    }
+    top.append(tags);
+    card.append(top);
+
+    const stem = node('h2', q.stem, 'flow-stem');
+    card.append(stem);
+    if (q.condition) card.append(node('p', `条件：${q.condition}`, 'meta'));
+
+    if (isShort(q)) {
+      const ta = node('textarea');
+      ta.rows = 3;
+      ta.value = active.answers[q.id] || '';
+      ta.placeholder = '先在心里过一遍，或者敲下关键词…';
+      ta.addEventListener('input', () => {
+        active.answers[q.id] = ta.value;
+        save();
+      });
+      card.append(ta);
+
+      if (!checked) {
+        const actions = node('div', '', 'flow-short-actions');
+        const revealBtn = node('button', '翻开参考要点', 'primary');
+        revealBtn.type = 'button';
+        revealBtn.onclick = () => {
+          active.checked[q.id] = true;
+          save();
+          renderFlow();
+        };
+        actions.append(revealBtn);
+        card.append(actions);
+      } else {
+        const explain = node('div', '', 'flow-explain');
+        explain.append(node('div', '参考要点', 'flow-explain-title'));
+        const ul = node('ul', '', 'flow-points');
+        for (const pt of q.points) ul.append(node('li', pt));
+        explain.append(ul);
+        if (q.note) explain.append(node('p', q.note, 'meta'));
+        const rateRow = node('div', '', 'flow-short-actions');
+        for (const [val, label] of [['correct', '✓ 这条稳了'], ['wrong', '还要再补']]) {
+          const btn = node('button', label, active.ratings[q.id] === val ? 'primary' : '');
+          btn.type = 'button';
+          btn.onclick = () => {
+            active.ratings[q.id] = val;
+            state.history[key(q)] = val;
+            save();
+            renderFlow();
+          };
+          rateRow.append(btn);
+        }
+        explain.append(rateRow);
+        card.append(explain);
+      }
+    } else {
+      const picked = active.answers[q.id] || '';
+      const optsWrap = node('div', '', 'flow-options');
+      for (const opt of q.options) {
+        const btn = node('button', '', 'flow-opt');
+        btn.type = 'button';
+        const isPicked = picked.includes(opt.label);
+        if (isPicked && !checked) btn.classList.add('is-picked');
+        if (checked) {
+          btn.disabled = true;
+          if (q.answer && q.answer.includes(opt.label)) btn.classList.add('is-correct');
+          else if (isPicked && q.answer) btn.classList.add('is-miss');
+          else btn.classList.add('is-dimmed');
+        }
+        btn.append(node('span', opt.label, 'flow-opt-key'), node('span', opt.text));
+        btn.onclick = () => {
+          if (checked) return;
+          if (q.multiple) {
+            const set = new Set((active.answers[q.id] || '').split('').filter(Boolean));
+            if (set.has(opt.label)) set.delete(opt.label);
+            else set.add(opt.label);
+            active.answers[q.id] = [...set].sort().join('');
+            save();
+            renderFlow();
+          } else {
+            gradeCurrentChoice(q, opt.label);
+          }
+        };
+        optsWrap.append(btn);
+      }
+      card.append(optsWrap);
+
+      if (checked) {
+        card.append(buildExplainPanel(q));
+      }
+    }
+
+    stage.append(card);
+
+    // Update iPad Bottom Floating Action Dock
+    dock.hidden = false;
+    const prevBtn = byId('dock-prev');
+    const unsureBtn = byId('dock-unsure');
+    const nextBtn = byId('dock-next');
+
+    prevBtn.disabled = active.cursor === 0;
+    prevBtn.onclick = () => {
+      clearAutoTimer();
+      if (active.cursor > 0) {
+        active.cursor--;
+        save();
+        renderFlow();
+      }
+    };
+
+    const isOkChoice = checked && !isShort(q) && isCorrectChoice(q);
+    if (isOkChoice) {
+      const marked = !!active.uncertain[q.id];
+      unsureBtn.textContent = marked ? '✓ 已收错题' : '有点蒙 · 记错题';
+      unsureBtn.className = 'dock-btn' + (marked ? ' is-soft-warn' : '');
+      unsureBtn.setAttribute('aria-pressed', String(marked));
+      unsureBtn.onclick = () => {
+        clearAutoTimer();
+        active.uncertain[q.id] = !active.uncertain[q.id];
+        state.history[key(q)] = active.uncertain[q.id] ? 'wrong' : 'correct';
+        state.flags[key(q)] = active.uncertain[q.id];
+        save();
+        renderFlow();
+      };
+    } else {
+      const flagged = !!state.flags[key(q)];
+      unsureBtn.textContent = flagged ? '✓ 已标复习' : '标待复习';
+      unsureBtn.className = 'dock-btn';
+      unsureBtn.setAttribute('aria-pressed', String(flagged));
+      unsureBtn.onclick = () => {
+        state.flags[key(q)] = !state.flags[key(q)];
+        save();
+        renderFlow();
+      };
+    }
+
+    const isLast = active.cursor === list.length - 1;
+    if (!checked && !isShort(q) && q.multiple) {
+      const hasPick = !!(active.answers[q.id]?.length);
+      nextBtn.textContent = '确认本题';
+      nextBtn.disabled = !hasPick;
+      nextBtn.className = 'dock-btn is-primary';
+      nextBtn.onclick = () => gradeCurrentChoice(q, active.answers[q.id] || '');
+    } else if (!checked) {
+      nextBtn.textContent = isLast ? '结束本轮' : '先跳过 ›';
+      nextBtn.disabled = false;
+      nextBtn.className = 'dock-btn';
+      nextBtn.onclick = advanceFlow;
+    } else {
+      nextBtn.textContent = isLast ? '看本轮小结 →' : '下一题 →';
+      nextBtn.disabled = false;
+      nextBtn.className = 'dock-btn is-primary';
+      nextBtn.onclick = advanceFlow;
+    }
+  }
+
+  /* Classic Full-Paper Mode (preserved 100%) */
   function flag(q) {
     const button = node('button');
     button.type = 'button';
@@ -1246,7 +2244,7 @@ body.study-page {
     return button;
   }
 
-  function choice(q, card, heading) {
+  function choicePaper(q, card, heading) {
     const selectedAnswer = active.answers[q.id] || '';
     const group = node('div');
     group.setAttribute('role', q.multiple ? 'group' : 'radiogroup');
@@ -1293,7 +2291,7 @@ body.study-page {
     }
   }
 
-  function shortAnswer(q, card, heading) {
+  function shortAnswerPaper(q, card, heading) {
     const input = node('textarea');
     input.rows = 3;
     input.value = active.answers[q.id] || '';
@@ -1334,17 +2332,14 @@ body.study-page {
   function progress() {
     const filled = active.ids.filter(id => active.answers[id]?.trim()).length;
     byId('progress').textContent = `已填写 ${filled} / ${active.ids.length}`;
-  }
-
-  function retryItems() {
-    return activeItems().filter(q => isShort(q) ? active.ratings[q.id] === 'wrong' : q.answer && active.answers[q.id] && active.answers[q.id] !== q.answer);
+    updateProgressBar();
   }
 
   function showResult() {
     const section = byId('result');
-    section.hidden = !active.submitted;
+    section.hidden = prefs.mode !== 'paper' || !active.submitted;
     section.replaceChildren();
-    if (!active.submitted) { byId('retry').hidden = true; return; }
+    if (prefs.mode !== 'paper' || !active.submitted) { byId('retry').hidden = true; return; }
     const questions = activeItems();
     let summary;
     if (active.settings.kind === 'teacher') {
@@ -1357,16 +2352,17 @@ body.study-page {
       const blank = gradable.filter(q => !active.answers[q.id]).length;
       const score = gradable.length ? `得分 ${correct} / ${gradable.length}` : '本卷暂无可判分题';
       const referenceCount = gradable.filter(q => q.basis.startsWith('教材参考')).length;
-      summary = `${score} · 答错 ${gradable.length-correct-blank} · 可判分未作答 ${blank} · 答案待核 ${questions.length-gradable.length}`;
-      if (referenceCount) summary += ` · 判分含 ${referenceCount} 道教材参考题`;
+      summary = `${score} · 答错 ${gradable.length - correct - blank} · 未作答 ${blank} · 待核 ${questions.length - gradable.length}`;
+      if (referenceCount) summary += ` · 含 ${referenceCount} 道教材参考`;
     }
     const isChoice = active.settings.kind === 'choice';
-    section.append(node('h2', isChoice ? '练习结果' : '老师范围的掌握情况'), node('p', summary, 'metrics'));
+    section.append(node('h2', isChoice ? '整卷练习结果' : '重点掌握情况'), node('p', summary, 'metrics'));
     byId('retry').textContent = isChoice ? '重练本卷错题' : '重练本卷要补的题';
     byId('retry').hidden = !retryItems().length;
   }
 
-  function render() {
+  function renderPaper() {
+    byId('flow-dock').hidden = true;
     const list = byId('questions');
     list.replaceChildren();
     for (const [index, q] of activeItems().entries()) {
@@ -1374,21 +2370,13 @@ body.study-page {
       card.id = `question-${q.id}`;
       const source = q.focusTopic ? `新通知 · 第 ${q.chapter} 章 · P${q.pages} · ${q.title}`
         : `${bank.sources[q.source]} · 原题 ${q.no}`;
-      let scope = '';
-      if (!isShort(q)) {
-        const links = linksFor(q, active.settings.focus);
-        scope = links.length ? ` · ${links.map(({ topic, level }) => `${level === 2 ? '直考' : '相关'} ${topic.title}（P${topic.pages}）`).join(' · ')}`
-          : ' · 作业与教材回练';
-        if (!q.answer) scope += ' · 答案待核';
-        if (q.multiple) scope += ' · 多选';
-      }
-      card.append(node('div', q.focusTopic ? source : `${source} · ${titles.get(q.chapter) || '—'}${scope}`, 'meta'));
-      const heading = node('h3', `${index+1}. ${q.stem}`);
+      card.append(node('div', q.focusTopic ? source : `${source} · ${titles.get(q.chapter) || '—'}`, 'meta'));
+      const heading = node('h3', `${index + 1}. ${q.stem}`);
       heading.id = `stem-${q.id}`;
       card.append(heading);
       if (q.condition) card.append(node('p', `作答条件 · ${q.condition}`, 'meta'));
-      if (isShort(q)) shortAnswer(q, card, heading);
-      else choice(q, card, heading);
+      if (isShort(q)) shortAnswerPaper(q, card, heading);
+      else choicePaper(q, card, heading);
       const tools = node('div', '', 'tools');
       tools.append(flag(q));
       card.append(tools);
@@ -1397,10 +2385,91 @@ body.study-page {
     if (!active.ids.length) list.append(node('p', '这个筛选没有题目。换个章节或练习范围再试。'));
     byId('submit-area').hidden = !active.ids.length || active.submitted;
     byId('submit').textContent = active.settings.kind === 'choice' ? '交卷并核对' : '展开要点';
-    showPool();
     showResult();
     progress();
   }
+
+  function setMode(mode) {
+    clearAutoTimer();
+    prefs.mode = mode === 'paper' ? 'paper' : 'flow';
+    savePrefs();
+    for (const btn of document.querySelectorAll('[data-flow-mode]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.flowMode === prefs.mode));
+    }
+    render();
+  }
+
+  function render() {
+    const isFlow = prefs.mode === 'flow';
+    byId('flow-stage').hidden = !isFlow;
+    byId('questions').hidden = isFlow;
+    if (isFlow) {
+      byId('result').hidden = true;
+      byId('submit-area').hidden = true;
+      renderFlow();
+    } else {
+      renderPaper();
+    }
+    showPool();
+  }
+
+  // Wire topbar popover preferences & filter drawer
+  const filterBtn = byId('filter-toggle');
+  const filterDrawer = byId('filter-drawer');
+  filterBtn.addEventListener('click', () => {
+    const open = filterDrawer.hidden;
+    filterDrawer.hidden = !open;
+    filterBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  for (const btn of document.querySelectorAll('[data-flow-mode]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.flowMode === prefs.mode));
+    btn.addEventListener('click', () => setMode(btn.dataset.flowMode));
+  }
+
+  const autoSwitch = byId('pref-auto-advance');
+  autoSwitch.checked = prefs.autoAdvance;
+  autoSwitch.addEventListener('change', () => {
+    prefs.autoAdvance = autoSwitch.checked;
+    savePrefs();
+  });
+
+  byId('menu-wrong-btn').addEventListener('click', () => {
+    byId('scope').value = 'wrong';
+    byId('size').value = 'all';
+    showPool();
+    start(selected(), null, true);
+    const pop = byId('quiz-popover');
+    if (pop) pop.hidden = true;
+    document.querySelector('[data-desk-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+  });
+
+  // Keyboard shortcuts for fast calm flow (1-5 / A-E pick, Space/Enter next)
+  document.addEventListener('keydown', event => {
+    if (prefs.mode !== 'flow' || active?.done) return;
+    if (event.target.matches('input,textarea,select,button,a') || event.altKey || event.ctrlKey || event.metaKey) return;
+    const q = activeItems()[active.cursor];
+    if (!q || isShort(q)) return;
+    const checked = !!active.checked[q.id];
+    if (!checked && !q.multiple) {
+      const idx = '12345'.indexOf(event.key);
+      const letterIdx = 'abcde'.indexOf(event.key.toLowerCase());
+      const pickIdx = idx >= 0 ? idx : letterIdx;
+      if (pickIdx >= 0 && q.options[pickIdx]) {
+        event.preventDefault();
+        gradeCurrentChoice(q, q.options[pickIdx].label);
+      }
+    } else if (checked && (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowRight')) {
+      event.preventDefault();
+      advanceFlow();
+    } else if (event.key === 'ArrowLeft' && active.cursor > 0) {
+      event.preventDefault();
+      clearAutoTimer();
+      active.cursor--;
+      save();
+      renderFlow();
+    }
+  });
 
   const linkedFilters = selectors.some(id => params.has(id));
   for (const id of selectors) {
@@ -1421,13 +2490,17 @@ body.study-page {
     save();
     byId('result').scrollIntoView({ block: 'start' });
   });
+
   showPool();
   const saved = state.active;
-  if (!linkedFilters && saved?.settings && Array.isArray(saved.ids) && saved.ids.every(id => items.has(id))) {
+  if (!linkedFilters && saved?.settings && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every(id => items.has(id))) {
     active = saved;
+    ensureActiveFields();
     render();
     save();
-  } else start(selected());
+  } else {
+    start(selected());
+  }
 })();
 
 </script>

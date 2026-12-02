@@ -1,5 +1,6 @@
 (() => {
-  const nav = document.querySelector('.study-desk-links,.masthead,.topline');
+  const slot = document.querySelector('[data-desk-transfer-slot]');
+  const nav = slot || document.querySelector('.study-desk-links,.masthead,.topline');
   if (!nav) return;
   const root = new URL('..', document.currentScript.src);
   const page = new URL(location.href).pathname.slice(root.pathname.length) || 'index.html';
@@ -51,9 +52,10 @@
     <p data-feedback role="status"></p>
     <textarea aria-label="可手动复制的内容" readonly hidden></textarea>
     <p class="transfer-help">学习码可跨设备转发，到电脑双击本机「导入网页学习记录」粘贴归档。每条记录只在你确认后生成。</p>`;
-  nav.closest('.desk,.study-desk-nav') === nav.closest('.desk')
-    ? nav.after(panel)
-    : nav.closest('.study-desk-nav').after(panel);
+  const topbar = nav.closest('.desk-topbar');
+  if (topbar) topbar.after(panel);
+  else if (nav.closest('.desk,.study-desk-nav') === nav.closest('.desk')) nav.after(panel);
+  else nav.closest('.study-desk-nav').after(panel);
   const form = panel.querySelector('form');
   const topic = form.elements.topic;
   const status = panel.querySelector('[data-feedback]');
@@ -79,7 +81,7 @@
   }, true);
   let active = null;
   let resource = null;
-  if (nav.classList.contains('topline')) {
+  if (nav.classList.contains('topline') || document.body?.dataset?.deskPage === 'learn') {
     const field = document.createElement('label');
     field.textContent = '资料';
     resource = document.createElement('select');
@@ -113,6 +115,11 @@
     }
     panel.hidden = !panel.hidden;
     toggle.setAttribute('aria-expanded', String(!panel.hidden));
+    const pop = toggle.closest('[data-desk-popover]');
+    if (pop && !panel.hidden) {
+      pop.hidden = true;
+      document.querySelector('[data-desk-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+    }
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
