@@ -18,9 +18,9 @@ body {
 a { color: var(--desk-accent); text-decoration: none; }
 
 .hub-shell {
-  width: min(100% - 28px, 860px);
+  width: min(100% - 32px, 1020px);
   margin: 0 auto;
-  padding: 14px 0 48px;
+  padding: 16px 0 48px;
 }
 
 /* Slim 1-Row Resume Strip (zero essay bloat) */
@@ -131,7 +131,9 @@ a { color: var(--desk-accent); text-decoration: none; }
 
 .groups {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
 }
 
 .subject-drawer {
@@ -150,7 +152,7 @@ a { color: var(--desk-accent); text-decoration: none; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 52px;
+  min-height: 48px;
   padding: 10px 16px;
   cursor: pointer;
   user-select: none;
@@ -164,7 +166,7 @@ a { color: var(--desk-accent); text-decoration: none; }
 }
 .subj-head h2 {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--desk-ink);
@@ -174,7 +176,7 @@ a { color: var(--desk-accent); text-decoration: none; }
   align-items: center;
   gap: 8px;
   color: var(--desk-muted);
-  font-size: 12.5px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .subj-chevron {
@@ -183,6 +185,11 @@ a { color: var(--desk-accent); text-decoration: none; }
 }
 .subject-drawer[open] .subj-chevron {
   transform: rotate(90deg);
+}
+
+@media (max-width: 720px) {
+  .hub-shell { width: calc(100% - 24px); }
+  .groups { grid-template-columns: 1fr; gap: 10px; }
 }
 
 .resources {
@@ -1977,9 +1984,12 @@ body.study-page {
     return activeKind === 'all' || li.dataset.kind === activeKind;
   }
 
+  const wideQuery = window.matchMedia('(min-width: 721px)');
+
   function filter() {
     const terms = field.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
     const filtering = activeKind !== 'all' || terms.length > 0;
+    const isWide = wideQuery.matches;
     let mainTotal = 0;
     let archiveTotal = 0;
 
@@ -1994,7 +2004,7 @@ body.study-page {
       }
       subject.hidden = count === 0;
       if (filtering && count > 0) subject.open = true;
-      else if (!filtering) subject.open = subject.dataset.defaultOpen === 'true';
+      else if (!filtering) subject.open = isWide || subject.dataset.defaultOpen === 'true';
       mainTotal += count;
     }
 
@@ -2023,6 +2033,7 @@ body.study-page {
 
   field.addEventListener('input', filter);
   window.addEventListener('pageshow', filter);
+  wideQuery.addEventListener?.('change', filter);
   clear.addEventListener('click', () => {
     field.value = '';
     filter();
