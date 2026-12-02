@@ -1,12 +1,83 @@
-.study-desk-links:has(.transfer-toggle),.masthead:has(.transfer-toggle),.topline:has(.transfer-toggle){flex-wrap:wrap}
-.transfer-toggle,#study-transfer button{font:inherit;color:#60475a;background:#fbf7fa;border:1px solid #cdbbca;border-radius:100px;padding:5px 11px;cursor:pointer;min-height:34px}
-.transfer-toggle:hover,#study-transfer button:hover{background:#eee4eb}
-#study-transfer{box-sizing:border-box;width:min(calc(100% - 24px),820px);margin:10px auto;padding:15px;border:1px solid #dcd1da;border-radius:12px;background:#fffdfd;color:#2d272e;position:static;font:14px/1.5 system-ui,sans-serif}
-#study-transfer[hidden],#study-transfer [hidden]{display:none!important}
-#study-transfer h2{font:400 23px "STSong","华文宋体","Songti SC",SimSun,serif;margin:0 0 8px;padding:0;border:0}
-#study-transfer p{margin:7px 0;color:#625561}
-#study-transfer form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-#study-transfer label{display:grid;gap:4px}
-#study-transfer :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;font:inherit;padding:7px;color:#2d272e;background:#f7f1f6;border:1px solid #cdbbca;border-radius:6px}
-#study-transfer textarea{min-height:115px;resize:vertical}
-.transfer-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.study-desk-links:has(.transfer-toggle),
+.masthead:has(.transfer-toggle),
+.topline:has(.transfer-toggle) { flex-wrap: wrap; }
+
+.transfer-toggle,
+#study-transfer button {
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--desk-accent-ink, #0b47a9);
+  background: var(--desk-accent-soft, #e8f0fe);
+  border: 1px solid rgba(27, 110, 243, 0.2);
+  border-radius: var(--radius-pill, 999px);
+  padding: 5px 14px;
+  min-height: 36px;
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--desk-spring-press, cubic-bezier(0.2, 1.35, 0.42, 1)),
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+@media (hover: hover) {
+  .transfer-toggle:hover,
+  #study-transfer button:hover {
+    background: var(--desk-accent, #1b6ef3);
+    border-color: var(--desk-accent, #1b6ef3);
+    color: #ffffff;
+  }
+}
+.transfer-toggle:active,
+#study-transfer button:active { transform: scale(0.965); }
+
+#study-transfer {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), var(--desk-width, 860px));
+  margin: 12px auto;
+  padding: 18px 20px;
+  border: 1px solid var(--desk-line, #e1e7f2);
+  border-radius: var(--radius-lg, 20px);
+  background: var(--desk-paper, #ffffff);
+  color: var(--desk-ink, #1a1d24);
+  box-shadow: var(--desk-shadow, 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06));
+  position: static;
+  font: 14px/1.58 var(--desk-sans, system-ui, sans-serif);
+}
+#study-transfer[hidden],
+#study-transfer [hidden] { display: none !important; }
+#study-transfer h2 {
+  font: 650 19px/1.3 var(--desk-display, system-ui, sans-serif);
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+#study-transfer p {
+  margin: 7px 0;
+  color: var(--desk-muted, #5c667a);
+}
+#study-transfer form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+#study-transfer label { display: grid; gap: 5px; font-weight: 500; }
+#study-transfer :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  padding: 8px 10px;
+  color: var(--desk-ink, #1a1d24);
+  background: var(--desk-surface-subtle, #f1f5fc);
+  border: 1px solid var(--desk-line-strong, #c5d2e8);
+  border-radius: var(--radius-sm, 10px);
+}
+#study-transfer textarea { min-height: 115px; resize: vertical; }
+.transfer-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
