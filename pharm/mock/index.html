@@ -75,65 +75,81 @@ details.honesty .inner p{margin:6px 0}
 <script defer src="../../learn/transfer.js"></script>
 <style id="study-desk-theme">
 /* ==========================================================================
-   Study Desk Design System v2 · Gemini Clarity × Apple Fluidity
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
    Canonical source: med-imaging-exam/design/study-desk.css
    Inlined into standalone offline study desks via design/apply-study-desk.py
    ========================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* 1. Color & Surface Tokens (Gemini Alabaster & Cobalt) */
-  --desk-bg: #f6f8fc;
-  --desk-paper: #ffffff;
-  --desk-fold: #eef3fb;
-  --desk-surface-subtle: #f1f5fc;
-  --desk-surface-elevated: rgba(255, 255, 255, 0.84);
-  --desk-ink: #1a1d24;
-  --desk-ink-secondary: #384152;
-  --desk-muted: #5c667a;
-  --desk-line: #e1e7f2;
-  --desk-line-strong: #c5d2e8;
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
 
-  /* Primary Accent & Tonal Containers */
-  --desk-accent: #1b6ef3;
-  --desk-hover: #1557c0;
-  --desk-accent-soft: #e8f0fe;
-  --desk-accent-ink: #0b47a9;
-  --desk-accent-ring: rgba(27, 110, 243, 0.22);
-  --desk-gemini-bar: linear-gradient(90deg, #1b6ef3 0%, #4f46e5 55%, #7c3aed 100%);
-  --desk-glass: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(240, 245, 255, 0.82));
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
 
-  /* Semantic Study Feedback & Three-Color Cognitive Tags (推 / 半 / 桶) */
-  --ok: #137333;
-  --okbg: #e6f4ea;
-  --ok-line: #a8dab5;
-  --bad: #c5221f;
-  --badbg: #fce8e6;
-  --bad-line: #f6aea9;
-  --warn: #b06000;
-  --warnbg: #fef7e0;
-  --warn-line: #fdd663;
-  --tag-tui: #0b57d0;
-  --tag-tui-bg: #e8f0fe;
-  --tag-ban: #945200;
-  --tag-ban-bg: #fef3c7;
-  --tag-tong: #6d28d9;
-  --tag-tong-bg: #f3e8ff;
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
 
-  /* 2. Typography Scale */
-  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-  --desk-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
   --desk-song: var(--desk-display);
   --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
-  --text-xs: 0.75rem;
-  --text-sm: 0.85rem;
-  --text-base: 0.97rem;
-  --text-md: 1.075rem;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
   --text-lg: 1.32rem;
-  --text-xl: clamp(1.65rem, 3.5vw, 2.35rem);
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
 
-  /* 3. Spacing, Radii & Elevation Shadows */
+  /* 3. Spacing, Radii & Soft Warm Elevation */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -141,24 +157,25 @@ details.honesty .inner p{margin:6px 0}
   --space-5: 20px;
   --space-6: 24px;
   --space-7: 32px;
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
   --radius-lg: 20px;
   --radius-xl: 24px;
   --radius-pill: 999px;
-  --desk-width: 860px;
-  --desk-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --desk-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
-  --desk-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -8px rgba(27, 110, 243, 0.12);
-  --desk-shadow-float: 0 14px 40px -10px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
 
-  /* 4. Apple Fluid Spring & Page Transition Curves */
-  --desk-spring: cubic-bezier(0.22, 1.22, 0.36, 1);
-  --desk-spring-press: cubic-bezier(0.2, 1.35, 0.42, 1);
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
   --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Legacy Variable Aliases (keep all existing pages compatible) */
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
   --bg: var(--desk-bg);
   --card: var(--desk-paper);
   --card2: var(--desk-fold);
@@ -179,40 +196,150 @@ details.honesty .inner p{margin:6px 0}
   --song: var(--desk-display);
 }
 
-/* Smooth Cross-Page View Transitions */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: desk-page-out 0.18s ease-out both; }
-::view-transition-new(root) { animation: desk-page-in 0.34s var(--desk-ease-out) both; }
-@keyframes desk-page-out { to { opacity: 0; transform: translateY(-4px) scale(0.996); } }
-@keyframes desk-page-in { from { opacity: 0; transform: translateY(8px) scale(0.996); } }
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) { animation: none !important; }
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
 }
 
-/* Hide legacy polygonal pleats/folds cleanly; hero cards carry smooth radial light */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
 .pleats, .fold { display: none !important; }
 
 /* Base Canvas & Typography */
 body.study-page {
-  background:
-    radial-gradient(960px 480px at 88% -6%, rgba(27, 110, 243, 0.065), rgba(124, 58, 237, 0.035) 46%, transparent 72%),
-    radial-gradient(760px 420px at 8% 0%, rgba(14, 165, 233, 0.045), transparent 68%),
-    var(--desk-bg);
-  background-attachment: fixed;
+  background: var(--desk-bg);
   color: var(--desk-ink);
   font-family: var(--desk-sans);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
 }
 
 .study-page :is(h1, h2, h3, h4) {
   color: var(--desk-ink);
   font-family: var(--desk-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
 }
 
@@ -220,803 +347,1061 @@ body.study-page {
 .study-page[data-desk-page="premed-quiz"] .q,
 .study-page[data-desk-page="epi-quiz"] .q,
 .study-page[data-desk-page="odontogenic"] .card > .q {
-  font-family: var(--desk-sans);
-  font-weight: 550;
   color: var(--desk-ink);
-  text-wrap: pretty;
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
 }
 
-.study-page a {
-  color: var(--desk-accent);
-  transition: color 0.18s ease;
-}
-.study-page a:hover { color: var(--desk-hover); }
-
-.study-page :is(.sub, .foot, .src, .hint, .cap, figcaption, .who, .meta, small) {
-  color: var(--desk-muted);
-}
-
-.study-page :is(a, button, summary, input, select, textarea):focus-visible {
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
   outline: 2px solid var(--desk-accent);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--desk-accent-ring);
 }
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
 
-/* Shared Top Navigation Bar (Frosted Apple/Gemini Surface) */
-.study-page .study-desk-nav {
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 14px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 20px 2px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
+}
+
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
   position: sticky;
   top: 0;
-  z-index: 45;
-  isolation: isolate;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
   background: var(--desk-surface-elevated);
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  padding: 8px clamp(12px, 3vw, 24px);
-  border-bottom: 1px solid rgba(225, 231, 242, 0.85);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
-.study-page .study-desk-nav::after { content: none; }
-
-.study-page .study-desk-links {
-  max-width: var(--desk-width);
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
   margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 8px 10px;
+  gap: 10px;
 }
 
-.study-page .study-desk-links > span {
-  margin-inline-start: auto;
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
   color: var(--desk-muted);
-  font-size: var(--text-xs);
-  font-weight: 500;
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
 }
 
-.study-page .study-desk-links [aria-current="page"] {
+.desk-back:hover {
+  background: var(--desk-fold);
   color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.975); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.975); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
   font-weight: 600;
 }
 
-/* Shared Interactive Pills & Buttons (Tactile Spring Rebound) */
-.study-page :is(
-  .study-desk-nav a,
-  .btn,
-  .button,
-  .bar button,
-  .tools button,
-  .chip,
-  .acts button,
-  .acts a,
-  .copy,
-  .jump a,
-  .glass,
-  .transfer-toggle,
-  :where(#toTop)
-) {
-  min-height: 36px;
-  padding-inline: 14px;
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
   border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 32px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
   border-radius: var(--radius-pill);
   background: var(--desk-paper);
-  color: var(--desk-ink-secondary);
-  font-weight: 500;
-  box-shadow: var(--desk-shadow-xs);
-  transition:
-    transform 0.26s var(--desk-spring-press),
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease,
-    box-shadow 0.2s ease;
-}
-
-@media (hover: hover) {
-  .study-page :is(
-    .study-desk-nav a,
-    .btn,
-    .button,
-    .bar button,
-    .tools button,
-    .chip,
-    .acts button,
-    .acts a,
-    .copy,
-    .jump a,
-    .glass,
-    .transfer-toggle,
-    :where(#toTop)
-  ):hover:not(:disabled) {
-    background: var(--desk-fold);
-    border-color: var(--desk-line-strong);
-    color: var(--desk-accent-ink);
-  }
-}
-
-.study-page :is(
-  .study-desk-nav a,
-  .btn,
-  .button,
-  .bar button,
-  .tools button,
-  .chip,
-  .acts button,
-  .acts a,
-  .copy,
-  .jump a,
-  .glass,
-  .transfer-toggle,
-  button,
-  :where(#toTop)
-):active:not(:disabled) {
-  transform: scale(0.965);
-}
-
-/* Active / Primary Button States */
-.study-page :is(
-  .btn.on,
-  .button:not(.secondary),
-  button.primary,
-  .bar button.on,
-  .bar button.primary,
-  .tools button.on,
-  .chip.on,
-  .acts button.on,
-  button[aria-pressed="true"]:not(.glass):not(.practice-choice)
-) {
-  background: var(--desk-accent);
-  border-color: var(--desk-accent);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(27, 110, 243, 0.24);
-}
-
-@media (hover: hover) {
-  .study-page :is(
-    .btn.on,
-    .button:not(.secondary),
-    button.primary,
-    .bar button.on,
-    .bar button.primary,
-    .tools button.on,
-    .chip.on,
-    .acts button.on,
-    button[aria-pressed="true"]:not(.glass):not(.practice-choice)
-  ):hover:not(:disabled) {
-    background: var(--desk-hover);
-    border-color: var(--desk-hover);
-    color: #ffffff;
-  }
-}
-
-.study-page :is(.copy.done, .acts button.ok) {
-  background: var(--okbg);
-  border-color: var(--ok-line);
-  color: var(--ok);
-  box-shadow: none;
-}
-
-.study-page :is(.acts button.bad, .acts button.wrong) {
-  background: var(--badbg);
-  border-color: var(--bad-line);
-  color: var(--bad);
-  box-shadow: none;
-}
-
-.study-page button:disabled {
-  opacity: 0.48;
-  cursor: default;
-}
-
-/* Page Hero & Masthead Surfaces */
-.study-page > :is(header, .top:not(button)),
-.study-page .study-hero,
-.study-page[data-desk-page="premed-quiz"] > .bar,
-.study-page[data-desk-page="epi-quiz"] > .bar,
-.study-page:is([data-desk-page="dental-materials-guide"], [data-desk-page="dental-materials-quiz"], [data-desk-page="epi-guide"]) .hero {
-  position: relative;
-  isolation: isolate;
-  z-index: auto;
-  max-width: var(--desk-width);
-  margin: 14px auto 16px;
-  padding: clamp(18px, 3vw, 28px);
   border: 1px solid var(--desk-line);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(420px 220px at 100% 0%, rgba(27, 110, 243, 0.075), rgba(124, 58, 237, 0.04) 55%, transparent 75%),
-    var(--desk-paper);
-  box-shadow: var(--desk-shadow);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
   overflow: hidden;
 }
 
-/* Subtle Gemini top accent hairline on hero cards */
-.study-page > :is(header, .top:not(button))::before,
-.study-page .study-hero::before,
-.study-page[data-desk-page="premed-quiz"] > .bar::before,
-.study-page[data-desk-page="epi-quiz"] > .bar::before,
-.study-page:is([data-desk-page="dental-materials-guide"], [data-desk-page="dental-materials-quiz"], [data-desk-page="epi-guide"]) .hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: var(--desk-gemini-bar);
-  opacity: 0.85;
-  pointer-events: none;
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
 }
 
-.study-page > :is(header, .top:not(button))::after,
-.study-page .study-hero::after,
-.study-page[data-desk-page="premed-quiz"] > .bar::after,
-.study-page[data-desk-page="epi-quiz"] > .bar::after {
-  content: none;
-}
-
-.study-page > :is(header, .top:not(button)) h1,
-.study-page .study-hero h1,
-.study-page[data-desk-page="premed-quiz"] .bar h1,
-.study-page[data-desk-page="epi-quiz"] .bar h1 {
-  margin: 0 0 8px;
-  padding: 0;
-  border: 0;
-  color: var(--desk-ink);
-  font: 650 var(--text-xl)/1.22 var(--desk-display);
-  letter-spacing: -0.024em;
-  overflow-wrap: anywhere;
-}
-
-.study-page > header .wrap { padding-inline: 0; }
-.study-page > :is(header, .top:not(button), .study-hero) :is(.sub, p) {
-  color: var(--desk-muted);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-}
-.study-page .study-hero .sub { margin-bottom: 0; }
-.study-page .wrap { max-width: var(--desk-width); }
-
-/* Course Sub-Navigation Grid */
-.study-page .study-course-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 14px;
-}
-.study-page .study-course-links a {
+.flow-meta-bar {
   display: flex;
   align-items: center;
-  min-height: 40px;
-  padding: 8px 12px;
-  background: var(--desk-surface-subtle);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-sm);
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   color: var(--desk-ink-secondary);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  text-decoration: none;
-  transition: transform 0.22s var(--desk-spring-press), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-@media (hover: hover) {
-  .study-page .study-course-links a:hover {
-    background: var(--desk-accent-soft);
-    border-color: var(--desk-line-strong);
-    color: var(--desk-accent-ink);
-    transform: translateY(-1px);
-  }
 }
 
-/* Toolbars, Filter Strips & Score Readouts (In-Flow, Non-Obstructing) */
-.study-page .bar,
-.study-page .tools,
-.study-page .filters,
-.study-page > nav:not(.study-desk-nav),
-.study-page .jump,
-.study-page #score.score {
-  position: static;
-  inset: auto;
-  z-index: auto;
-}
-
-.study-page :is(.bar, .tools, .filters, .jump) { color: var(--desk-muted); }
-.study-page :is(.tools, .filters, .jump) { align-items: center; }
-.study-page .tools { margin-top: 12px; gap: 8px; }
-.study-page .filters { padding-block: 10px; gap: 8px; }
-
-.study-page .bar:not(progress) {
-  background: var(--desk-surface-elevated);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: var(--desk-card-padding);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
   border-radius: var(--radius-md);
-  padding: 10px 12px;
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
   box-shadow: var(--desk-shadow-xs);
 }
 
-.study-page .bar .score,
-.study-page .score {
-  color: var(--ok);
-  font-family: var(--desk-sans);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-.study-page .bar .sc { color: var(--desk-ink); font-variant-numeric: tabular-nums; }
-.study-page header .bar { margin-top: 12px; }
-
-.study-page > nav:not(.study-desk-nav) {
-  max-width: var(--desk-width);
-  margin: 0 auto 12px;
-  padding: 8px 14px;
-  background: transparent;
-  border-color: var(--desk-line);
-  gap: 8px;
-}
-.study-page > nav:not(.study-desk-nav) a {
-  background: var(--desk-paper);
-  color: var(--desk-ink-secondary);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-pill);
-  padding: 5px 12px;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.study-page > nav:not(.study-desk-nav) a:hover,
-.study-page > nav:not(.study-desk-nav) a.hl {
-  background: var(--desk-accent);
-  border-color: var(--desk-accent);
-  color: #ffffff;
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
 }
 
-.study-page .jump {
-  flex-direction: row;
-  flex-wrap: wrap;
-  max-width: var(--desk-width);
-  margin: 10px auto 0;
-  padding-inline: 14px;
-  gap: 8px;
-}
-.study-page .study-section-jump { margin-top: 12px; padding: 0; }
-.study-page .jump a { display: inline-flex; align-items: center; }
-.study-page #toTop {
-  position: static;
-  justify-content: center;
-  margin: 14px auto;
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
 }
 
-/* Shared Cards, Question Blocks & Panels */
-.study-page :is(
-  .qi,
-  .card,
-  .b1box,
-  .essay,
-  .hero:not(.directory-hero):not(.slice-hero),
-  .q:has(> .qh),
-  .lede,
-  .controls,
-  .result,
-  details.sec,
-  details.honesty,
-  details.module,
-  details.group,
-  article.day,
-  .panel,
-  #toc
-),
-.study-page:is([data-desk-page="dental-materials-guide"], [data-desk-page="dental-materials-quiz"]) .question {
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
   background: var(--desk-paper);
   border: 1px solid var(--desk-line);
   border-radius: var(--radius-lg);
   box-shadow: var(--desk-shadow);
-  transition: border-color 0.2s ease, box-shadow 0.24s ease;
 }
 
-.study-page .sec .card {
-  border-width: 1px 0 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.study-page :is(.qi img, .imgs img, .card > img, .pic img) {
-  border-color: var(--desk-line);
-  border-radius: var(--radius-md);
-}
-
-.study-page :is(.stem, .st, .ask, .card header h3) {
-  font-size: clamp(16.5px, 2.2vw, 19px);
-  line-height: 1.55;
-}
-
-/* Semantic Badges & Tags */
-.study-page :is(.tag:not(.warn, .ok, .n, .g, .bad), .b.sub, .badge) {
-  background: var(--desk-accent-soft);
-  color: var(--desk-accent-ink);
-  border: 1px solid rgba(27, 110, 243, 0.16);
-  border-radius: var(--radius-xs);
-  font-weight: 600;
-}
-.study-page :is(.tag.b, .tag.f:not(.ok)) {
-  background: var(--tag-tong-bg);
-  color: var(--tag-tong);
-  border-color: rgba(109, 40, 217, 0.16);
-}
-.study-page :is(.tag.warn, .tag.m, .noimg, .b.warn) {
-  background: var(--warnbg);
-  color: var(--warn);
-  border-color: var(--warn-line);
-}
-.study-page :is(.tag.g, .tag.ok, .b.exam) {
-  background: var(--okbg);
-  color: var(--ok);
-  border-color: var(--ok-line);
-}
-.study-page :is(.tag.bad, .tag.n) {
-  background: var(--badbg);
-  color: var(--bad);
-  border-color: var(--bad-line);
-}
-
-/* Interactive Options & Masked Answer Feedback */
-.study-page :is(.opt, .option) {
-  background: var(--desk-surface-subtle);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-md);
-  color: var(--desk-ink);
-  min-height: 44px;
-  align-items: center;
-  transition:
-    transform 0.22s var(--desk-spring-press),
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-@media (hover: hover) {
-  .study-page :is(button.opt, .opt:not(.lock), .option):hover:not(.right, .wrong, .wrongpick, .correct, .incorrect) {
-    background: var(--desk-accent-soft);
-    border-color: var(--desk-line-strong);
-  }
-}
-
-.study-page :is(.opt, .option):active:not(.lock) {
-  transform: scale(0.988);
-}
-
-.study-page :is(.opt.sel, .option.chosen):not(.right, .wrong, .wrongpick, .correct, .incorrect) {
-  background: var(--desk-accent-soft);
-  border-color: var(--desk-accent);
-  box-shadow: 0 0 0 1px var(--desk-accent);
-}
-
-.study-page .opt :is(.lb, .k) {
-  color: var(--desk-accent);
-  font-weight: 650;
-}
-
-/* Strict preservation of data-desk-mask="on" so pre-tagged .opt.right never leaks before answering */
-.study-page:not([data-desk-mask="on"]) .opt.right,
-.study-page .card.ans-on .opt.right,
-.study-page .option.correct {
-  background: var(--okbg);
-  border-color: var(--ok);
-  color: var(--desk-ink);
-}
-.study-page:not([data-desk-mask="on"]) .opt.right :is(.k, .lb),
-.study-page .card.ans-on .opt.right :is(.k, .lb) {
-  color: var(--ok);
-}
-
-.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick, .option.incorrect) {
-  background: var(--badbg);
-  border-color: var(--bad);
-  color: var(--desk-ink);
-}
-.study-page :is(.opt.wrong, .card.ans-on .opt.wrongpick) :is(.k, .lb) {
-  color: var(--bad);
-}
-
-.study-page .card.ans-on .opt.missed {
-  background: var(--warnbg);
-  border-color: var(--warn);
-}
-.study-page .card.ans-on .opt.missed :is(.k, .lb) { color: var(--warn); }
-
-.study-page .opt.mine:not(.right, .wrong, .wrongpick) {
-  background: var(--warnbg);
-  border-color: var(--warn);
-}
-
-.study-page .card.ok { border-left: 4px solid var(--ok); }
-.study-page .card.wrong { border-left: 4px solid var(--bad); }
-
-/* Answer Explanation Unfold Panel */
-.study-page .ans {
-  background: linear-gradient(150deg, #f8faff, var(--desk-fold));
-  border: 1px solid var(--desk-line-strong);
-  border-left: 3px solid var(--desk-accent);
-  border-radius: var(--radius-md);
-  color: var(--desk-ink);
-  padding: 12px 14px;
-  transform-origin: top center;
-}
-.study-page .ans.warn {
-  background: var(--warnbg);
-  border-color: var(--warn-line);
-  border-left: 3px solid var(--warn);
-}
-.study-page .ansline b { color: var(--ok); }
-.study-page .mine { color: var(--desk-muted); }
-.study-page .mine.ok { color: var(--ok); }
-
-/* Notes, Citations, Tables & Section Dividers */
-.study-page :is(.note.srcbox, .note.mid, .note.none, .ans .src, .src.no, .card .src:not(span), .prompt, .b1lead, .gap) {
-  background: var(--desk-surface-subtle);
-  color: var(--desk-ink-secondary);
-  border-color: var(--desk-line-strong);
-  border-radius: var(--radius-sm);
-}
-.study-page .note.srcbox code {
-  background: var(--desk-accent-soft);
-  color: var(--desk-accent-ink);
-  border-radius: 4px;
-  padding: 1px 5px;
-  overflow-wrap: anywhere;
-}
-.study-page .src::before,
-.study-page .src.no::before { color: var(--desk-muted); }
-
-.study-page :is(details pre, code, th) {
-  background: var(--desk-surface-subtle);
-  color: var(--desk-ink);
-}
-.study-page :is(th, td) { border-color: var(--desk-line); }
-.study-page :is(select, input[type="text"], input[type="search"], input[type="number"], textarea) {
-  background: var(--desk-paper);
-  color: var(--desk-ink);
-  border: 1px solid var(--desk-line-strong);
-  border-radius: var(--radius-sm);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.study-page :is(h2.part, article h2) {
-  background: linear-gradient(90deg, var(--desk-accent-soft), transparent 82%);
-  border-left: 4px solid var(--desk-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 8px 12px;
-}
-
-/* Page-Specific Normalization Overrides (Clean Light Harmonization) */
-.study-page[data-desk-page="learn"] .desk { width: min(100% - 36px, 1140px); }
-.study-page[data-desk-page="learn"] .directory-hero h1 {
-  font: 700 clamp(2rem, 4.4vw, 3.1rem)/1.12 var(--desk-display);
-  letter-spacing: -0.028em;
-}
-.study-page[data-desk-page="learn"] .subject {
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-}
-.study-page[data-desk-page="learn"] .subject h2 {
-  font: 650 1.35rem/1.25 var(--desk-display);
-}
-.study-page[data-desk-page="learn"] .resources a {
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  transition: background-color 0.18s ease, transform 0.22s var(--desk-spring-press);
-}
-@media (hover: hover) {
-  .study-page[data-desk-page="learn"] .resources a:hover {
-    background: var(--desk-surface-subtle);
-  }
-  .study-page[data-desk-page="learn"] .resources a:hover .arrow {
-    transform: translateX(3px);
-    color: var(--desk-accent);
-  }
-}
-.study-page[data-desk-page="learn"] .resources .arrow {
-  transition: transform 0.22s var(--desk-spring);
-  color: var(--desk-muted);
-}
-
-/* Imaging Desk Workbench */
-.study-page[data-desk-page="imaging-desk"] > .desk { max-width: 1480px; }
-.study-page[data-desk-page="imaging-desk"] .intro h1 {
-  font: 700 clamp(2rem, 4vw, 3rem)/1.12 var(--desk-display);
-  letter-spacing: -0.026em;
-}
-.study-page[data-desk-page="imaging-desk"] .brand {
-  font: 650 17px var(--desk-display);
-  letter-spacing: -0.01em;
-}
-.study-page[data-desk-page="imaging-desk"] .brand-mark {
-  border-radius: 8px;
-  background: var(--desk-gemini-bar);
-  color: #ffffff;
-}
-.study-page[data-desk-page="imaging-desk"] .panel {
-  border-radius: var(--radius-lg);
-}
-.study-page[data-desk-page="imaging-desk"] .image-area {
-  background: #edf2fa;
-}
-.study-page[data-desk-page="imaging-desk"] .action {
-  border-radius: var(--radius-md);
-  min-height: 42px;
-  transition: transform 0.24s var(--desk-spring-press), background-color 0.18s ease;
-}
-.study-page[data-desk-page="imaging-desk"] .file {
-  border-radius: var(--radius-md);
-  background: var(--desk-paper);
-  box-shadow: var(--desk-shadow-xs);
-}
-@media (hover: hover) {
-  .study-page[data-desk-page="imaging-desk"] .file:hover {
-    border-color: var(--desk-line-strong);
-    box-shadow: var(--desk-shadow-hover);
-    transform: translateY(-2px);
-  }
-}
-
-/* Premed & Epi Dark-Legacy Normalization */
-.study-page[data-desk-page="premed-guide"] :is(main h1, main h2, main h3, main h4, main p, main li, td, strong) {
-  color: var(--desk-ink);
-}
-.study-page[data-desk-page="premed-guide"] main h1 { border-bottom-color: var(--desk-line); }
-.study-page[data-desk-page="premed-guide"] main h2 { color: var(--desk-accent-ink); }
-.study-page[data-desk-page="premed-guide"] :is(blockquote, blockquote p, th) {
-  color: var(--desk-ink-secondary);
-}
-.study-page[data-desk-page="premed-guide"] :is(blockquote, tr:nth-child(even) td) {
-  background: var(--desk-surface-subtle);
-  border-color: var(--desk-line);
-}
-.study-page[data-desk-page="premed-guide"] blockquote {
-  border-left: 3px solid var(--desk-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-.study-page[data-desk-page="premed-guide"] :is(code, hr, .foot) { border-color: var(--desk-line); }
-.study-page[data-desk-page="premed-guide"] code {
-  background: var(--desk-accent-soft);
-  color: var(--desk-accent-ink);
-}
-.study-page[data-desk-page="premed-guide"] .go a {
-  background: var(--desk-accent);
-  color: #ffffff;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 4px 14px rgba(27, 110, 243, 0.24);
-}
-.study-page[data-desk-page="premed-guide"] .go a:hover { background: var(--desk-hover); }
-
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .q {
-  font-size: clamp(16.5px, 2.2vw, 18.5px);
-  line-height: 1.58;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .bar h1 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .bar h1 span {
-  color: var(--desk-muted);
-  font: 450 var(--text-sm) var(--desk-sans);
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .bar h1 .score {
-  color: var(--ok);
-  font-weight: 650;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) .hd {
-  color: var(--desk-muted);
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button {
-  background: var(--desk-paper);
-  border-color: var(--desk-line);
-  color: var(--desk-ink-secondary);
-  border-radius: var(--radius-pill);
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button.on {
-  background: var(--desk-accent);
-  border-color: var(--desk-accent);
-  color: #ffffff;
-}
-.study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button.show {
-  background: var(--desk-accent-soft);
-  border-color: rgba(27, 110, 243, 0.24);
-  color: var(--desk-accent-ink);
-  border-radius: var(--radius-md);
-  font-weight: 600;
-}
-@media (hover: hover) {
-  .study-page:is([data-desk-page="premed-quiz"], [data-desk-page="epi-quiz"]) button.show:hover {
-    background: var(--desk-accent);
-    border-color: var(--desk-accent);
-    color: #ffffff;
-  }
-}
-
-/* Odontogenic & Patho Slice Desks */
-.study-page[data-desk-page="odontogenic"] #score {
-  max-width: var(--desk-width);
-  margin: 0 auto 14px;
-  background: var(--desk-surface-elevated);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-md);
-  box-shadow: var(--desk-shadow-xs);
-}
-.study-page[data-desk-page="odontogenic"] .card > .q { font-size: 18.5px; }
-.study-page[data-desk-page="odontogenic"] details,
-.study-page[data-desk-page="patho"] details {
-  background: var(--desk-paper);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--desk-shadow-xs);
-}
-
-/* Imaging List, Quiz & Notes */
-.study-page.hide-ans[data-desk-page="imaging-list"] .ans b {
-  background: #dbe4f3;
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
   color: transparent;
-  border-radius: 4px;
-}
-.study-page[data-desk-page="imaging-quiz"] :is(.prompt b, summary) { color: var(--desk-accent-ink); }
-.study-page[data-desk-page="imaging-quiz"] details {
-  background: var(--desk-surface-subtle);
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-md);
-}
-.study-page[data-desk-page="imaging-quiz"] details .ans {
-  background: transparent;
-  border: 0;
-  padding: 4px 0 0;
-  color: var(--desk-accent-ink);
-  font-family: var(--desk-display);
-  font-weight: 650;
-  font-size: 17.5px;
-}
-.study-page[data-desk-page="imaging-notes"] blockquote {
-  background: var(--desk-surface-subtle);
-  border-left: 3px solid var(--desk-accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 10px 16px;
-}
-.study-page[data-desk-page="imaging-notes"] h2 {
-  border-bottom-color: var(--desk-line);
-}
-.study-page[data-desk-page="pharm"] details {
-  border: 1px solid var(--desk-line);
-  border-radius: var(--radius-lg);
-}
-
-/* Standalone pages using shared nav without local shell */
-.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 0 auto;
-  padding: 6px 0;
-}
-.study-page:is([data-desk-page="patho"], [data-desk-page="premed-environment"]) .study-desk-links a {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 13px;
-  text-decoration: none;
-}
-.study-page[data-desk-page="premed-environment"] { margin: 0; line-height: 1.65; }
-.study-page[data-desk-page="premed-environment"] main {
-  box-sizing: border-box;
-  max-width: var(--desk-width);
-  margin: auto;
-  padding: 14px 16px 36px;
-}
-.study-page[data-desk-page="premed-environment"] .card { padding: 16px 18px; margin-block: 12px; }
-.study-page[data-desk-page="premed-environment"] .card h3 { margin: 0; font-size: 18px; }
-.study-page[data-desk-page="premed-environment"] summary {
-  cursor: pointer;
-  padding: 6px 0;
-  color: var(--desk-accent);
-  font-weight: 600;
-}
-.study-page[data-desk-page="patho"] .card.key { border-inline-start: 4px solid var(--desk-accent); }
-.study-page[data-desk-page="patho"] .bar button.primary { color: #ffffff; }
-.study-page:is([data-desk-page="pharm-endodontic"], [data-desk-page="pharm-perio"]) :is(.card .body th, .numt th) {
-  background: var(--desk-surface-subtle);
-  color: var(--desk-ink);
+  border-radius: 5px;
+  user-select: none;
 }
 
 /* Smooth Spring Answer Unfold Motion */
@@ -1025,68 +1410,791 @@ body.study-page {
   .study-page:not(:has(#revealAll.on)) .ans.show,
   .study-page:not(.showAll) .card.shown .ans,
   .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
-    animation: desk-unfold 0.28s var(--desk-ease-out) both;
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
   }
   .study-page:has(#showAll.on) .ans.on { animation: none; }
 }
 
 @keyframes desk-unfold {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
-/* Responsive Breakpoints (iPad Portrait 768-860px & Mobile <=540px) */
-@media (max-width: 880px) {
-  .study-page > :is(header, .top:not(button)),
-  .study-page[data-desk-page="premed-quiz"] > .bar,
-  .study-page[data-desk-page="epi-quiz"] > .bar {
-    margin-inline: 12px;
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
   }
-  .study-page[data-desk-page="odontogenic"] #score { margin-inline: 14px; }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 540px) {
-  .study-page .study-desk-links { gap: 6px 8px; }
-  .study-page .study-desk-links > span { margin-inline-start: 0; }
-  .study-page .study-course-links { grid-template-columns: 1fr; }
-  .study-page > :is(header, .top:not(button)),
-  .study-page .study-hero,
-  .study-page[data-desk-page="premed-quiz"] > .bar,
-  .study-page[data-desk-page="epi-quiz"] > .bar {
-    padding: 16px;
-    border-radius: var(--radius-lg);
+  .desk-segment a,
+  .desk-segment button { padding: 0 10px; font-size: 12.5px; }
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .study-page *,
-  .study-page *::before,
-  .study-page *::after {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 </style>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disclosures = new WeakMap();
+  const disclosureRoots = new WeakSet();
+
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function setDetailsOpen(details, open, { animate = true } = {}) {
+    const prior = disclosures.get(details);
+    if ((prior?.open ?? details.open) === open && (animate || !prior)) return;
+    const start = details.getBoundingClientRect().height;
+    if (prior) {
+      prior.animation.cancel();
+      prior.restore();
+      disclosures.delete(details);
+    }
+    details.open = open;
+    if (!animate || reducedMotion.matches || !details.animate || !start) return;
+    const end = details.getBoundingClientRect().height;
+    if (!end || Math.abs(start - end) < 1) return;
+
+    const style = details.style;
+    const { boxSizing, height, overflow } = style;
+    const restore = () => {
+      style.boxSizing = boxSizing;
+      style.height = height;
+      style.overflow = overflow;
+    };
+    details.open = true;
+    style.boxSizing = 'border-box';
+    style.height = `${start}px`;
+    style.overflow = 'hidden';
+    const animation = details.animate({ height: [`${start}px`, `${end}px`] }, {
+      duration: open ? 290 : 210,
+      easing: open ? 'cubic-bezier(0.22, 1.08, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+    });
+    disclosures.set(details, { animation, open, restore });
+    animation.onfinish = () => {
+      if (disclosures.get(details)?.animation !== animation) return;
+      details.open = open;
+      restore();
+      disclosures.delete(details);
+    };
+  }
+
+  function wireSmoothDetails(root = document) {
+    if (disclosureRoots.has(root)) return;
+    disclosureRoots.add(root);
+    root.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const summary = event.target.closest?.('summary');
+      const details = summary?.parentElement;
+      if (!details?.matches('details') || summary !== details.querySelector(':scope > summary')
+        || event.target.closest('a, button, input, label, select, textarea, [contenteditable]')
+        || !details.animate) return;
+      if (reducedMotion.matches && !disclosures.has(details)) return;
+      event.preventDefault();
+      setDetailsOpen(details, !(disclosures.get(details)?.open ?? details.open), { animate: !reducedMotion.matches });
+    });
+  }
+
+  function revealLinkedSection(hash) {
+    if (!hash) return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details.desk-fold') && !(disclosures.get(parent)?.open ?? parent.open)) {
+        setDetailsOpen(parent, true, { animate: false });
+        changed = true;
+      }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+
+  function initShell() {
+    applyTheme(savedTheme());
+    wireSmoothDetails();
+    revealLinkedSection(location.hash);
+    window.addEventListener('hashchange', () => revealLinkedSection(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href*="#"]');
+      if (link?.pathname === location.pathname && link.origin === location.origin
+        && link.search === location.search) revealLinkedSection(link.hash);
+    });
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    wireSmoothDetails,
+    setDetailsOpen,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+<script id="study-desk-source-flow">
+/* Present the original test cards one round at a time. Source renderers and answer keys stay in place. */
+document.addEventListener('DOMContentLoaded', () => {
+  const byId = id => document.getElementById(id);
+  const page = document.body.dataset.deskPage;
+  const paper = byId('source-paper');
+  const stage = byId('flow-stage');
+  const drawer = byId('filter-drawer');
+  const dock = byId('flow-dock');
+  const auto = byId('pref-auto-advance');
+  const historyKey = 'study-desk:source-flow:v3:' + page;
+  const points = new Map();
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(historyKey)) || {}; } catch {}
+  saved.wrong ||= {};
+  auto.checked = saved.auto === true;
+
+  function persist() {
+    try { localStorage.setItem(historyKey, JSON.stringify(saved)); } catch {}
+  }
+
+  const node = (tag, content, cls) => {
+    const el = document.createElement(tag);
+    if (content) el.textContent = content;
+    if (cls) el.className = cls;
+    return el;
+  };
+  function button(label, action, cls) {
+    const el = node('button', label, cls);
+    el.type = 'button';
+    el.addEventListener('click', action);
+    return el;
+  }
+  const read = (el, selector) => el.querySelector(selector)?.textContent.trim() || '';
+
+  function clonePart(part) {
+    const cloned = part.cloneNode(true);
+    cloned.removeAttribute('id');
+    for (const el of cloned.querySelectorAll('[id]')) el.removeAttribute('id');
+    return cloned;
+  }
+
+  function option(el, keySelector) {
+    const key = read(el, keySelector);
+    const label = clonePart(el);
+    label.querySelector(keySelector)?.remove();
+    return { el, key, text: label.textContent.trim().replace(/^[.．]\s*/, '') };
+  }
+
+  const adapters = {
+    'epi-quiz'() {
+      const originals = new Map(DATA.map(q => [
+        ['q', q.exam.slice(-3), q.no].join('-'), q
+      ]));
+      return [...paper.querySelectorAll('#list .card')].map(el => {
+        const q = originals.get(el.id);
+        return {
+          el, id: el.id, stem: read(el, '.q'), source: read(el, '.hd .tag'),
+          options: [...el.querySelectorAll('.opt')].map(opt => option(opt, '.k')),
+          key: q?.answer || '', multi: q?.type === '多选题', reveal: '.show'
+        };
+      });
+    },
+    'premed-quiz'() {
+      const originals = new Map(DATA.map(q => [String(q.no), q]));
+      return [...paper.querySelectorAll('#list .card')].map(el => {
+        const no = read(el, '.hd span:nth-child(2)').match(/\d+/)?.[0];
+        const q = originals.get(no);
+        return {
+          el, id: no, stem: read(el, '.q'), source: read(el, '.hd span:nth-child(2)'),
+          options: [...el.querySelectorAll('.opt')].map(opt => option(opt, '.k')),
+          key: q?.type === '填空题' ? '' : q?.answer || '', multi: q?.type === '多选题',
+          reveal: '.show'
+        };
+      });
+    },
+    'pharm'() {
+      const originals = new Map(DATA.cards.map(q => [q.id, q]));
+      return [...paper.querySelectorAll('#list .card')].map(el => {
+        const q = originals.get(el.dataset.id);
+        return {
+          el, id: q.id, stem: read(el, '.stem'), source: read(el, '.src'),
+          options: [...el.querySelectorAll('.opt')].map(opt => option(opt, '.lb')),
+          key: q.graded && q.kind === 'single' ? q.ans : '', reveal: '.act-show',
+          record: key => el.querySelector('.opt[data-lb="' + key + '"]')?.click(),
+          priorWrong: () => state[q.id]?.mark === 'no'
+            || Boolean(q.graded && q.kind === 'single' && state[q.id]?.pick && state[q.id].pick !== q.ans),
+        };
+      });
+    },
+    'pharm-mock'() {
+      const make = (el, id, key, reveal) => ({
+        el, id, stem: read(el, '.st'), source: read(el, '.qh') || 'B1 配伍题',
+        options: [...el.querySelectorAll('.opt')].map(opt => option(opt, '.lb')),
+        key, reveal,
+        record: pick => el.querySelector('.opt[data-lb="' + pick + '"]')?.click(),
+        priorWrong: () => Boolean(key && st[id]?.pick && st[id].pick !== key),
+      });
+      const single = [...paper.querySelectorAll('#single > .q')]
+        .map((el, i) => make(el, 's' + i, D.single[i].ans, '.show'));
+      const fill = [...paper.querySelectorAll('#fill > .q')]
+        .map((el, i) => make(el, 'f' + i, '', '.y'));
+      const b1 = [...paper.querySelectorAll('#b1 .b1q')].map(el => ({
+        ...make(el, el.dataset.id, '', '.bs'),
+        context: el.parentElement.querySelector('.b1lead')
+      }));
+      const cases = [...paper.querySelectorAll('#cases > .q')].map((el, i) => ({
+        ...make(el, 'c' + i, '', '.cs'),
+        stem: [read(el, '.st'), el.querySelector('.st').nextElementSibling.textContent.trim()].join('\n'),
+        draft: el.querySelector('textarea')
+      }));
+      const essays = [...paper.querySelectorAll('#essays > .essay')].map((el, i) => ({
+        ...make(el, 'e' + i, '', '.es'),
+        draft: el.querySelector('textarea')
+      }));
+      return [...single, ...fill, ...b1, ...cases, ...essays];
+    },
+    'imaging-exam'() {
+      const onlyFilm = document.body.classList.contains('only-film');
+      return [...paper.querySelectorAll('main .card')].filter(el => !onlyFilm || el.querySelector('.imgs img'))
+        .filter(el => !el.hidden).map(el => {
+          const key = read(el, '.ansline b');
+          const no = read(el, '.no');
+          return {
+            el, id: el.id, stem: read(el, 'header h3'), source: '原卷 ' + no,
+            options: [...el.querySelectorAll('.opts li')].map(opt => option(opt, 'b')),
+            key, notes: '.ansline, .note, .imgs',
+            record: choice => el.querySelector('[data-choice="' + choice + '"]')?.click(),
+            priorWrong: () => {
+              const picked = el.querySelector('.practice-pick')?.dataset.choice;
+              return Boolean(picked && picked !== key);
+            },
+          };
+        });
+    }
+  };
+
+  function collect() {
+    return adapters[page]().filter(card => card.id && (card.stem || card.options.length)).map(card => {
+      const keys = String(card.key || '').match(/[A-Z]/g) || [];
+      card.keys = keys.length && keys.every(key => card.options.some(opt => opt.key === key))
+        && (card.multi || keys.length === 1) ? new Set(keys) : null;
+      points.set(card.id, card);
+      return card;
+    });
+  }
+
+  let mode = 'flow';
+  let view = 'all';
+  let round;
+  let timer;
+  const stopAuto = () => clearTimeout(timer);
+  const wrong = card => saved.wrong[card.id] ?? card.priorWrong?.() ?? false;
+  const history = () => [...points.values()].filter(wrong);
+  const closeMenu = () => {
+    const menu = document.querySelector('[data-desk-popover]');
+    menu.hidden = true;
+    document.querySelector('[data-desk-menu-toggle]').setAttribute('aria-expanded', 'false');
+  };
+
+  function openFilters(open) {
+    drawer.hidden = !open;
+    byId('filter-toggle').setAttribute('aria-expanded', String(open));
+  }
+
+  function start(source, from = 0) {
+    stopAuto();
+    const size = byId('flow-size').value === 'all' ? source.length : 10;
+    round = { cards: source.slice(from, from + size), cursor: 0, entries: new Map(), done: false, submitted: false };
+    render();
+  }
+
+  function step(delta) {
+    stopAuto();
+    if (round.cursor + delta < 0) return;
+    if (round.cursor + delta >= round.cards.length) round.done = true;
+    else round.cursor += delta;
+    render();
+  }
+
+  function entry(card) {
+    if (!round.entries.has(card.id)) round.entries.set(card.id, { choices: new Set(), outcome: '' });
+    return round.entries.get(card.id);
+  }
+
+  function check(card) {
+    const result = entry(card);
+    if (!card.keys || !result.choices.size || result.outcome) return;
+    const right = result.choices.size === card.keys.size && [...result.choices].every(key => card.keys.has(key));
+    result.outcome = right ? 'right' : 'wrong';
+    if (card.options.length && card.keys.size === 1 && !card.multi) card.record?.([...result.choices][0]);
+    saved.wrong[card.id] = !right || result.marked === true;
+    persist();
+  }
+
+  function select(card, key) {
+    const result = entry(card);
+    if (result.outcome || round.submitted) return;
+    if (card.multi) {
+      if (result.choices.has(key)) result.choices.delete(key);
+      else result.choices.add(key);
+    } else {
+      result.choices = new Set([key]);
+      if (mode === 'flow') check(card);
+    }
+    renderAnswer(card);
+  }
+
+  function renderAnswer(card) {
+    const firstKey = document.activeElement?.dataset.flowOption;
+    const activeCard = document.activeElement?.closest('.flow-card')?.dataset.sourceCard;
+    render();
+    if (activeCard && activeCard === card.id) {
+      if (entry(card).outcome && mode === 'flow') byId('dock-next').focus({ preventScroll: true });
+      else if (firstKey) {
+        const prompt = [...stage.querySelectorAll('.flow-card')].find(el => el.dataset.sourceCard === activeCard);
+        prompt?.querySelector('[data-flow-option="' + firstKey + '"]')?.focus({ preventScroll: true });
+      }
+    }
+    if (mode === 'flow' && entry(card).outcome === 'right' && auto.checked) timer = setTimeout(() => step(1), 950);
+  }
+
+  function notes(card, outcome) {
+    const box = node('div', '', 'flow-explain ' + ({right:'is-ok', wrong:'is-miss'}[outcome] || 'is-note'));
+    const title = {right:'与来源答案一致', wrong:'与来源答案不同，已加入回练'}[outcome] || '参考要点';
+    box.append(node('div', title, 'flow-explain-title'));
+    const ans = card.el.querySelector('.ans');
+    if (card.reveal && ans && (!ans.childNodes.length || (outcome === 'note' && !ans.classList.contains('on') && !ans.classList.contains('visible')))) {
+      // Only invoke the native reveal when there is something to initialize or record.
+      if (!ans.childNodes.length || card.reveal === '.y') card.el.querySelector(card.reveal)?.click();
+    }
+    if (card.notes) for (const part of card.el.querySelectorAll(card.notes)) {
+      const copy = clonePart(part);
+      if (part.classList.contains('imgs')) copy.classList.add('panel', 'lightbox');
+      box.append(copy);
+    }
+    if (ans) for (const part of ans.childNodes) box.append(part.cloneNode(true));
+    return box;
+  }
+
+  function prompt(card) {
+    const result = entry(card);
+    const outcome = result.outcome || (round.submitted ? 'note' : '');
+    const el = node('article', '', 'flow-card');
+    el.dataset.sourceCard = card.id;
+    if (mode === 'flow') el.dataset.studyCardActive = '';
+    const top = node('div', '', 'flow-card-top');
+    top.append(node('span', card.source, 'flow-source-chip'));
+    const type = node('span', card.keys ? (card.multi ? '多选题' : '单选题') : '参考核对', 'desk-tag');
+    type.dataset.kind = card.keys ? 'quiz' : 'recall';
+    top.append(type);
+    el.append(top);
+    if (card.context) el.append(clonePart(card.context));
+    const title = node('h2', card.stem, 'flow-stem');
+    title.style.whiteSpace = 'pre-line';
+    el.append(title);
+    if (card.draft && !outcome) {
+      const draft = clonePart(card.draft);
+      draft.value = card.draft.value;
+      draft.addEventListener('input', () => {
+        card.draft.value = draft.value;
+        card.draft.dispatchEvent(new Event('input'));
+      });
+      el.append(draft);
+    }
+
+    if (card.options.length) {
+      const opts = node('div', '', 'flow-options');
+      for (const {key, text} of card.options) {
+        const opt = button('', () => select(card, key), 'flow-opt');
+        opt.dataset.flowOption = key;
+        opt.append(node('span', key, 'flow-opt-key'), node('span', text));
+        opt.disabled = Boolean(outcome || !card.keys);
+        if (outcome && card.keys?.has(key)) opt.classList.add('is-correct');
+        else if (result.choices.has(key)) opt.classList.add(outcome ? 'is-miss' : 'is-picked');
+        if (!opt.disabled) opt.setAttribute('aria-pressed', String(result.choices.has(key)));
+        opts.append(opt);
+      }
+      el.append(opts);
+    }
+    if (!outcome && mode === 'flow') {
+      const actions = node('div', '', 'flow-summary-actions');
+      if (!card.keys) actions.append(button('翻开参考要点', () => {
+        result.outcome = 'note';
+        renderAnswer(card);
+      }, 'primary'));
+      if (card.keys && card.multi) {
+        const confirm = button('核对作答', () => { check(card); renderAnswer(card); }, 'primary');
+        confirm.disabled = !result.choices.size;
+        actions.append(confirm);
+      }
+      if (actions.childElementCount) el.append(actions);
+    }
+    if (outcome) el.append(notes(card, outcome));
+    return el;
+  }
+
+  function summary() {
+    const panel = node('article', '', 'flow-summary');
+    if (!round.cards.length) {
+      panel.append(node('h2', '这个范围暂时没有题'), button('打开筛选', () => openFilters(true)));
+      return panel;
+    }
+    const gradable = round.cards.filter(card => card.keys && entry(card).outcome);
+    const score = gradable.filter(card => entry(card).outcome === 'right').length;
+    if (gradable.length) {
+      const ring = node('div', String(score), 'flow-summary-ring');
+      ring.append(node('small', ' / ' + gradable.length));
+      panel.append(ring);
+    }
+    const retry = round.cards.filter(card => entry(card).outcome === 'wrong' || entry(card).marked);
+    const completed = round.cards.filter(card => entry(card).outcome).length;
+    panel.append(node('h2', '本轮小结'), node('p', `完成 ${completed} 题 · 待回练 ${retry.length} 题 · 跳过 ${round.cards.length - completed} 题`));
+    const actions = node('div', '', 'flow-summary-actions');
+    if (retry.length) actions.append(button('趁热重练错题', () => start(retry), 'primary'));
+    actions.append(button('再来下一轮 10 题 →', () => {
+      const source = view === 'wrong' ? history() : collect();
+      const next = source.findIndex(card => card.id === round.cards.at(-1)?.id) + 1;
+      byId('flow-size').value = '10';
+      start(source, next < source.length ? next : 0);
+    }, retry.length ? '' : 'primary'));
+    actions.append(button('切整卷看全部解析', () => { round.submitted = true; setMode('paper'); }));
+    panel.append(actions);
+    return panel;
+  }
+
+  function render() {
+    const card = round.cards[round.cursor];
+    const paperMode = mode === 'paper';
+    byId('flow-counter').textContent = paperMode ? `整卷模拟 · ${round.cards.length} 题`
+      : !card || round.done ? '本轮小结' : `第 ${round.cursor + 1} / ${round.cards.length} 题`;
+    byId('flow-progress-fill').style.width = card ? (round.done ? 100 : round.cursor * 100 / round.cards.length) + '%' : '0%';
+    byId('filter-summary').textContent = (view === 'wrong' ? '历史错题' : '当前范围') + ' · ' + (byId('flow-size').value === 'all' ? '全部' : '10 题');
+    byId('menu-wrong-count').textContent = history().length + ' 题';
+    dock.hidden = mode !== 'flow' || !card || round.done;
+    if (mode === 'source') return;
+    const fragment = document.createDocumentFragment();
+    if (paperMode && round.cards.length) {
+      for (const item of round.cards) fragment.append(prompt(item));
+      if (!round.submitted) fragment.append(button('交卷并核对', () => {
+        round.cards.forEach(check);
+        round.submitted = true;
+        render();
+      }, 'primary'));
+      else fragment.append(summary());
+    } else if (!card || round.done) {
+      fragment.append(summary());
+    } else {
+      const result = entry(card);
+      const last = round.cursor + 1 === round.cards.length;
+      const unsure = byId('dock-unsure');
+      const next = byId('dock-next');
+      byId('dock-prev').disabled = round.cursor === 0;
+      const marked = result.marked ?? wrong(card);
+      unsure.setAttribute('aria-pressed', String(marked));
+      unsure.textContent = marked ? '✓ 已标复习' : result.outcome === 'right' ? '有点蒙 · 记错题' : '标待复习';
+      unsure.onclick = () => {
+        stopAuto();
+        result.marked = !marked;
+        saved.wrong[card.id] = !marked || result.outcome === 'wrong';
+        persist();
+        render();
+      };
+      next.textContent = result.outcome ? (last ? '看本轮小结 →' : '下一题 →') : (last ? '结束本轮' : '先跳过 ›');
+      next.classList.toggle('is-primary', Boolean(result.outcome));
+      fragment.append(prompt(card));
+    }
+    stage.replaceChildren(fragment);
+  }
+
+  function setMode(next) {
+    stopAuto();
+    mode = next;
+    paper.hidden = next !== 'source';
+    stage.hidden = next === 'source';
+    byId('flow-progress-wrap').hidden = next === 'source';
+    openFilters(next === 'source');
+    for (const ctrl of document.querySelectorAll('[data-flow-mode]')) {
+      ctrl.setAttribute('aria-pressed', String(ctrl.dataset.flowMode === mode));
+    }
+    closeMenu();
+    render();
+  }
+
+  function openSourceAnchor() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if (!id) return;
+    const target = byId(id);
+    if (!target || !paper.contains(target)) return;
+    setMode('source');
+    requestAnimationFrame(() => target.scrollIntoView());
+  }
+
+  auto.addEventListener('change', () => { saved.auto = auto.checked; persist(); if (!auto.checked) stopAuto(); });
+  byId('filter-toggle').onclick = () => openFilters(drawer.hidden);
+  byId('flow-start').onclick = () => {
+    view = 'all';
+    start(collect());
+    openFilters(mode === 'source');
+  };
+  byId('dock-prev').onclick = () => step(-1);
+  byId('dock-next').onclick = () => step(1);
+  byId('menu-wrong-btn').onclick = () => { view = 'wrong'; start(history()); setMode('flow'); };
+  byId('menu-source-btn').onclick = () => setMode('source');
+  for (const control of document.querySelectorAll('[data-flow-mode]')) {
+    control.onclick = () => setMode(control.dataset.flowMode);
+  }
+  document.addEventListener('keydown', event => {
+    if (mode !== 'flow' || !drawer.hidden || !document.querySelector('[data-desk-popover]').hidden
+      || round.done || !round.cards.length || event.ctrlKey || event.metaKey || event.altKey
+      || event.target.closest?.('input, textarea, select, button, a, summary, [contenteditable]')) return;
+    const card = round.cards[round.cursor];
+    const opt = card.options.find(({key}) => key === event.key.toUpperCase()) || card.options[Number(event.key) - 1];
+    if (opt && card.keys && !entry(card).outcome) select(card, opt.key);
+    else if (event.key === 'Enter' && card.multi && entry(card).choices.size && !entry(card).outcome) { check(card); renderAnswer(card); }
+    else if (event.key === ' ' || event.key === 'Enter') step(1);
+    else if (event.key === 'ArrowLeft') step(-1);
+    else return;
+    event.preventDefault();
+  });
+
+  start(collect());
+  openSourceAnchor();
+  window.addEventListener('hashchange', openSourceAnchor);
+}, { once: true });
+</script>
 </head>
-<body class="study-page" data-desk-page="pharm-mock">
-<div class="study-desk-nav" role="navigation" aria-label="学习台导航"><div class="study-desk-links"><a href="../../index.html">← 返回学习台</a><a href="../../learn/index.html">帮学总入口</a><a href="../index.html">口腔临床药物学</a><span>模拟试卷</span></div></div>
+<body class="study-page" data-desk-page="pharm-mock" data-desk-subject="口腔临床药物学" data-desk-title="药物学模拟试卷" data-desk-kind="quiz" data-desk-flow="source">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">口腔临床药物学</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="学科内切换">
+        <a href="../index.html">抽查</a>
+        <span aria-current="page">模拟卷</span>
+        <a href="../guide/index.html">指南</a>
+      </nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="刷题偏好与更多">⋯</button>
+      <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">刷题模式</span>
+          <div class="desk-segment" role="group" aria-label="刷题模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-flow-mode="flow" aria-pressed="true" style="flex:1">心流单题</button>
+            <button type="button" data-flow-mode="paper" aria-pressed="false" style="flex:1">整卷模拟</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">判题节奏</span>
+          <label class="desk-popover-row">
+            <span>答对自动下一题<small>默认关闭，答对也停住看一眼解析</small></span>
+            <input type="checkbox" class="desk-switch" id="pref-auto-advance" data-flow-auto-advance>
+          </label>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
+          <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随</button>
+            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">快捷动作</span>
+          <div class="desk-popover-actions" data-desk-transfer-slot>
+            <button type="button" id="menu-wrong-btn"><span>只练历史错题</span><span id="menu-wrong-count">0 题</span></button>
+            <button type="button" id="menu-source-btn">查看原题列表</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="desk">
+  <div class="flow-progress-wrap" id="flow-progress-wrap">
+    <div class="flow-progress-track" aria-hidden="true"><div class="flow-progress-fill" id="flow-progress-fill"></div></div>
+    <div class="flow-meta-bar">
+      <span class="flow-counter" id="flow-counter" role="status">准备就绪</span>
+      <button type="button" class="flow-filter-chip" id="filter-toggle" aria-expanded="false" aria-controls="filter-drawer">
+        <span id="filter-summary">当前范围 · 10 题</span><span aria-hidden="true">▾</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="controls" id="filter-drawer" aria-label="选题设置" hidden>
+
+    <div class="tools">
+      <label>每轮题量 <select id="flow-size"><option value="10">10 题一小轮</option><option value="all">全部</option></select></label>
+      <button type="button" id="flow-start" class="primary">按此范围开始</button>
+    </div>
 <header><div class="wrap">
 <h1>口腔临床药物学 · 模拟试卷</h1>
 <div class="sub">本卷实际 35 单选 + 15 填空 + 9 道 B1 小题 + 3 案例 + 4 论述 = 66 题。少于大纲的 70~80，原因是可用真题不够（见下条），未凑数。</div>
 </div></header>
-
-<div class="wrap">
 <div class="bar">
 <div class="sc" id="sc">单选 0 / 35 · 填空 0 / 15</div>
 <button class="btn" id="showAll">显示全部答案</button>
 <button class="btn" id="reset">重来</button>
 </div>
+  </section>
+  <section class="flow-stage" id="flow-stage" aria-live="polite"></section>
+</div>
+<div id="source-paper" hidden>
+<div class="wrap">
+
 
 <h2 class="part">一、单选题 <small>35 题 · 每题 1 分 · 点选项即判</small></h2>
 <div class="note">这 35 题从有答案键的原题中按考点去重，题卡注明答案来源。第 4、5 题有数字口径提示，第 10 题偏根管病原学，详见<a href="../guide/index.html#题库核对">学习指南的题库核对</a>。</div>
@@ -1119,7 +2227,16 @@ body.study-page {
 作业只读，未代答未代交。
 </div>
 </div>
-
+</div>
+<div class="flow-dock" id="flow-dock" role="region" aria-label="答题快捷栏" hidden>
+  <div class="flow-dock-left">
+    <button type="button" class="dock-btn" id="dock-prev" aria-label="上一题">‹ 上一题</button>
+    <button type="button" class="dock-btn" id="dock-unsure" aria-pressed="false">标待复习</button>
+  </div>
+  <div class="flow-dock-right">
+    <button type="button" class="dock-btn is-primary" id="dock-next">下一题 →</button>
+  </div>
+</div>
 <script>
 const D = {"single":[{"no":1,"ch":"十七·牙体牙髓","stem":"患者，女，30岁，右上后牙因深龋复合树脂充填治疗1周后出现自发痛，冷热刺激加重。检查：17远中邻牙合面树脂充填物，冷诊(+)，热诊(+)，叩诊不适，不松动度。17拟行根管治疗术，当日开髓因根髓探痛明显封多聚甲醛失活剂，封药时间为2周。其主要原因为","opts":[["A","甲醛有凝固蛋白的作用"],["B","多聚甲醛具有神经毒性"],["C","可导致平滑肌扩张、出血"],["D","引起毛细血管内皮细胞的损害"],["E","封药时间过长可引起药物性根尖周炎"]],"ans":"E","src":"作业「第二十章牙体牙髓病用药」第 10 题","st":"平台标答"},{"no":2,"ch":"十七·牙体牙髓","stem":"关于酸性磷酸氟用法，下列说法正确是","opts":[["A","第一年每月使用1次，第二年每季度使用1次"],["B","第一年每月使用1次，第二年每半年使用1次"],["C","第一年每季度使用1次，第二年每季度使用1次"],["D","第一年每季度使用1次，第二年每半年使用1次"],["E","第一年每半年使用1次，第二年每年使用1次"]],"ans":"D","src":"作业「第二十章牙体牙髓病用药」第 1 题","st":"平台标答"},{"no":3,"ch":"八·局麻","stem":"患儿，男，10岁，40kg，牙髓治疗时拟用0.5%利多卡因行浸润麻醉，其一次给药总量不得超过","opts":[["A","40mg"],["B","80mg"],["C","120mg"],["D","180mg"],["E","500mg"]],"ans":"D","src":"作业「第九章局部麻醉药」第 4 题","st":"平台标答"},{"no":4,"ch":"八·局麻","stem":"患者，女，46岁，使用局部麻醉药后，出现高铁血红蛋白血症，其浓度达一定量时应按急诊处理，否则可危及生命。该浓度","opts":[["A","0.05"],["B","0.1"],["C","0.2"],["D","0.25"],["E","30%以上"]],"ans":"E","src":"作业「第九章局部麻醉药」第 9 题","st":"平台标答"},{"no":5,"ch":"十六·消毒防腐","stem":"患者，女，38岁，为中度四环素牙，因牙齿颜色灰黄对美观影响较大，患者要求美白牙齿。漂白牙齿可使用的药物是","opts":[["A","2%戊二醛"],["B","2%高锰酸钾"],["C","3%过氧化氢"],["D","30%过氧化氢"],["E","5.25%次氯酸钠"]],"ans":"D","src":"作业「第十六章消毒防腐药」第 5 题","st":"平台标答"},{"no":6,"ch":"十七·牙体牙髓","stem":"氢氧化钙糊剂根管消毒封药的时间是（）","opts":[["A","1天"],["B","2天"],["C","3天"],["D","4天"],["E","7天"]],"ans":"E","src":"课件 第十七章 牙体牙髓病用药 第 92 页","st":"课件原文"},{"no":7,"ch":"十七·牙体牙髓","stem":"患者，女，27岁，自幼生活在高氟地区，牙齿发黄，影响美观而就诊。检查：全口牙齿不同程度白垩色到褐色斑块，上前牙明显，个别牙有牙釉质缺损，牙髓活力检测正常，叩诊(-)。因患者不便多次到医院就诊，拟用过氧化脲行家庭漂白术改善牙齿颜色，以下正确的使用方法为","opts":[["A","夜间治疗，15%过氧化脲佩戴1.5小时~2小时更换凝胶"],["B","夜间治疗，15%过氧化脲佩戴3小时~4小时更换凝胶"],["C","夜间治疗，15%过氧化脲佩戴7小时~8小时更换凝胶"],["D","白天治疗，15%过氧化脲佩戴1.5小时~2小时更换凝胶"],["E","白天治疗，15%过氧化脲佩戴4小时~6小时更换凝胶"]],"ans":"D","src":"作业「第二十章牙体牙髓病用药」第 6 题","st":"平台标答"},{"no":8,"ch":"十七·牙体牙髓","stem":"以下关于戊二醛的说法错误的是","opts":[["A","性质不稳定，使用前需新鲜配制"],["B","可对牙髓组织产生快速固定作用"],["C","可以产生抗原性，抗原性较甲醛甲酚强"],["D","固定效果好，作用缓慢，刺激性小，毒性低"],["E","在牙髓组织内扩散局限，对恒牙胚无明显影响"]],"ans":"C","src":"作业「第二十章牙体牙髓病用药」第 3 题","st":"平台标答"},{"no":9,"ch":"八·局麻","stem":"患者，女，59岁，60kg，拔牙时拟用4%阿替卡因进行局部浸润麻醉，在行浸润麻醉进行相关检查时，以下情形应谨慎使用的是","opts":[["A","糖尿病"],["B","高血压"],["C","心律失常"],["D","窄角青光眼"],["E","甲状腺功能亢进"]],"ans":"A","src":"作业「第九章局部麻醉药」第 1 题","st":"平台标答"},{"no":10,"ch":"十七·牙体牙髓","stem":"根管再感染时根管内常见的优势菌为()","opts":[["A","真杆菌"],["B","粪肠球菌"],["C","消化链球菌"],["D","牙龈卟啉单胞菌"],["E","牙髓卟啉单胞菌"]],"ans":"B","src":"课件 第十七章 牙体牙髓病用药 第 95 页","st":"课件原文"},{"no":11,"ch":"十六·消毒防腐","stem":"_________与氢氧化钙配伍可作为牙髓切断后的覆盖剂。","opts":[["A","1%戊二醛"],["B","2%戊二醛"],["C","3%戊二醛"],["D","10%戊二醛"],["E","20%戊二醛"]],"ans":"B","src":"作业「第十六章消毒防腐药」第 7 题","st":"平台标答"},{"no":12,"ch":"十七·牙体牙髓","stem":"能预防牙本质龋的药物是（）","opts":[["A","硝酸钾"],["B","草酸钾"],["C","氟化钠"],["D","氟化亚锡"],["E","酸性磷酸氟"]],"ans":"D","src":"课件 第十七章 牙体牙髓病用药 第 93 页","st":"课件原文"},{"no":13,"ch":"十七·牙体牙髓","stem":"患者，女，56岁，因右上后牙冷热酸甜一过性疼痛就诊。检查：14、15颈部楔缺，达牙本质浅层，探诊(+)，冷诊(+)，叩痛(-)，无松动。拟用75%氟化钠甘油糊剂行脱敏治疗，治疗过程中涂药的时间为","opts":[["A","2~3分钟"],["B","4~5分钟"],["C","6~7分钟"],["D","8~9分钟"],["E","10~11分钟"]],"ans":"A","src":"作业「第二十章牙体牙髓病用药」第 7 题","st":"平台标答"},{"no":14,"ch":"六·抗微生物","stem":"【练习题】 患者，女，17岁，十二指肠溃疡，幽门螺杆菌（+），宜选用与抑酸剂联合治疗的药物是（）","opts":[["A","双氯西林"],["B","苄星青霉素"],["C","万古霉素"],["D","阿莫西林"],["E","羧苄西林"]],"ans":"D","src":"课件 第六章 抗微生物药 第 33 页","st":"课件原文"},{"no":15,"ch":"六·抗微生物","stem":"【练习题】 抗铜绿假单胞菌作用最强的头孢菌素是（）。","opts":[["A","头孢拉定"],["B","头孢他定"],["C","头孢呋辛"],["D","头孢克洛"],["E","头孢氨苄"]],"ans":"B","src":"课件 第六章 抗微生物药 第 38 页","st":"课件原文"},{"no":16,"ch":"十六·消毒防腐","stem":"患者女，46岁，3天前拔除48，现右下颌拔牙窝出现剧烈疼痛，疼痛向耳颞部、下颌下区或头顶部放射。检查：48牙槽窝内空虚，有腐臭味。临床处理过程中需用的药物是","opts":[["A","碘仿纱条"],["B","氯胺-T溶液"],["C","高锰酸钾溶液"],["D","次氯酸钠溶液"],["E","麝香草酚乙醇溶液"]],"ans":"A","src":"作业「第十六章消毒防腐药」第 8 题","st":"平台标答"},{"no":17,"ch":"十七·牙体牙髓","stem":"以下属于氢氧化钙水性赋形剂的是","opts":[["A","丙二醇"],["B","聚乙二醇"],["C","甲基纤维"],["D","樟脑对氯酚"],["E","醋酸间甲酚酯"]],"ans":"C","src":"作业「第二十章牙体牙髓病用药」第 2 题","st":"平台标答"},{"no":18,"ch":"六·抗微生物","stem":"氨基糖苷类抗生素的主要不良反应是","opts":[["A","抑制骨髓"],["B","耳毒性"],["C","肝毒性"],["D","心脏毒性"],["E","消化道反应"]],"ans":"B","src":"作业「第六章抗微生物药」第 5 题","st":"课件印证"},{"no":19,"ch":"八·局麻","stem":"上3腭侧有下列神经吻合","opts":[["A","上牙槽前神经与上牙槽中神经"],["B","鼻腭神经与腭中神经"],["C","腭前神经与腭中神经"],["D","腭中神经与腭后神经"],["E","腭前神经与鼻腭神经"]],"ans":"E","src":"课件 第九章 局部麻醉药 第 100 页","st":"课件原文"},{"no":20,"ch":"十六·消毒防腐","stem":"下述属于聚维酮碘临床应用的是","opts":[["A","牙周袋内冲洗"],["B","环境消毒"],["C","根管冲洗"],["D","根管消毒"],["E","窝洞消毒"]],"ans":"A","src":"作业「第十六章消毒防腐药」第 9 题","st":"平台标答"},{"no":21,"ch":"八·局麻","stem":"患者，男性，28岁，过敏体质，血压120/80mmHg。拟行扁桃体摘除术。在使用普鲁卡因前行皮试，下列结果可判断为可疑阳性的是","opts":[["A","局部无红斑"],["B","局部无硬结"],["C","有红斑或硬结,<5mm"],["D","有红斑或硬结,5~9mm"],["E","有红斑或硬结,≥10mm"]],"ans":"C","src":"作业「第九章局部麻醉药」第 3 题","st":"平台标答"},{"no":22,"ch":"十六·消毒防腐","stem":"甲酚皂溶液用于器械、环境消毒的浓度为","opts":[["A","1%~2%"],["B","3%~4%"],["C","5%~10%"],["D","11%~15%"],["E","16%~20%"]],"ans":"C","src":"作业「第十六章消毒防腐药」第 1 题","st":"平台标答"},{"no":23,"ch":"八·局麻","stem":"上颌切牙拔除时不能选择的麻醉方法是","opts":[["A","唇侧浸润麻醉"],["B","腭侧浸润麻醉"],["C","眶下孔阻滞麻醉"],["D","切牙孔阻滞麻醉"],["E","腭大孔阻滞麻醉"]],"ans":"E","src":"课件 第九章 局部麻醉药 第 101 页","st":"课件原文"},{"no":24,"ch":"八·局麻","stem":"患者女性30岁，于拔除过程中因疼痛紧张,而出现胸闷、心慌、面色苍白、四肢湿冷、脉快而弱，此情况属于","opts":[["A","肾上腺素反应"],["B","麻药中毒"],["C","癔病"],["D","麻药过敏"],["E","晕厥"]],"ans":"E","src":"课件 第九章 局部麻醉药 第 102 页","st":"课件原文"},{"no":25,"ch":"十六·消毒防腐","stem":"患儿，女，1岁，因胃口不佳、啼哭、哺乳困难来院就诊。口腔检查见：颊、舌、软腭黏膜出现乳白色、微高起的斑膜，周围无炎症反应，似奶块，无痛，擦去斑膜后，可见下方不出血的红色创面。该患儿治疗过程中可用到的药物是","opts":[["A","0.05%甲紫水溶液"],["B","1.5%过氧化氯溶液"],["C","2%四环素溶液"],["D","2%碳酸氢钠溶液"],["E","3%硼酸溶液"]],"ans":"D","src":"作业「第十六章消毒防腐药」第 4 题","st":"平台标答"},{"no":26,"ch":"八·局麻","stem":"患者，女，已婚，25岁，怀孕6个月，拔除智齿进行局部麻醉，无过敏史，为保证孕妇及胎儿的安全，临床常选用","opts":[["A","利多卡因"],["B","丙胺卡因"],["C","布比卡因"],["D","氯普鲁卡因"],["E","左布比卡因"]],"ans":"A","src":"作业「第九章局部麻醉药」第 6 题","st":"平台标答"},{"no":27,"ch":"八·局麻","stem":"患者，男，65岁，70kg。拟用0.25%普鲁卡因行浸润麻醉。下述情况可引起中毒反应的是","opts":[["A","过敏体质患者"],["B","注射剂量过大，血药浓度达4ug/ml以上"],["C","注射剂量过大，血药浓度达6ug/ml以上"],["D","短时间内经静脉注入，血药浓度低于6ug/ml视觉异常"],["E","短时间内经静脉注入，血药浓度达4ug/mll以上呼吸系统抑制"]],"ans":"C","src":"作业「第九章局部麻醉药」第 10 题","st":"平台标答"},{"no":28,"ch":"八·局麻","stem":"患者，女，36岁，因深部真菌感染使用两性霉素B进行治疗，此次入院需行口腔局部麻醉手术，以下局麻药不宜使用","opts":[["A","普鲁卡因"],["B","利多卡因"],["C","甲哌卡因"],["D","丙胺卡"],["E","左布比卡因"]],"ans":"B","src":"作业「第九章局部麻醉药」第 8 题","st":"平台标答"},{"no":29,"ch":"十七·牙体牙髓","stem":"患儿，女，4岁，家长陪同就诊要求为患儿进行牙面涂氟防龋。检查：乳牙已全部萌出，未见龋坏。 (1).拟选用2%的氟化钠溶液局部涂擦牙面，其疗程为()","opts":[["A","每3天1次,2次为一疗程"],["B","每3天1次,4次为一疗程"],["C","每3天1次,6次为一疗程"],["D","每7天1次,2次为一疗程"],["E","每7天1次,4次为一疗程"]],"ans":"E","src":"课件 第十七章 牙体牙髓病用药 第 96 页","st":"课件原文"},{"no":30,"ch":"八·局麻","stem":"下列为短效局麻药的是","opts":[["A","利多卡因"],["B","普鲁卡因"],["C","布比卡因"],["D","丙胺卡因"],["E","阿替卡因"]],"ans":"B","src":"作业「第九章局部麻醉药」第 2 题","st":"平台标答"},{"no":31,"ch":"八·局麻","stem":"患者，男，60岁，65kg，此次拟选用利多卡因行局部麻醉，因其扩散性强，不宜用作","opts":[["A","表面麻醉"],["B","浸润麻醉"],["C","阻滞麻醉"],["D","硬膜外麻醉"],["E","蛛网膜下腔麻醉"]],"ans":"E","src":"课件 第九章 局部麻醉药 第 105 页","st":"课件原文"},{"no":32,"ch":"十六·消毒防腐","stem":"苯酚对下述病原微生物引起的感染无效的是","opts":[["A","双球菌"],["B","球菌"],["C","杆菌"],["D","真菌"],["E","芽孢"]],"ans":"E","src":"作业「第十六章消毒防腐药」第 2 题","st":"平台标答"},{"no":33,"ch":"六·抗微生物","stem":"【练习题】 第三代头孢菌素的特点，叙述错误的是（）。","opts":[["A","基本无肾毒性"],["B","对G-作用强于第一、第二代"],["C","对G+作用强于第一、第二代"],["D","对各种β-内酰胺酶较高稳定"],["E","体内分布较广，一般从肾脏排泄"]],"ans":"C","src":"课件 第六章 抗微生物药 第 37 页","st":"课件原文"},{"no":34,"ch":"十七·牙体牙髓","stem":"关于MTA,以下说法不正确的是()","opts":[["A","MTA由粉剂和纯化水组成，粉剂主要由氧化钙，二氧化硅等组成"],["B","MTA粉剂与纯化水按比例混合均匀调拌后，待硬固后再放入穿髓处"],["C","MTA粉剂与纯化水按比例混合均匀调拌后，直接将其覆盖于穿髓处"],["D","MTA具有良好的生物相容性，生物活性和抗菌性，能够促进软硬组织的"],["E","MTA粉剂与水调和后形成pH为12.5的凝胶状胶体，并可维持高pH达24小时以上"]],"ans":"B","src":"课件 第十七章 牙体牙髓病用药 第 94 页","st":"课件原文"},{"no":35,"ch":"十六·消毒防腐","stem":"下述属于低效消毒防腐药的是","opts":[["A","苯酚"],["B","甲醛"],["C","氯己定"],["D","次氯酸钠"],["E","依沙吖啶"]],"ans":"E","src":"作业「第十六章消毒防腐药」第 3 题","st":"平台标答"}],"fill":[{"no":1,"ch":"十七·牙体牙髓","stem":"氟化钠用于防龋时局部涂擦的浓度为              %。","ans":"2","src":"作业「第二十章牙体牙髓病用药」第 11 题"},{"no":2,"ch":"十七·牙体牙髓","stem":"复合脱敏剂的主要药理作用是通过                     与暴露的牙本质小管内的蛋白质发生化学聚合，封闭小管。","ans":"HEMA;高分子化合物2-羟乙基甲基丙烯酸甲酯","src":"作业「第二十章牙体牙髓病用药」第 12 题"},{"no":3,"ch":"十七·牙体牙髓","stem":"乙二胺四乙酸溶液的浓度通常为             %，此浓度既能有效去除玷污层，又不会过度腐蚀根管壁。","ans":"17","src":"作业「第二十章牙体牙髓病用药」第 13 题"},{"no":4,"ch":"十七·牙体牙髓","stem":"氟化物涂布治疗后，患者需在           分钟内避免进食、饮水和漱口，确保氟化物充分渗透牙釉质。","ans":"30","src":"作业「第二十章牙体牙髓病用药」第 14 题"},{"no":5,"ch":"十七·牙体牙髓","stem":"3.        %氟化钠甘油糊剂常用于牙本质敏感症的治疗，通过封闭牙本质小管发挥脱敏效果。","ans":"75","src":"作业「第二十章牙体牙髓病用药」第 15 题"},{"no":6,"ch":"十六·消毒防腐","stem":"84消毒液的主要有效成分是             ，使用时需注意避免与酸性物质混合。","ans":"次氯酸钠","src":"作业「第十六章消毒防腐药」第 11 题"},{"no":7,"ch":"十六·消毒防腐","stem":"醇类消毒防腐药中，               %浓度的乙醇消毒效果最佳，过高浓度会影响杀菌能力。","ans":"70-75","src":"作业「第十六章消毒防腐药」第 12 题"},{"no":8,"ch":"十六·消毒防腐","stem":"碘酊的主要有效成分是            ，消毒后需用乙醇脱碘，以防皮肤刺激。","ans":"碘","src":"作业「第十六章消毒防腐药」第 13 题"},{"no":9,"ch":"十六·消毒防腐","stem":"过氧化氢溶液遇有机物时释放              ，产生泡沫，可用于伤口清创消毒。","ans":"氧气","src":"作业「第十六章消毒防腐药」第 14 题"},{"no":10,"ch":"十六·消毒防腐","stem":"聚维酮碘是碘与聚维酮的复合物，刺激性较碘酊           ，可用于黏膜消毒。","ans":"小","src":"作业「第十六章消毒防腐药」第 15 题"},{"no":11,"ch":"八·局麻","stem":"利多卡因又称","ans":"赛罗卡因","src":"作业「第九章局部麻醉药」第 11 题"},{"no":12,"ch":"八·局麻","stem":"局部麻醉药的分类为酯类、酰胺类、氨基醚类、           、氨基甲酸酯类和脒类。","ans":"氨基酮类","src":"作业「第九章局部麻醉药」第 12 题"},{"no":13,"ch":"八·局麻","stem":"按局部麻醉药的应用方式不同，局部麻醉药的临床应用类型为表面麻醉 、浸润麻醉、传导麻醉、                      和蛛网膜下腔麻醉。","ans":"硬膜外麻醉","src":"作业「第九章局部麻醉药」第 13 题"},{"no":14,"ch":"八·局麻","stem":"4%的阿替卡因溶液注射速度不得超过每分钟        mL。","ans":"1","src":"作业「第九章局部麻醉药」第 14 题"},{"no":15,"ch":"八·局麻","stem":"普鲁卡因是一种酯类局部麻醉药，其代谢产物对______过敏者可能引发过敏反应。因此，在使用前需进行皮肤试验以评估患者是否对该药过敏。","ans":"对氨基苯甲酸","src":"作业「第九章局部麻醉药」第 15 题"}],"b1":[{"lead":"（共用备选答案）A. 3 日常用量  B. 7 日常用量  C. 15 日常用量  D. 1 年  E. 3 年","qs":[{"stem":"门诊癌症疼痛患者开具的麻醉药品、第一类精神药品注射剂，每张处方不得超过","ans":"A","basis":"剂型处方课件 p24（平台作业 第三章 第11题同源）"},{"stem":"哌甲酯治疗儿童多动症时，每张处方不得超过","ans":"C","basis":"剂型处方课件 p25（平台作业 第三章 第12题同源）"},{"stem":"麻醉药品和第一类精神药品处方保存年限为","ans":"E","basis":"剂型处方课件 p27"}]},{"lead":"（共用备选答案）A. 2%  B. 8%  C. 17%  D. 30%  E. 75%","qs":[{"stem":"氟化钠用于防龋时局部涂擦的浓度为","ans":"A","basis":"牙体牙髓课件 p18"},{"stem":"乙二胺四乙酸钠（EDTA）溶液用于去除玷污层的浓度为","ans":"C","basis":"牙体牙髓课件 p83"},{"stem":"氟化钠甘油糊剂用于牙本质敏感症脱敏的浓度为","ans":"E","basis":"牙体牙髓课件 p36"}]},{"lead":"（共用备选答案）A. 普鲁卡因  B. 丁卡因  C. 利多卡因  D. 布比卡因  E. 阿替卡因","qs":[{"stem":"属于短效局麻药、且通透性和弥散性差不能作表面麻醉的是","ans":"A","basis":"局麻课件 p80–81"},{"stem":"禁用于浸润麻醉的酯类长效局麻药是","ans":"B","basis":"局麻课件 p51、p53"},{"stem":"抗室性心律失常作用强、心律失常患者首选的是","ans":"C","basis":"局麻课件 p55"}]}],"cases":[{"stem":"患者，女，35 岁，因牙痛来口腔科诊治。医生用注射用水冲洗经 2% 戊二醛浸泡的口镜及牙探针进行口腔检查后，诊断为右下第 7、第 8 牙间隙食物嵌塞，去除食物残渣后疼痛消失，自感口麻；用冷开水漱口后约 20min 出现双手麻木不适、心慌、胸闷、大汗，昏倒在地。查体：面色苍白，脉搏细弱扪不清，呼吸急促，血压 82.5/45mmHg，意识模糊。","question":"请写出：①最可能的不良反应诊断 ②致病药物 ③急救处理要点（课件原文给了哪些措施）","ref":"课件原文记录的处理：立即氧气吸入，静脉注射地塞米松 20mg，肌肉注射异丙嗪 25mg，静脉补液；约 10min 后症状缓解。课件同时列出戊二醛注意事项：金属器械消毒须先加碱性药物再加亚硝酸钠；碱性溶液对光学仪器无损害、对铝制品有腐蚀；空气中最高限量 0.05ppm，避光密闭，储存温度不超过 40℃。","source":"消毒防腐药课件 p102（老师原案例）"},{"stem":"患儿，女，4 岁，家长陪同就诊要求为患儿进行牙面涂氟防龋。检查：乳牙已全部萌出，未见龋坏。","question":"拟用 2% 氟化钠溶液局部涂擦牙面。请写出：①疗程安排 ②一次最大用量 ③涂擦后医嘱（多长时间内不进食不漱口）","ref":"课件答案：疗程为每 7 天 1 次、4 次为一疗程；2% 氟化钠一次最大用量 1~2mL；涂擦后 30min 内不漱口不进食（同页另有：儿童急性氟中毒致死量 0.5g）。","source":"牙体牙髓课件 p96–97（课件内嵌真题的材料）"},{"stem":"患者，男，44 岁，右上前牙肿痛就诊。检查：11 近中邻面洞，达牙本质深层，冷诊(-)，探诊(-)，叩痛(+)，唇侧近根尖部牙龈轻度红肿，牙齿无松动。X 线片示 11 根尖周略密度减低区。11 拟行根管治疗术，选用氢氧化钙进行根管消毒。","question":"请写出：①该抗菌活性表现是什么机制 ②氢氧化钙根管消毒的封药时间 ③氢氧化钙作盖髓剂时的赋形剂分哪三类","ref":"作业标准答案：抗菌活性表现为「细菌蛋白质变性」（选项 E）。封药时间 7 天（课件 p92 真题）。赋形剂三类：水性（甲基纤维素）、黏性（甘油）、油性（樟脑对氯酚）（课件 p59）。","source":"牙体牙髓课件 + 平台作业 第二十章 第4题"}],"essays":[{"q":"简述氟化物的防龋机制","src":"牙体牙髓课件 p100 思考题 2","anchor":"课件 p17 给了三条：①降低釉质溶解度（形成氟磷灰石，增强抗酸能力）②促进釉质再矿化（矿化液加 1ppm 氟明显增加再矿化程度和速度）③对口腔细菌的影响（抑制糖酵解、终止产酸；抑制葡萄糖摄入，影响胞内外多糖合成）"},{"q":"理想的根管消毒剂应具备的条件是什么","src":"牙体牙髓课件 p100 思考题 4","anchor":"课件 p87 列了 10 条，按「杀菌谱广不易耐药 / 中和毒性物质 / 降解残屑生物膜 / 有机环境中保持浓度 / 对根尖周无刺激 / 渗透性 / 减轻术后痛 / 诱导根尖周再生 / X 线阻射 / 稳定不着色」背"},{"q":"消毒药和防腐药的定义是什么？二者有何区别","src":"消毒防腐药课件 p94 思考题 1","anchor":"课件未直接给定义段，但 p96 的效价分级（高效/中效/低效）与 p91 的影响因素可作答题骨架；此题为老师留的开放题，本卷不给标准答案，避免编造"},{"q":"各类消毒防腐药代表药杀菌或抑菌的主要特点是什么","src":"消毒防腐药课件 p94 思考题 3","anchor":"课件 p93 小结给了八类：酚类、醛类、酸类、碱类、卤素类、氧化剂、表面活性剂、染料类；各类代表药与特点见老师发的《口腔消毒防腐药知识点总结.xlsx》19 行表"}]};
 const KEY = 'kly_mock_v1';

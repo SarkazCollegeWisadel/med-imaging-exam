@@ -88,6 +88,7 @@
   --radius-xl: 24px;
   --radius-pill: 999px;
   --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
   --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
   --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
   --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
@@ -291,7 +292,7 @@ body.study-page {
    Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
    ========================================================================== */
 .desk-fold {
-  margin: 12px 0;
+  margin: 14px 0;
   border: 1px solid var(--desk-line);
   border-radius: var(--radius-md);
   background: var(--desk-paper);
@@ -309,8 +310,8 @@ body.study-page {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 48px;
-  padding: 10px 16px;
+  min-height: 54px;
+  padding: 10px 20px;
   cursor: pointer;
   color: var(--desk-ink);
   font-size: 0.96rem;
@@ -338,9 +339,12 @@ body.study-page {
 }
 
 .desk-fold > .desk-fold-body {
-  padding: 4px 16px 2px;
+  padding: 4px 20px 2px;
   border-top: 1px solid var(--desk-line);
-  animation: desk-unfold 0.24s var(--desk-ease-out) both;
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
 }
 
 /* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
@@ -426,7 +430,7 @@ body.study-page {
   color: var(--desk-ink);
 }
 
-.desk-back:active { transform: scale(0.95); }
+.desk-back:active { transform: scale(0.975); }
 
 .desk-brand-title {
   font-family: var(--desk-display);
@@ -520,7 +524,7 @@ body.study-page {
   color: var(--desk-ink);
 }
 
-.desk-icon-btn:active { transform: scale(0.93); }
+.desk-icon-btn:active { transform: scale(0.975); }
 
 .desk-icon-btn[aria-expanded="true"] {
   background: var(--desk-accent-soft);
@@ -702,11 +706,25 @@ body.study-page {
   font-weight: 500;
 }
 
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
 /* ==========================================================================
    Nested Archive Box ("封存的盒子里的小罐子")
    ========================================================================== */
 .archive-box {
-  margin-top: 26px;
+  margin-top: 32px;
   border: 1px dashed var(--desk-line-strong);
   border-radius: var(--radius-lg);
   background: var(--desk-surface-subtle);
@@ -861,13 +879,13 @@ body.study-page {
   background: var(--desk-paper);
   border: 1px solid var(--desk-line);
   border-radius: var(--radius-xl);
-  padding: clamp(20px, 3.6vw, 30px);
+  padding: var(--desk-card-padding);
   box-shadow: var(--desk-shadow);
   animation: desk-card-in 0.3s var(--desk-ease-out) both;
 }
 
 @keyframes desk-card-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.992); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -926,7 +944,7 @@ body.study-page {
 }
 
 .flow-opt:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.975);
 }
 
 .flow-opt-key {
@@ -1083,7 +1101,7 @@ body.study-page {
 }
 
 .flow-dock .dock-btn:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: scale(0.975);
 }
 
 .flow-dock .dock-btn:disabled {
@@ -1254,6 +1272,44 @@ body.study-page {
   box-shadow: var(--desk-shadow);
 }
 
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
 .study-page[data-desk-page="dental-materials-quiz"] .question,
 .study-page[data-desk-page="dental-materials-guide"] .question {
   background: var(--desk-paper);
@@ -1284,7 +1340,7 @@ body.study-page {
 }
 
 @keyframes desk-unfold {
-  from { opacity: 0; transform: translateY(-5px) scale(0.992); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 

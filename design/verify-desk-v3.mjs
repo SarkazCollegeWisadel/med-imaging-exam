@@ -2,13 +2,14 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
 
 const require = createRequire('D:/tool/ecg-vector-learning/github-backup/package.json');
 const { chromium, webkit } = require('@playwright/test');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/i, '$1')), '..');
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'design', 'pages-manifest.json'), 'utf-8'));
-const OUT = path.join(ROOT, '_qa_v3');
+const OUT = path.join(ROOT, '_qa_v3', 'v3.2');
 const CHROME = 'C:/Users/Im1ssu/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe';
 const WEBKIT = 'C:/Users/Im1ssu/AppData/Local/ms-playwright/webkit-2388/Playwright.exe';
 
@@ -49,6 +50,243 @@ function startServer() {
   });
 }
 
+async function verifyDisclosures(page, base) {
+  await page.goto(`${base}/learn/index.html`);
+  const drawer = page.locator('.subject-drawer').first();
+  const motion = open => drawer.evaluate((details, expectedOpen) => {
+    details.querySelector('summary').click();
+    return details.getAnimations().some(animation =>
+      animation.effect.getTiming().duration === (expectedOpen ? 290 : 210));
+  }, open);
+  if (!await motion(true)) throw new Error('hub disclosure did not animate open');
+  await page.waitForFunction(() => {
+    const drawer = document.querySelector('.subject-drawer');
+    return drawer.open && !drawer.style.height;
+  });
+  if (!await motion(false)) throw new Error('hub disclosure did not animate closed');
+  await page.waitForFunction(() => !document.querySelector('.subject-drawer').open);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const reduced = await drawer.evaluate(details => {
+    details.querySelector('summary').click();
+    return { open: details.open, height: details.style.height };
+  });
+  if (!reduced.open || reduced.height) throw new Error('hub disclosure ignored reduced motion');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+  for (const kind of ['quiz', 'atlas', 'guide']) {
+    await page.locator(`[data-kind-filter="${kind}"]`).click();
+    const matched = await page.locator('.subject-drawer:not([hidden])').evaluateAll(
+      (items, filter) => items.length > 0 && items.every(details => details.open
+        && [...details.querySelectorAll('li:not([hidden])')].every(row => row.dataset.kind === filter)), kind);
+    if (!matched) throw new Error(`hub did not unfold only the ${kind} matches`);
+  }
+  await page.locator('[data-kind-filter="all"]').click();
+  await page.locator('#search').fill('预防医学');
+  const visible = await page.locator('.subject-drawer:not([hidden]) h2').allTextContents();
+  if (visible.join('|') !== '预防医学' || !await page.locator('.subject-drawer:not([hidden])').evaluate(el => el.open)) {
+    throw new Error('hub search did not unfold the preventive medicine match');
+  }
+}
+
+async function verifyTypedPathology(page, base) {
+  const key = 'med-imaging-exam:patho-slices:v1';
+  await page.addInitScript(storageKey => {
+    localStorage.setItem(storageKey, JSON.stringify({
+      pending: [], session: { queue: ['text-03', 'text-02'], done: 0, result: '', picked: '' }
+    }));
+  }, key);
+  await page.goto(`${base}/patho/index.html`);
+  const input = page.locator('#answer-input');
+  const feedback = page.locator('#feedback');
+  const expectResult = async result => {
+    await page.locator(`#feedback[data-result="${result}"]`).waitFor({ timeout: 4000 });
+  };
+  await input.fill('成釉器（蕾状期）');
+  await input.press('Enter');
+  await expectResult('wrong');
+  const compare = await feedback.locator('.answer-compare dd').allTextContents();
+  if (compare.join('|') !== '成釉器（蕾状期）|成釉器（钟状期）') throw new Error('incorrect typed answer comparison');
+  await page.keyboard.press('Enter');
+  await input.fill('成 釉器(帽状期)　');
+  await input.press('Enter');
+  await expectResult('right');
+  if (!(await feedback.textContent()).includes('标准写法：成釉器（帽状期）')) {
+    throw new Error('normalized answer did not preserve official spelling');
+  }
+  await page.keyboard.press('Enter');
+  await page.locator('.slice-picker-fold > summary').click();
+  await page.locator('#answer-filter').fill('钟状期');
+  const matches = await page.locator('#answer option[value]:not([value=""])').allTextContents();
+  if (matches.join('|') !== '成釉器（钟状期）') throw new Error('candidate filtering returned the wrong slides');
+  await page.locator('#answer').selectOption('03');
+  if (await input.inputValue() !== '成釉器（钟状期）') throw new Error('candidate did not populate text answer');
+  await input.press('Enter');
+  await expectResult('right');
+  await page.keyboard.press('Enter');
+  const progress = await page.evaluate(storageKey => JSON.parse(localStorage.getItem(storageKey)), key);
+  if (progress.pending.length || progress.session.queue.length || progress.session.done !== 2) {
+    throw new Error('typed retry did not remove the recovered slide from the queue');
+  }
+}
+
+const noHorizontalScroll = () => document.documentElement.scrollWidth <= window.innerWidth;
+
+async function verifyDesktopHub(page, base, viewport) {
+  const { width } = viewport;
+  const desktop = width >= 1024;
+  await page.goto(`${base}/learn/index.html`, { waitUntil: 'load' });
+  const layout = await page.evaluate(() => {
+    const board = document.getElementById('exam-board');
+    const hub = document.querySelector('.hub-main');
+    const items = [...document.querySelectorAll('#main-groups .subject-drawer')];
+    const [first, second] = items.map(card => card.getBoundingClientRect());
+    return {
+      width: window.innerWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      boardOpen: board.open,
+      position: getComputedStyle(board).position,
+      boardRight: board.getBoundingClientRect().right,
+      boardBottom: board.getBoundingClientRect().bottom,
+      hubLeft: hub.getBoundingClientRect().left,
+      hubTop: hub.getBoundingClientRect().top,
+      total: items.length,
+      expanded: items.filter(card => card.open).length,
+      cardRow: Math.abs(first.top - second.top) < 1 && second.left >= first.right,
+    };
+  });
+  assert.equal(layout.width, width);
+  assert.ok(layout.scrollWidth <= width, `horizontal scrolling at ${width}: ${layout.scrollWidth}`);
+  assert.equal(layout.boardOpen, desktop, 'default disclosure state');
+  assert.equal(layout.total, 8);
+  assert.equal(layout.expanded, 0);
+  assert.equal(layout.cardRow, width > 720, 'subject card columns');
+  assert.equal(await page.locator('.exam-board-count').isVisible(), desktop, 'desktop-only event count');
+  if (desktop) {
+    assert.equal(layout.position, 'sticky');
+    assert.ok(layout.boardRight < layout.hubLeft, 'schedule and subjects must be side-by-side');
+    const topbarMax = await page.locator('.desk-topbar-inner').evaluate(el => getComputedStyle(el).maxWidth);
+    assert.equal(topbarMax, '1160px');
+    return;
+  }
+  assert.ok(layout.boardBottom <= layout.hubTop, 'schedule must precede the main column');
+  assert.ok(await page.locator('#exam-next').isVisible(), 'next event summary missing');
+  const animated = await page.locator('#exam-board').evaluate(board => {
+    board.querySelector('summary').click();
+    return board.open && board.getAnimations().some(animation => animation.effect.getTiming().duration === 290);
+  });
+  assert.ok(animated, 'tapping the summary must animate open');
+  await page.waitForFunction(() => !document.getElementById('exam-board').style.height);
+  assert.equal(await page.locator('#exam-upcoming > .exam-item:visible').count(), 7);
+  assert.ok(await page.evaluate(noHorizontalScroll), 'open schedule caused horizontal scrolling');
+}
+
+async function verifyExamSchedule(page) {
+  const entries = await page.locator('#exam-upcoming > .exam-item').evaluateAll(items => items.map(item => {
+    const time = item.querySelector('.exam-time');
+    return [item.id, item.querySelector('.exam-title').textContent, time.textContent, time.dateTime || '',
+      item.dataset.end || '', [...item.querySelectorAll('a')].map(a => a.getAttribute('href'))];
+  }));
+  assert.deepEqual(entries, [
+    ['pharm-exam', '口腔临床药物学考试', '12-07 周一 12:30–14:00', '2026-12-07T12:30:00+08:00', '2026-12-07T14:00:00+08:00',
+      ['../pharm/index.html', '../pharm/guide/index.html']],
+    ['skills-semi', '口腔技能大赛复赛', '12-07 周一 18:30', '2026-12-07T18:30:00+08:00', '', []],
+    ['epi-exam', '流行病学考试', '12-08 周二 12:30–14:00', '2026-12-08T12:30:00+08:00', '2026-12-08T14:00:00+08:00',
+      ['../epi/quiz.html', '../epi/index.html']],
+    ['imaging-exam', '医学影像学考试（预计）', '12-09 周三 12:00–14:00', '2026-12-09T12:00:00+08:00', '2026-12-09T14:00:00+08:00',
+      ['../quiz/index.html', '../index.html']],
+    ['patho-slices', '口组病切片总复习', '12-09 周三 14:30', '2026-12-09T14:30:00+08:00', '',
+      ['../patho/index.html', '../oral-finals/practice.html']],
+    ['cet4', 'CET-4 大学英语四级', '12-12 周六', '2026-12-12T09:00:00+08:00', '', []],
+    ['ent-defense', '耳鼻咽喉头颈外科学小组案例汇报答辩', '时间待定', '', '', []],
+  ]);
+  const expectedSubjects = ['口腔临床药物学', '临床流行病学', '医学影像学', '口腔组织病理学',
+    '医学心理学', '诊断学与心电', '预防医学', '口腔材料学'];
+  assert.deepEqual(await page.locator('#main-groups h2').allTextContents(), expectedSubjects);
+  const latestTags = await page.locator('#main-groups .subject-drawer.is-priority [data-status="exam"]').allTextContents();
+  assert.deepEqual(latestTags, ['12-07 考', '12-08 考', '12-09 预计', '12-09 考']);
+  assert.equal(await page.locator('#main-groups .subject-drawer').last().locator('[data-status="done"]').textContent(), '✓ 已考完');
+  const materials = page.locator('#exam-done-fold');
+  assert.equal(await materials.evaluate(el => el.open), false);
+  assert.match(await materials.textContent(), /12-04 周五 12:30–14:00/);
+  assert.equal(await materials.locator('[data-status="done"]').textContent(), '✓ 已考完');
+  assert.equal(await materials.locator('.exam-title').getAttribute('href'), '../dental-materials/');
+  assert.equal(await page.locator('#resume-link').getAttribute('href'), '../pharm/index.html');
+  assert.match(await page.locator('#resume-text').textContent(), /口腔临床药物学 · 抽查（110 题）/);
+  assert.ok(!(await page.locator('meta[name=description]').getAttribute('content')).includes('与英语'));
+  assert.equal(await page.locator('#ent-defense .exam-countdown[data-status=tbd]').textContent(), '待定');
+  const rooms = page.locator('#skills-semi .exam-subnote');
+  assert.equal(await rooms.evaluate(el => el.open), false);
+  await rooms.locator('summary').click();
+  await rooms.locator('.exam-venues').waitFor();
+  assert.deepEqual(await rooms.locator('li').allTextContents(), [
+    '穿针引线·肌理重构 · 生科楼 304 / 305', '心手相印·壳上生花 · 生科楼 310 / 311',
+  ]);
+
+  const results = await page.locator('#exam-board a[href]').evaluateAll(links =>
+    Promise.all(links.map(async link => [link.getAttribute('href'), (await fetch(link.href)).status])));
+  assert.equal(results.length, 9);
+  assert.deepEqual(results.filter(([, status]) => status !== 200), [], 'broken exam links');
+
+  const cases = [
+    ['2026-12-04T12:00:00+08:00', '剩 3 天', 'soon', /12-07 口腔药物学/],
+    ['2026-12-06T23:59:00+08:00', '明天', 'soon', /口腔药物学 · 明天/],
+    ['2026-12-07T09:00:00+08:00', '今天 12:30', 'now', /口腔药物学 · 今天 12:30/],
+    ['2026-12-07T12:30:00+08:00', '进行中', 'now', /口腔药物学 · 进行中/],
+    ['2026-12-07T14:00:01+08:00', '已结束', 'past', /12-07 口腔技能复赛/],
+    ['2026-12-13T09:00:00+08:00', '已结束', 'past', /暂无已定时间的安排/],
+  ];
+  const badge = page.locator('#pharm-exam .exam-countdown');
+  for (const [time, label, urgency, next] of cases) {
+    await page.clock.setFixedTime(new Date(time));
+    await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+    assert.equal(await badge.textContent(), label);
+    assert.equal(await badge.getAttribute('data-urgency'), urgency);
+    assert.match(await page.locator('#exam-next').textContent(), next);
+  }
+}
+
+async function verifyResponsiveWorkspaces(browser, ipadBrowser, base) {
+  for (const [device, engine, width, height] of [
+    ['laptop', browser, 1366, 768],
+    ['desktop', browser, 1440, 900],
+    ['ipad', ipadBrowser, 820, 1180],
+    ['phone', browser, 390, 844],
+  ]) {
+    const ctx = await engine.newContext({
+      viewport: { width, height },
+      timezoneId: 'Asia/Shanghai',
+      hasTouch: device === 'ipad' || device === 'phone',
+      isMobile: device === 'phone',
+    });
+    try {
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+      await verifyDesktopHub(page, base, { width });
+      if (device === 'laptop') {
+        await verifyExamSchedule(page);
+        console.log('PASS 考试顺序、倒计时 6 个时间状态、赛场地点、已考完隔离及 9/9 链接');
+        await page.setViewportSize({ width: 1023, height });
+        await page.waitForFunction(() => !document.getElementById('exam-board').open);
+        await page.setViewportSize({ width: 1024, height });
+        await page.waitForFunction(() => document.getElementById('exam-board').open);
+        assert.ok(await page.evaluate(noHorizontalScroll), 'horizontal scrolling at the desktop breakpoint');
+        await page.setViewportSize({ width, height });
+        for (const file of ['index.html', 'pharm/index.html', 'dental-materials/quiz.html', 'patho/index.html']) {
+          const response = await page.goto(`${base}/${file}`, { waitUntil: 'load' });
+          assert.equal(response.status(), 200, file);
+          assert.ok(await page.evaluate(noHorizontalScroll), `horizontal scrolling on ${file} at ${width}`);
+        }
+      }
+      assert.deepEqual(errors, [], `${device} console/runtime errors`);
+      console.log(`PASS 工作台 ${width}×${height} 无横向滚动，近期安排布局与默认状态正确`);
+    } finally {
+      await ctx.close();
+    }
+  }
+}
+
 async function run() {
   const { pages: requested, skipScreenshots } = parseArgs();
   if (!skipScreenshots) fs.mkdirSync(OUT, { recursive: true });
@@ -56,6 +294,10 @@ async function run() {
     requested.length ? requested.includes(p.path) : p.v3_migrated
   );
   if (!targets.length) throw new Error('No matching target pages in pages-manifest.json');
+  const companions = MANIFEST.companion_repos.map(repo => repo.repo).sort().join('|');
+  if (companions !== 'deepseek-quick-drill|diagnostics-atlas|xinxiang-ecg-learning') {
+    throw new Error('V3.2 manifest must list exactly the three companion medical repositories');
+  }
 
   const { server, base } = await startServer();
   const browser = await chromium.launch({ executablePath: CHROME });
@@ -81,6 +323,33 @@ async function run() {
 
           const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
           if (overflow) errs.push('horizontal overflow');
+          if (await page.locator('.desk-fold[open]').count()) errs.push('disclosure open on initial load');
+
+          const links = await page.evaluate(() => [...document.querySelectorAll('a[href]')].flatMap(link => {
+            const label = link.textContent.trim().replace(/^[‹←↩\s]+/u, '').trim();
+            const hubLink = link.classList.contains('desk-back')
+              || /^(?:返回|回到|回|前往)?\s*(?:帮学总入口|总入口|总学习台|学习台|主页)$/u.test(label);
+            const href = link.getAttribute('href');
+            if (!hubLink || (link.origin === location.origin && link.pathname === '/learn/index.html'
+              && !/^([a-z]+:|\/)/i.test(href) && (!link.target || link.target === '_self'))) return [];
+            return [`${label} → ${href}`];
+          }));
+          if (links.length) errs.push(`incorrect hub return links: ${links.join(', ')}`);
+
+          if (meta.path === 'learn/index.html') {
+            const hub = await page.evaluate(() => ({
+              excluded: document.documentElement.innerHTML.includes('EforGla'),
+              subjects: document.querySelectorAll('.subject-drawer').length,
+              open: Boolean(document.querySelector('.subject-drawer[open], #archive-box[open], .archive-jar[open]')),
+            }));
+            if (hub.excluded || hub.subjects !== 8 || hub.open) errs.push('hub must start with eight closed medical subjects and the closed archive');
+          }
+          if (meta.path === 'patho/index.html') {
+            const input = page.locator('#answer-input[type="text"]');
+            if (!await input.isVisible() || await page.locator('.slice-picker-fold[open]').count()) {
+              errs.push('pathology must start with text input and closed candidate picker');
+            }
+          }
 
           // Contract 1: Non-imaging header must never contain 阅片工作台
           if (meta.subject !== '医学影像学') {
@@ -116,8 +385,8 @@ async function run() {
             }
           }
 
-          // Contract 5: Flow-quiz must show question immediately with auto-advance OFF
-          if (meta.archetype === 'flow-quiz') {
+          // Main-line quizzes use flow mode. Batch 3 archives keep their original practice logic.
+          if (meta.archetype === 'flow-quiz' && !meta.archiveJar) {
             const stemVisible = await page.locator('.flow-stem').isVisible().catch(() => false);
             if (!stemVisible) errs.push('flow-quiz does not show first question immediately');
             const autoEl = page.locator('[data-flow-auto-advance]');
@@ -181,6 +450,35 @@ async function run() {
     }
     if (navErrs.length) failures.push(`CROSS-PAGE NAV: ${navErrs.join('; ')}`);
     else console.log('PASS CROSS-PAGE CLICK-THROUGH & OLED THEME PERSISTENCE');
+
+    const targetPaths = new Set(targets.map(target => target.path));
+    if (targetPaths.has('learn/index.html')) {
+      try {
+        await verifyResponsiveWorkspaces(browser, ipadBrowser, base);
+      } catch (error) {
+        failures.push(`DESKTOP & SCHEDULE: ${error.message}`);
+      }
+    }
+    for (const [device, engine, viewport] of [
+      ['desktop', browser, { width: 1440, height: 900 }],
+      ['ipad', ipadBrowser, { width: 820, height: 1180 }]
+    ]) {
+      for (const [name, file, test] of [
+        ['折叠动效及总入口筛选', 'learn/index.html', verifyDisclosures],
+        ['切片打字判分及错题回队', 'patho/index.html', verifyTypedPathology],
+      ]) {
+        if (!targetPaths.has(file)) continue;
+        const ctx = await engine.newContext({ viewport });
+        try {
+          await test(await ctx.newPage(), base);
+          console.log(`PASS ${name} [${device}]`);
+        } catch (error) {
+          failures.push(`${name} [${device}]: ${error.message}`);
+        } finally {
+          await ctx.close();
+        }
+      }
+    }
 
     if (failures.length) {
       console.error('V3 VERIFY FAILED:\n' + failures.join('\n'));

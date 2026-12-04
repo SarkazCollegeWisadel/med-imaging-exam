@@ -59,6 +59,7 @@
     row && typeof row.name === 'string' && row.name && /^\d{2}$/.test(row.id)
   ));
   const cards = new Map(entries.map(row => [row.id, row]));
+  const normalizeName = name => String(name || '').normalize('NFKC').replace(/\s+/g, '').toLowerCase();
   const groups = sections.map(([id, title, last], index) => ({
     id, title, entries: entries.filter(row => Number(row.id) > (sections[index - 1]?.[2] || 0) && Number(row.id) <= last),
   }));
@@ -94,10 +95,23 @@
 
   for (const group of groups) {
     $('topic').add(new Option(group.title, group.id));
-    const optionGroup = el('optgroup');
-    optionGroup.label = group.title;
-    for (const row of group.entries) optionGroup.append(new Option(row.name, row.id));
-    $('answer').append(optionGroup);
+  }
+
+  function filterAnswers() {
+    const answer = $('answer');
+    const query = normalizeName($('answer-filter').value);
+    const selected = answer.value;
+    const options = [];
+    for (const group of groups) {
+      const matches = group.entries.filter(row => normalizeName(row.name).includes(query) || row.id.includes(query));
+      if (!matches.length) continue;
+      const optionGroup = el('optgroup');
+      optionGroup.label = group.title;
+      for (const row of matches) optionGroup.append(new Option(row.name, row.id));
+      options.push(optionGroup);
+    }
+    answer.replaceChildren(new Option(options.length ? '请选择' : '没有匹配的切片', ''), ...options);
+    if ([...answer.options].some(option => option.value === selected)) answer.value = selected;
   }
 
   function renderCatalog() {
@@ -233,9 +247,10 @@
       const oldSession = stored?.session;
       const queue = validKeys(oldSession?.queue);
       const result = queue.length && ['right', 'wrong', 'shown'].includes(oldSession?.result) ? oldSession.result : '';
-      const picked = cards.has(oldSession?.picked) ? oldSession.picked : '';
+      const typed = typeof oldSession?.typed === 'string' ? oldSession.typed.slice(0, 120)
+        : cards.get(oldSession?.picked)?.name || '';
       const session = oldSession && Array.isArray(oldSession.queue)
-        ? { queue, result, picked, done: count(oldSession.done), skips: count(oldSession.skips), fallbacks: count(oldSession.fallbacks) }
+        ? { queue, result, typed, done: count(oldSession.done), skips: count(oldSession.skips), fallbacks: count(oldSession.fallbacks) }
         : null;
       return { pending: new Set(validKeys(stored?.pending)), session };
     } catch {
@@ -243,7 +258,12 @@
     }
   }
   const progress = loadProgress();
+  const answerInput = $('answer-input');
+  const picker = document.querySelector('.slice-picker-fold');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let inputReady = false;
+  let composing = false;
+  let questionMotion;
 
   function save() {
     try {
@@ -270,21 +290,33 @@
     $('start').disabled = !size;
   }
 
-  function start(keys, limit) {
+  function start(keys, limit, focus = true) {
     const queue = [...keys];
     for (let i = queue.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [queue[i], queue[j]] = [queue[j], queue[i]];
     }
-    progress.session = { queue: queue.slice(0, limit), done: 0, skips: 0, fallbacks: 0, result: '', picked: '' };
+    progress.session = { queue: queue.slice(0, limit), done: 0, skips: 0, fallbacks: 0, result: '', typed: '' };
     save();
-    renderQuestion(true);
+    renderQuestion(focus);
   }
 
   function syncAnswerControls() {
-    $('answer').disabled = !inputReady || Boolean(progress.session?.result);
-    $('submit').disabled = !inputReady || !$('answer').value || Boolean(progress.session?.result);
-    $('reveal').disabled = !inputReady || Boolean(progress.session?.result);
+    const locked = !inputReady || Boolean(progress.session?.result);
+    answerInput.disabled = locked;
+    $('answer').disabled = locked;
+    $('submit').disabled = locked || !normalizeName(answerInput.value);
+    $('reveal').disabled = locked;
+  }
+
+  function showComparison(feedback, typed, official) {
+    const comparison = el('dl', '', 'answer-compare');
+    for (const [label, value] of [['你写的', typed], ['标准名', official]]) {
+      const item = el('div');
+      item.append(el('dt', label), el('dd', value));
+      comparison.append(item);
+    }
+    feedback.append(comparison);
   }
 
   function renderQuestion(focus = false) {
@@ -300,17 +332,34 @@
       }
       return;
     }
+    if (target.dataset.prompt !== current) {
+      target.dataset.prompt = current;
+      questionMotion?.cancel();
+      if (!reducedMotion.matches && target.animate) {
+        questionMotion = target.animate([
+          { opacity: 0.65, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 260, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      }
+    }
     const { row, type } = question;
     const isImage = type === 'image';
     const result = session.result;
     const unavailable = session.fallbacks ? ` · ${session.fallbacks} 张照片未载入，已改为描述题` : '';
     $('practice-status').textContent = `已答对 ${session.done} 题 · 队列还有 ${session.queue.length} 题${unavailable}`;
     $('question-heading').textContent = isImage ? '看照片认标准切片名' : '按特征认标准切片名';
-    $('question-clue').textContent = isImage ? (row.photo.cue || '观察照片中的组织结构，选出对应的标准切片名。') : row.clue;
+    $('question-clue').textContent = isImage ? (row.photo.cue || '观察照片中的组织结构，输入对应的标准切片名。') : row.clue;
     const photo = $('question-photo');
     photo.replaceChildren();
     photo.hidden = !isImage;
-    $('answer').value = session.picked;
+    answerInput.value = session.typed;
+    $('answer').value = '';
+    if ($('answer-filter').value) {
+      $('answer-filter').value = '';
+      filterAnswers();
+    }
+    if (window.StudyDeskShell) window.StudyDeskShell.setDetailsOpen(picker, false, { animate: false });
+    else picker.open = false;
     $('answer-form').hidden = Boolean(result);
     $('next-controls').hidden = !result;
     $('next').textContent = session.queue.length === 1 && result === 'right' ? '完成本轮' : '下一题';
@@ -320,8 +369,9 @@
     feedback.dataset.result = result;
     if (result) {
       const verdict = result === 'right' ? '答对' : (result === 'wrong' ? '答错，稍后重出' : '已核对，稍后重出');
-      feedback.append(el('strong', `${verdict} · ${row.name}`));
-      if (result === 'wrong') feedback.append(el('p', `你选了 ${cards.get(session.picked)?.name || '其他切片'}`, 'src'));
+      feedback.append(el('strong', result === 'wrong' ? verdict : `${verdict} · ${row.name}`));
+      if (result === 'wrong') showComparison(feedback, session.typed, row.name);
+      if (result === 'right' && session.typed !== row.name) feedback.append(el('p', `标准写法：${row.name}`, 'src'));
       feedback.append(el('p', row.clue), el('p', row.contrast), el('p', row.focus), sourcesBlock(row, type));
     }
     inputReady = !isImage;
@@ -333,6 +383,7 @@
         if (!img.isConnected) return;
         inputReady = true;
         syncAnswerControls();
+        if (focus && !result && document.activeElement === $('question-heading')) answerInput.focus({ preventScroll: true });
       }, { once: true });
       img.addEventListener('error', () => {
         if (!img.isConnected || session.queue[0] !== current) return;
@@ -345,7 +396,7 @@
         if (questionFor(fallback)) {
           session.queue = [fallback, ...session.queue.slice(1).filter(key => key !== fallback)];
           session.fallbacks++;
-          session.picked = '';
+          session.typed = '';
         } else {
           session.queue.shift();
           session.skips++;
@@ -355,17 +406,18 @@
       }, { once: true });
       img.src = photoUrl(row);
     }
-    if (focus) $('question-heading').focus();
+    if (focus) (inputReady && !result ? answerInput : $('question-heading')).focus();
   }
 
   function checkAnswer(reveal) {
     const session = progress.session;
     const key = session?.queue[0];
     const question = questionFor(key);
-    const picked = $('answer').value;
-    if (!question || !inputReady || session.result || (!reveal && !cards.has(picked))) return;
-    session.picked = picked;
-    session.result = reveal ? 'shown' : (picked === question.row.id ? 'right' : 'wrong');
+    const typed = answerInput.value;
+    const official = normalizeName(question?.row.name);
+    if (!question || !inputReady || session.result || !official || (!reveal && !normalizeName(typed))) return;
+    session.typed = typed;
+    session.result = reveal ? 'shown' : (normalizeName(typed) === official ? 'right' : 'wrong');
     if (session.result === 'right') progress.pending.delete(key);
     else progress.pending.add(key);
     save();
@@ -373,25 +425,46 @@
     $('next').focus();
   }
 
-  $('setup').addEventListener('submit', event => {
-    event.preventDefault();
+  function startSelected(focus = true) {
     const keys = pool();
     if (!keys.length) return;
     const size = $('quantity').value;
-    start(keys, size === 'all' ? keys.length : Number(size));
+    start(keys, size === 'all' ? keys.length : Number(size), focus);
+  }
+
+  $('setup').addEventListener('submit', event => {
+    event.preventDefault();
+    startSelected();
   });
   $('retry').addEventListener('click', () => {
     if (progress.pending.size) start(progress.pending, progress.pending.size);
   });
-  $('answer').addEventListener('change', () => {
+  function saveDraft() {
     if (!progress.session || progress.session.result) return;
-    progress.session.picked = $('answer').value;
+    progress.session.typed = answerInput.value;
     syncAnswerControls();
     save();
+  }
+
+  answerInput.addEventListener('input', saveDraft);
+  answerInput.addEventListener('compositionstart', () => { composing = true; });
+  answerInput.addEventListener('compositionend', () => { composing = false; });
+  $('answer-filter').addEventListener('input', filterAnswers);
+  $('answer-filter').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) event.preventDefault();
+  });
+  $('answer').addEventListener('change', () => {
+    const row = cards.get($('answer').value);
+    if (!row || answerInput.disabled) return;
+    answerInput.value = row.name;
+    saveDraft();
+    if (window.StudyDeskShell) window.StudyDeskShell.setDetailsOpen(picker, false);
+    else picker.open = false;
+    answerInput.focus();
   });
   $('answer-form').addEventListener('submit', event => {
     event.preventDefault();
-    checkAnswer(false);
+    if (!composing) checkAnswer(false);
   });
   $('reveal').addEventListener('click', () => checkAnswer(true));
   $('next').addEventListener('click', () => {
@@ -400,7 +473,7 @@
     const key = session.queue.shift();
     if (session.result === 'right') session.done++;
     else session.queue.push(key);
-    session.picked = '';
+    session.typed = '';
     session.result = '';
     save();
     renderQuestion(true);
@@ -416,8 +489,13 @@
   if (requestedMedia === 'image' || requestedMedia === 'text') $('media-filter').value = requestedMedia;
   renderCatalog();
   renderCards();
+  filterAnswers();
   showPool();
-  save();
-  renderQuestion();
+  if (progress.session) {
+    save();
+    renderQuestion();
+  } else {
+    startSelected(false);
+  }
   openLinkedCard();
 })();

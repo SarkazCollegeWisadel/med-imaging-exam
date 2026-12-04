@@ -66,7 +66,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["阅片灯箱", "../index.html"], ["重点阅片", null], ["真题卡片", "../真题卡片.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "真题卡片.html",
@@ -78,7 +78,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["阅片灯箱", "./index.html"], ["重点阅片", "./quiz/index.html"], ["真题卡片", null]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "阅片速记.html",
@@ -89,7 +89,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "医学影像 · 速记与全片旧列表",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "阅片列表.html",
@@ -100,7 +100,7 @@
       "kind": "atlas",
       "status": "legacy",
       "archiveJar": "医学影像 · 速记与全片旧列表",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "patho/index.html",
@@ -123,7 +123,7 @@
       "kind": "atlas",
       "status": "legacy",
       "archiveJar": "口组病 · 早期专题与日程页",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "odontogenic/index.html",
@@ -134,7 +134,7 @@
       "kind": "atlas",
       "status": "legacy",
       "archiveJar": "口组病 · 早期专题与日程页",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "oral-finals/index.html",
@@ -169,7 +169,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "口组病 · 早期专题与日程页",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "oral-finals/plan.html",
@@ -180,7 +180,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "口组病 · 早期专题与日程页",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "psych/index.html",
@@ -227,7 +227,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "其他专项与本机工具",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "epi/index.html",
@@ -239,7 +239,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["学习指南", null], ["题库刷题", "quiz.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "epi/quiz.html",
@@ -251,7 +251,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["学习指南", "index.html"], ["题库刷题", null]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "diagnostics-finals/index.html",
@@ -263,7 +263,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["总览", null], ["期末刷题", "practice.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "diagnostics-finals/practice.html",
@@ -275,7 +275,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["总览", "index.html"], ["期末刷题", null]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "diagnostics-finals/materials.html",
@@ -286,7 +286,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "诊断学 · 日程与分项图谱直达",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "diagnostics-finals/plan.html",
@@ -297,7 +297,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "诊断学 · 日程与分项图谱直达",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "pharm/index.html",
@@ -309,7 +309,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["抽查", null], ["模拟卷", "mock/index.html"], ["指南", "guide/index.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "pharm/mock/index.html",
@@ -321,7 +321,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["抽查", "../index.html"], ["模拟卷", null], ["指南", "../guide/index.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "pharm/guide/index.html",
@@ -333,7 +333,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["抽查", "../index.html"], ["模拟卷", "../mock/index.html"], ["指南", null]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "pharm/endodontic/index.html",
@@ -344,7 +344,7 @@
       "kind": "quiz",
       "status": "legacy",
       "archiveJar": "口腔药物学 · 专项与开源补题",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "pharm/perio/index.html",
@@ -355,7 +355,7 @@
       "kind": "quiz",
       "status": "legacy",
       "archiveJar": "口腔药物学 · 专项与开源补题",
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "premed/index.html",
@@ -367,7 +367,7 @@
       "status": "latest",
       "archiveJar": null,
       "segmentedPeers": [["学习指南", null], ["题目抽查", "quiz.html"]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "premed/quiz.html",
@@ -379,7 +379,7 @@
       "status": "verified",
       "archiveJar": null,
       "segmentedPeers": [["学习指南", "index.html"], ["题目抽查", null]],
-      "v3_migrated": false
+      "v3_migrated": true
     },
     {
       "path": "premed/environment.html",
@@ -390,7 +390,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "其他专项与本机工具",
-      "v3_migrated": false
+      "v3_migrated": true
     }
   ],
   "companion_repos": [
@@ -414,20 +414,6 @@
       "files": ["app/assets/index.html"],
       "archetype": "flow-quiz",
       "notes": "DO NOT touch probe/src/.../NativeDrillPage.java or uncommitted 0.6.3 WIP; update Web style to v3 tokens + OLED charcoal."
-    },
-    {
-      "repo": "EforGla",
-      "local_path": "D:\\AI CC\\poject\\english and gla",
-      "files": ["styles.css"],
-      "archetype": "atlas-recall",
-      "notes": "Keep classroom scene & chalkboard legibility; shift UI chrome/sheets/cards from cold cobalt to v3 warm paper & OLED charcoal; run node --test tests/regression.test.cjs."
-    },
-    {
-      "repo": "study-desk",
-      "local_path": "D:\\文献\\AAA\\study-desk-open-source",
-      "files": ["kb/web/index.html"],
-      "archetype": "hub",
-      "notes": "Update appended CSS override layer to v3 warm paper & OLED charcoal; keep #pointer-guide-canvas hidden; sync to D:\\文献\\AAA\\大三\\kb\\web\\index.html; run unittest (51/51)."
     }
   ]
 }

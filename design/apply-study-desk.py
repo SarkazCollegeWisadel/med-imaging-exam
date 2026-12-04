@@ -25,7 +25,7 @@ PAGES = {
     "阅片速记.html": "imaging-notes",
     "quiz/index.html": "imaging-quiz",
     "patho/index.html": "patho",
-    "patho/lab-review.html": "patho",
+    "patho/lab-review.html": "patho-lab-review",
     "odontogenic/index.html": "odontogenic",
     "premed/index.html": "premed-guide",
     "premed/quiz.html": "premed-quiz",
@@ -46,6 +46,7 @@ PAGES = {
 STYLE_BLOCK = re.compile(r'<style id="study-desk-theme">.*?</style>\n?', re.S)
 SHELL_BLOCK = re.compile(r'<script id="study-desk-shell">.*?</script>\n?', re.S)
 REVIEW_FLOW_BLOCK = re.compile(r'<script id="study-desk-review-flow">.*?</script>\n?', re.S)
+SOURCE_FLOW_BLOCK = re.compile(r'<script id="study-desk-source-flow">.*?</script>\n?', re.S)
 BODY = re.compile(r"<body\b([^>]*)>")
 
 
@@ -62,14 +63,16 @@ def mark_body(match, page_id):
     return "<body" + attrs + ">"
 
 
-def apply_theme(source, page_id, theme, shell, review_flow):
+def apply_theme(source, page_id, theme, shell, flows):
     source = STYLE_BLOCK.sub("", source, count=1)
     source = SHELL_BLOCK.sub("", source, count=1)
     source = REVIEW_FLOW_BLOCK.sub("", source, count=1)
+    source = SOURCE_FLOW_BLOCK.sub("", source, count=1)
     source, bodies = BODY.subn(lambda match: mark_body(match, page_id), source, count=1)
     if bodies != 1 or "</head>" not in source:
         raise ValueError(f"{page_id}: expected a complete HTML document")
-    flow = review_flow if 'data-desk-flow="review"' in BODY.search(source)[1] else ""
+    match = re.search(r'\bdata-desk-flow="([^"]+)"', BODY.search(source)[1])
+    flow = flows[match[1]] if match else ""
     return source.replace("</head>", theme + shell + flow + "</head>", 1)
 
 
@@ -100,7 +103,7 @@ def verify_v3_contract(pages, *, candidates=False):
                 if topbar_m and "阅片工作台" in topbar_m.group(0):
                     errors.append(f"{name}: non-imaging header still contains '阅片工作台'")
             # Quiz pages must not block first question behind uncollapsed controls
-            if meta.get("archetype") == "flow-quiz":
+            if meta.get("archetype") == "flow-quiz" and not meta.get("archiveJar"):
                 if 'class="flow-dock"' not in text:
                     errors.append(f"{name}: flow-quiz missing iPad thumb .flow-dock")
                 if 'data-flow-auto-advance' not in text:
@@ -126,6 +129,11 @@ def main():
         f'{review}\n{flow}\n'
         '}, { once: true });\n</script>\n'
     )
+    source = (DESIGN / "source-flow.js").read_text(encoding="utf-8").strip()
+    flows = {
+        "review": review_flow,
+        "source": f'<script id="study-desk-source-flow">\n{source}\n</script>\n',
+    }
     stale = []
     pages = args.page if args.page else list(PAGES.keys())
     for name in pages:
@@ -133,7 +141,7 @@ def main():
         before = file.read_bytes()
         source = before.decode("utf-8")
         newline = "\r\n" if "\r\n" in source else "\n"
-        updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, review_flow)
+        updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, flows)
         after = updated.replace("\n", newline).encode("utf-8")
         if before != after:
             stale.append(name)

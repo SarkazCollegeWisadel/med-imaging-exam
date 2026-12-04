@@ -30,7 +30,7 @@
     element,
     group,
     stem: element.querySelector('h3').textContent,
-    tag: element.querySelector('.tag').textContent,
+    tag: element.querySelector('.tag, small')?.textContent || group.title,
     mark: element.querySelector('[data-mark]'),
     grade: element.querySelector('[data-grade]'),
     reply: element.querySelector('.reply'),

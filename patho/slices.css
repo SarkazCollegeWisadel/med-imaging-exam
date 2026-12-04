@@ -17,13 +17,13 @@ body.study-page { margin: 0; line-height: 1.65; }
   text-decoration: none;
   transition: transform 0.26s var(--desk-spring-press), background-color 0.2s, border-color 0.2s;
 }
-.slice-tools .btn:active:not(:disabled) { transform: scale(0.96); }
+.slice-tools .btn:active:not(:disabled) { transform: scale(0.975); }
 .slice-tools .btn.on { background: var(--desk-accent); border-color: var(--desk-accent); color: #fcfbf7; font-weight: 600; }
 .slice-tools .btn.on:hover:not(:disabled) { background: var(--desk-hover); border-color: var(--desk-hover); }
 .patho-desk { padding: 0 1rem 3.5rem; }
 .slice-hero, .slice-panel {
   margin-block: 1rem;
-  padding: clamp(1.1rem, 3.5vw, 1.85rem);
+  padding: var(--desk-card-padding);
   border: 1px solid var(--desk-line);
   border-radius: var(--radius-xl, 24px);
   background: var(--desk-paper);
@@ -97,7 +97,17 @@ body.study-page { margin: 0; line-height: 1.65; }
 }
 #feedback[data-result="right"] { border-color: var(--ok); background: var(--okbg); }
 #feedback[data-result="wrong"] { border-color: var(--bad); background: var(--badbg); }
+#feedback:not([hidden]) { animation: desk-unfold 0.28s var(--desk-ease-out) both; }
 #feedback p { margin: 0.35rem 0; }
+.answer-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  margin-block: 0.6rem;
+}
+.answer-compare dt { font-size: 0.9rem; font-weight: 650; }
+.answer-compare dd { margin: 0; overflow-wrap: anywhere; }
+.slice-picker-fold label + :is(input, select) { margin-block-end: 0.65rem; }
 .slice-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 0.75rem; font-size: 0.92rem; }
 .slice-table :is(th, td) { padding: 0.6rem 0.45rem; border-bottom: 1px solid var(--desk-line); text-align: start; overflow-wrap: anywhere; }
 .slice-table th:first-child { width: 3rem; }
@@ -124,6 +134,7 @@ body.study-page { margin: 0; line-height: 1.65; }
 .slice-card h4 { margin-bottom: 0.25rem; }
 
 @media (max-width: 560px) {
+  .answer-compare { grid-template-columns: 1fr; }
   .slice-filters { grid-template-columns: minmax(0, 1fr); }
   .catalog-controls { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
   .slice-table { font-size: 0.84rem; }
