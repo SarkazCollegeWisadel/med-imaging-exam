@@ -1,16 +1,41 @@
-# 医学影像学 · 阅片考试复习
+# 晞汐的学习台
 
-[帮学总入口](https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/)汇集本仓库各科的练习，以及诊断学图谱、心电和英语学习站。各科范围与待补内容见[审阅记录](design/帮学入口与审阅.md)。
+[学习总入口](https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/)汇集八门课的复习和刷题。各科范围与待补内容见[审阅记录](design/帮学入口与审阅.md)。
+
+## 八科学习入口
+
+| 科目 | 仓库目录 | 在线学习 |
+|---|---|---|
+| 医学影像学 | [阅片工作台](index.html)、[重点阅片](quiz/) | [打开阅片工作台](https://sarkazcollegewisadel.github.io/med-imaging-exam/) |
+| 口腔临床药物学 | [pharm/](pharm/) | [打开药物学](https://sarkazcollegewisadel.github.io/med-imaging-exam/pharm/) |
+| 临床流行病学 | [epi/](epi/) | [12 月 4 日串讲与四格表](https://sarkazcollegewisadel.github.io/med-imaging-exam/epi/) · [236 道原卷题](https://sarkazcollegewisadel.github.io/med-imaging-exam/epi/quiz.html) |
+| 口腔组织病理学 | [oral-finals/](oral-finals/)、[patho/](patho/)、[odontogenic/](odontogenic/) | [打开期末学习台](https://sarkazcollegewisadel.github.io/med-imaging-exam/oral-finals/) · [切片图谱](https://sarkazcollegewisadel.github.io/med-imaging-exam/patho/) |
+| 诊断学 | [diagnostics-finals/](diagnostics-finals/) | [打开诊断学](https://sarkazcollegewisadel.github.io/med-imaging-exam/diagnostics-finals/) |
+| 医学心理学 | [psych/](psych/) | [打开医学心理学](https://sarkazcollegewisadel.github.io/med-imaging-exam/psych/) |
+| 预防医学 | [premed/](premed/) | [打开预防医学](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/) |
+| 口腔材料学 | [dental-materials/](dental-materials/) | [打开口腔材料学](https://sarkazcollegewisadel.github.io/med-imaging-exam/dental-materials/) |
 
 [跨设备学习记录](design/跨设备学习记录.md)说明如何复制给 DSH，以及把 iPad、安卓和电脑上的学习记录导入本机 Study Desk。
+
+## 统一设计与更新
+
+全站唯一共享视觉体系为 **Study Desk v3.2**。暖纸与 OLED 暖炭配色、顶栏和折叠组件分别由 [study-desk.css](design/study-desk.css) 与 [study-desk-shell.js](design/study-desk-shell.js) 管理。页面登记在 [pages-manifest.json](design/pages-manifest.json)，由 [apply-study-desk.py](design/apply-study-desk.py) 注入共享资源，供离线页面复用。
+
+1. 在本仓库 `med-imaging-exam` 的对应科目目录内维护大纲、工具和练习，并登记页面、接好学科顶栏与学习总入口。学科内容禁止另建独立 GitHub 仓库或自创一套配色。学习类 Codex 任务统一在「总复习的学习帮助」（`01a20e77`）推进。
+2. 更新共享样式或外壳后，运行生成器和校验，再按实测范围提交。
+   ```sh
+   python design/apply-study-desk.py
+   python design/apply-study-desk.py --verify
+   git diff --check
+   ```
+
+## 医学影像学 · 阅片考试复习
 
 > 长沙医学院 医学影像学（口腔、中医、康复等专业）阅片专项复习材料
 > 范围来自学习通 17 份章节 PPT（1,345 页）、两套已批阅作业和本地留存的教师课件《最重要》。
 > 作业答案按学习通批阅复核。课件图保留页码，按教师原题、原图注或章节正文给出参考。
 
-[口腔组织病理学学习台](oral-finals/)提供教师课件、切片、题库与独立复习计划。[诊断学学习台](diagnostics-finals/)提供教师教案、查体评分项、病例练习与独立计划。[口腔材料学学习台](dental-materials/)提供教材目录、学习通单选判卷和简答自评。
-
-## 在线访问（iPad / 手机可直接打开）
+### 在线访问（iPad / 手机可直接打开）
 
 - **阅片工作台** → [打开学习台](https://sarkazcollegewisadel.github.io/med-imaging-exam/)
   92 张课件页，已校对出处。按课程重点排列，可按系统或关联平台题点筛选，支持灯箱放大。
@@ -22,13 +47,13 @@
   平台「阶段性测试一 / 二」各 20 题，题干、选项、平台判分与历史作答原样保留。默认按考试侧重排，可切回原卷。
 - **纯文字速记** → [网页阅读](阅片速记.html) · [Markdown 原文](阅片速记.md)
 
-## 怎么用
+### 怎么用
 
 1. 首轮做《最重要》22 题，顺序为呼吸 7、中枢 6、骨肌 4、泌尿 5。按部位、征象、诊断自测。
 2. 第二轮回到 PPT 原有设问与掌握项。先补总论复习题，以及循环正常片、冠心病、二尖瓣狭窄和房间隔缺损。
 3. 最后做 40 道平台原题，并回到 92 张工作台整组查漏。作业关联与 PPT 明列要求作为排序依据。
 
-## 内容结构（92 张）
+### 内容结构（92 张）
 
 | 系统 | 张数 | 重点 |
 |---|---|---|
@@ -39,24 +64,24 @@
 | 泌尿 | 4 | KUB 结石、鹿角形结石、输尿管结石 |
 | 循环 | 3 | 主动脉夹层、缩窄性心包炎、肺栓塞 |
 
-## 标记说明
+### 标记说明
 
 - ★ **关联平台题点**（20 张）。平台两套作业本身无嵌图，工作台用教师课件中的相关示例。
 - **阅片陷阱**（8 张）：胸大肌、胸锁乳突肌、乳房似肺炎/似胸腔积液、乳头、肋软骨钙化、奇叶、颈肋——看着像病、本质是正常结构或变异
 - ⚠️ **非典型影像片**：该页为示意图或照片，已在页面标注
 
-## 来源校对
+### 来源校对
 
 1. 2026-11-30 核对 40 道学习通原题与 92 张课件页。89 张在本页有图注，另 3 张引用相邻讲解页。集中阅片课件《最重要》按原始 22 页核对。
 2. 从 3.2 原 PPT 恢复第 79–81、96 页的图像。第 96 页对应胸膜肥厚、粘连和钙化。阶段题 1-20 已配中枢第 97 页的亚急性晚期血肿，第 98 页独立练慢性期。
 3. 平台题仍按原判分。厚壁空洞的 3 mm 边界、常规检查的适用场景、骨膜反应等在对应题后说明课件口径。
 
-## 技术说明
+### 技术说明
 
 - 单文件 HTML，图片 base64 内嵌，**断网可开**
 - 各科帮学页面的设计规范、页面清单和样式更新方法见 [统一设计工作笔记](design/工作笔记.md)。
 - 课件图按原页核对。部分原图的病例标识已在页边遮去。
 
-## 声明
+### 声明
 
 本仓库仅供个人学习复习使用。所有影像与文字版权归长沙医学院放射诊断教研室及相关课件作者所有，不用于任何商业用途。

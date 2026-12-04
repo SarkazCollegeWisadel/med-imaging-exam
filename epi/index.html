@@ -3,52 +3,320 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>临床流行病学 · 学习指南</title>
+<title>临床流行病学 · 期末复习指南</title>
 <style>
-@font-face{font-family:"Desk Song";src:local("STSong"),local("华文宋体");font-weight:400;font-display:swap}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:eg-out .2s ease both}
-::view-transition-new(root){animation:eg-in .36s cubic-bezier(.22,1,.36,1) both}
-@keyframes eg-out{to{opacity:0;transform:translateY(-4px)}}
-@keyframes eg-in{from{opacity:0;transform:translateY(9px)}}
-:root{color-scheme:light;--ink:#2d272e;--muted:#665861;--accent:#60475a;--line:#dcd1da;--paper:#fffdfd;--song:"Desk Song","STSong","华文宋体","Songti SC",SimSun,serif}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:radial-gradient(ellipse at 85% 0,#eee5ed,transparent 52rem),#f4f1f2;color:var(--ink);font:15px/1.68 "Segoe UI Variable","Microsoft YaHei",sans-serif}
-.desk{width:min(100% - 34px,820px);margin:auto;padding:18px 0 44px}
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:22px 0 18px}
-.hero h1{margin:0;font:400 clamp(30px,5.2vw,46px)/1.1 var(--song);letter-spacing:-.03em}
-.hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.fold{position:absolute;z-index:-1;pointer-events:none;right:0;top:0;width:clamp(110px,42%,300px);height:100%;background:linear-gradient(142deg,#decbd8 15%,#eee4ec 15% 40%,#dbcbd7 40% 52%,#f9f6f9 53%);clip-path:polygon(0 81%,32% 19%,48% 34%,58% 7%,82% 24%,100% 0,100% 71%,76% 55%,53% 100%,29% 83%);opacity:.6}
-h2{margin:0 0 10px;font:400 24px/1.25 var(--song);text-wrap:pretty}
-h2.part{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
-h3{margin:16px 0 7px;font:400 18px/1.3 var(--song)}
-p{margin:7px 0}
-.lede{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px 16px;box-shadow:0 4px 15px #432a3d08;margin-bottom:14px}
-.lede p:first-child{margin-top:0}
-.lede p:last-child{margin-bottom:0}
-.lede b{font-weight:650}
-.lede em{font-style:normal;color:var(--accent);font-weight:650}
-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
-th,td{padding:6px 8px;border-bottom:1px solid #e9e1e7;text-align:left;vertical-align:top}
-th{color:var(--muted);font-weight:630;font-size:12.5px;border-bottom-color:var(--line)}
-th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.topic-summary{display:block;margin-top:3px;color:var(--desk-muted);font-size:13px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
-.acts a{display:inline-flex;align-items:center;min-height:38px;padding:5px 14px;border:1px solid #8d718b60;border-radius:100px;background:#ffffffc4;color:var(--accent);text-decoration:none;font-size:14px;box-shadow:0 2px 7px #4e334310}
-.acts a:hover{background:#fff}
-ol li,ul li{margin:5px 0}
-.k{background:#eee7ec;border-radius:5px;padding:1px 6px;font-variant-numeric:tabular-nums;font-size:13px}
-.gap{background:#fbf3ea;border-left:3px solid #b98c4e;border-radius:7px;padding:10px 13px;margin:10px 0;font-size:14px}
-.foot{margin-top:22px;padding-top:11px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.75}
-@media(max-width:520px){.desk{width:calc(100% - 24px)}table{font-size:13px}th,td{padding:5px 6px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<style>
-.study-desk-nav{display:block;position:relative;background:#f2edf1;color:#463747;border-bottom:1px solid #8d718b38;padding:8px clamp(12px,4vw,48px);font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
-.study-desk-nav .study-desk-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:1440px;margin:auto}
-.study-desk-nav a{display:inline-flex;align-items:center;min-height:34px;padding:3px 10px;border:1px solid #8d718b60;border-radius:100px;background:#ffffff87;color:#4c3c4a;text-decoration:none;white-space:nowrap}
-.study-desk-nav a:hover{background:#fff}
+body[data-desk-page="epi-guide"] {
+  --desk-width: 1160px;
+  --desk-topbar-max: 1160px;
+}
+.epi-guide {
+  overflow-wrap: anywhere;
+}
+.epi-guide *, .epi-guide *::before, .epi-guide *::after {
+  box-sizing: border-box;
+}
+.epi-guide [id] {
+  scroll-margin-block-start: 94px;
+}
+.epi-guide a:not(.epi-action) {
+  color: var(--desk-accent-ink);
+  text-underline-offset: .17em;
+}
+.epi-layout {
+  display: grid;
+  gap: var(--space-5);
+}
+.epi-outline {
+  align-self: start;
+  margin: 0;
+}
+.epi-outline nav {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+.epi-outline nav a {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+}
+.epi-outline nav a:hover {
+  background: var(--desk-fold);
+  text-decoration: underline;
+}
+.epi-outline nav ul {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-sm);
+}
+.epi-content {
+  min-width: 0;
+}
+.epi-hero {
+  margin-bottom: var(--space-6);
+}
+.epi-hero h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.2;
+}
+.epi-meta {
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+}
+.epi-panel, .epi-guide .lede {
+  padding: var(--desk-card-padding);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  box-shadow: var(--desk-shadow-xs);
+}
+.epi-panel > :first-child, .epi-guide .lede > :first-child {
+  margin-top: 0;
+}
+.epi-panel > :last-child, .epi-guide .lede > :last-child {
+  margin-bottom: 0;
+}
+.epi-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.epi-facts > div {
+  border-top: 1px solid var(--desk-line);
+  padding-top: var(--space-2);
+}
+.epi-facts dt {
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+}
+.epi-facts dd {
+  margin: 0;
+  font-weight: 630;
+}
+.epi-actions, .epi-guide .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+}
+.epi-action, .epi-guide .acts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+  line-height: 1.4;
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+.epi-action:hover, .epi-guide .acts a:hover, .epi-action.is-primary {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+.epi-group {
+  margin-block: var(--space-7);
+}
+.epi-group h2, .epi-guide .lede h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+}
+.epi-chapter + .epi-chapter, .epi-comparison + .epi-chapter {
+  margin-top: var(--space-3);
+}
+.epi-chapter h3 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+.epi-chapter .epi-meta {
+  margin-top: var(--space-1);
+}
+.epi-guide p {
+  margin-block: var(--space-2);
+}
+.epi-guide :is(ol, ul):not(.epi-metrics) {
+  padding-inline-start: var(--space-5);
+}
+.epi-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-block: var(--space-3);
+  font-size: var(--text-sm);
+}
+.epi-guide caption {
+  caption-side: top;
+  color: var(--desk-muted);
+  text-align: start;
+  padding-bottom: var(--space-1);
+}
+.epi-guide :is(th, td) {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--desk-line);
+  vertical-align: top;
+  text-align: start;
+}
+.epi-guide thead th {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+.epi-guide .num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.epi-cell-label {
+  display: none;
+}
+.epi-formulas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr));
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+.epi-formulas > div, .epi-metrics > div {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xs);
+  background: var(--desk-surface-subtle);
+}
+.epi-formulas dt {
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+}
+.epi-formulas dd {
+  margin: 0;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.epi-guide .desk-fold + .desk-fold {
+  margin-top: var(--space-2);
+}
+.epi-guide .desk-fold .part {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-md);
+}
+.epi-guide .topic-summary {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+}
+.epi-mode {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 320px;
+  margin-block: var(--space-3);
+  font-weight: 630;
+}
+.epi-calculator :is(select, input) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--desk-line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font: inherit;
+}
+.epi-calculator input {
+  display: block;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.epi-calculator input:user-invalid {
+  border-color: var(--bad);
+}
+.epi-calculator td label span {
+  color: var(--desk-muted);
+  font-family: var(--desk-mono);
+  font-size: var(--text-xs);
+}
+.epi-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr));
+  gap: var(--space-2);
+  color: var(--desk-muted);
+}
+.epi-metrics b {
+  display: block;
+  color: var(--desk-accent-ink);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+.epi-metrics span {
+  font-size: var(--text-sm);
+}
+@media (min-width: 1024px) {
+  .epi-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .epi-outline {
+    position: sticky;
+    top: 68px;
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+  }
+  .epi-outline > summary {
+    display: none;
+  }
+  .epi-outline[open] {
+    padding-bottom: 0;
+  }
+  .epi-outline > .desk-fold-body {
+    border-top: 0;
+    padding: var(--space-2) var(--space-3);
+  }
+}
+@media (max-width: 620px) {
+  .epi-guide {
+    --desk-card-padding: var(--space-3);
+  }
+  .epi-guide :is(th, td) {
+    padding: var(--space-1);
+  }
+  .epi-guide .desk-fold > summary, .epi-guide .desk-fold > .desk-fold-body {
+    padding-inline: var(--space-3);
+  }
+  .epi-designs, .epi-designs tbody {
+    display: block;
+  }
+  .epi-designs thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .epi-designs tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: var(--space-2);
+    border: 1px solid var(--desk-line);
+    border-radius: var(--radius-xs);
+  }
+  .epi-designs tbody :is(th, td) {
+    display: block;
+    border: 0;
+    padding: var(--space-1) var(--space-2);
+  }
+  .epi-designs tbody th {
+    grid-column: 1 / -1;
+    background: var(--desk-fold);
+  }
+  .epi-cell-label {
+    display: block;
+    color: var(--desk-muted);
+    font-size: var(--text-xs);
+  }
+}
 </style>
 <link rel="stylesheet" href="../learn/transfer.css">
 <script defer src="../learn/transfer.js"></script>
@@ -1699,13 +1967,339 @@ body.study-page {
   </div>
 </header>
 
-<main class="desk">
-<header class="hero">
-<div class="fold" aria-hidden="true"></div>
-<h1>临床流行病学</h1>
-<p>考试复习总题库 · 8 场 · 236 题</p>
-</header>
+<main class="desk epi-guide" id="top">
+  <div class="epi-layout">
+    <details class="desk-fold epi-outline" id="epi-outline" open>
+      <summary>复习目录</summary>
+      <div class="desk-fold-body">
+        <nav aria-label="复习目录">
+          <a href="#overview">考情速览</a>
+          <a href="#basics">基础知识</a>
+          <ul>
+            <li><a href="#chapter-1">第 1 章 · 绪论</a></li>
+            <li><a href="#chapter-2">第 2 章 · 疾病分布</a></li>
+            <li><a href="#chapter-3">第 3 章 · 病因推断</a></li>
+          </ul>
+          <a href="#designs">研究方法对比</a>
+          <ul>
+            <li><a href="#chapter-4">第 4 章 · 描述性研究</a></li>
+            <li><a href="#chapter-5">第 5 章 · 队列研究</a></li>
+            <li><a href="#chapter-6">第 6 章 · 病例对照</a></li>
+            <li><a href="#chapter-7">第 7 章 · 实验性研究</a></li>
+            <li><a href="#chapter-8">第 8 章 · 筛检与诊断</a></li>
+          </ul>
+          <a href="#applications">专题与循证</a>
+          <ul>
+            <li><a href="#chapter-10">第 10 章 · 传染病</a></li>
+            <li><a href="#chapter-11">第 11 章 · 慢病</a></li>
+            <li><a href="#chapter-14">第 14 章 · 循证医学</a></li>
+          </ul>
+          <a href="#practice">四格表与闭卷自测</a>
+          <a href="#archive">原卷题库与核对档案</a>
+        </nav>
+      </div>
+    </details>
 
+    <div class="epi-content">
+      <header class="epi-hero" id="overview">
+        <h1>临床流行病学</h1>
+        <p class="epi-meta">12 月 4 日串讲 · 第 1–8、10、11、14 章</p>
+      </header>
+      <section class="epi-panel" aria-labelledby="exam-title">
+        <h2 id="exam-title">考情速览</h2>
+        <dl class="epi-facts">
+          <div><dt>时间</dt><dd><time datetime="2026-12-08T12:30:00+08:00">12-08 周二 12:30–14:00</time> · 闭卷</dd></div>
+          <div><dt>确认题型</dt><dd>单选、填空、计算 2 道、分析 2 道</dd></div>
+          <div><dt>答疑口径</dt><dd>无单独名词解释题。选填题量、总题量和单题分值未确认。</dd></div>
+        </dl>
+        <p><b>先练四类题。</b>老师在答疑点名队列研究、病例对照研究、实验性研究、筛检与诊断试验评价。动笔按「判设计 → 列四格表 → 代入 → 解释」练一遍，再用阶段题回查基础、传染病和循证。</p>
+        <div class="epi-actions">
+          <a class="epi-action is-primary" href="./quiz.html">去刷 236 道阶段题 →</a>
+          <a class="epi-action" href="#practice">跳到四格表实战 ↓</a>
+          <a class="epi-action" href="./quiz.html?view=wrong">原卷 15 道失分题</a>
+        </div>
+      </section>
+
+      <section class="epi-group" id="basics" aria-labelledby="basics-title">
+        <h2 id="basics-title">基础知识（第 1–3 章）</h2>
+        <article class="epi-chapter epi-panel" id="chapter-1">
+          <h3>第 1 章 · 绪论</h3>
+          <p class="epi-meta">回放课件第 2–5 页</p>
+          <p><b>定义。</b>以人群为对象，研究疾病、伤害与健康状况的分布及影响因素，并研究防制疾病和促进健康的策略与措施。按「描述分布 → 探索影响因素 → 确定防制策略」回忆三阶段任务。</p>
+          <p><b>选方法。</b>先看研究者是否施加干预，有干预走实验法。观察法再看是否设置比较组，典型描述性研究产生假设，分析性研究检验假设，实验性研究用于进一步验证。</p>
+          <p><b>五种观点。</b>群体、<b>比较（核心）</b>、概率论、社会医学、多病因论。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=introduction">刷绪论 13 题 →</a></div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-2">
+          <h3>第 2 章 · 疾病分布</h3>
+          <p class="epi-meta">回放课件第 6–20 页</p>
+          <table aria-label="疾病频率指标对比">
+            <thead><tr><th scope="col">指标</th><th scope="col">分子</th><th scope="col">分母</th><th scope="col">用途与易混点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">发病率</th><td>期间新发病例</td><td>同期有发病风险的人群</td><td>监测发病和探索病因。限定时间与风险人群。</td></tr>
+              <tr><th scope="row">患病率</th><td>指定时点或期间所有现患病例</td><td>同期被调查人群</td><td>衡量慢病负担。包括新发与此前仍患病者。</td></tr>
+              <tr><th scope="row">死亡率</th><td>期间死亡人数</td><td>同期平均人口数</td><td>反映人群死亡水平。某病死亡率以该病死亡人数为分子。</td></tr>
+              <tr><th scope="row">病死率</th><td>因该病死亡的人数</td><td>对应的该病患者数</td><td>反映该病严重程度。同病、同期通常高于该病死亡率，分母更小。</td></tr>
+            </tbody>
+          </table>
+          <p><b>三间分布。</b>时间、地区、人群。地方性看疾病在特定地区的高发或局限分布，按自然或社会环境解释。学校等局部人群短期发病可用罹患率描述。</p>
+          <table aria-label="时间分布和流行强度">
+            <thead><tr><th scope="col">考查角度</th><th scope="col">判别线索</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">时间分布</th><td>短期波动看短时集中。季节性看年内固定季节。周期性看规律性间隔，如麻疹。长期趋势看多年变化，如艾滋病的长期流行变化。</td></tr>
+              <tr><th scope="row">流行强度</th><td>散发在当地一般水平且病例零星。暴发指局部短期聚集。流行显著超过当地历年散发水平。大流行达到跨国或洲际等广泛范围。</td></tr>
+            </tbody>
+          </table>
+          <div class="epi-actions">
+            <a class="epi-action" href="./quiz.html?topic=frequency">刷频率指标 17 题 →</a>
+            <a class="epi-action" href="./quiz.html?topic=distribution">刷疾病分布 13 题 →</a>
+          </div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-3">
+          <h3>第 3 章 · 病因与因果推断</h3>
+          <p class="epi-meta">回放课件第 21–24 页</p>
+          <p><b>概率病因。</b>病因使结局发生的概率升高。生态学三角由宿主、致病因素和环境组成，三者相互作用。病因网络由多条病因链构成。</p>
+          <p><b>Hill 九条。</b>① 关联强度　② <b>时间顺序（唯一必要条件，暴露先于结局）</b>　③ 一致性　④ 特异性　⑤ 剂量反应关系　⑥ 连贯性　⑦ 生物学合理性　⑧ 实验证据　⑨ 相似性。结合多项证据综合判断。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=causality">刷病因推断 11 题 →</a></div>
+        </article>
+      </section>
+
+      <section class="epi-group" id="designs" aria-labelledby="designs-title">
+        <h2 id="designs-title">研究方法（第 4–8 章）</h2>
+        <div class="epi-panel epi-comparison">
+          <h3>用分组依据判断研究设计</h3>
+          <table class="epi-designs" role="table" aria-label="四类研究设计对比">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">设计</th><th role="columnheader" scope="col">方向</th><th role="columnheader" scope="col">分组依据</th><th role="columnheader" scope="col">因果证据</th><th role="columnheader" scope="col">常用指标</th><th role="columnheader" scope="col">易查偏倚</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row">现况研究</th><td role="cell"><span class="epi-cell-label" aria-hidden="true">方向</span>同一时段测暴露与结局</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">分组</span>从目标人群普查或抽样</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">因果证据</span>时间先后难判，常用于提假设</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">指标</span>患病率</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">偏倚</span>无应答、现存病例选择</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">队列研究</th><td role="cell"><span class="epi-cell-label" aria-hidden="true">方向</span>暴露 → 结局</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">分组</span>按暴露状态</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">因果证据</span>时间先后清楚，可检验假设</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">指标</span>RR、AR、AR%</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">偏倚</span>失访、混杂</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">病例对照</th><td role="cell"><span class="epi-cell-label" aria-hidden="true">方向</span>结局 → 既往暴露</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">分组</span>按疾病状态</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">因果证据</span>可检验假设，时间先后需核查</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">指标</span>OR</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">偏倚</span>选择、回忆、混杂</td></tr>
+              <tr role="row"><th role="rowheader" scope="row">实验性研究</th><td role="cell"><span class="epi-cell-label" aria-hidden="true">方向</span>人为干预 → 结局</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">分组</span>主动分配干预，典型试验随机</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">因果证据</span>规范随机对照提供较强证据</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">指标</span>结局风险比、率差等</td><td role="cell"><span class="epi-cell-label" aria-hidden="true">偏倚</span>分配、测量或失访偏倚</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <article class="epi-chapter epi-panel" id="chapter-4">
+          <h3>第 4 章 · 描述性研究</h3>
+          <p class="epi-meta">回放课件第 25–37 页</p>
+          <p><b>现况调查。</b>在同一时段测量患病和暴露，描述三间分布、提出病因假设。普查覆盖目标人群全体、费时费力。抽样调查用代表性样本估计总体，节约资源并有抽样误差。</p>
+          <table aria-label="四种随机抽样对比">
+            <thead><tr><th scope="col">抽样方法</th><th scope="col">判别要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">单纯随机</th><td>把个体编号，直接随机抽取。</td></tr>
+              <tr><th scope="row">系统</th><td>随机起点后，每隔固定间距抽取一个单位。</td></tr>
+              <tr><th scope="row">分层</th><td>先分层，再从每层抽取个体或单位。</td></tr>
+              <tr><th scope="row">整群</th><td>以群为单位抽取，所选群内全查。群内再抽取属于多阶段设计。</td></tr>
+            </tbody>
+          </table>
+          <div class="epi-actions">
+            <a class="epi-action" href="./quiz.html?topic=descriptive">刷现况 23 题 →</a>
+            <a class="epi-action" href="./quiz.html?topic=sampling">刷抽样 11 题 →</a>
+          </div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-5">
+          <h3>第 5 章 · 队列研究</h3>
+          <p class="epi-meta">回放课件第 35–48 页</p>
+          <p><b>先暴露，后比较结局。</b>前瞻性从研究启动后随访，历史性主要利用已有档案，双向性把历史资料与继续随访连起来。两组失访的比例或特征不同时，检查是否产生失访偏倚。</p>
+          <p>用「暴露 / 非暴露」作行、「发生 / 未发生」作列。四格依次为 a、b、c、d。</p>
+          <dl class="epi-formulas">
+            <div><dt>暴露组风险</dt><dd>Iₑ = a / (a + b)</dd></div>
+            <div><dt>非暴露组风险</dt><dd>I₀ = c / (c + d)</dd></div>
+            <div><dt>相对危险度</dt><dd>RR = Iₑ / I₀</dd></div>
+            <div><dt>归因危险度</dt><dd>AR = Iₑ − I₀</dd></div>
+            <div><dt>归因危险度百分比</dt><dd>AR% = (AR / Iₑ) × 100%</dd></div>
+          </dl>
+          <p>RR 回答风险是几倍，AR 回答风险相差多少（用百分点），AR% 以暴露组风险为基数。判断统计学关联时看 RR 的 95% CI 是否包含 1。本表人数算法适用于同一观察期的累积风险，题干给人时则按人时发生率算。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=cohort">刷队列 27 题 →</a></div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-6">
+          <h3>第 6 章 · 病例对照研究</h3>
+          <p class="epi-meta">回放课件第 49–63 页 · 配对例见课程补充《病例对照研究》表 12</p>
+          <p><b>由果溯因。</b>新发病例便于确定诊断时间，现患病例需留意存活者选择，死亡病例需留意资料可得性。对照来自能产生病例的同一来源人群。成组匹配按整体分布，个体匹配按病例逐一选择对照。</p>
+          <dl class="epi-formulas">
+            <div><dt>非匹配 · 行是暴露，列是病例 / 对照</dt><dd>OR = ad / bc</dd></div>
+            <div><dt>1:1 个体配对 · 行是对照，列是病例</dt><dd>OR = c / b</dd></div>
+          </dl>
+          <p>配对表只用不一致的两格计算 OR。c 为仅病例暴露，b 为仅对照暴露。解释配对 OR 时以匹配条件为前提。非匹配 OR 可解释为病例组暴露优势相对对照组的倍数，满足相应抽样条件且结局罕见时可近似 RR。</p>
+          <p><b>偏倚三查。</b>病例和对照从哪里来（选择），既往暴露如何回忆（信息），第三因素是否同时关联暴露和结局（混杂）。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=case-control">刷病例对照 36 题 →</a></div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-7">
+          <h3>第 7 章 · 实验流行病学</h3>
+          <p class="epi-meta">回放课件第 64–73 页</p>
+          <table aria-label="三类实验性研究">
+            <thead><tr><th scope="col">试验</th><th scope="col">对象和用途</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">临床试验</th><td>临床患者，评价治疗措施的疗效与安全性。</td></tr>
+              <tr><th scope="row">现场试验</th><td>自然人群中的个人，常用于评价预防措施。</td></tr>
+              <tr><th scope="row">社区干预试验</th><td>以社区或群体为干预单位，评价人群干预效果。</td></tr>
+            </tbody>
+          </table>
+          <dl class="epi-formulas">
+            <div><dt>对照</dt><dd>设可比参照组，估计干预效应。</dd></div>
+            <div><dt>随机化</dt><dd>按随机序列分组，促进组间均衡。</dd></div>
+            <div><dt>盲法</dt><dd>隐藏分组信息，减少主观影响。</dd></div>
+            <div><dt>重复</dt><dd>在规定条件下重复观察，检验一致性。</dd></div>
+          </dl>
+          <p>随机抽样服务于总体代表性，随机分组服务于组间均衡。按本课件，单盲通常指受试者不知分组，双盲加观察者，三盲再加资料整理分析者。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=experiment">刷实验流行病学 24 题 →</a></div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-8">
+          <h3>第 8 章 · 筛检与诊断试验评价</h3>
+          <p class="epi-meta">回放课件第 74–83 页</p>
+          <p>以试验阳性、阴性作行，金标准有病、无病作列。a 真阳性，b 假阳性（误诊），c 假阴性（漏诊），d 真阴性。<b>真实性</b>看与金标准相符程度，<b>可靠性</b>看重复测量一致性，<b>收益</b>关注可发现的病例及其后续价值。</p>
+          <table aria-label="筛检与诊断试验指标">
+            <thead><tr><th scope="col">指标</th><th scope="col">四格表公式</th><th scope="col">先辨分母</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">灵敏度 Se</th><td>a / (a + c)</td><td>实际有病</td></tr>
+              <tr><th scope="row">特异度 Sp</th><td>d / (b + d)</td><td>实际无病</td></tr>
+              <tr><th scope="row">假阴性率</th><td>c / (a + c) = 1 − Se</td><td>实际有病</td></tr>
+              <tr><th scope="row">假阳性率</th><td>b / (b + d) = 1 − Sp</td><td>实际无病</td></tr>
+              <tr><th scope="row">约登指数</th><td>Se + Sp − 1</td><td>统一用比例代入</td></tr>
+              <tr><th scope="row">阳性预测值 PPV</th><td>a / (a + b)</td><td>试验阳性</td></tr>
+              <tr><th scope="row">阴性预测值 NPV</th><td>d / (c + d)</td><td>试验阴性</td></tr>
+            </tbody>
+          </table>
+          <p><b>并联</b>任一项阳性即阳性，灵敏度通常上升、漏诊减少。<b>串联</b>各项均阳性才判阳，特异度通常上升、误诊减少。灵敏度与特异度固定时，患病率升高使 PPV 升高、NPV 降低。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=diagnosis">刷筛检与诊断 24 题 →</a></div>
+        </article>
+      </section>
+
+      <section class="epi-group" id="applications" aria-labelledby="applications-title">
+        <h2 id="applications-title">专题与循证（第 10、11、14 章）</h2>
+        <article class="epi-chapter epi-panel" id="chapter-10">
+          <h3>第 10 章 · 传染病流行病学</h3>
+          <p class="epi-meta">回放课件第 84–100 页 · 新冠例见 81:22–84:10</p>
+          <table aria-label="传染病流行三环节">
+            <thead><tr><th scope="col">三环节</th><th scope="col">识别线索</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">传染源</th><td>病人、病原携带者、受感染动物。</td></tr>
+              <tr><th scope="row">传播途径</th><td>空气、水、食物、接触、虫媒、土壤、医源性和垂直传播。</td></tr>
+              <tr><th scope="row">易感人群</th><td>新生儿增加、易感者迁入或免疫消退可提高人群易感性。免疫接种和感染后获得免疫可降低人群易感性。</td></tr>
+            </tbody>
+          </table>
+          <p><b>两因素。</b>自然因素如气候和地理环境，社会因素如人口流动、卫生条件和干预措施。潜伏期为病原体侵入到出现临床症状的间隔，可协助推断暴露时间、确定接触者观察期限。</p>
+          <p><b>报告时限。</b>课件第 95、96、98、99 页采用历史教学口径，列甲乙丙三类共 40 种及 2 小时、24 小时的两档时限。考试按课件和题干给定情境作答。</p>
+          <p><b>串讲举例。</b>新冠防控按三环节拆答。病例落实课上提到的「五早」，传播途径写通风、消毒，易感者防护写戴口罩、手卫生和保持社交距离。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=infection">刷传染病 24 题 →</a></div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-11">
+          <h3>第 11 章 · 慢性非传染性疾病</h3>
+          <p class="epi-meta">回放 05:17 · 课件第 97 页</p>
+          <p>老师预计本章内容很少。快查吸烟、不健康饮食、身体活动不足等危险因素，以及一级病因预防、二级早发现早诊治、三级减少并发症和残疾。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=prevention">刷三级预防 5 题 →</a></div>
+        </article>
+        <article class="epi-chapter epi-panel" id="chapter-14">
+          <h3>第 14 章 · 循证医学与系统评价</h3>
+          <p class="epi-meta">回放 05:17–08:21 · 答疑 84:10–85:31</p>
+          <p><b>三项基础。</b>最佳可得研究证据、临床专业判断、患者价值和偏好。<b>五步。</b>提问 → 查找证据 → 评价证据 → 应用 → 后效评价。</p>
+          <table aria-label="PICO 与口腔医学示例">
+            <thead><tr><th scope="col">要素</th><th scope="col">口腔医学提问示例</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">P · 人群或问题</th><td>成人牙周炎患者</td></tr>
+              <tr><th scope="row">I · 干预</th><td>龈下刮治加辅助干预</td></tr>
+              <tr><th scope="row">C · 比较</th><td>单用龈下刮治</td></tr>
+              <tr><th scope="row">O · 结局</th><td>治疗 3 个月后的牙周探诊深度变化</td></tr>
+            </tbody>
+          </table>
+          <p><b>系统评价。</b>确定问题和纳入标准 → 检索 → 筛选 → 提取 → 评价偏倚风险 → 综合与解释。可做定性综合。研究可比且数据适合时，可用 Meta 分析定量合并。异质性看研究间差异，漏斗图不对称是小样本效应或发表偏倚等问题的线索。</p>
+          <div class="epi-actions"><a class="epi-action" href="./quiz.html?topic=evidence">刷循证 6 题 →</a></div>
+        </article>
+      </section>
+
+      <section class="epi-group" id="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">四格表实战与闭卷自测</h2>
+        <div class="epi-panel epi-calculator">
+          <p>先看行列是谁，再填四格。切换研究设计会载入该模式的示例值。</p>
+          <noscript><p>开启 JavaScript 即可使用计算器。各章公式和自测答案可直接查阅。</p></noscript>
+          <form id="table-form" aria-label="四格表计算">
+            <label class="epi-mode" for="design">研究设计
+              <select id="design" name="design">
+                <option value="cohort">队列研究</option>
+                <option value="caseControl">非匹配病例对照</option>
+                <option value="matched">1:1 配对病例对照</option>
+                <option value="diagnostic">筛检与诊断试验</option>
+              </select>
+            </label>
+            <table>
+              <caption id="table-caption">队列研究 · 填写各组的结局人数</caption>
+              <thead><tr><td></td><th id="col-yes" scope="col">发生结局</th><th id="col-no" scope="col">未发生结局</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th id="row-yes" scope="row">暴露组</th>
+                  <td><label><span>a</span><input name="a" type="number" min="0" max="100000000" step="1" value="40" required aria-labelledby="row-yes col-yes"></label></td>
+                  <td><label><span>b</span><input name="b" type="number" min="0" max="100000000" step="1" value="160" required aria-labelledby="row-yes col-no"></label></td>
+                </tr>
+                <tr>
+                  <th id="row-no" scope="row">非暴露组</th>
+                  <td><label><span>c</span><input name="c" type="number" min="0" max="100000000" step="1" value="20" required aria-labelledby="row-no col-yes"></label></td>
+                  <td><label><span>d</span><input name="d" type="number" min="0" max="100000000" step="1" value="180" required aria-labelledby="row-no col-no"></label></td>
+                </tr>
+              </tbody>
+            </table>
+            <p id="table-hint" class="epi-meta"></p>
+            <div id="metrics" class="epi-metrics" role="status" aria-atomic="true"></div>
+          </form>
+        </div>
+        <details class="desk-fold">
+          <summary>计算 1 · 队列研究的相对与绝对风险</summary>
+          <div class="desk-fold-body">
+            <p>随访期内，200 名暴露者有 40 人发病，200 名非暴露者有 20 人发病。列四格表，计算 RR、AR 和 AR%，分别解释它们。</p>
+            <details class="desk-fold">
+              <summary>展开答案</summary>
+              <div class="desk-fold-body">
+                <p>按行填写 a = 40、b = 160、c = 20、d = 180。Iₑ = 40/200 = 20%，I₀ = 20/200 = 10%。RR = 20% / 10% = 2.00，暴露组风险是非暴露组的 2 倍。AR = 20% − 10% = 10 个百分点，表示绝对风险差。AR% = (20% − 10%) / 20% = 50%。</p>
+              </div>
+            </details>
+            <p class="epi-meta">自测依据 · 回放课件第 45–48 页</p>
+          </div>
+        </details>
+        <details class="desk-fold">
+          <summary>计算 2 · 筛检四格表与联合试验</summary>
+          <div class="desk-fold-body">
+            <p>金标准有病的 100 人中，待评试验阳性 90 人。无病的 200 人中，待评试验阳性 30 人。计算灵敏度、特异度、两种预测值和约登指数。希望减少漏诊时，联用另一项检测应优先考虑哪种判定？</p>
+            <details class="desk-fold">
+              <summary>展开答案</summary>
+              <div class="desk-fold-body">
+                <p>a = 90、b = 30、c = 10、d = 170。Se = 90/100 = 90%，Sp = 170/200 = 85%，PPV = 90/120 = 75%，NPV = 170/180 ≈ 94.4%，约登指数 = 0.90 + 0.85 − 1 = 0.75。尽量少漏诊选并联，任一试验阳性即判阳性。需要减少误诊时可考虑串联。</p>
+              </div>
+            </details>
+            <p class="epi-meta">自测依据 · 回放课件第 76–83 页</p>
+          </div>
+        </details>
+        <details class="desk-fold">
+          <summary>分析 1 · 识别病例对照与回忆偏倚</summary>
+          <div class="desk-fold-body">
+            <p>研究者从同一医院找出 100 名病例与 100 名对照，既往暴露者分别为 40 人和 20 人。判断研究设计，计算关联指标，并说出一项需要检查的偏倚。</p>
+            <details class="desk-fold">
+              <summary>展开答案</summary>
+              <div class="desk-fold-body">
+                <p>病例对照研究。按病例与对照追溯暴露，OR = 40 × 80 ÷ (20 × 60) ≈ 2.67。病例组的既往暴露优势约为对照组的 2.67 倍。若两组对既往暴露的记忆准确性不同，应考虑回忆偏倚。</p>
+              </div>
+            </details>
+            <p class="epi-meta">原串讲学习台自测 · 回放课件第 49–63 页</p>
+          </div>
+        </details>
+        <details class="desk-fold">
+          <summary>分析 2 · 按三环节组织暴发防控</summary>
+          <div class="desk-fold-body">
+            <p>同一集体单位短时间出现多例呼吸道感染，病例之间有共处一室的经历。用传染病流行三环节写出调查对象、重点传播途径及对应措施。</p>
+            <details class="desk-fold">
+              <summary>展开答案</summary>
+              <div class="desk-fold-body">
+                <p>传染源先调查病例及可能接触的传染源，采取早发现、报告、隔离等措施，呼应串讲的「五早」。传播途径按情境核查空气与接触传播，考虑通风、环境清洁与消毒。易感人群识别同场接触者，写口罩、手卫生、减少密切接触等防护。分析时说明每项措施针对哪个环节。</p>
+              </div>
+            </details>
+            <p class="epi-meta">自测依据 · 回放 81:22–84:10，课件第 100 页</p>
+          </div>
+        </details>
+        <p class="epi-meta">串讲范围定位 03:59–08:21。题型与重点定位 82:47–93:50，按回放音频和课件核验。开考时段采用考试安排。</p>
+      </section>
+
+      <details class="desk-fold" id="archive">
+        <summary>原卷题库与核对档案</summary>
+        <div class="desk-fold-body">
+          <p class="epi-meta">考试复习总题库 · 8 场 · 236 题</p>
+          <p class="epi-meta">以下为 12 月 1 日逐题校对记录。期末范围按页首 12 月 4 日串讲整理。</p>
 <section class="lede" aria-labelledby="scope">
 <h2 id="scope">原卷核对</h2>
 <p>以学习通「考试」里的 8 场已批阅测试为复习总范围。按场次和题号逐题比对，站内 <b>236/236</b> 题均能定位到原卷，原卷 <b>0 题漏收</b>，站内 <b>0 题额外加入</b>。题干、选项、题型、分值与平台答案核对一致。</p>
@@ -1783,6 +2377,139 @@ body.study-page {
 <p>知识点辨析使用沈洪兵主编《流行病学》第 10 版纸书页码，并参照 <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e10-choice-control-group-and-related-issues-clinical-trials">ICH E10 对照组选择</a>、<a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10">Cochrane 手册第 10 章</a>及<a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13">第 13 章</a>。</p>
 </div>
 </details>
+        </div>
+      </details>
+    </div>
+  </div>
 </main>
+
+<script>
+(() => {
+  const outline = document.getElementById("epi-outline");
+  const desktop = window.matchMedia("(min-width: 1024px)");
+  const syncOutline = () => { outline.open = desktop.matches; };
+  syncOutline();
+  desktop.addEventListener("change", syncOutline);
+
+  const modes = {
+    cohort: {
+      title: "队列研究 · 填写各组的结局人数",
+      labels: ["暴露组", "非暴露组", "发生结局", "未发生结局"],
+      values: [40, 160, 20, 180],
+      metrics([a, b, c, d]) {
+        const exposed = divide(a, a + b);
+        const unexposed = divide(c, c + d);
+        const valid = exposed !== null && unexposed !== null;
+        const difference = valid ? exposed - unexposed : null;
+        return [
+          ["暴露组风险 Iₑ", percent(exposed)],
+          ["非暴露组风险 I₀", percent(unexposed)],
+          ["相对危险度 RR", valid ? decimal(divide(exposed, unexposed)) : "无法计算"],
+          ["归因危险度 AR", valid ? rounded(difference * 100, 1) + " 个百分点" : "无法计算"],
+          ["归因危险度百分比 AR%", valid ? percent(divide(difference, exposed)) : "无法计算"],
+        ];
+      },
+    },
+    caseControl: {
+      title: "非匹配病例对照 · 填写两组暴露人数",
+      labels: ["暴露", "未暴露", "病例组", "对照组"],
+      values: [40, 20, 60, 80],
+      metrics([a, b, c, d]) {
+        return [
+          ["病例组暴露比例", percent(divide(a, a + c))],
+          ["对照组暴露比例", percent(divide(b, b + d))],
+          ["比值比 OR", decimal(divide(a * d, b * c))],
+        ];
+      },
+    },
+    matched: {
+      title: "1:1 配对病例对照 · 填写每类对子数",
+      labels: ["对照暴露", "对照未暴露", "病例暴露", "病例未暴露"],
+      values: [30, 10, 24, 36],
+      hint: "配对 OR = c / b。c 为仅病例暴露，b 为仅对照暴露。两人同为暴露或同为未暴露的对子不参与 OR 计算。",
+      metrics([, b, c]) {
+        return [
+          ["仅病例暴露 c", String(c)],
+          ["仅对照暴露 b", String(b)],
+          ["配对比值比 OR", decimal(divide(c, b))],
+        ];
+      },
+    },
+    diagnostic: {
+      title: "筛检与诊断试验 · 按金标准与试验结果填表",
+      labels: ["试验阳性", "试验阴性", "金标准有病", "金标准无病"],
+      values: [90, 30, 10, 170],
+      metrics([a, b, c, d]) {
+        const sensitivity = divide(a, a + c);
+        const specificity = divide(d, b + d);
+        return [
+          ["灵敏度 Se", percent(sensitivity)],
+          ["特异度 Sp", percent(specificity)],
+          ["阳性预测值 PPV", percent(divide(a, a + b))],
+          ["阴性预测值 NPV", percent(divide(d, c + d))],
+          ["约登指数", sensitivity === null || specificity === null ? "无法计算" : decimal(sensitivity + specificity - 1)],
+        ];
+      },
+    },
+  };
+
+  function divide(numerator, denominator) {
+    return denominator === 0 ? null : numerator / denominator;
+  }
+
+  function rounded(value, places) {
+    const result = value.toFixed(places);
+    return Number(result) === 0 ? (0).toFixed(places) : result;
+  }
+
+  function percent(value) {
+    return value === null ? "分母为 0" : rounded(value * 100, 1) + "%";
+  }
+
+  function decimal(value) {
+    return value === null ? "分母为 0" : rounded(value, 2);
+  }
+
+  const form = document.getElementById("table-form");
+  const design = form.elements.design;
+  const cells = ["a", "b", "c", "d"].map(name => form.elements[name]);
+  const output = document.getElementById("metrics");
+  const caption = document.getElementById("table-caption");
+  const hint = document.getElementById("table-hint");
+  const headers = ["row-yes", "row-no", "col-yes", "col-no"].map(id => document.getElementById(id));
+
+  function calculate() {
+    if (cells.some(cell => !cell.validity.valid)) {
+      output.textContent = "请输入 0 至 100,000,000 范围内的整数。";
+      return;
+    }
+    const values = cells.map(cell => cell.valueAsNumber);
+    output.replaceChildren(...modes[design.value].metrics(values).map(([label, value]) => {
+      const box = document.createElement("div");
+      const name = document.createElement("span");
+      const result = document.createElement("b");
+      name.textContent = label;
+      result.textContent = value;
+      box.append(name, result);
+      return box;
+    }));
+  }
+
+  function setMode() {
+    const mode = modes[design.value];
+    caption.textContent = mode.title;
+    hint.textContent = mode.hint ?? "";
+    hint.hidden = !mode.hint;
+    headers.forEach((header, index) => { header.textContent = mode.labels[index]; });
+    cells.forEach((cell, index) => { cell.value = mode.values[index]; });
+    calculate();
+  }
+
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("input", event => { if (cells.includes(event.target)) calculate(); });
+  design.addEventListener("change", setMode);
+  setMode();
+})();
+</script>
 </body>
 </html>
