@@ -11,6 +11,7 @@ ROOT = DESIGN.parent
 PAGES = {
     "premed/environment.html": "premed-environment",
     "index.html": "imaging-desk",
+    "guide.html": "imaging-guide",
     "learn/index.html": "learn",
     "oral-finals/index.html": "oral-index",
     "oral-finals/plan.html": "oral-plan",

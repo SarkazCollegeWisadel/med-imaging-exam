@@ -44,6 +44,18 @@
       "v3_migrated": true
     },
     {
+      "path": "guide.html",
+      "pageId": "imaging-guide",
+      "subject": "医学影像学",
+      "title": "期末大纲与查漏指南",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["大纲指南", null], ["阅片灯箱", "./index.html"], ["重点阅片", "./quiz/index.html"], ["真题卡片", "./真题卡片.html"]],
+      "v3_migrated": true
+    },
+    {
       "path": "index.html",
       "pageId": "imaging-desk",
       "subject": "医学影像学",
@@ -52,7 +64,7 @@
       "kind": "atlas",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["阅片灯箱", null], ["重点阅片", "./quiz/index.html"], ["真题卡片", "./真题卡片.html"]],
+      "segmentedPeers": [["大纲指南", "./guide.html"], ["阅片灯箱", null], ["重点阅片", "./quiz/index.html"], ["真题卡片", "./真题卡片.html"]],
       "immutablePayloads": ["script#case-data"],
       "v3_migrated": true
     },
@@ -65,7 +77,7 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["阅片灯箱", "../index.html"], ["重点阅片", null], ["真题卡片", "../真题卡片.html"]],
+      "segmentedPeers": [["大纲指南", "../guide.html"], ["阅片灯箱", "../index.html"], ["重点阅片", null], ["真题卡片", "../真题卡片.html"]],
       "v3_migrated": true
     },
     {
@@ -77,7 +89,7 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["阅片灯箱", "./index.html"], ["重点阅片", "./quiz/index.html"], ["真题卡片", null]],
+      "segmentedPeers": [["大纲指南", "./guide.html"], ["阅片灯箱", "./index.html"], ["重点阅片", "./quiz/index.html"], ["真题卡片", null]],
       "v3_migrated": true
     },
     {

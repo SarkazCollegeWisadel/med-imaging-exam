@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>医学影像学 · 期末大纲与查漏指南</title>
+<style>
+body[data-desk-page="imaging-guide"] {
+  --desk-width: 1180px;
+  --desk-topbar-max: 1180px;
+}
+.img-guide {
+  overflow-wrap: anywhere;
+}
+.img-guide *, .img-guide *::before, .img-guide *::after {
+  box-sizing: border-box;
+}
+.img-guide [id] {
+  scroll-margin-block-start: 92px;
+}
+.img-guide a:not(.act-pill) {
+  color: var(--desk-accent-ink);
+  text-underline-offset: .18em;
+}
+.guide-layout {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 960px) {
+  .guide-layout {
+    grid-template-columns: 248px minmax(0, 1fr);
+    align-items: start;
+  }
+  .guide-toc {
+    position: sticky;
+    top: 84px;
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+  }
+}
+.guide-toc {
+  margin: 0;
+}
+.guide-toc nav {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--space-2);
+}
+.guide-toc nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  color: var(--desk-ink-secondary);
+}
+.guide-toc nav a:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+.guide-content {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+.guide-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  line-height: 1.2;
+}
+.guide-meta {
+  margin: 0;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+}
+.g-card {
+  padding: var(--desk-card-padding);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  box-shadow: var(--desk-shadow-xs);
+}
+.g-card > :first-child { margin-top: 0; }
+.g-card > :last-child { margin-bottom: 0; }
+.g-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+}
+.g-facts > div {
+  border-top: 1px solid var(--desk-line);
+  padding-top: var(--space-2);
+}
+.g-facts dt {
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+}
+.g-facts dd {
+  margin: 2px 0 0;
+  font-weight: 630;
+}
+.act-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.act-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 13px;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: transform .14s ease, background .14s ease;
+}
+.act-pill:hover, .act-pill.is-primary {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.tier-badge, .src-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tier-t1 { background: var(--desk-accent-soft); color: var(--desk-accent-ink); }
+.tier-t2 { background: var(--warnbg); color: var(--warn); border: 1px solid var(--warn-line); }
+.tier-t3 { background: var(--desk-fold); color: var(--desk-muted); }
+.src-tag {
+  background: var(--desk-surface-subtle);
+  color: var(--desk-muted);
+  font-weight: 500;
+  font-size: 11.5px;
+  margin-inline-start: 4px;
+}
+.sec-sub {
+  margin: 0 0 var(--space-3);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+}
+.g-card h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: 1.03rem;
+  color: var(--desk-ink);
+}
+.g-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 6px;
+}
+.g-list li {
+  line-height: 1.68;
+}
+.callout {
+  margin: var(--space-3) 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--desk-accent);
+  background: var(--desk-fold);
+  font-size: var(--text-sm);
+}
+.callout.is-warn {
+  border-left-color: var(--warn);
+  background: var(--warnbg);
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-sm);
+}
+.g-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.g-table th, .g-table td {
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--desk-line);
+}
+.g-table th {
+  background: var(--desk-fold);
+  font-weight: 630;
+  white-space: nowrap;
+}
+.g-table tr:last-child td {
+  border-bottom: 0;
+}
+.fold-stack {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.desk-fold.t3-box > summary {
+  color: var(--desk-muted);
+}
+.essay-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+}
+.essay-toolbar button {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.essay-toolbar button:hover {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+.check-grid {
+  display: grid;
+  gap: 8px;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.check-grid li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-sm);
+  background: var(--desk-surface-subtle);
+  font-size: var(--text-sm);
+}
+</style>
+<link rel="stylesheet" href="learn/transfer.css">
+<script defer src="learn/transfer.js"></script>
+<style id="study-desk-theme">
+/* ==========================================================================
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
+   Canonical source: med-imaging-exam/design/study-desk.css
+   Inlined into standalone offline study desks via design/apply-study-desk.py
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
+
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
+
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
+
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
+  --desk-song: var(--desk-display);
+  --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
+  --text-lg: 1.32rem;
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
+
+  /* 3. Spacing, Radii & Soft Warm Elevation */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --paper: var(--desk-paper);
+  --muted: var(--desk-muted);
+  --olive: var(--desk-accent);
+  --tint: var(--desk-fold);
+  --song: var(--desk-display);
+}
+
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
+
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
+.pleats, .fold { display: none !important; }
+
+/* Base Canvas & Typography */
+body.study-page {
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.study-page :is(h1, h2, h3, h4) {
+  color: var(--desk-ink);
+  font-family: var(--desk-display);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.study-page :is(.stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="epi-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--desk-accent-ring);
+}
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 14px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 20px 2px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
+}
+
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
+}
+
+.desk-back:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.975); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.975); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+  font-weight: 600;
+}
+
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 32px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
+  overflow: hidden;
+}
+
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
+}
+
+.flow-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: var(--desk-card-padding);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--desk-shadow);
+}
+
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
+  color: transparent;
+  border-radius: 5px;
+  user-select: none;
+}
+
+/* Smooth Spring Answer Unfold Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .desk-segment a,
+  .desk-segment button { padding: 0 10px; font-size: 12.5px; }
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disclosures = new WeakMap();
+  const disclosureRoots = new WeakSet();
+
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function setDetailsOpen(details, open, { animate = true } = {}) {
+    const prior = disclosures.get(details);
+    if ((prior?.open ?? details.open) === open && (animate || !prior)) return;
+    const start = details.getBoundingClientRect().height;
+    if (prior) {
+      prior.animation.cancel();
+      prior.restore();
+      disclosures.delete(details);
+    }
+    details.open = open;
+    if (!animate || reducedMotion.matches || !details.animate || !start) return;
+    const end = details.getBoundingClientRect().height;
+    if (!end || Math.abs(start - end) < 1) return;
+
+    const style = details.style;
+    const { boxSizing, height, overflow } = style;
+    const restore = () => {
+      style.boxSizing = boxSizing;
+      style.height = height;
+      style.overflow = overflow;
+    };
+    details.open = true;
+    style.boxSizing = 'border-box';
+    style.height = `${start}px`;
+    style.overflow = 'hidden';
+    const animation = details.animate({ height: [`${start}px`, `${end}px`] }, {
+      duration: open ? 290 : 210,
+      easing: open ? 'cubic-bezier(0.22, 1.08, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+    });
+    disclosures.set(details, { animation, open, restore });
+    animation.onfinish = () => {
+      if (disclosures.get(details)?.animation !== animation) return;
+      details.open = open;
+      restore();
+      disclosures.delete(details);
+    };
+  }
+
+  function wireSmoothDetails(root = document) {
+    if (disclosureRoots.has(root)) return;
+    disclosureRoots.add(root);
+    root.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const summary = event.target.closest?.('summary');
+      const details = summary?.parentElement;
+      if (!details?.matches('details') || summary !== details.querySelector(':scope > summary')
+        || event.target.closest('a, button, input, label, select, textarea, [contenteditable]')
+        || !details.animate) return;
+      if (reducedMotion.matches && !disclosures.has(details)) return;
+      event.preventDefault();
+      setDetailsOpen(details, !(disclosures.get(details)?.open ?? details.open), { animate: !reducedMotion.matches });
+    });
+  }
+
+  function revealLinkedSection(hash) {
+    if (!hash) return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details.desk-fold') && !(disclosures.get(parent)?.open ?? parent.open)) {
+        setDetailsOpen(parent, true, { animate: false });
+        changed = true;
+      }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+
+  function initShell() {
+    applyTheme(savedTheme());
+    wireSmoothDetails();
+    revealLinkedSection(location.hash);
+    window.addEventListener('hashchange', () => revealLinkedSection(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href*="#"]');
+      if (link?.pathname === location.pathname && link.origin === location.origin
+        && link.search === location.search) revealLinkedSection(link.hash);
+    });
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    wireSmoothDetails,
+    setDetailsOpen,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+</head>
+<body class="study-page" data-desk-page="imaging-guide" data-desk-subject="医学影像学" data-desk-title="期末大纲与查漏指南" data-desk-kind="guide">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="./learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">医学影像学</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="影像学内切换">
+        <span aria-current="page">大纲指南</span>
+        <a href="./index.html">阅片灯箱</a>
+        <a href="./quiz/index.html">重点阅片</a>
+        <a href="./真题卡片.html">真题卡片</a>
+      </nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
+      <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
+          <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随</button>
+            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">夜间</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">同科归档入口</span>
+          <a href="./阅片速记.html">阅片速记（92 张文字）</a>
+          <a href="./阅片列表.html">全片列表（旧版）</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="desk-main img-guide">
+  <div class="guide-layout">
+    <aside class="guide-toc" aria-label="指南目录">
+      <details class="desk-fold" open>
+        <summary>目录导航</summary>
+        <div class="desk-fold-body">
+          <nav>
+            <a href="#sec-overview"><span>0. 口径与优先级</span></a>
+            <a href="#sec-ch1"><span>一、总论与成像原理</span><span class="tier-badge tier-t1">T1</span></a>
+            <a href="#sec-ch2"><span>二、中枢神经系统</span><span class="tier-badge tier-t1">T1</span></a>
+            <a href="#sec-ch3"><span>三、呼吸系统</span><span class="tier-badge tier-t1">T1</span></a>
+            <a href="#sec-ch4"><span>四、循环系统（补盲）</span><span class="tier-badge tier-t2">T2</span></a>
+            <a href="#sec-ch5"><span>五、消化系统与腹膜腔</span><span class="tier-badge tier-t2">T2</span></a>
+            <a href="#sec-ch6"><span>六、泌尿系统</span><span class="tier-badge tier-t2">T2</span></a>
+            <a href="#sec-ch7"><span>七、骨骼与肌肉系统</span><span class="tier-badge tier-t1">T1</span></a>
+            <a href="#sec-ch8"><span>八、口腔颌面（隔离区）</span><span class="tier-badge tier-t3">T3</span></a>
+            <a href="#sec-essay"><span>九、论述 10 组框架</span><span class="tier-badge tier-t1">必练</span></a>
+            <a href="#sec-biochem"><span>十、生化指标（零编造）</span><span class="tier-badge tier-t2">A层</span></a>
+            <a href="#sec-numbers"><span>十一、硬数字与时序表</span><span class="tier-badge tier-t1">速记</span></a>
+            <a href="#sec-gaps"><span>十二、三大疏漏与核对</span></a>
+          </nav>
+        </div>
+      </details>
+    </aside>
+
+    <div class="guide-content">
+      <section class="g-card guide-hero" id="sec-overview">
+        <h1>医学影像学 · 期末大纲与查漏指南</h1>
+        <p class="guide-meta">24 级口腔医学适配 · 已对照学习通 17 份原 PPT（1,345 页）、《最重要》22 页、40 道阶段真题、92 张阅片与第 9 版教材。</p>
+        <dl class="g-facts">
+          <div><dt>预计考试时间</dt><dd>12-09 周三 12:00–14:00（以通知为准）</dd></div>
+          <div><dt>已核实授范围</dt><dd>7 大教学模块 · 18 份原件逐页校准</dd></div>
+          <div><dt>待确认边界</dt><dd>正式期末考纲、分值权重与排除章节</dd></div>
+          <div><dt>零编造原则</dt><dd>课件未写的生化正常参考值均标「没写」</dd></div>
+        </dl>
+        <div class="callout is-warn">
+          <strong>课程口径核实：</strong>3.4、5.1、6.1、7.4 课件均为<strong>《24 本口腔》精简授课版</strong>（中枢仅授脑外伤与脑血管；消化仅授食管/胃肠正常、基本病变、食管癌、结直肠癌、穿孔；泌尿仅授正常与结石）。第 9 版教材其余扩展章与口腔颌面已折叠隔离至 <strong>T3 隔离区</strong>，不挤占考前主干。
+        </div>
+        <div class="act-row">
+          <a class="act-pill is-primary" href="./quiz/index.html#key-films">先刷 22 道重点阅片 →</a>
+          <a class="act-pill" href="./quiz/index.html#gap-drills">循环 0 题与生化补练 10 题 →</a>
+          <a class="act-pill" href="./真题卡片.html">40 道平台原题 →</a>
+          <a class="act-pill" href="#sec-essay">10 组论述框架</a>
+          <a class="act-pill" href="#sec-biochem">A 层生化表</a>
+        </div>
+      </section>
+
+      <!-- 一、总论 -->
+      <section class="g-card" id="sec-ch1">
+        <div class="sec-head">
+          <h2>一、总论与成像原理</h2>
+          <span class="tier-badge tier-t1">★ T1 核心</span>
+          <span class="src-tag">1.1–1.4（255 页）· 阶段题 8/40 · 回练 1–5</span>
+        </div>
+        <h3>1. 核心概念与物理锚点</h3>
+        <ul class="g-list">
+          <li><strong>伦琴发现 X 线</strong>：<strong>1895 年</strong>。<span class="src-tag">1.1 P2 / 阶段1-09</span></li>
+          <li><strong>X 线基本特性</strong>：穿透性（成像基础）、可吸收性（黑白衰减差异）、<strong>荧光效应（透视基础）</strong>、<strong>感光效应（摄影拍片基础）</strong>、电离效应（防护/放疗）。<span class="src-tag">1.1 P16–22, P126 / 阶段1-04</span></li>
+          <li><strong>自然对比由高到低</strong>：<strong>骨骼（骨皮质最高）→ 体液（及软组织）→ 脂肪 → 气体</strong>；缺乏自然对比需引入高/低密度对比剂（<strong>医用硫酸钡</strong>、离子/非离子有机碘、碘油、气体）。<span class="src-tag">1.2 P18, P37, P49 / 阶段1-11, 2-05, 2-10</span></li>
+          <li><strong>CT 灰阶、CT 值与分辨率</strong>：灰阶共 <strong>2000</strong> 分度（人眼仅辨 <strong>16</strong> 个灰阶）；CT 值：骨皮质 <strong>+1000 HU</strong>、水 <strong>0 HU</strong>、空气 <strong>-1000 HU</strong>；CT <strong>密度分辨力</strong>高出普通 X 线 <strong>10~20 倍</strong>，但<strong>空间分辨力不及常规 X 线照片</strong>；同一体素含多种组织致密度平均称为<strong>部分容积效应</strong>。<span class="src-tag">1.3 P21–25 / 阶段1-02</span></li>
+          <li><strong>窗宽与窗位方向规律</strong>：<strong>增大窗宽</strong> → 层次增多、<strong>对比度下降</strong>（缩小反之）；<strong>提高窗位</strong> → 图像<strong>变黑</strong>，<strong>降低窗位</strong> → 图像<strong>变白</strong>。必会切换脑窗/骨窗、肺窗/纵隔窗、软组织窗/骨窗。<span class="src-tag">1.3 P29–33</span></li>
+          <li><strong>MRI 原理、流空与序列</strong>：利用强磁场内 <strong>1H（氢质子）</strong>共振及 <strong>T1/T2 弛豫时间</strong>差异重建（反映化学成分与分子状态）；<strong>流空效应</strong>指快速流动血液离开接收层面而在 T1WI/T2WI 均呈黑影；T1/T2 均呈黑色者阶段题判<strong>脑膜</strong>（兼记骨皮质、钙化、气体、快速血流）；常用序列：T2-FLAIR、脂肪抑制、同反相位、DWI、PWI、MRA、MRCP、SWI、<strong>1H-MRS（检测组织生化代谢成分）</strong>。<span class="src-tag">1.4 P4–18 / 阶段1-06, 1-14</span></li>
+          <li><strong>解剖切面</strong>：<strong>矢状面</strong>将人体纵切为左右两部分。<span class="src-tag">4.1 P12 / 阶段1-07</span></li>
+        </ul>
+        <h3>2. 检查方法、典型病例优选与安全禁忌</h3>
+        <ul class="g-list">
+          <li><strong>教师原设问 5 题</strong>（<a href="./quiz/index.html#drill-1">回练 1–5</a>）：① 三种成像机制对比；② X 线特性；③ 普通 X 线（摄影/透视/软 X 线 ≤40kV/造影直接与间接引入）与 CT（平扫/增强/多期/CTA）检查方法；④ 腕部跌倒“银叉样畸形”（Colles 骨折）首选 <strong>X 线正侧位</strong>；⑤ 急性头外伤首选<strong>头颅 CT 平扫（脑窗+骨窗）</strong>，普通 X 线因前后重叠、软组织分辨差、无定量评估而受限。<span class="src-tag">1.1 P126 / 1.2 P15 / 1.3 P3–5</span></li>
+          <li><strong>辐射防护与过敏试验</strong>：屏蔽、距离、时间三原则，<strong>早孕者禁忌</strong>、孕妇小儿严格掌握；传统过敏试验为 <strong>30% 造影剂 1ml 静注观察 15 分钟</strong>（阴性仍需备抢救）。<span class="src-tag">1.2 P56 / 1.3 P20</span></li>
+          <li><strong>MRI 禁忌证</strong>：心脏起搏器、体内铁磁性金属植入物、<strong>妊娠 3 个月内</strong>、幽闭恐惧症、严禁携铁磁性物入室；<strong>含钆（Gd）对比剂禁用于肾功能严重受损者</strong>；碘对比剂警惕<strong>对比剂肾病</strong>（第 9 版 P85 另注：未治疗甲亢禁增强 CT）。<span class="src-tag">1.1 P119 / 1.4 P20 / 4.1 P10</span></li>
+        </ul>
+      </section>
+
+      <!-- 二、中枢 -->
+      <section class="g-card" id="sec-ch2">
+        <div class="sec-head">
+          <h2>二、中枢神经系统</h2>
+          <span class="tier-badge tier-t1">★ T1 核心</span>
+          <span class="src-tag">2.1（102 页）· 阶段题 5/40 · 阅片 11 · 《最重要》6/22 · 回练 13</span>
+        </div>
+        <p class="sec-sub">学习目标（2.1 P4）：① 掌握脑外伤各类型 CT/MRI 表现；② 掌握硬膜外与硬膜下血肿鉴别；③ 掌握脑梗死、脑出血影像特征与分期。</p>
+        <ul class="g-list">
+          <li><strong>常规首选与正常解剖</strong>：中枢神经常规/急诊首选 <strong>CT</strong>（<span class="src-tag">阶段1-18</span>）；掌握三沟五叶（中央沟、外侧沟、顶枕沟划分额/颞/顶/枕/岛叶）、基底节与内囊及颅底骨窗。<span class="src-tag">2.1 P6–30</span></li>
+          <li><strong>颅骨骨折 4 分型</strong>：<strong>线样骨折、凹陷骨折、粉碎骨折、穿通骨折</strong>。<span class="src-tag">阶段1-12 / 7.3 P14 / 《最重要》P15</span></li>
+        </ul>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead>
+              <tr><th>鉴别维度</th><th>硬膜外血肿（2.1 P32–41）</th><th>硬膜下血肿（2.1 P42–51）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>解剖间隙 / 出血源</td><td>颅骨内板与硬脑膜间；<strong>脑膜中动脉</strong>多见</td><td>硬脑膜与蛛网膜间；桥静脉 / 小动脉撕裂</td></tr>
+              <tr><td>损伤机制 / 病程</td><td><strong>加速性</strong>损伤；典型<strong>昏迷—清醒—昏迷</strong></td><td><strong>减速性</strong>损伤；多持续昏迷、少中间清醒期</td></tr>
+              <tr><td>伴随损伤</td><td>多伴同侧<strong>颅骨骨折（90%）</strong>，少脑挫伤</td><td>常合并<strong>脑挫裂伤</strong>，骨折不定</td></tr>
+              <tr><td>形态与颅缝关系</td><td><strong>双凸透镜形（梭形）</strong>，一般<strong>不跨越颅缝</strong></td><td><strong>新月形</strong>，范围广，<strong>不受颅缝限制</strong>（可跨颅缝）</td></tr>
+              <tr><td>分期与隐蔽陷阱</td><td>急性均匀高密度；MRI 急等T1低T2、亚急均高</td><td>急性高密度 → <strong>亚急性等密度</strong>（看占位/中线移位/增强）→ 慢性分隔<strong>“盔甲脑”</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>脑梗死与自发性脑出血（必背分期）</h3>
+        <ul class="g-list">
+          <li><strong>动脉闭塞性脑梗死（大脑中动脉最多）</strong>：<strong>&lt;24h</strong> CT 50~60% 正常，早期线索见<strong>致密动脉征</strong>、<strong>岛带征</strong>；<strong>&gt;24h</strong> 闭塞供血区扇形低密度（<strong>同时累及灰白质</strong>）；<strong>2~3 周“模糊效应”</strong>（等密度）伴增强<strong>脑回状强化</strong>；<strong>1~2 月</strong>形成软化灶。<span class="src-tag">2.1 P54–68, P77</span></li>
+          <li><strong>超急性期脑梗死（≤6h）</strong>：<strong>DWI 最敏感</strong>（发病 <strong>30 分钟</strong>可高信号、持续 3~4 周，结合 ADC 低信号），旨在挽救半暗带。<span class="src-tag">2.1 P69–72 / 《最重要》P6, P14 / 回练13</span></li>
+          <li><strong>特殊类型梗死</strong>：<strong>出血性脑梗死</strong>（缺血后约 1 周斑片高密度）；<strong>腔隙性脑梗死</strong>（好发基底节/丘脑，多发，直径 <strong>10~15mm</strong>）。<span class="src-tag">2.1 P79–82</span></li>
+          <li><strong>自发性脑出血</strong>：老年高血压最常见，好发<strong>基底节</strong>（<span class="src-tag">阶段1-01 / 《最重要》P12, P19</span>）；CT 急性呈 <strong>50~80 HU</strong> 均匀高密度（可破入脑室），亚急性周边吸收呈<strong>“溶冰征”</strong>、增强呈环形<strong>“靶征”</strong>。<span class="src-tag">2.1 P83–90</span></li>
+          <li><strong>脑出血 MRI 血红蛋白 5 期演变</strong>：超急性（≤6h，含氧 Hb，T1等/T2稍高）→ 急性（7~72h，脱氧 Hb 缩短 T2，<strong>T2 低信号</strong>）→ 亚急性早期（3~6d，细胞内正铁 Hb，周边高中心低）→ <strong>亚急性晚期（1~2 周，细胞外正铁 Hb，T1WI 与 T2WI 均高信号</strong> <span class="src-tag">阶段1-20</span>）→ 慢性期（&gt;2~3 周，<strong>含铁血黄素</strong>周边低信号暗环）。<span class="src-tag">2.1 P91–99</span></li>
+        </ul>
+        <div class="fold-stack">
+          <details class="desk-fold t3-box">
+            <summary>▽ T3 隔离补充：教材第 9 版颅内肿瘤与独立 SAH（2.1 PPT 未讲授，待官方考纲确认）</summary>
+            <div class="desk-fold-body">
+              <ul class="g-list">
+                <li><strong>蛛网膜下腔出血（SAH）</strong>：脑沟、脑裂、鞍上池/外侧裂/环池高密度铸型影。<span class="src-tag">教材第9版</span></li>
+                <li><strong>脑外肿瘤（脑膜瘤）</strong>：宽基底贴硬膜/颅骨内板、灰白质界面内移、脑脊液裂隙征、邻近骨增生、显著均匀强化与<strong>“脑膜尾征”</strong>。<span class="src-tag">教材第9版</span></li>
+                <li><strong>脑内肿瘤（胶质瘤/转移瘤）</strong>：高级别胶质瘤混杂坏死花环强化（可跨胼胝体蝶形）；转移瘤好发皮髓质交界、多发、<strong>“小病灶大水肿”</strong>；垂体瘤呈蝶鞍扩大“8 字征”；听神经瘤见桥小脑角/内听道扩大。<span class="src-tag">教材第9版</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 三、呼吸 -->
+      <section class="g-card" id="sec-ch3">
+        <div class="sec-head">
+          <h2>三、呼吸系统</h2>
+          <span class="tier-badge tier-t1">★ T1 核心</span>
+          <span class="src-tag">3.1–3.4（454 页）· 阶段题 8/40 · 阅片 43/92 · 《最重要》7/22 · 回练 6/11/12</span>
+        </div>
+        <p class="sec-sub">3.1 P4：掌握基本病变与常见疾病；熟悉正常影像表现；了解检查技术。</p>
+        <h3>1. 检查优选、正常定位与 8 张陷阱</h3>
+        <ul class="g-list">
+          <li><strong>检查首选</strong>：胸部疾病常规首选 <strong>X 线摄影</strong>（<span class="src-tag">阶段1-17</span>）；肺与纵隔确诊/定性理想选 <strong>CT</strong>；确诊<strong>支气管扩张</strong>（敏感度 93~97%）及间质病首选 <strong>HRCT</strong>（<span class="src-tag">阶段1-10</span>）。</li>
+          <li><strong>正常要点</strong>：肺门主要由<strong>肺动、静脉大分支</strong>构成（<span class="src-tag">阶段1-19</span>）；胸腔积液最先出现在<strong>后肋膈角</strong>（<span class="src-tag">阶段1-08</span>）。</li>
+          <li><strong>8 张必识阅片陷阱</strong>（熟悉防误判）：胸锁乳突肌与锁骨上皮肤皱褶、胸大肌、乳房影（勿误为肺炎或胸水）、乳头影（第 5 前肋间勿误结节）、肋软骨钙化、右上奇裂奇叶、颈肋/肋骨联合畸形。<span class="src-tag">3.1 P26–66 / 92片 #85–92</span></li>
+        </ul>
+        <h3>2. 肺、胸膜与纵隔基本病变（3.2 全掌握）</h3>
+        <ul class="g-list">
+          <li><strong>肺气肿 vs 肺不张 vs 肺实变</strong>：肺气肿活瓣阻塞致<strong>肺体积增大</strong>（<span class="src-tag">阶段1-16</span>）、桶状胸、垂位心；肺不张完全阻塞致<strong>肺体积缩小</strong>、叶间裂向心凹陷移位、一侧不张纵隔向<strong>患侧</strong>移位；肺实变体积不变、叶间裂平直、内见<strong>空气支气管征</strong>。<span class="src-tag">3.2 P10–37 / 回练11</span></li>
+          <li><strong>空洞 vs 空腔</strong>：薄壁空洞 <strong>&lt;3mm</strong>（结核多见）；厚壁空洞课件写 <strong>≥3mm</strong>（真题写“超过 3mm”<span class="src-tag">阶段1-13</span>）；虫蚀样无壁空洞见于干酪性肺炎；<strong>空气半月征</strong>提示空洞内曲菌球。空腔为生理腔隙病理扩大：先天含气肺囊肿壁约 <strong>1mm</strong>、肺大疱 <strong>&lt;1mm</strong>、囊状支扩。<span class="src-tag">3.2 P39–51 / 回练12</span></li>
+          <li><strong>结节与肿块</strong>：直径 <strong>≤3cm 为结节</strong>、<strong>&gt;3cm 为肿块</strong>（<span class="src-tag">阶段1-05</span>）；钙化 CT 值 <strong>&gt;100 HU</strong>（爆米花钙化=错构瘤，蛋壳钙化=尘肺）。<span class="src-tag">3.2 P53–76</span></li>
+          <li><strong>肺间质征象</strong>：网格、细线、条索；HRCT 见<strong>小叶间隔增厚</strong>（1~2cm）、<strong>胸膜下线</strong>（胸膜下 1cm 内长 2~5cm 弧线）、晚期<strong>蜂窝状影</strong>。<span class="src-tag">3.2 P63–70</span></li>
+          <li><strong>胸腔积液与气胸</strong>：游离积液立位正位——<strong>少量</strong>第 4 肋前端下、<strong>中量</strong>第 4~2 肋前端间（外高内低<strong>渗液曲线</strong>）、<strong>大量</strong>第 2 肋前端上（纵隔向健侧移）；<strong>局限性积液</strong>分包裹性（钝角扁丘）、叶间（梭形）、<strong>肺底积液</strong>（圆顶外偏 1/3、肋膈角锐利、仰卧液体倒出）；气胸外带无肺纹理+脏层胸膜线；液气胸见水平气液面。<span class="src-tag">3.2 P77–93 / 《最重要》P9, P11</span></li>
+          <li><strong>纵隔分区与原发肿瘤</strong>：<strong>前纵隔</strong>——胸内甲状腺肿（<strong>含碘</strong> CT 平扫明显高密度）、胸腺瘤、畸胎瘤（脂肪/钙化/骨）；<strong>中纵隔</strong>——淋巴瘤（波浪增宽、融合包绕血管）、支气管囊肿；<strong>后纵隔</strong>——神经源性肿瘤（典型<strong>“哑铃型”</strong>、MRI 显椎管沟通）。<span class="src-tag">3.2 P103–106 / 3.3 P98–124</span></li>
+        </ul>
+        <h3>3. 呼吸常见疾病与鉴别（3.3–3.4）</h3>
+        <ul class="g-list">
+          <li><strong>支气管扩张症</strong>：病因含幼年感染及 <strong>α1-抗胰蛋白酶缺乏</strong>；HRCT 见柱状（<strong>印戒征</strong>、<strong>轨道征</strong>、黏液嵌塞<strong>指套征</strong>）、曲张（念珠状）、囊状（成串带液平）。<span class="src-tag">3.3 P6–21</span></li>
+          <li><strong>肺炎 3 类</strong>：① <strong>大叶性肺炎</strong> 4 期顺序：<strong>充血期 → 红色肝样变期 → 灰色肝样变期 → 消散期</strong>（<span class="src-tag">阶段1-15 / 《最重要》P18</span>），实变期见空气支气管征；② <strong>小叶性肺炎</strong>（老弱小儿，两下肺内中带沿纹理斑片模糊影）；③ <strong>间质性肺炎</strong>（双侧中下野网格、磨玻璃、小结节与小叶间隔增厚）。<span class="src-tag">3.3 P22–38</span></li>
+          <li><strong>肺结核（I–V 型）</strong>：好发上叶尖后段、下叶背段。<strong>I 型原发型</strong>（原发综合征<strong>“哑铃状”双极征</strong>+胸内淋巴结结核）；<strong>II 型血行播散型</strong>（急性粟粒型 <strong>1~3mm“三均匀”</strong> vs 亚急/慢性<strong>“三不均匀”</strong>）；<strong>III 型继发型</strong>（浸润、干酪、<strong>结核球</strong>[钙化+卫星灶+引流支气管]、<strong>慢纤空</strong>）；<strong>IV 型结核性胸膜炎</strong>；<strong>V 型肺外结核</strong>。<span class="src-tag">3.3 P51–68</span></li>
+          <li><strong>原发性肺癌与转移瘤</strong>：<strong>中央型</strong>（主/叶/段支气管，直接肺门肿块/支气管截断 + 间接阻塞三联，右上叶见<strong>横 S 征/反 S 征</strong> <span class="src-tag">《最重要》P7, P10</span>）；<strong>周围型</strong>（早期孤立结节 <strong>≤2.0cm</strong> 含 GGN，典型 <strong>4 征：分叶、毛刺、胸膜凹陷、血管集束</strong> <span class="src-tag">《最重要》P8</span>）；弥漫型；<strong>双肺转移瘤</strong>（两肺散在大小不等边缘清结节肿块 <span class="src-tag">《最重要》P5</span>）。</li>
+          <li><strong>胸部外伤与二线小病</strong>：肋骨骨折（<strong>三维 CT 重组</strong>最敏感 <span class="src-tag">3.3 P137–139</span>）、肺挫裂伤、气管裂伤；二线了解肺泡蛋白质沉积症（灌洗液<strong>PAS 染色阳性</strong>）及胸膜间皮瘤/转移瘤（95% 转移性）。</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead><tr><th>鉴别项</th><th>周围型肺癌</th><th>肺结核球</th><th>急性肺脓肿</th></tr></thead>
+            <tbody>
+              <tr><td>好发部位</td><td>肺野中外带；癌空洞多上叶前/下叶基底段</td><td><strong>上叶尖后段、下叶背段</strong></td><td>两肺后部、下叶背段 / 后基底段</td></tr>
+              <tr><td>边缘与空洞</td><td><strong>分叶、短细毛刺、胸膜凹陷、血管集束</strong>；偏心厚壁（≥3mm）、<strong>内壁凹凸伴壁结节</strong></td><td>边界光滑锐利，常有<strong>环/弧/斑点钙化</strong></td><td>外缘渗出模糊，厚壁空洞<strong>内壁光滑</strong>，宽大<strong>气-液平面</strong></td></tr>
+              <tr><td>周围与增强</td><td>肺门/纵隔淋巴结肿大；中度强化</td><td><strong>卫星灶 + 引流支气管</strong>；无或薄壁环强</td><td>周围大片实变；脓壁强化、中心无强化</td></tr>
+              <tr><td>临床 / 生化</td><td>中老年、咳嗽咯血</td><td>结核中毒症状</td><td>急性高热脓臭痰、<strong>血 WBC 明显增高</strong>（慢性正常）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 四、循环 -->
+      <section class="g-card" id="sec-ch4">
+        <div class="sec-head">
+          <h2>四、循环系统（真题 0 题 · 高危必补）</h2>
+          <span class="tier-badge tier-t2">◆ T2 必补</span>
+          <span class="src-tag">4.1–4.2（107 页）· 阶段题 0/40 · 阅片 3/92 · 回练 7–10</span>
+        </div>
+        <div class="callout is-warn">
+          <strong>盲区提醒：</strong>循环在 40 道阶段题中为 0，但 <strong>4.2 P4 明列 5 个“掌握”病 + 2 个“熟悉”病</strong>。务必同步完成 <a href="./quiz/index.html#drill-7">回练 7–10</a> 与新增的 <a href="./quiz/index.html#gap-drills">循环补练 6 题</a>。
+        </div>
+        <h3>1. 检查优选与正常心影（4.1 P3 掌握）</h3>
+        <ul class="g-list">
+          <li><strong>检查技术分工</strong>：<strong>超声心动图为循环系统首选影像检查技术</strong>（实时看瓣膜、室壁运动、分流 <span class="src-tag">4.1 P9</span>）；<strong>冠脉造影</strong>是冠心病狭窄“金标准”；<strong>CTA</strong> 用于冠心病、肺栓塞、主动脉夹层（注意碘过敏与<strong>对比剂肾病</strong> <span class="src-tag">4.1 P10</span>）；<strong>CMR</strong> 评估功能/灌注/延迟强化但耗时长；核医学：<strong>SPECT（99mTc-MIBI）</strong>查缺血，<strong>PET（18F-FDG）</strong>判存活心肌。<span class="src-tag">4.1 P6–14</span></li>
+          <li><strong>正常后前位心缘与心胸比</strong>：右心缘（上腔静脉、升主动脉、<strong>右心房</strong>）；左心缘（<strong>主动脉结、肺动脉段、左心室</strong>）；<strong>心胸比率 = (T1 + T2) / T</strong>（T 为右膈顶平面胸廓最大内径；第 9 版正常成人 ≤0.50，4.1 PPT 仅写公式）。<span class="src-tag">4.1 P17–18 / 回练7</span></li>
+        </ul>
+        <h3>2. 基本病变与肺血 4 态（4.2 P5–25）</h3>
+        <ul class="g-list">
+          <li><strong>X 线三种异常心影</strong>：<strong>二尖瓣型</strong>（梨形）、<strong>主动脉瓣型</strong>、<strong>普大型</strong>。<span class="src-tag">4.2 P8–9</span></li>
+          <li><strong>肺血增多</strong>（左向右分流先心如房/室缺）：肺动脉干及分支成比例增粗向肺周伸展，<strong>边缘清晰锐利</strong>，肺野透明度正常。<span class="src-tag">4.2 P20</span></li>
+          <li><strong>肺血减少</strong>（右心排血受阻如法四/肺动脉狭窄）：肺野透明度增加、肺门动脉细、肺纹理稀疏变细。<span class="src-tag">4.2 P21</span></li>
+          <li><strong>肺动脉高压</strong>（肺动脉平均压 <strong>≥25mmHg</strong>）：肺动脉段突出、肺门动脉扩张而<strong>外周分支相对变细</strong>。<span class="src-tag">4.2 P22</span></li>
+          <li><strong>肺静脉高压（肺淤血 → 肺水肿）</strong>：肺门增大模糊、上肺静脉扩张、透明度减低；进展呈两肺大片模糊影，重者肺门区呈<strong>“蝶翼状”阴影</strong>（肺泡性肺水肿）。<span class="src-tag">4.2 P23</span></li>
+          <li><strong>主动脉壁内血肿</strong>：平扫主动脉壁新月形高密度、增强无明显强化。<span class="src-tag">4.2 P19</span></li>
+        </ul>
+        <h3>3. 4.2 P4 明列 5 掌握 + 2 熟悉 + 1 工作台疾病</h3>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead><tr><th>梯队 / 病种</th><th>首选与多模态核心征象（4.2 P27–65）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>掌握 1 · 冠心病</strong></td><td>CTA 判斑块（钙化/非钙化/混合）与管腔狭窄 4 级：<strong>轻微 &lt;25%、轻度 25~49%、中度 50~69%、重度 &gt;70%、闭塞 100%</strong>（配 CPR 曲面重组）；心梗见室壁变薄/运动消失、延迟强化，并发<strong>室壁瘤</strong>（局部膨凸矛盾运动）与<strong>室间隔穿孔</strong>（左向右分流）。<span class="src-tag">回练8</span></td></tr>
+              <tr><td><strong>掌握 2 · 二尖瓣狭窄</strong></td><td>X 线：<strong>二尖瓣型心、LA/RV 增大、肺淤血</strong>；<strong>超声（首选）</strong>：瓣叶增厚开放受限、舒张期瓣体<strong>“气球样”</strong>膨出、M 型前叶<strong>“城墙样”</strong>改变、前后叶同向运动、CDFI <strong>五彩镶嵌</strong>湍流。<span class="src-tag">回练9</span></td></tr>
+              <tr><td><strong>掌握 3 · 房间隔缺损</strong></td><td>X 线：<strong>肺血增多</strong>、肺动脉段突出、<strong>RA 与 RV 增大（尤 RA 大是重要征象）</strong>；直接征象：超声/CT/MRI 示房间隔连续中断及左向右穿隔分流；间接：主肺动脉径超过升主动脉。<span class="src-tag">回练10</span></td></tr>
+              <tr><td><strong>掌握 4 · 主动脉夹层</strong></td><td><strong>急诊首选 CTA（MRI 耗时长不宜用于急诊主动脉夹层）</strong>；平扫见内膜钙化内移；增强示<strong>真假双腔与低密度内膜片</strong>、破口与分支受累，真腔常小而强化早、假腔大而延迟（Stanford A 累及升主动脉，B 未累及）。<span class="src-tag">92片 #82</span></td></tr>
+              <tr><td><strong>掌握 5 · 肺动脉栓塞</strong></td><td><strong>首选 CTPA</strong>；直接：肺动脉腔内低密度<strong>充盈缺损</strong>或闭塞（急游离 vs 慢附壁机化）；间接：肺动脉高压（RA/RV 大）、灌注不均<strong>“马赛克”征</strong>、胸膜下楔形肺梗死与胸腔积液。<span class="src-tag">92片 #84</span></td></tr>
+              <tr><td><strong>熟悉 1 · 扩张型心肌病</strong></td><td>40 岁以上男多见；X 线普大或主动脉瓣型+肺淤血；超声全心大（<strong>LV 圆球形最著</strong>）、室壁运动普遍减低；MRI 室壁变薄、室间隔中层条片延迟强化。</td></tr>
+              <tr><td><strong>熟悉 2 · 法洛四联症</strong></td><td>X 线 <strong>肺血减少</strong>、心尖圆凸上翘心腰凹呈<strong>“靴形”心</strong>；超声/CT 显四联：<strong>肺动脉狭窄、室间隔缺损、主动脉骑跨、右心室壁肥厚</strong>。</td></tr>
+              <tr><td><strong>工作台 · 缩窄性心包炎</strong></td><td>单/双房大、心缘僵直、<strong>心包粗大钙化（特征性）</strong>；CT 示心包不规则增厚 <strong>&gt;4mm</strong>、室间隔僵直、腔静脉扩张。<span class="src-tag">92片 #83</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 五、消化 -->
+      <section class="g-card" id="sec-ch5">
+        <div class="sec-head">
+          <h2>五、消化系统与腹膜腔</h2>
+          <span class="tier-badge tier-t2">◆ T2 必补</span>
+          <span class="src-tag">5.1 24本口腔（46 页）· 阶段题 7/40 · 阅片 7/92 · 回练 15</span>
+        </div>
+        <h3>1. 正常解剖与基本病变（5.1 P3–24）</h3>
+        <ul class="g-list">
+          <li><strong>对比剂与立位平片</strong>：胃肠造影最常用<strong>医用硫酸钡</strong>（<span class="src-tag">阶段2-05</span>）；正常立位腹平片无游离气体与气液平、胁腹线清。</li>
+          <li><strong>食管</strong>（长约 25cm，C6–T11/12）：<strong>三处生理压迹</strong>（主动脉弓、左主支气管、左心房）+ 纵行纤细黏膜皱襞 <strong>3~6 条</strong>（辨析原题 <span class="src-tag">阶段2-01</span> 第三蠕动波错误描述）。</li>
+          <li><strong>胃与十二指肠</strong>：分胃底/胃体/<strong>胃窦（胃癌最常见发病区域 <span class="src-tag">阶段2-03</span>）</strong>；四胃型：<strong>牛角型（高张力横位、胃角不显 <span class="src-tag">阶段2-18</span>）</strong>、钩型、瀑布型、长钩/无力型；十二指肠 C 字形分球/降/水平/升部。</li>
+          <li><strong>空肠 vs 回肠 &amp; 结肠</strong>：空肠（2/5，左上中腹，<strong>羽毛密、扩张呈弹簧状</strong>） vs 回肠（3/5，右下腹盆腔，<strong>羽毛稀、充气呈竹节或空管状</strong>）；结肠特征为<strong>结肠袋与半月襞</strong>（升横显著，<strong>乙状结肠以下基本消失，直肠无结肠袋</strong>）。<span class="src-tag">5.1 P15–18</span></li>
+          <li><strong>轮廓三大基本病变</strong>：<strong>龛影</strong>（溃烂凹陷突出轮廓外含钡影）；<strong>憩室</strong>（正常黏膜伸入颈口、可收缩，<strong>需与溃疡龛影鉴别 <span class="src-tag">阶段2-19</span></strong>）；<strong>充盈缺损</strong>（腔内占位，<strong>不代表胃溃疡 <span class="src-tag">阶段2-13</span></strong>）。</li>
+        </ul>
+        <h3>2. 24本口腔实授三大核心疾病（5.1 P25–45）</h3>
+        <ul class="g-list">
+          <li><strong>食管癌</strong>（进行性吞咽困难 <span class="src-tag">阶段2-08</span>）：中晚期分 4 型——<strong>髓质型</strong>（坡状充盈缺损+龛影+分界不清）、<strong>蕈伞型</strong>（偏心菜花/蘑菇充盈缺损+界清）、<strong>溃疡型</strong>（纵行长形大龛影）、<strong>缩窄/硬化型</strong>（环形狭窄 <strong>&lt;3~5cm</strong>、壁硬、上方显著扩张）。共性：狭窄、扩张受限、黏膜破坏、充盈缺损。</li>
+          <li><strong>结直肠癌</strong>（好发顺序：<strong>直肠 &gt; 乙状结肠 &gt; 升结肠 &gt; 盲肠</strong> <span class="src-tag">回练15</span>）：分 3 型——<strong>增生型</strong>（盲肠多）、<strong>浸润型</strong>（左半多）、<strong>溃疡型</strong>；表现不规则充盈缺损、局限狭窄、大龛影、<strong>肠壁僵硬、结肠袋消失</strong>。</li>
+          <li><strong>消化道穿孔</strong>（胃十二指肠溃疡穿孔最常见，<strong>禁吞钡</strong>）：立位腹平片示<strong>双侧膈下新月形游离气体</strong>（<strong>无游离气腹不能排除穿孔 <span class="src-tag">5.1 P41</span></strong>）；腹部 CT 示右膈下、肝周游离气体与腹腔少量积液。<span class="src-tag">5.1 P44–45</span></li>
+        </ul>
+        <div class="fold-stack">
+          <details class="desk-fold t3-box">
+            <summary>▽ T3 隔离补充：教材第 9 版胃溃疡八维、肠梗阻及肝胆胰（24本口腔 5.1 PPT 未讲授）</summary>
+            <div class="desk-fold-body">
+              <ul class="g-list">
+                <li><strong>良性 vs 恶性胃溃疡</strong>：腔外光滑+Hampton 线+黏膜纠集至口部+壁软 vs 腔内半月征+环堤指压迹+黏膜中断杵状+壁僵硬。<span class="src-tag">教材第9版</span></li>
+                <li><strong>急性肠梗阻</strong>：立位多发阶梯状气液面、小肠鱼肋征/弹簧圈（腹中） vs 结肠袋（腹周）。<span class="src-tag">教材第9版</span></li>
+                <li><strong>肝胆胰</strong>：肝癌 CT 增强“快进快出”+AFP↑；肝血管瘤“早出晚归”+T2 灯泡征；肝囊肿水样无强化；急性胰腺炎胰周渗出+血尿淀粉酶↑。<span class="src-tag">教材第9版</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 六、泌尿 -->
+      <section class="g-card" id="sec-ch6">
+        <div class="sec-head">
+          <h2>六、泌尿系统</h2>
+          <span class="tier-badge tier-t2">◆ T2 必补</span>
+          <span class="src-tag">6.1 24本口腔（33 页）· 阶段题 3/40 · 阅片 4/92 · 《最重要》5/22 · 回练 16</span>
+        </div>
+        <h3>1. 解剖填空与检查时序（6.1 P2–18）</h3>
+        <ul class="g-list">
+          <li><strong>肾位置原版填空</strong>：肾位于<strong>腹膜后隙</strong>，脊柱两侧，平对 <strong>T12–L3</strong>；右肾因<strong>肝脏</strong>压迫略<strong>低</strong>；<strong>肾区（脊肋角）</strong>位于<strong>竖脊肌外侧缘</strong>与<strong>第 12 肋</strong>夹角处。<span class="src-tag">6.1 P2, P4</span></li>
+          <li><strong>KUB 平片</strong>：豆状肾影长轴内上斜向外下，<strong>长 12~13cm、宽 5~6cm</strong>；用于查阳性结石，<strong>KUB 不能显示肾功能</strong>。<span class="src-tag">6.1 P5 / 阶段2-06</span></li>
+          <li><strong>IVP 与逆行造影</strong>：IVP 注药后 <strong>1~2min</strong> 肾实质显影、<strong>2~3min</strong> 肾盏肾盂始显、<strong>15~30min</strong> 最浓最佳；标出<strong>输尿管 3 处生理狭窄</strong>；逆行造影压力过高致对比剂逸出称<strong>肾盂肾回流</strong>。<span class="src-tag">6.1 P6–10</span></li>
+          <li><strong>CT 平扫与多期增强时序</strong>：平扫腹段输尿管可追踪、盆段难识别；增强 3 期——<strong>皮质期（1min）</strong>、<strong>实质期（2~3min）</strong>、<strong>肾盂期/排泄期（5~10min）</strong>。<span class="src-tag">6.1 P12–18</span></li>
+        </ul>
+        <h3>2. 泌尿系结石（《最重要》连占 5 页：P16/17/20/21/22）</h3>
+        <ul class="g-list">
+          <li><strong>成分与症状</strong>：疼痛（绞痛放射会阴）与<strong>血尿</strong>；<strong>阳性结石（&gt;90% 含钙：磷酸钙、草酸钙）</strong>平片高密度，<strong>阴性结石（尿酸盐）</strong>平片不显影（CT 可显）。<span class="src-tag">6.1 P19</span></li>
+          <li><strong>肾结石</strong>：KUB 见肾影内圆/卵圆/<strong>鹿角形</strong>高密度；<strong>与胆结石平片鉴别应摄腹部侧位片（肾结石侧位与脊柱重叠）</strong>。<span class="src-tag">6.1 P20–22 / 阶段2-16 / 《最重要》P17, P20, P22</span></li>
+          <li><strong>输尿管结石</strong>：多由<strong>肾结石脱入所致</strong>（<span class="src-tag">阶段2-04</span>），易嵌于三生理狭窄；KUB 米粒/黄豆样影；造影直接<strong>充盈缺损</strong>+间接近端扩张积水；CT 直接高密度+管壁增厚<strong>软组织密度环</strong>+继发近端扩张与肾盂积水。<span class="src-tag">6.1 P23–29 / 回练16 / 《最重要》P21, P22</span></li>
+          <li><strong>膀胱结石</strong>：10 岁以下儿童及老年男性多，排尿中断与血尿，盆腔高密度影。<span class="src-tag">6.1 P30–31 / 《最重要》P16</span></li>
+        </ul>
+        <div class="fold-stack">
+          <details class="desk-fold t3-box">
+            <summary>▽ T3 隔离补充：教材第 9 版肾癌、错构瘤、肾囊肿、前列腺癌（24本口腔 6.1 PPT 未讲授）</summary>
+            <div class="desk-fold-body">
+              <ul class="g-list">
+                <li><strong>肾癌 vs 错构瘤 vs 单纯囊肿</strong>：肾癌偏心外突、“快进快出”+肾静脉/下腔静脉癌栓；错构瘤（AML）CT 检出<strong>负 CT 值脂肪</strong>；单纯囊肿水样密度全程无强化。<span class="src-tag">教材第9版</span></li>
+                <li><strong>其他</strong>：膀胱癌菜花充盈缺损；前列腺癌 PSA↑/骨转移酸性磷酸酶↑；嗜铬细胞瘤 24h 尿 VMA↑。<span class="src-tag">教材第9版</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 七、骨肌 -->
+      <section class="g-card" id="sec-ch7">
+        <div class="sec-head">
+          <h2>七、骨骼与肌肉系统</h2>
+          <span class="tier-badge tier-t1">★ T1 核心</span>
+          <span class="src-tag">7.1–7.4（348 页）· 阶段题 9/40 · 阅片 24/92 · 《最重要》4/22 · 回练 14</span>
+        </div>
+        <h3>1. 检查选择、正常解剖与基本病变（7.1–7.2）</h3>
+        <ul class="g-list">
+          <li><strong>首选检查</strong>：骨骼系统初查首选 <strong>X 线平片</strong>（<span class="src-tag">阶段2-12</span>，四肢长骨正侧位须含邻近一关节）；软骨、半月板、韧带、骨髓与脊髓首选 <strong>MRI</strong>（肌腱韧带亦可用超声）。</li>
+          <li><strong>儿童长骨 4 部</strong>：<strong>骨干、干骺端、骨骺、骨骺板（位于骨骺与干骺端之间）</strong>——<strong>无“骨端”</strong>（成年融合后称骨干与骨端）。<span class="src-tag">7.1 P28–30 / 阶段2-15, 2-17</span></li>
+          <li><strong>骨骼 9 项基本病变</strong>：<strong>疏松</strong>（有机无机成比例减少，骨小梁变细但边缘清晰；见绝经/甲旁亢/激素）、<strong>软化</strong>（钙盐不足，皮质小梁模糊+变形+假骨折线）、<strong>骨质破坏</strong>（局部密度减低、正常骨结构消失 <span class="src-tag">阶段2-20</span>）、<strong>增生硬化</strong>、<strong>骨膜增生</strong>（线/层/花边/针/放射/<strong>Codman 三角——原题恶性骨肿瘤最常见骨膜反应 <span class="src-tag">阶段2-09</span></strong>）、骨软骨钙化、<strong>骨质坏死（死骨）</strong>、重金属沉积与<strong>氟骨症</strong>（<span class="src-tag">92片 #70</span>）、骨骼变形。<span class="src-tag">7.2 P5–32</span></li>
+          <li><strong>关节 5 项与软组织</strong>：肿胀、破坏（软骨破→间隙窄）、退变（骨赘/囊变）、<strong>强直（纤维性仍见窄间隙无骨小梁，结核多；骨性间隙消失骨小梁贯穿，化脓多）</strong>、脱位；软组织肿胀、<strong>骨化性肌炎</strong>（条状骨化 <span class="src-tag">7.2 P49</span>）、钙化。<span class="src-tag">7.2 P35–50</span></li>
+        </ul>
+        <h3>2. 创伤、椎间盘、感染、肿瘤、代谢与慢性关节病（7.3–7.4）</h3>
+        <ul class="g-list">
+          <li><strong>骨折要点</strong>：骨折线呈不规则透明线；对位对线一律<strong>以近折端为准描述远折端</strong>；儿童特征：<strong>青枝骨折</strong>（不完全，皮质皱折/单侧断）与<strong>骨骺分离</strong>（骨骺与干骺端距离增加，须看侧位）；愈合 4 期（血肿机化→纤维骨痂→骨性骨痂→塑形）；<strong>骨折不愈合 3 征</strong>：<strong>断端明显间隙、髓腔闭塞、断端吸收变尖</strong>。<span class="src-tag">7.3 P7–28</span></li>
+          <li><strong>常见部位骨折</strong>：<strong>Colles 骨折</strong>（桡骨远端 <strong>3cm 以内</strong>、远折端向背侧移位、银叉/枪刺样 <span class="src-tag">阶段2-11 / 《最重要》P3</span>）；<strong>肱骨髁上骨折</strong>（儿童，远折端背侧移位 <span class="src-tag">7.3 P35</span>）；<strong>股骨颈骨折</strong>（<strong>头下型</strong>最易<strong>股骨头缺血坏死</strong> <span class="src-tag">阶段2-14</span>）；脊柱<strong>单纯压缩</strong>（楔形、椎间隙正常） vs <strong>爆裂骨折</strong>（碎裂入椎管）；另记《最重要》P1–2/4（股骨近端、内踝、寰椎）。</li>
+          <li><strong>椎间盘突出</strong>：X 线不能直接显盘；CT/MRI 首选（颈椎 MRI 优）；<strong>变性</strong>（T2 髓核信号降低 <span class="src-tag">7.3 P54</span>）、膨出、<strong>突出 3 型</strong>（中央型压硬膜囊、旁中央型压硬膜囊及神经根、外侧型疝入椎间孔）。<span class="src-tag">7.3 P48–60 / 92片 #76–78</span></li>
+          <li><strong>骨感染与关节感染</strong>：急性化脓性骨髓炎（金葡菌、<strong>WBC↑</strong>、<strong>7~10 天</strong>内仅软组织肿、<strong>2 周</strong>骨破坏、<strong>长条状死骨</strong>、层状骨膜） vs 骨结核（长骨跨越骺板、短骨 10 岁下<strong>“骨气臌”</strong>、<strong>脊椎结核</strong>腰椎两相邻椎体+椎间隙窄消失+椎旁<strong>冷脓肿</strong>）；对照 <strong>7.3 P77 表</strong>（<span class="src-tag">回练14</span>）。<strong>化脓性关节炎</strong>（早期破<strong>承重区</strong>、<strong>骨性强直</strong>） vs <strong>关节结核</strong>（95% 继发肺结核、<strong>关节边缘</strong>始侵、<strong>纤维性强直</strong>）。<span class="src-tag">7.3 P62–77, P112–118</span></li>
+          <li><strong>骨肿瘤与瘤样病变（对照 7.3 P79 良恶性 8 维表）</strong>：
+            <strong>骨软骨瘤</strong>（最多见良性 <span class="src-tag">阶段2-07</span>，干骺端背离关节、软骨帽钙化）；
+            <strong>骨巨细胞瘤</strong>（20~40 岁<strong>长骨骨端直达关节面</strong>、偏心膨胀、“肥皂泡”、<strong>与正常骨交界清楚无硬化</strong>、无骨膜 <span class="src-tag">7.3 P83–84</span>）；
+            <strong>骨囊肿</strong>（&lt;20 岁长径一致、薄硬化边、病理骨折<strong>“骨片陷落征”</strong> <span class="src-tag">7.3 P86–88</span>）；
+            <strong>骨肉瘤</strong>（青少年干骺端、<strong>血清 ALP↑</strong>、成骨象牙质/溶骨 Codman 三角/混合、软组织肿块+瘤骨 <span class="src-tag">7.3 P89–94</span>）；
+            <strong>转移瘤</strong>（最常见恶性，中轴骨血行，溶骨多破坏<strong>椎弓根而椎间隙正常</strong>，成骨如前列腺癌 <span class="src-tag">7.3 P95–98</span>）。
+          </li>
+          <li><strong>代谢骨病、关节外伤与慢性关节病</strong>：<strong>VitD 缺乏性佝偻病</strong>（<span class="src-tag">阶段2-02 / 7.3 P99–101</span>：<strong>血钙磷↓、ALP↑</strong>，干骺端杯口/毛刷/临时钙化带消失、串珠肋）；<strong>ACL 完全撕裂</strong>（MRI 连续中断、波浪状、脂肪填充 <span class="src-tag">7.3 P109–110</span>）；退行性骨关节病；<strong>RA</strong>（中年女对称小关节、血管翳、裸区侵蚀、<strong>RF 阳性</strong> <span class="src-tag">7.3 P124–128</span>）；<strong>AS</strong>（青年男、双侧骶髂关节虫蚀→伪增宽→硬化→强直、方椎、<strong>竹节椎</strong>、<strong>90%+ HLA-B27 阳性</strong> <span class="src-tag">7.3 P130–131</span>）。</li>
+        </ul>
+        <div class="fold-stack">
+          <details class="desk-fold t3-box">
+            <summary>▽ T3 隔离补充：教材第 9 版多发性骨髓瘤 &amp; 软组织肿瘤（7.3 P137 已标自学）</summary>
+            <div class="desk-fold-body">
+              <p>多发性骨髓瘤（第 9 版 P271，7.1–7.4 PPT 未授）：中老年颅骨/脊柱多发“穿凿样”溶骨破坏，血钙↑、球蛋白↑、尿本周蛋白 (+)、ALP 正常。软组织疾病诊断 7.3 P137 明确标“请大家自学”。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 八、口腔颌面隔离区 -->
+      <section class="g-card" id="sec-ch8">
+        <div class="sec-head">
+          <h2>八、口腔颌面部影像与教材独有章</h2>
+          <span class="tier-badge tier-t3">▽ T3 隔离拓展 · 待官方考纲确认</span>
+        </div>
+        <p class="sec-sub">核查 17 份 PPT、92 张阅片、40 道阶段题与 22 页《最重要》均无口腔颌面及第 3/6/10/11/12–15 章独立讲授页。确认不考前请勿占用主复习时间。</p>
+        <div class="fold-stack">
+          <details class="desk-fold t3-box">
+            <summary>展开查看：第 9 版教材第 3 章第 6 节《口腔颌面部》（P82–85 实有条文）</summary>
+            <div class="desk-fold-body">
+              <ul class="g-list">
+                <li><strong>检查技术（P82–83）</strong>：牙片（根尖片）与曲面断层看牙、牙槽骨、颌骨及 TMJ 骨面间隙；<strong>口腔专用锥形束 CT（CBCT）</strong>剂量低、空间分辨高，但穿透性差、信噪比低，<strong>只能观察骨质，不能评估软组织</strong>；螺旋 CT 薄层+MPR（骨窗+软组织窗）；<strong>MRI 清晰显示 TMJ 张闭口位关节盘位置、形态、信号及关节腔积液</strong>。</li>
+                <li><strong>成釉细胞瘤（P83）</strong>：20~40 岁下颌后牙区/升支，向颊侧膨胀、边缘骨硬化带多发切迹、牙根吸收；4 型（多房最常见、蜂窝、单房、恶性 5%）；MRI 囊液 T2 高/T1 低、间隔低信号、不均匀强化。</li>
+                <li><strong>腮腺肿瘤（P84）</strong>：良性多为多形性腺瘤（界清、静脉期强化高于动脉期；腺淋巴瘤动脉期高于静脉期）；恶性（黏液表皮样癌多）界不清不均、可破坏颌骨及淋巴结转移。</li>
+                <li><strong>牙源性囊肿（P84–85）</strong>：① <strong>根尖周囊肿</strong>（龋/死髓牙根尖、包绕根尖、界清均匀低密度、周围骨硬化、内容无强化壁轻强化）；② <strong>含牙囊肿</strong>（下颌第三磨牙/上颌尖牙多见，<strong>囊壁连于釉牙骨质界并包绕未萌出牙冠</strong>）。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 九、论述题 10 框架 -->
+      <section class="g-card" id="sec-essay">
+        <div class="sec-head">
+          <h2>九、论述题与简答题高分骨架（10 组实战框架）</h2>
+          <span class="tier-badge tier-t1">★ 必练闭卷</span>
+        </div>
+        <div class="callout">
+          <strong>万能三步母版（大位数形周功边密）：</strong>① <strong>起手定模态</strong>（首选检查+窗口/序列+理由/禁忌）→ ② <strong>中段扫 8 维</strong>（<strong>大</strong>小、<strong>位</strong>置、<strong>数</strong>目、<strong>形</strong>态、<strong>周</strong>围、<strong>功</strong>能、<strong>边</strong>缘、<strong>密</strong>度/信号/强化）→ ③ <strong>收尾给鉴别</strong>（最可能诊断 + 1–2 个硬鉴别 + A 层生化方向）。
+        </div>
+        <div class="essay-toolbar">
+          <button type="button" id="essayExpandAll">展开全部 10 组框架</button>
+          <button type="button" id="essayCollapseAll">收起全部（用于闭卷自测）</button>
+        </div>
+        <div class="fold-stack" id="essayList">
+          <details class="desk-fold"><summary>框架 1｜[总论原问] 三种成像机制对比 + 腕部跌伤与急性头外伤首选</summary><div class="desk-fold-body"><p><strong>机制</strong>：X 线衰减差异二维投影；CT 多向衰减数据计算机重建无重叠断层（密度分辨力高 10~20 倍，有 CT 值）；MRI 强磁场激发 1H 及 T1/T2 弛豫差异。<strong>病例</strong>：腕银叉畸形（Colles）首选 X 线正侧位；急性头外伤首选头颅 CT 平扫（脑窗+骨窗），不用普通 X 线（结构重叠、软组织分辨差、无定量），亦不急选耗时 MRI。（1.1 P126、1.2 P15、1.3 P3）</p></div></details>
+          <details class="desk-fold"><summary>框架 2｜[呼吸最高频] 周围型肺癌 8 维表现 vs 肺结核球 vs 急性肺脓肿</summary><div class="desk-fold-body"><p><strong>肺癌</strong>：肺野中外带单发结节（≤3cm）或肿块（&gt;3cm，早肺 ≤2.0cm/GGN）、分叶、短细毛刺、胸膜凹陷、血管集束、偏心厚壁空洞（≥3mm、内壁凹凸伴壁结节）、中度强化。<strong>鉴别</strong>：结核球（上叶尖后/下叶背段、光滑、环/点钙化、卫星灶与引流支气管、无或薄壁环强）；肺脓肿（急性高热脓臭痰+<strong>WBC↑</strong>、外缘模糊、内壁光滑、宽大气液面）。</p></div></details>
+          <details class="desk-fold"><summary>框架 3｜[呼吸高频] 中央型肺癌（横 S 征） vs 大叶性肺炎（空气支气管征）</summary><div class="desk-fold-body"><p><strong>中央型肺癌</strong>：肺门肿块 + 支气管截断狭窄 + 阻塞三联（肺气肿→肺炎→<strong>阻塞性肺不张：体积缩小、叶间裂向患侧凹陷、纵隔向患侧移</strong>，右上叶呈<strong>横 S 征</strong>）。<strong>大叶性肺炎</strong>：充血→红肝→灰肝→消散 4 期，按叶段均匀实变、<strong>体积不变、叶间裂平直</strong>、内见<strong>空气支气管征</strong>。</p></div></details>
+          <details class="desk-fold"><summary>框架 4｜[循环必补] 主动脉夹层与肺动脉栓塞（CTA 征象及不首选 MRI 依据）</summary><div class="desk-fold-body"><p><strong>急诊首选 CTA</strong>（警惕碘过敏与对比剂肾病；<strong>急诊主动脉夹层不宜首选 MRI，因扫描耗时长</strong>）。<strong>夹层</strong>：平扫内膜钙化内移；增强真假双腔 + 低密度内膜片 + 破口，真腔小强化早、假腔大延迟可伴血栓，分 Stanford A/B 型并评分支受累。<strong>肺栓塞</strong>：CTPA 见腔内低密度充盈缺损（急游离 vs 慢附壁）+ 肺动脉高压/马赛克征/楔形梗死。</p></div></details>
+          <details class="desk-fold"><summary>框架 5｜[循环必补] 冠心病 / 二尖瓣狭窄 / 房间隔缺损 / 肺血 4 态（4.2 P4 掌握项）</summary><div class="desk-fold-body"><p><strong>超声为循环首选</strong>。冠心病 CTA 报斑块+狭窄 4 级（&lt;25/25–49/50–69/&gt;70%）；二尖瓣狭窄见二尖瓣型心、LA/RV 大、肺淤血及超声“气球样/城墙样”+五彩镶嵌；房缺见<strong>肺血增多（边清）</strong>+<strong>RA/RV 大（尤 RA 大）</strong>+穿隔左向右分流（对照法四肺血少靴形心、扩心全心大、缩窄性心包炎钙化 &gt;4mm）。</p></div></details>
+          <details class="desk-fold"><summary>框架 6｜[中枢最高频] 硬膜外血肿 vs 硬膜下血肿 CT 表现与机制鉴别</summary><div class="desk-fold-body"><p>急诊首选头颅 CT 平扫（脑+骨窗）。按 8 维对写：<strong>硬膜外</strong>（颅骨内板与硬膜间、脑膜中动脉、加速伤、90% 骨折、中间清醒期、双凸梭形均匀高密、一般不跨颅缝） vs <strong>硬膜下</strong>（硬膜与蛛网膜间、桥静脉、减速伤、脑挫裂伤、新月形范围广可跨颅缝、亚急性等密度看中线移位、慢性分隔“盔甲脑”）。</p></div></details>
+          <details class="desk-fold"><summary>框架 7｜[中枢高频] 超急性脑梗死（CT 早期征 vs DWI）&amp; 脑出血 CT/MRI 演变</summary><div class="desk-fold-body"><p><strong>脑梗死</strong>：&lt;24h CT 常阴性或见致密动脉征/岛带征，<strong>≤6h 首选 DWI（30 分钟可高信号）</strong>；&gt;24h 扇形灰白质低密度，2–3 周模糊效应+脑回强化。<strong>脑出血</strong>：高血压好发基底节（50–80 HU，亚急性溶冰征）；MRI 按含氧 Hb → 脱氧 Hb（T2 低）→ 细胞内/外正铁 Hb（亚急性晚期 T1/T2 均高）→ 含铁血黄素（低信号暗环）演变。</p></div></details>
+          <details class="desk-fold"><summary>框架 8｜[骨肌最高频] 化脓性骨髓炎 vs 骨结核（7.3 P77 对照）</summary><div class="desk-fold-body"><p><strong>化脓性骨髓炎</strong>：起病急、WBC↑、干骺端向骨干蔓延、<strong>多不侵犯骨骺软骨</strong>、破坏与增生并存、显著层状骨膜反应、<strong>大块长条状死骨</strong>。<strong>骨结核</strong>：慢性局限、<strong>好侵犯骨骺软骨与关节</strong>（脊椎结核累相邻两椎体+椎间隙窄消失+椎旁冷脓肿）、疏松与破坏为主、少骨膜、碎屑小死骨或无死骨。</p></div></details>
+          <details class="desk-fold"><summary>框架 9｜[骨肌高频] 骨肉瘤（+ALP）与良恶性骨肿瘤鉴别 &amp; RA vs AS</summary><div class="desk-fold-body"><p><strong>骨肉瘤</strong>：青少年干骺端、溶/成/混合三型破坏、放射/葱皮/<strong>Codman 三角</strong>、象牙质/针状肿瘤骨、边界不清软组织肿块、早期肺转移、<strong>血清 ALP↑</strong>；注意对比良性肿瘤（生长慢、膨胀完整、硬化边清、无软组织肿块与转移）及<strong>骨巨细胞瘤（骨端达关节面、皂泡样、交界清楚无硬化、无骨膜）</strong>。<strong>RA</strong>（对称小关节、裸区侵蚀、<strong>RF+</strong>） vs <strong>AS</strong>（双侧骶髂关节→方椎→竹节椎、<strong>90%+ HLA-B27+</strong>）。</p></div></details>
+          <details class="desk-fold"><summary>框架 10｜[消化 &amp; 泌尿补漏] 管腔造影/穿孔双模态 &amp; 泌尿结石多模态路径</summary><div class="desk-fold-body"><p><strong>消化</strong>：硫酸钡辨龛影/憩室/充盈缺损 → 食管癌 4 型（髓质/蕈伞/溃疡/缩窄）/结直肠癌 3 型（增生/浸润/溃疡，结肠袋消失）→ 穿孔禁钡，立位平片膈下新月气体 + CT 肝周气体与积液（无气腹不排除）。<strong>泌尿</strong>：KUB（12~13×5~6cm，不显肾功）→ 侧位鉴肾/胆石（与脊柱重叠）→ IVP/CT 三期时序与结石直接（充盈缺损 / 高密度+软组织密度环）及继发（近端扩张积水）。</p></div></details>
+        </div>
+      </section>
+
+      <!-- 十、生化指标 -->
+      <section class="g-card" id="sec-biochem">
+        <div class="sec-head">
+          <h2>十、生化与实验室指标专项表（零编造校准版）</h2>
+          <span class="tier-badge tier-t2">◆ A 层 10 项必背</span>
+        </div>
+        <p class="sec-sub">全 17 份 PPT 及学习台均<strong>未附生化正常参考值区间数字</strong>，严禁网抄阈值混充考纲，参考区间栏全部保留「没写」，只背定性方向与对应影像。</p>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead><tr><th>指标（A 层课件实有）</th><th>关联疾病 / 场景</th><th>课件 / 学习台原文结论与出处</th><th>正常参考值</th></tr></thead>
+            <tbody>
+              <tr><td><strong>血清碱性磷酸酶（ALP）</strong></td><td>骨肉瘤 / VitD 缺乏性佝偻病</td><td>7.3 P89 骨肉瘤血清 ALP 常增高；7.3 P99 佝偻病 ALP 增高</td><td><strong>没写</strong></td></tr>
+              <tr><td><strong>血钙、血磷</strong></td><td>VitD 缺乏性佝偻病（阶段 2-02）</td><td>7.3 P99 VitD 缺乏致钙磷障碍、血钙与血磷降低</td><td><strong>没写</strong></td></tr>
+              <tr><td><strong>血清类风湿因子（RF）</strong></td><td>类风湿关节炎（RA）</td><td>7.3 P124 实验室检查血清类风湿因子常呈阳性</td><td><strong>没写</strong></td></tr>
+              <tr><td><strong>HLA-B27</strong></td><td>强直性脊柱炎（AS）</td><td>7.3 P130 实验室 90% 以上患者 HLA-B27 阳性</td><td>定性（仅记 &gt;90%）</td></tr>
+              <tr><td><strong>血白细胞总数（WBC）</strong></td><td>肺脓肿 / 急性化脓性骨髓炎 / 肺炎</td><td>3.3 P41 急性肺脓肿 WBC 明显增加、慢性期正常；7.3 P62 急性骨髓炎 WBC 明显增高</td><td><strong>没写</strong></td></tr>
+              <tr><td><strong>血红蛋白代谢产物</strong></td><td>脑出血 MRI 演变（阶段 1-20）</td><td>2.1 P85–98 含氧 Hb → 脱氧 Hb → 细胞内/外正铁 Hb → 含铁血黄素</td><td>非数值项</td></tr>
+              <tr><td><strong>血尿 &amp; 结石成分</strong></td><td>泌尿系结石</td><td>6.1 P19–24 疼痛伴血尿；阳性为磷酸钙/草酸钙，阴性为尿酸盐</td><td><strong>没写</strong></td></tr>
+              <tr><td><strong>肾功能（对比剂安全）</strong></td><td>增强 MRI（Gd）/ CTA（碘）/ KUB</td><td>1.1 P119 &amp; 1.4 P20 严重肾损禁用含 Gd 对比剂；4.1 P10 碘致对比剂肾病；2-06 KUB 不显肾功</td><td><strong>没写</strong></td></tr>
+              <tr><td><strong>甲状腺含碘 &amp; 甲亢</strong></td><td>胸内甲状腺肿 / 增强 CT</td><td>3.3 P99–100 含碘致 CT 平扫密度高于软组织；第 9 版 P85 未治疗甲亢禁增强 CT</td><td><strong>没写</strong></td></tr>
+              <tr><td><strong>α1-AT / PAS / 1H-MRS</strong></td><td>支扩 / 肺泡蛋白沉积症 / 波谱</td><td>3.3 P60 支扩含 α1-抗胰蛋白酶缺乏；3.3 P74/81 灌洗物 PAS 阳性；1.4 P17 1H-MRS 测组织生化成分</td><td><strong>没写</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fold-stack">
+          <details class="desk-fold t3-box">
+            <summary>▽ B 层（仅教材第 9 版提及、17 份 PPT 未授）&amp; C 层（明确没写）</summary>
+            <div class="desk-fold-body">
+              <ul class="g-list">
+                <li><strong>B 层（第 9 版拓展，参考值均没写）</strong>：甲旁亢（PTH↑、血钙↑、尿钙↑、尿磷↑、血磷↓）；多发性骨髓瘤（血钙↑、球蛋白↑、尿本周蛋白 +、ALP 正常 vs 骨转移 ALP 可↑）；肺栓塞（D-二聚体↑）；肝癌（AFP↑）、胰胆癌（CA19-9↑）、急性胰腺炎（血尿淀粉酶↑）；前列腺癌（PSA↑/酸性磷酸酶↑）；嗜铬细胞瘤（24h 尿 VMA↑）。</li>
+                <li><strong>C 层明确没写</strong>：口腔颌面全部病变生化指标、心肌酶/BNP/肝酶具体分界值，以及全部项目的正常参考区间数字。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 十一、硬数字总表 -->
+      <section class="g-card" id="sec-numbers">
+        <div class="sec-head">
+          <h2>十一、客观题 / 填空 / 名解硬数字与时序速查表</h2>
+          <span class="tier-badge tier-t1">★ 考前过一遍</span>
+        </div>
+        <div class="table-wrap">
+          <table class="g-table">
+            <thead><tr><th>模块</th><th>唯一实锤数字、时序与分类口径</th></tr></thead>
+            <tbody>
+              <tr><td><strong>总论</strong></td><td>伦琴 <strong>1895 年</strong>；自然对比 <strong>骨→体液→脂肪→气</strong>；CT 灰阶 <strong>2000</strong>（人眼 <strong>16</strong>）；CT 值 <strong>+1000 / 0 / -1000 HU</strong>；CT 密度分辨力高 X 线 <strong>10~20 倍</strong>；软 X 线 <strong>≤40 kV</strong>；过敏试验 <strong>30% 1ml 观察 15min</strong>；MRI 相对禁忌早孕 <strong>3 个月内</strong>。</td></tr>
+              <tr><td><strong>中枢</strong></td><td>颅骨骨折 <strong>4 型（线/凹/粉/穿）</strong>；硬膜外骨折率 <strong>90%</strong>；超急梗死 <strong>≤6h</strong>（DWI <strong>30min</strong> 阳性、持续 3~4 周）；模糊效应 <strong>2~3 周</strong>；软化灶 <strong>1~2 月</strong>；腔梗 <strong>10~15mm</strong>；脑出血 CT <strong>50~80 HU</strong>；MRI 亚急晚 <strong>1~2 周</strong> T1/T2 均高。</td></tr>
+              <tr><td><strong>呼吸</strong></td><td>结节 <strong>≤3cm</strong> / 肿块 <strong>&gt;3cm</strong>（早肺 <strong>≤2.0cm</strong>）；薄壁空洞 <strong>&lt;3mm</strong> / 厚壁 <strong>≥3mm</strong>（真题“超过 3mm”）；肺囊肿壁 <strong>~1mm</strong> / 肺大疱 <strong>&lt;1mm</strong>；钙化 <strong>&gt;100 HU</strong>；胸水 <strong>第 4 / 2 肋前端</strong>（先见后肋膈角）；肺底积液圆顶偏<strong>外 1/3</strong>；大叶肺炎 <strong>4 期</strong>；急性血播 <strong>1~3mm 三均匀</strong>；胸膜肿瘤 <strong>95% 转移性</strong>。</td></tr>
+              <tr><td><strong>循环</strong></td><td>肺动脉高压平均压 <strong>≥25mmHg</strong>；冠脉狭窄 <strong>&lt;25% / 25~49% / 50~69% / &gt;70% / 100%</strong>；缩窄性心包炎心包 <strong>&gt;4mm</strong>；右室厚 = 左室 <strong>1/3</strong>；SPECT <strong>99mTc-MIBI</strong>、PET <strong>18F-FDG</strong>。</td></tr>
+              <tr><td><strong>消化</strong></td><td>对比剂 <strong>医用硫酸钡</strong>；食管长 <strong>25cm</strong>、<strong>3 压迹</strong>、皱襞 <strong>3~6 条</strong>；胃癌好发 <strong>胃窦部</strong>；空肠 <strong>2/5</strong> / 回肠 <strong>3/5</strong>；直肠无结肠袋；缩窄型食管癌 <strong>&lt;3~5cm</strong>；结直肠癌 <strong>直肠 &gt; 乙状 &gt; 升 &gt; 盲</strong>。</td></tr>
+              <tr><td><strong>泌尿</strong></td><td>肾平对 <strong>T12–L3</strong>（右低）；KUB <strong>12~13 × 5~6 cm</strong>（不显肾功）；IVP <strong>1~2 / 2~3 / 15~30 min</strong>；CT 增强 <strong>皮质 1min / 实质 2~3min / 肾盂 5~10min</strong>；阳性结石 <strong>&gt;90%</strong>；输尿管 <strong>3 狭窄</strong>。</td></tr>
+              <tr><td><strong>骨肌</strong></td><td>儿童长骨 <strong>4 部（无骨端）</strong>；Colles <strong>3cm 以内</strong>；急性骨髓炎 <strong>7~10 天</strong>无骨变 / <strong>2 周</strong>破坏；骨气臌 <strong>&lt;10 岁</strong>；关节结核 <strong>95%</strong> 继发肺结核；骨巨细胞瘤 <strong>20~40 岁</strong>；骨囊肿 <strong>&lt;20 岁</strong>；AS <strong>&gt;90% HLA-B27+</strong>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 十二、三大疏漏与核对 -->
+      <section class="g-card" id="sec-gaps">
+        <div class="sec-head">
+          <h2>十二、三大客观疏漏补法与考前核对</h2>
+        </div>
+        <ul class="check-grid">
+          <li><span>1.</span><span><strong>正式临床/期末大纲未找到</strong>：已按「17 份 PPT 目标与原设问 + 《最重要》22 页 + 40 题 + 16 回练」三锚加权划定 T1/T2，未授章节隔离至 T3；建议考前向老师/班委确认 4 问：① 头颈口腔/乳腺/儿科/传染/介入是否排除？② 消化/泌尿是否以 24 本口腔课件为限？③ 卷面题型与阅片占比？④ 时间是否确为 12-09 12:00–14:00？</span></li>
+          <li><span>2.</span><span><strong>循环 40 题中为 0</strong>：立刻刷 <a href="./quiz/index.html#drill-7">回练 7–10</a> + <a href="./quiz/index.html#gap-drills">新增循环 6 题补练</a> + 工作台 3 张循环片，并借助 NotebookLM 仅基于 4.1/4.2 课件原文生成 10 道选择+2 道论述闭环自测。</span></li>
+          <li><span>3.</span><span><strong>生化正常参考值表未找到</strong>：本课重在方向与影像联动，只背上方 <strong>A 层 10 项定性方向</strong>（参考区间标「没写」），不网抄不同检验阈值混充考纲。</span></li>
+          <li><span>4.</span><span><strong>已知口径备忘（保留原卷判分）</strong>：阶段 1-13 厚壁空洞原题写“超过 3mm”，课件写“≥3mm”；阶段 1-17 胸部一般首选“摄影”、1-18 中枢常规“CT”、2-12 骨骼首选“X 线平片”，做大题时按具体急缓与病种补全理由。</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  const list = document.getElementById('essayList');
+  if (!list) return;
+  const folds = Array.from(list.querySelectorAll('details'));
+  const exp = document.getElementById('essayExpandAll');
+  const col = document.getElementById('essayCollapseAll');
+  if (exp) exp.addEventListener('click', () => folds.forEach(d => { d.open = true; }));
+  if (col) col.addEventListener('click', () => folds.forEach(d => { d.open = false; }));
+})();
+</script>
+</body>
+</html>
