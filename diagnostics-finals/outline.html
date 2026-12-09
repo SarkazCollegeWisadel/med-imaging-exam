@@ -1,6 +1,90 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>诊断学 考试大纲 · 学习台</title><style id="study-desk-theme">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>诊断学 考试大纲 · 学习台</title><style id="outline-polish">
+main.desk { max-width: var(--desk-width, 840px); margin: 0 auto; padding: 20px 18px 64px; }
+header.study-hero { margin-bottom: 14px; }
+header.study-hero h1 { font-family: var(--desk-display); font-size: clamp(1.5rem, 3vw, 1.95rem); margin: 0 0 6px; color: var(--desk-ink); }
+header.study-hero .sub { margin: 0; font-size: 0.9rem; color: var(--desk-muted); }
+nav.actions {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 14px 0 14px;
+}
+nav.actions a.btn {
+  display: inline-flex; align-items: center;
+  min-height: 34px; padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 0.84rem; font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.2s var(--desk-spring-press);
+}
+nav.actions a.btn:hover {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+nav.actions a.btn:active { transform: scale(0.975); }
+main.desk > p {
+  margin: 0 0 18px; padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--desk-surface-subtle);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+  font-size: 0.87rem; line-height: 1.6;
+}
+details.desk-fold { margin-bottom: 12px; }
+.desk-fold-body h2 {
+  margin: 16px 0 8px; font-size: 0.96rem; font-weight: 600;
+  color: var(--desk-accent-ink);
+  padding-bottom: 5px; border-bottom: 1px solid var(--desk-line);
+}
+.desk-fold-body h2:first-child { margin-top: 4px; }
+.desk-fold-body ul { margin: 0 0 10px; padding-left: 20px; line-height: 1.68; font-size: 0.91rem; color: var(--desk-ink-secondary); }
+.desk-fold-body li + li { margin-top: 6px; }
+.desk-fold-body small { color: var(--desk-muted); font-size: 0.8rem; margin-left: 4px; }
+.desk-fold-body p {
+  margin: 10px 0 0; padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-bg);
+  border: 1px solid var(--desk-line);
+  font-size: 0.87rem; line-height: 1.6; color: var(--desk-ink-secondary);
+}
+.cog-tag {
+  display: inline-block; padding: 1px 7px; margin-right: 5px;
+  border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 600;
+  vertical-align: 1px;
+}
+.cog-tui { background: var(--tag-tui-bg); color: var(--tag-tui); }
+.cog-ban { background: var(--tag-ban-bg); color: var(--tag-ban); }
+.cog-tong { background: var(--tag-tong-bg); color: var(--tag-tong); }
+
+main.desk > section {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  box-shadow: var(--desk-shadow-xs);
+}
+main.desk > section h2 {
+  margin: 0 0 12px; font-family: var(--desk-display);
+  font-size: 1.15rem; font-weight: 600; color: var(--desk-ink);
+}
+main.desk > section table {
+  width: 100%; border-collapse: collapse; margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+main.desk > section th, main.desk > section td {
+  border: 1px solid var(--desk-line);
+  padding: 9px 12px; text-align: left; vertical-align: top; line-height: 1.55;
+}
+main.desk > section th { background: var(--desk-surface-subtle); color: var(--desk-ink); font-weight: 600; }
+main.desk > section td { color: var(--desk-ink-secondary); }
+main.desk > section p { margin: 6px 0 0; font-size: 0.84rem; color: var(--desk-muted); }
+</style>
+<style id="study-desk-theme">
 /* ==========================================================================
    Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
    Canonical source: med-imaging-exam/design/study-desk.css
@@ -1652,15 +1736,15 @@ body.study-page {
 <header class="study-hero"><h1>诊断学期末大纲</h1><p class="sub">人卫第 10 版与本校教案 · M0–M8</p></header>
 <nav class="actions" aria-label="复习模块"><a class="btn" href="#M0">M0 绪论与问诊</a><a class="btn" href="#M1">M1 常见症状</a><a class="btn" href="#M2">M2 基本方法、一般检查、头颈</a><a class="btn" href="#M3">M3 胸肺检查</a><a class="btn" href="#M4">M4 心脏与血管</a><a class="btn" href="#M5">M5 腹部、脊柱四肢与神经</a><a class="btn" href="#M6">M6 实验诊断</a><a class="btn" href="#M7">M7 心电图</a><a class="btn" href="#M8">M8 病历书写与临床思维</a></nav>
 <p>教案分级优先，课内教案未列的子项用第 4 版习题集学习目标核对。教师转述的「一类/二类」用于训练强度管理，题型另选。</p>
-<details class="desk-fold" id="M0"><summary>M0 绪论与问诊</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">待确认</span> 问诊重点与教师 4.1-1 对照。 <small>人卫第10版绪论与第二篇</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】症状是病人报告，体征来自检查。病史先确定起病和演变，再用伴随症状、暴露、用药和基础病比较病因。挂回病理生理中的病变演进。</li><li>【半】问胸痛先问诱因、持续时间、部位、性质、伴随表现。练习反例：相同痛点，爬楼诱发和随呼吸加重应追问哪些不同线索？</li><li>【桶】主诉要带主要症状或体征及持续时间。现病史记录症状的时间链，既往史记录会改变判断的背景证据。</li></ul><p>20 分钟：口述两句主诉；为胸痛列三条问题；把一条诱导问句改成开放问句。落点：第 10 版绪论与第二篇「问诊」，本校问诊课件 4.1-1。</p></div></details>
-<details class="desk-fold" id="M1"><summary>M1 常见症状</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 发热临床表现，胸痛常见病因和表现，腹痛常见病因。 <small>习题集第4版·发热、胸痛、腹痛</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 发热机制和病因，胸痛及腹痛的伴随线索。 <small>习题集第4版·发热、胸痛、腹痛</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 发热伴随症状、胸痛鉴别、腹痛机制。 <small>习题集第4版·发热、胸痛、腹痛</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】发热由调定点上移引起。设定目标变化可以解释体温上升期的寒战和下降期的出汗。反例：高温环境导致的体温升高要考虑散热不足。挂回病生·发热。</li><li>【推】胸痛先分局部刺激与牵涉部位。腹痛先追问时间线，早期阑尾炎可出现脐周痛，邻近壁层腹膜受刺激后可出现右下腹局限痛。呼吸困难要分气道阻力、气体交换和循环原因。</li><li>【半】发绀问分布，胸痛问呼吸或活动关系，呕血/咯血结合先兆和排出方式。仅凭颜色定来源会漏掉反例。</li><li>【桶】同一测量部位的发热分度和各热型时间轴以题干条件及课件为准。完整配对在发热与胸腹痛课件包。</li></ul><p>20 分钟：从寒战推到散热调节；改成中暑情境；最后背热型的识别锚点。落点：第 10 版第一篇，本校 3.1-1、6.6-1、8.7-1、9.7-1、10.11-1。</p></div></details>
-<details class="desk-fold" id="M2"><summary>M2 基本方法、一般检查、头颈</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 视触叩听方法及适用范围，生命体征、浅表淋巴结检查。 <small>5.1 教案 P.02、6.2 教案 P.02</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 检体诊断注意事项和异常皮肤表现的临床意义。 <small>5.1 教案 P.02、6.2 教案 P.02</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 体格检查的重要性。 <small>5.1 教案 P.02</small></li><li><span class="desk-tag" data-kind="guide">待确认</span> 头颈细项的本校等级。 <small>教师课件 7.2、7.3</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】视看位置、形态与运动，触核实质地、压痛和振动，叩反映振动与介质，听受声音来源和传导影响。挂回解剖及物理，再推何时用哪一种检查。</li><li>【半】生命体征先固定测量条件。袖带太小和听诊部位错都可能使读数偏离。甲状腺肿大、颈静脉充盈和浅表淋巴结要各自按体征观察。</li><li>【桶】浅表淋巴结区域、甲状腺肿大分度、瞳孔大小与反射术语。用本校基本方法教案 P.02 和一般检查教案 P.02 核对范围。</li></ul><p>20 分钟：围绕一次血压读数异常，列测量条件与复测动作。落点：第 10 版第三篇第一至四章，教师 5.1、6.2、7.2、7.3。</p></div></details>
-<details class="desk-fold" id="M3" open><summary>M3 胸肺检查</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 肺部视、触、叩、听的主要内容。 <small>8.3 教案 P.03</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 常见呼吸系统疾病的主要体征及临床意义。 <small>8.3 教案 P.03</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 胸廓标志、分区、形态和乳房检查。 <small>8.3 教案 P.03</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】叩诊判断气体与组织的比例，语音震颤还取决于传导路径。肺泡实变且支气管通畅时，震颤常增强；积液、积气隔开肺与胸壁时通常减弱。挂回病理·炎症与病生·通气换气。</li><li>【半】同看三项。实变常为叩浊、震颤强、异常支气管呼吸音。积液液面以下叩浊或实、震颤和呼吸音弱。气胸常叩鼓且呼吸音弱。阻塞性肺不张可叩浊且震颤弱、呼吸音弱，容积缩小可使气管向患侧偏。反例：阻塞的实变区域也不能照抄「震颤一定强」。</li><li>【桶】平静呼吸时，肺下界锁骨中线、腋中线、肩胛线依次约第 6、8、10 肋间隙。先确认题干体位与体型（第 10 版纸书 P.132）。</li></ul><p>20 分钟：先给「单侧叩浊」让你猜；依次加入「震颤增强」和「气管偏向患侧」，每次重新解释。落点：第 10 版第三篇第五章，教师 8.3-1、8.3-2、8.4-1。</p></div></details>
-<details class="desk-fold" id="M4" open><summary>M4 心脏与血管</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">待确认</span> 额外心音、杂音、血管体征的校内细项分级。 <small>教师 9.3.3、9.3.4、9.4</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】先用颈动脉搏动定位收缩期，沿瓣膜开启和关闭时相推导杂音。狭窄瓣口在应开放阶段产生加速血流，关闭不全在应关闭阶段形成返流。挂回生理心动周期、病理瓣膜形态。</li><li>【半】主动脉瓣狭窄看收缩期喷射性杂音与颈部传导；二尖瓣关闭不全看心尖全收缩期杂音及向腋部传导；二尖瓣狭窄看心尖舒张期低调隆隆样杂音。反例：同为心尖区声响，开放拍击音和杂音要先分时相和持续时间。</li><li>【桶】各瓣膜听诊区、Levine 杂音分级及周围血管征的命名。传导方向挂回血流，具体听诊位置用体表图抽背。额外心音先记 S3 在舒张早期、S4 在舒张末期，再核对生理/病理背景。</li></ul><p>20 分钟：只用时相和最响点做定位；再加入传导和体位改变核实。落点：第 10 版纸书 P.141 起，教师 9.3.3-1、9.3.4-1、9.4-1；习题集「胸部检查」的学习目标。</p></div></details>
-<details class="desk-fold" id="M5"><summary>M5 腹部、脊柱四肢与神经</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 脊柱四肢主要检查方法、指定脑神经、肌力和主要神经反射。 <small>习题集第4版·脊柱与四肢、神经系统</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 眼外肌运动、肌张力、感觉与异常改变的临床意义。 <small>习题集第4版·脊柱与四肢、神经系统</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 脊柱四肢局部解剖、自主神经检查。 <small>习题集第4版·脊柱与四肢、神经系统</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】腹部先听诊再叩、触，减少刺激对肠鸣音观察的影响。腹水随重力移动可改变浊音边界。针刺痛觉、深感觉、肌力和反射都要沿通路定位。挂回口解与神经生理。</li><li>【半】脾大可沿呼吸随膈运动，触诊要结合移动方向与特征。锥体束损害与反射弧本身中断有不同反射模式。比较同侧肢体无力但腱反射亢进或消失时，病变层级如何改变。</li><li>【桶】腹部分区、反射对应节段、12 对脑神经名称与编号、肌力分级。右上腹痛结合局部体征判断；牵涉痛图可提示来源，痛点无法独立确诊。</li></ul><p>20 分钟：在「瞳孔对光无反应」中变换照射侧，再区分传入与传出。落点：第 10 版第三篇第六至九章；腹部希沃阅读版；教师 11.3、11.5-1、11.7-1。脑神经与牵涉痛用随身图谱。</p><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/cranial.html">脑神经分层</a>　<a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/referred-pain.html">牵涉痛</a></div></details>
-<details class="desk-fold" id="M6"><summary>M6 实验诊断</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 止血筛检与 DIC 指标，肌酐、清除率、胱抑素 C 及常用生化解释。 <small>习题集第4版·血栓止血、肾功能、常用生化</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> GFR 测定、部分凝血检测与其意义。 <small>习题集第4版·血栓止血、肾功能</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 扩展止血和肾小管功能检测。 <small>习题集第4版·血栓止血、肾功能</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】按标本、测量方法、调节环节和结果组合解释异常。白细胞分类用绝对值与比例交叉校验。黄疸按产生、结合、排出判断检验模式。DIC 按凝血激活、消耗和继发纤溶解释指标。挂回病生·水电、肝功能、肾功能、凝血。</li><li>【半】PT 与 APTT 筛查不同凝血途径，结合血小板、纤维蛋白原及纤溶指标解释。肾小球侧看滤过相关指标，肾小管侧看浓缩、稀释和重吸收等功能。肌钙蛋白提示心肌损伤，还要结合变化和缺血证据判断病因。反例：只有一次肌钙蛋白升高时，先问缺哪些线索。</li><li>【桶】题给参考区间优先于泛记数字。每张卡写标本、方法、单位和适用人群。第 10 版不同方法口径及新旧差异无法据原文确认时标待确认。</li></ul><p>20 分钟：给 PT/APTT 改变的一组病例，先说哪条路，再核对血小板和纤溶。落点：第 10 版第四篇；教师 12.2-1、12.6-1/2/3、12.8-1/2；已有五份希沃复习材料。</p></div></details>
-<details class="desk-fold" id="M7" open><summary>M7 心电图</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 导联、电极位置、测量、各波段与常见异常。 <small>习题集第4版·心电图</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 分析步骤、窦房或束支阻滞、逸搏。 <small>习题集第4版·心电图</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 记录原理、动态心电图、运动负荷试验。 <small>习题集第4版·心电图</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】心肌除极向量朝向导联正极时，记录的除极投影向上。心室复极看 ST-T。先量走纸与定标，再量频率、节律、PR、QRS、QT，最后结合相邻导联与时间演变。挂回生理·动作电位与传导。</li><li>【半】左、右心室肥大先找优势向量，再用电压等标准核对。判断房室传导阻滞先看每个 P 后是否有 QRS、PR 是否固定或递增。反例：固定延长的 PR 且始终一比一下传，不能直接判断成有脱漏的二度阻滞。</li><li>【桶】25 mm/s 时横向 1 mm = 0.04 s；10 mm/mV 时纵向 1 mm = 0.1 mV（第 10 版 P.452）。成人且心率正常时 PR 0.12～0.20 s（P.459）。课堂作业 P.02 的 QT 0.32～0.44 s 与第 10 版 P.461 对照，教材条件为心率 60～100 次/分。把 QT 与 QTc 放两张卡。</li></ul><p>20 分钟：定标后量一条 PR；改成有 QRS 脱漏，重新读三轮 P–QRS；最后遮图说出 V1、V2、V4、V5、V6 位置。落点：第 10 版第五篇第一章，教师 9.9.1/3/5/7/8/9。</p><a href="https://sarkazcollegewisadel.github.io/xinxiang-ecg-learning/">心电向量与病例</a>　<a href="practice.html#ecg-choice">课堂单选</a></div></details>
-<details class="desk-fold" id="M8"><summary>M8 病历书写与临床思维</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 基本书写要求和规范入院记录。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 病历的种类、格式和内容。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 电子病历概念及功能。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="guide">待确认</span> 临床思维各子项的本校等级。 <small>人卫第10版第七篇</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】从病史与检查提取问题，再列初步诊断、支持与反对证据、下一项最能改变判断的检查。挂回统计·条件概率和病理病生。</li><li>【半】分清症状、定位、病因与并发症。反例：列出五项检查以后，哪一项结果会使首位鉴别发生变化？没有变化的先降优先级。</li><li>【桶】病历栏目与日期时限以学校规定和人卫第 10 版对应文书为准。没有原件核验的时限留待确认。</li></ul><p>20 分钟：选一个胸痛病例，把主诉、现病史首句、首位鉴别、最能区分的下一项检查写成四行。落点：第 10 版第六、七篇，教师 13.1–14.3。</p></div></details>
+<details class="desk-fold" id="M0"><summary>M0 绪论与问诊</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">待确认</span> 问诊重点与教师 4.1-1 对照。 <small>人卫第10版绪论与第二篇</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>症状是病人报告，体征来自检查。病史先确定起病和演变，再用伴随症状、暴露、用药和基础病比较病因。挂回病理生理中的病变演进。</li><li><span class="cog-tag cog-ban">半</span>问胸痛先问诱因、持续时间、部位、性质、伴随表现。练习反例：相同痛点，爬楼诱发和随呼吸加重应追问哪些不同线索？</li><li><span class="cog-tag cog-tong">桶</span>主诉要带主要症状或体征及持续时间。现病史记录症状的时间链，既往史记录会改变判断的背景证据。</li></ul><p>20 分钟：口述两句主诉；为胸痛列三条问题；把一条诱导问句改成开放问句。落点：第 10 版绪论与第二篇「问诊」，本校问诊课件 4.1-1。</p></div></details>
+<details class="desk-fold" id="M1"><summary>M1 常见症状</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="quiz">掌握</span> 发热临床表现，胸痛常见病因和表现，腹痛常见病因。 <small>习题集第4版·发热、胸痛、腹痛</small></li><li><span class="desk-tag" data-kind="recall">熟悉</span> 发热机制和病因，胸痛及腹痛的伴随线索。 <small>习题集第4版·发热、胸痛、腹痛</small></li><li><span class="desk-tag" data-kind="atlas">了解</span> 发热伴随症状、胸痛鉴别、腹痛机制。 <small>习题集第4版·发热、胸痛、腹痛</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>发热由调定点上移引起。设定目标变化可以解释体温上升期的寒战和下降期的出汗。反例：高温环境导致的体温升高要考虑散热不足。挂回病生·发热。</li><li><span class="cog-tag cog-tui">推</span>胸痛先分局部刺激与牵涉部位。腹痛先追问时间线，早期阑尾炎可出现脐周痛，邻近壁层腹膜受刺激后可出现右下腹局限痛。呼吸困难要分气道阻力、气体交换和循环原因。</li><li><span class="cog-tag cog-ban">半</span>发绀问分布，胸痛问呼吸或活动关系，呕血/咯血结合先兆和排出方式。仅凭颜色定来源会漏掉反例。</li><li><span class="cog-tag cog-tong">桶</span>同一测量部位的发热分度和各热型时间轴以题干条件及课件为准。完整配对在发热与胸腹痛课件包。</li></ul><p>20 分钟：从寒战推到散热调节；改成中暑情境；最后背热型的识别锚点。落点：第 10 版第一篇，本校 3.1-1、6.6-1、8.7-1、9.7-1、10.11-1。</p></div></details>
+<details class="desk-fold" id="M2"><summary>M2 基本方法、一般检查、头颈</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="quiz">掌握</span> 视触叩听方法及适用范围，生命体征、浅表淋巴结检查。 <small>5.1 教案 P.02、6.2 教案 P.02</small></li><li><span class="desk-tag" data-kind="recall">熟悉</span> 检体诊断注意事项和异常皮肤表现的临床意义。 <small>5.1 教案 P.02、6.2 教案 P.02</small></li><li><span class="desk-tag" data-kind="atlas">了解</span> 体格检查的重要性。 <small>5.1 教案 P.02</small></li><li><span class="desk-tag" data-kind="guide">待确认</span> 头颈细项的本校等级。 <small>教师课件 7.2、7.3</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>视看位置、形态与运动，触核实质地、压痛和振动，叩反映振动与介质，听受声音来源和传导影响。挂回解剖及物理，再推何时用哪一种检查。</li><li><span class="cog-tag cog-ban">半</span>生命体征先固定测量条件。袖带太小和听诊部位错都可能使读数偏离。甲状腺肿大、颈静脉充盈和浅表淋巴结要各自按体征观察。</li><li><span class="cog-tag cog-tong">桶</span>浅表淋巴结区域、甲状腺肿大分度、瞳孔大小与反射术语。用本校基本方法教案 P.02 和一般检查教案 P.02 核对范围。</li></ul><p>20 分钟：围绕一次血压读数异常，列测量条件与复测动作。落点：第 10 版第三篇第一至四章，教师 5.1、6.2、7.2、7.3。</p></div></details>
+<details class="desk-fold" id="M3"><summary>M3 胸肺检查</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="quiz">掌握</span> 肺部视、触、叩、听的主要内容。 <small>8.3 教案 P.03</small></li><li><span class="desk-tag" data-kind="recall">熟悉</span> 常见呼吸系统疾病的主要体征及临床意义。 <small>8.3 教案 P.03</small></li><li><span class="desk-tag" data-kind="atlas">了解</span> 胸廓标志、分区、形态和乳房检查。 <small>8.3 教案 P.03</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>叩诊判断气体与组织的比例，语音震颤还取决于传导路径。肺泡实变且支气管通畅时，震颤常增强；积液、积气隔开肺与胸壁时通常减弱。挂回病理·炎症与病生·通气换气。</li><li><span class="cog-tag cog-ban">半</span>同看三项。实变常为叩浊、震颤强、异常支气管呼吸音。积液液面以下叩浊或实、震颤和呼吸音弱。气胸常叩鼓且呼吸音弱。阻塞性肺不张可叩浊且震颤弱、呼吸音弱，容积缩小可使气管向患侧偏。反例：阻塞的实变区域也不能照抄「震颤一定强」。</li><li><span class="cog-tag cog-tong">桶</span>平静呼吸时，肺下界锁骨中线、腋中线、肩胛线依次约第 6、8、10 肋间隙。先确认题干体位与体型（第 10 版纸书 P.132）。</li></ul><p>20 分钟：先给「单侧叩浊」让你猜；依次加入「震颤增强」和「气管偏向患侧」，每次重新解释。落点：第 10 版第三篇第五章，教师 8.3-1、8.3-2、8.4-1。</p></div></details>
+<details class="desk-fold" id="M4"><summary>M4 心脏与血管</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">待确认</span> 额外心音、杂音、血管体征的校内细项分级。 <small>教师 9.3.3、9.3.4、9.4</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>先用颈动脉搏动定位收缩期，沿瓣膜开启和关闭时相推导杂音。狭窄瓣口在应开放阶段产生加速血流，关闭不全在应关闭阶段形成返流。挂回生理心动周期、病理瓣膜形态。</li><li><span class="cog-tag cog-ban">半</span>主动脉瓣狭窄看收缩期喷射性杂音与颈部传导；二尖瓣关闭不全看心尖全收缩期杂音及向腋部传导；二尖瓣狭窄看心尖舒张期低调隆隆样杂音。反例：同为心尖区声响，开放拍击音和杂音要先分时相和持续时间。</li><li><span class="cog-tag cog-tong">桶</span>各瓣膜听诊区、Levine 杂音分级及周围血管征的命名。传导方向挂回血流，具体听诊位置用体表图抽背。额外心音先记 S3 在舒张早期、S4 在舒张末期，再核对生理/病理背景。</li></ul><p>20 分钟：只用时相和最响点做定位；再加入传导和体位改变核实。落点：第 10 版纸书 P.141 起，教师 9.3.3-1、9.3.4-1、9.4-1；习题集「胸部检查」的学习目标。</p></div></details>
+<details class="desk-fold" id="M5"><summary>M5 腹部、脊柱四肢与神经</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="quiz">掌握</span> 脊柱四肢主要检查方法、指定脑神经、肌力和主要神经反射。 <small>习题集第4版·脊柱与四肢、神经系统</small></li><li><span class="desk-tag" data-kind="recall">熟悉</span> 眼外肌运动、肌张力、感觉与异常改变的临床意义。 <small>习题集第4版·脊柱与四肢、神经系统</small></li><li><span class="desk-tag" data-kind="atlas">了解</span> 脊柱四肢局部解剖、自主神经检查。 <small>习题集第4版·脊柱与四肢、神经系统</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>腹部先听诊再叩、触，减少刺激对肠鸣音观察的影响。腹水随重力移动可改变浊音边界。针刺痛觉、深感觉、肌力和反射都要沿通路定位。挂回口解与神经生理。</li><li><span class="cog-tag cog-ban">半</span>脾大可沿呼吸随膈运动，触诊要结合移动方向与特征。锥体束损害与反射弧本身中断有不同反射模式。比较同侧肢体无力但腱反射亢进或消失时，病变层级如何改变。</li><li><span class="cog-tag cog-tong">桶</span>腹部分区、反射对应节段、12 对脑神经名称与编号、肌力分级。右上腹痛结合局部体征判断；牵涉痛图可提示来源，痛点无法独立确诊。</li></ul><p>20 分钟：在「瞳孔对光无反应」中变换照射侧，再区分传入与传出。落点：第 10 版第三篇第六至九章；腹部希沃阅读版；教师 11.3、11.5-1、11.7-1。脑神经与牵涉痛用随身图谱。</p><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/cranial.html">脑神经分层</a>　<a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/referred-pain.html">牵涉痛</a></div></details>
+<details class="desk-fold" id="M6"><summary>M6 实验诊断</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="quiz">掌握</span> 止血筛检与 DIC 指标，肌酐、清除率、胱抑素 C 及常用生化解释。 <small>习题集第4版·血栓止血、肾功能、常用生化</small></li><li><span class="desk-tag" data-kind="recall">熟悉</span> GFR 测定、部分凝血检测与其意义。 <small>习题集第4版·血栓止血、肾功能</small></li><li><span class="desk-tag" data-kind="atlas">了解</span> 扩展止血和肾小管功能检测。 <small>习题集第4版·血栓止血、肾功能</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>按标本、测量方法、调节环节和结果组合解释异常。白细胞分类用绝对值与比例交叉校验。黄疸按产生、结合、排出判断检验模式。DIC 按凝血激活、消耗和继发纤溶解释指标。挂回病生·水电、肝功能、肾功能、凝血。</li><li><span class="cog-tag cog-ban">半</span>PT 与 APTT 筛查不同凝血途径，结合血小板、纤维蛋白原及纤溶指标解释。肾小球侧看滤过相关指标，肾小管侧看浓缩、稀释和重吸收等功能。肌钙蛋白提示心肌损伤，还要结合变化和缺血证据判断病因。反例：只有一次肌钙蛋白升高时，先问缺哪些线索。</li><li><span class="cog-tag cog-tong">桶</span>题给参考区间优先于泛记数字。每张卡写标本、方法、单位和适用人群。第 10 版不同方法口径及新旧差异无法据原文确认时标待确认。</li></ul><p>20 分钟：给 PT/APTT 改变的一组病例，先说哪条路，再核对血小板和纤溶。落点：第 10 版第四篇；教师 12.2-1、12.6-1/2/3、12.8-1/2；已有五份希沃复习材料。</p></div></details>
+<details class="desk-fold" id="M7"><summary>M7 心电图</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="quiz">掌握</span> 导联、电极位置、测量、各波段与常见异常。 <small>习题集第4版·心电图</small></li><li><span class="desk-tag" data-kind="recall">熟悉</span> 分析步骤、窦房或束支阻滞、逸搏。 <small>习题集第4版·心电图</small></li><li><span class="desk-tag" data-kind="atlas">了解</span> 记录原理、动态心电图、运动负荷试验。 <small>习题集第4版·心电图</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>心肌除极向量朝向导联正极时，记录的除极投影向上。心室复极看 ST-T。先量走纸与定标，再量频率、节律、PR、QRS、QT，最后结合相邻导联与时间演变。挂回生理·动作电位与传导。</li><li><span class="cog-tag cog-ban">半</span>左、右心室肥大先找优势向量，再用电压等标准核对。判断房室传导阻滞先看每个 P 后是否有 QRS、PR 是否固定或递增。反例：固定延长的 PR 且始终一比一下传，不能直接判断成有脱漏的二度阻滞。</li><li><span class="cog-tag cog-tong">桶</span>25 mm/s 时横向 1 mm = 0.04 s；10 mm/mV 时纵向 1 mm = 0.1 mV（第 10 版 P.452）。成人且心率正常时 PR 0.12～0.20 s（P.459）。课堂作业 P.02 的 QT 0.32～0.44 s 与第 10 版 P.461 对照，教材条件为心率 60～100 次/分。把 QT 与 QTc 放两张卡。</li></ul><p>20 分钟：定标后量一条 PR；改成有 QRS 脱漏，重新读三轮 P–QRS；最后遮图说出 V1、V2、V4、V5、V6 位置。落点：第 10 版第五篇第一章，教师 9.9.1/3/5/7/8/9。</p><a href="https://sarkazcollegewisadel.github.io/xinxiang-ecg-learning/">心电向量与病例</a>　<a href="practice.html#ecg-choice">课堂单选</a></div></details>
+<details class="desk-fold" id="M8"><summary>M8 病历书写与临床思维</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="quiz">掌握</span> 基本书写要求和规范入院记录。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="recall">熟悉</span> 病历的种类、格式和内容。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="atlas">了解</span> 电子病历概念及功能。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="guide">待确认</span> 临床思维各子项的本校等级。 <small>人卫第10版第七篇</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li><span class="cog-tag cog-tui">推</span>从病史与检查提取问题，再列初步诊断、支持与反对证据、下一项最能改变判断的检查。挂回统计·条件概率和病理病生。</li><li><span class="cog-tag cog-ban">半</span>分清症状、定位、病因与并发症。反例：列出五项检查以后，哪一项结果会使首位鉴别发生变化？没有变化的先降优先级。</li><li><span class="cog-tag cog-tong">桶</span>病历栏目与日期时限以学校规定和人卫第 10 版对应文书为准。没有原件核验的时限留待确认。</li></ul><p>20 分钟：选一个胸痛病例，把主诉、现病史首句、首位鉴别、最能区分的下一项检查写成四行。落点：第 10 版第六、七篇，教师 13.1–14.3。</p></div></details>
 <section class="panel"><h2>胸肺鉴别速查</h2><div style="overflow-x:auto"><table><thead><tr><th scope="col">表现</th><th scope="col">叩诊</th><th scope="col">语颤</th><th scope="col">呼吸音</th></tr></thead><tbody><tr><td>肺实变（支气管通畅）</td><td>浊</td><td>增强</td><td>可闻支气管呼吸音</td></tr><tr><td>积液覆盖区</td><td>浊或实</td><td>减弱</td><td>减弱或消失</td></tr><tr><td>气胸</td><td>鼓</td><td>减弱</td><td>减弱或消失</td></tr><tr><td>阻塞性肺不张</td><td>浊</td><td>减弱</td><td>减弱或消失</td></tr></tbody></table></div><p>结合检查区域、支气管通畅和占位或容积变化。依据第 10 版胸部检查及教师课件 8.3-2。</p></section>
 </main>
 </body></html>

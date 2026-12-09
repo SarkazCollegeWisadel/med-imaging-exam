@@ -14,6 +14,7 @@ PAGES = {
     "guide.html": "imaging-guide",
     "learn/index.html": "learn",
     "oral-finals/index.html": "oral-index",
+    "oral-finals/labs.html": "oral-labs",
     "oral-finals/plan.html": "oral-plan",
     "oral-finals/practice.html": "oral-practice",
     "oral-finals/materials.html": "oral-materials",
