@@ -1,0 +1,1666 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>诊断学 考试大纲 · 学习台</title><style id="study-desk-theme">
+/* ==========================================================================
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
+   Canonical source: med-imaging-exam/design/study-desk.css
+   Inlined into standalone offline study desks via design/apply-study-desk.py
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
+
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
+
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
+
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
+  --desk-song: var(--desk-display);
+  --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
+  --text-lg: 1.32rem;
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
+
+  /* 3. Spacing, Radii & Soft Warm Elevation */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --paper: var(--desk-paper);
+  --muted: var(--desk-muted);
+  --olive: var(--desk-accent);
+  --tint: var(--desk-fold);
+  --song: var(--desk-display);
+}
+
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
+
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
+.pleats, .fold { display: none !important; }
+
+/* Base Canvas & Typography */
+body.study-page {
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.study-page :is(h1, h2, h3, h4) {
+  color: var(--desk-ink);
+  font-family: var(--desk-display);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.study-page :is(.stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="epi-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--desk-accent-ring);
+}
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 14px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 20px 2px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
+}
+
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
+}
+
+.desk-back:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.975); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.975); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+  font-weight: 600;
+}
+
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 32px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
+  overflow: hidden;
+}
+
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
+}
+
+.flow-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: var(--desk-card-padding);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--desk-shadow);
+}
+
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
+  color: transparent;
+  border-radius: 5px;
+  user-select: none;
+}
+
+/* Smooth Spring Answer Unfold Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .desk-segment a,
+  .desk-segment button { padding: 0 10px; font-size: 12.5px; }
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disclosures = new WeakMap();
+  const disclosureRoots = new WeakSet();
+
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function setDetailsOpen(details, open, { animate = true } = {}) {
+    const prior = disclosures.get(details);
+    if ((prior?.open ?? details.open) === open && (animate || !prior)) return;
+    const start = details.getBoundingClientRect().height;
+    if (prior) {
+      prior.animation.cancel();
+      prior.restore();
+      disclosures.delete(details);
+    }
+    details.open = open;
+    if (!animate || reducedMotion.matches || !details.animate || !start) return;
+    const end = details.getBoundingClientRect().height;
+    if (!end || Math.abs(start - end) < 1) return;
+
+    const style = details.style;
+    const { boxSizing, height, overflow } = style;
+    const restore = () => {
+      style.boxSizing = boxSizing;
+      style.height = height;
+      style.overflow = overflow;
+    };
+    details.open = true;
+    style.boxSizing = 'border-box';
+    style.height = `${start}px`;
+    style.overflow = 'hidden';
+    const animation = details.animate({ height: [`${start}px`, `${end}px`] }, {
+      duration: open ? 290 : 210,
+      easing: open ? 'cubic-bezier(0.22, 1.08, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+    });
+    disclosures.set(details, { animation, open, restore });
+    animation.onfinish = () => {
+      if (disclosures.get(details)?.animation !== animation) return;
+      details.open = open;
+      restore();
+      disclosures.delete(details);
+    };
+  }
+
+  function wireSmoothDetails(root = document) {
+    if (disclosureRoots.has(root)) return;
+    disclosureRoots.add(root);
+    root.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const summary = event.target.closest?.('summary');
+      const details = summary?.parentElement;
+      if (!details?.matches('details') || summary !== details.querySelector(':scope > summary')
+        || event.target.closest('a, button, input, label, select, textarea, [contenteditable]')
+        || !details.animate) return;
+      if (reducedMotion.matches && !disclosures.has(details)) return;
+      event.preventDefault();
+      setDetailsOpen(details, !(disclosures.get(details)?.open ?? details.open), { animate: !reducedMotion.matches });
+    });
+  }
+
+  function revealLinkedSection(hash) {
+    if (!hash) return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details.desk-fold') && !(disclosures.get(parent)?.open ?? parent.open)) {
+        setDetailsOpen(parent, true, { animate: false });
+        changed = true;
+      }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+
+  function initShell() {
+    applyTheme(savedTheme());
+    wireSmoothDetails();
+    revealLinkedSection(location.hash);
+    window.addEventListener('hashchange', () => revealLinkedSection(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href*="#"]');
+      if (link?.pathname === location.pathname && link.origin === location.origin
+        && link.search === location.search) revealLinkedSection(link.hash);
+    });
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    wireSmoothDetails,
+    setDetailsOpen,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+</head>
+<body data-course="diagnosis" class="study-page" data-desk-page="diagnosis-outline" data-desk-subject="诊断学" data-desk-title="考试大纲" data-desk-kind="guide" data-desk-mask="on">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">诊断学</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="学科内切换">
+        <a href="index.html">总览</a>
+        <span aria-current="page">考试大纲</span>
+        <a href="practice.html">期末刷题</a>
+        <a href="cards.html">桶卡</a>
+      </nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
+      <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
+          <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随</button>
+            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">快捷动作</span>
+          <div class="desk-popover-actions" data-desk-transfer-slot>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="desk">
+<header class="study-hero"><h1>诊断学期末大纲</h1><p class="sub">人卫第 10 版与本校教案 · M0–M8</p></header>
+<nav class="actions" aria-label="复习模块"><a class="btn" href="#M0">M0 绪论与问诊</a><a class="btn" href="#M1">M1 常见症状</a><a class="btn" href="#M2">M2 基本方法、一般检查、头颈</a><a class="btn" href="#M3">M3 胸肺检查</a><a class="btn" href="#M4">M4 心脏与血管</a><a class="btn" href="#M5">M5 腹部、脊柱四肢与神经</a><a class="btn" href="#M6">M6 实验诊断</a><a class="btn" href="#M7">M7 心电图</a><a class="btn" href="#M8">M8 病历书写与临床思维</a></nav>
+<p>教案分级优先，课内教案未列的子项用第 4 版习题集学习目标核对。教师转述的「一类/二类」用于训练强度管理，题型另选。</p>
+<details class="desk-fold" id="M0"><summary>M0 绪论与问诊</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">待确认</span> 问诊重点与教师 4.1-1 对照。 <small>人卫第10版绪论与第二篇</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】症状是病人报告，体征来自检查。病史先确定起病和演变，再用伴随症状、暴露、用药和基础病比较病因。挂回病理生理中的病变演进。</li><li>【半】问胸痛先问诱因、持续时间、部位、性质、伴随表现。练习反例：相同痛点，爬楼诱发和随呼吸加重应追问哪些不同线索？</li><li>【桶】主诉要带主要症状或体征及持续时间。现病史记录症状的时间链，既往史记录会改变判断的背景证据。</li></ul><p>20 分钟：口述两句主诉；为胸痛列三条问题；把一条诱导问句改成开放问句。落点：第 10 版绪论与第二篇「问诊」，本校问诊课件 4.1-1。</p></div></details>
+<details class="desk-fold" id="M1"><summary>M1 常见症状</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 发热临床表现，胸痛常见病因和表现，腹痛常见病因。 <small>习题集第4版·发热、胸痛、腹痛</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 发热机制和病因，胸痛及腹痛的伴随线索。 <small>习题集第4版·发热、胸痛、腹痛</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 发热伴随症状、胸痛鉴别、腹痛机制。 <small>习题集第4版·发热、胸痛、腹痛</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】发热由调定点上移引起。设定目标变化可以解释体温上升期的寒战和下降期的出汗。反例：高温环境导致的体温升高要考虑散热不足。挂回病生·发热。</li><li>【推】胸痛先分局部刺激与牵涉部位。腹痛先追问时间线，早期阑尾炎可出现脐周痛，邻近壁层腹膜受刺激后可出现右下腹局限痛。呼吸困难要分气道阻力、气体交换和循环原因。</li><li>【半】发绀问分布，胸痛问呼吸或活动关系，呕血/咯血结合先兆和排出方式。仅凭颜色定来源会漏掉反例。</li><li>【桶】同一测量部位的发热分度和各热型时间轴以题干条件及课件为准。完整配对在发热与胸腹痛课件包。</li></ul><p>20 分钟：从寒战推到散热调节；改成中暑情境；最后背热型的识别锚点。落点：第 10 版第一篇，本校 3.1-1、6.6-1、8.7-1、9.7-1、10.11-1。</p></div></details>
+<details class="desk-fold" id="M2"><summary>M2 基本方法、一般检查、头颈</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 视触叩听方法及适用范围，生命体征、浅表淋巴结检查。 <small>5.1 教案 P.02、6.2 教案 P.02</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 检体诊断注意事项和异常皮肤表现的临床意义。 <small>5.1 教案 P.02、6.2 教案 P.02</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 体格检查的重要性。 <small>5.1 教案 P.02</small></li><li><span class="desk-tag" data-kind="guide">待确认</span> 头颈细项的本校等级。 <small>教师课件 7.2、7.3</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】视看位置、形态与运动，触核实质地、压痛和振动，叩反映振动与介质，听受声音来源和传导影响。挂回解剖及物理，再推何时用哪一种检查。</li><li>【半】生命体征先固定测量条件。袖带太小和听诊部位错都可能使读数偏离。甲状腺肿大、颈静脉充盈和浅表淋巴结要各自按体征观察。</li><li>【桶】浅表淋巴结区域、甲状腺肿大分度、瞳孔大小与反射术语。用本校基本方法教案 P.02 和一般检查教案 P.02 核对范围。</li></ul><p>20 分钟：围绕一次血压读数异常，列测量条件与复测动作。落点：第 10 版第三篇第一至四章，教师 5.1、6.2、7.2、7.3。</p></div></details>
+<details class="desk-fold" id="M3" open><summary>M3 胸肺检查</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 肺部视、触、叩、听的主要内容。 <small>8.3 教案 P.03</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 常见呼吸系统疾病的主要体征及临床意义。 <small>8.3 教案 P.03</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 胸廓标志、分区、形态和乳房检查。 <small>8.3 教案 P.03</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】叩诊判断气体与组织的比例，语音震颤还取决于传导路径。肺泡实变且支气管通畅时，震颤常增强；积液、积气隔开肺与胸壁时通常减弱。挂回病理·炎症与病生·通气换气。</li><li>【半】同看三项。实变常为叩浊、震颤强、异常支气管呼吸音。积液液面以下叩浊或实、震颤和呼吸音弱。气胸常叩鼓且呼吸音弱。阻塞性肺不张可叩浊且震颤弱、呼吸音弱，容积缩小可使气管向患侧偏。反例：阻塞的实变区域也不能照抄「震颤一定强」。</li><li>【桶】平静呼吸时，肺下界锁骨中线、腋中线、肩胛线依次约第 6、8、10 肋间隙。先确认题干体位与体型（第 10 版纸书 P.132）。</li></ul><p>20 分钟：先给「单侧叩浊」让你猜；依次加入「震颤增强」和「气管偏向患侧」，每次重新解释。落点：第 10 版第三篇第五章，教师 8.3-1、8.3-2、8.4-1。</p></div></details>
+<details class="desk-fold" id="M4" open><summary>M4 心脏与血管</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">待确认</span> 额外心音、杂音、血管体征的校内细项分级。 <small>教师 9.3.3、9.3.4、9.4</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】先用颈动脉搏动定位收缩期，沿瓣膜开启和关闭时相推导杂音。狭窄瓣口在应开放阶段产生加速血流，关闭不全在应关闭阶段形成返流。挂回生理心动周期、病理瓣膜形态。</li><li>【半】主动脉瓣狭窄看收缩期喷射性杂音与颈部传导；二尖瓣关闭不全看心尖全收缩期杂音及向腋部传导；二尖瓣狭窄看心尖舒张期低调隆隆样杂音。反例：同为心尖区声响，开放拍击音和杂音要先分时相和持续时间。</li><li>【桶】各瓣膜听诊区、Levine 杂音分级及周围血管征的命名。传导方向挂回血流，具体听诊位置用体表图抽背。额外心音先记 S3 在舒张早期、S4 在舒张末期，再核对生理/病理背景。</li></ul><p>20 分钟：只用时相和最响点做定位；再加入传导和体位改变核实。落点：第 10 版纸书 P.141 起，教师 9.3.3-1、9.3.4-1、9.4-1；习题集「胸部检查」的学习目标。</p></div></details>
+<details class="desk-fold" id="M5"><summary>M5 腹部、脊柱四肢与神经</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 脊柱四肢主要检查方法、指定脑神经、肌力和主要神经反射。 <small>习题集第4版·脊柱与四肢、神经系统</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 眼外肌运动、肌张力、感觉与异常改变的临床意义。 <small>习题集第4版·脊柱与四肢、神经系统</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 脊柱四肢局部解剖、自主神经检查。 <small>习题集第4版·脊柱与四肢、神经系统</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】腹部先听诊再叩、触，减少刺激对肠鸣音观察的影响。腹水随重力移动可改变浊音边界。针刺痛觉、深感觉、肌力和反射都要沿通路定位。挂回口解与神经生理。</li><li>【半】脾大可沿呼吸随膈运动，触诊要结合移动方向与特征。锥体束损害与反射弧本身中断有不同反射模式。比较同侧肢体无力但腱反射亢进或消失时，病变层级如何改变。</li><li>【桶】腹部分区、反射对应节段、12 对脑神经名称与编号、肌力分级。右上腹痛结合局部体征判断；牵涉痛图可提示来源，痛点无法独立确诊。</li></ul><p>20 分钟：在「瞳孔对光无反应」中变换照射侧，再区分传入与传出。落点：第 10 版第三篇第六至九章；腹部希沃阅读版；教师 11.3、11.5-1、11.7-1。脑神经与牵涉痛用随身图谱。</p><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/cranial.html">脑神经分层</a>　<a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/referred-pain.html">牵涉痛</a></div></details>
+<details class="desk-fold" id="M6"><summary>M6 实验诊断</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 止血筛检与 DIC 指标，肌酐、清除率、胱抑素 C 及常用生化解释。 <small>习题集第4版·血栓止血、肾功能、常用生化</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> GFR 测定、部分凝血检测与其意义。 <small>习题集第4版·血栓止血、肾功能</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 扩展止血和肾小管功能检测。 <small>习题集第4版·血栓止血、肾功能</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】按标本、测量方法、调节环节和结果组合解释异常。白细胞分类用绝对值与比例交叉校验。黄疸按产生、结合、排出判断检验模式。DIC 按凝血激活、消耗和继发纤溶解释指标。挂回病生·水电、肝功能、肾功能、凝血。</li><li>【半】PT 与 APTT 筛查不同凝血途径，结合血小板、纤维蛋白原及纤溶指标解释。肾小球侧看滤过相关指标，肾小管侧看浓缩、稀释和重吸收等功能。肌钙蛋白提示心肌损伤，还要结合变化和缺血证据判断病因。反例：只有一次肌钙蛋白升高时，先问缺哪些线索。</li><li>【桶】题给参考区间优先于泛记数字。每张卡写标本、方法、单位和适用人群。第 10 版不同方法口径及新旧差异无法据原文确认时标待确认。</li></ul><p>20 分钟：给 PT/APTT 改变的一组病例，先说哪条路，再核对血小板和纤溶。落点：第 10 版第四篇；教师 12.2-1、12.6-1/2/3、12.8-1/2；已有五份希沃复习材料。</p></div></details>
+<details class="desk-fold" id="M7" open><summary>M7 心电图</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 导联、电极位置、测量、各波段与常见异常。 <small>习题集第4版·心电图</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 分析步骤、窦房或束支阻滞、逸搏。 <small>习题集第4版·心电图</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 记录原理、动态心电图、运动负荷试验。 <small>习题集第4版·心电图</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】心肌除极向量朝向导联正极时，记录的除极投影向上。心室复极看 ST-T。先量走纸与定标，再量频率、节律、PR、QRS、QT，最后结合相邻导联与时间演变。挂回生理·动作电位与传导。</li><li>【半】左、右心室肥大先找优势向量，再用电压等标准核对。判断房室传导阻滞先看每个 P 后是否有 QRS、PR 是否固定或递增。反例：固定延长的 PR 且始终一比一下传，不能直接判断成有脱漏的二度阻滞。</li><li>【桶】25 mm/s 时横向 1 mm = 0.04 s；10 mm/mV 时纵向 1 mm = 0.1 mV（第 10 版 P.452）。成人且心率正常时 PR 0.12～0.20 s（P.459）。课堂作业 P.02 的 QT 0.32～0.44 s 与第 10 版 P.461 对照，教材条件为心率 60～100 次/分。把 QT 与 QTc 放两张卡。</li></ul><p>20 分钟：定标后量一条 PR；改成有 QRS 脱漏，重新读三轮 P–QRS；最后遮图说出 V1、V2、V4、V5、V6 位置。落点：第 10 版第五篇第一章，教师 9.9.1/3/5/7/8/9。</p><a href="https://sarkazcollegewisadel.github.io/xinxiang-ecg-learning/">心电向量与病例</a>　<a href="practice.html#ecg-choice">课堂单选</a></div></details>
+<details class="desk-fold" id="M8"><summary>M8 病历书写与临床思维</summary><div class="desk-fold-body"><h2>学习目标</h2><ul><li><span class="desk-tag" data-kind="guide">掌握</span> 基本书写要求和规范入院记录。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="guide">熟悉</span> 病历的种类、格式和内容。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="guide">了解</span> 电子病历概念及功能。 <small>习题集第4版·病历书写</small></li><li><span class="desk-tag" data-kind="guide">待确认</span> 临床思维各子项的本校等级。 <small>人卫第10版第七篇</small></li></ul><h2>机制、鉴别和锚点</h2><ul><li>【推】从病史与检查提取问题，再列初步诊断、支持与反对证据、下一项最能改变判断的检查。挂回统计·条件概率和病理病生。</li><li>【半】分清症状、定位、病因与并发症。反例：列出五项检查以后，哪一项结果会使首位鉴别发生变化？没有变化的先降优先级。</li><li>【桶】病历栏目与日期时限以学校规定和人卫第 10 版对应文书为准。没有原件核验的时限留待确认。</li></ul><p>20 分钟：选一个胸痛病例，把主诉、现病史首句、首位鉴别、最能区分的下一项检查写成四行。落点：第 10 版第六、七篇，教师 13.1–14.3。</p></div></details>
+<section class="panel"><h2>胸肺鉴别速查</h2><div style="overflow-x:auto"><table><thead><tr><th scope="col">表现</th><th scope="col">叩诊</th><th scope="col">语颤</th><th scope="col">呼吸音</th></tr></thead><tbody><tr><td>肺实变（支气管通畅）</td><td>浊</td><td>增强</td><td>可闻支气管呼吸音</td></tr><tr><td>积液覆盖区</td><td>浊或实</td><td>减弱</td><td>减弱或消失</td></tr><tr><td>气胸</td><td>鼓</td><td>减弱</td><td>减弱或消失</td></tr><tr><td>阻塞性肺不张</td><td>浊</td><td>减弱</td><td>减弱或消失</td></tr></tbody></table></div><p>结合检查区域、支气管通畅和占位或容积变化。依据第 10 版胸部检查及教师课件 8.3-2。</p></section>
+</main>
+</body></html>

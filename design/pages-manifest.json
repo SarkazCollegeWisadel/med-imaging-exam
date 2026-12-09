@@ -123,18 +123,19 @@
       "kind": "atlas",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "../oral-finals/"], ["刷题", "../oral-finals/practice.html"], ["切片", null]],
+      "segmentedPeers": [["总览", "../oral-finals/"], ["实验PPT", "../oral-finals/labs.html"], ["切片自测", "lab-review.html"], ["70片核验", null], ["刷题", "../oral-finals/practice.html"]],
       "v3_migrated": true
     },
     {
       "path": "patho/lab-review.html",
-      "pageId": "patho",
+      "pageId": "patho-lab-review",
       "subject": "口腔组织病理学",
-      "title": "实验课切片回顾",
+      "title": "实验切片原图自测",
       "archetype": "atlas-recall",
       "kind": "atlas",
-      "status": "legacy",
-      "archiveJar": "口组病 · 早期专题与日程页",
+      "status": "verified",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", "../oral-finals/"], ["实验PPT", "../oral-finals/labs.html"], ["切片自测", null], ["70片核验", "index.html"], ["刷题", "../oral-finals/practice.html"]],
       "v3_migrated": true
     },
     {
@@ -157,7 +158,19 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", null], ["刷题", "practice.html"], ["切片", "../patho/index.html"]],
+      "segmentedPeers": [["总览", null], ["实验PPT", "labs.html"], ["切片自测", "../patho/lab-review.html"], ["70片核验", "../patho/index.html"], ["刷题", "practice.html"]],
+      "v3_migrated": true
+    },
+    {
+      "path": "oral-finals/labs.html",
+      "pageId": "oral-labs",
+      "subject": "口腔组织病理学",
+      "title": "实验课 PPT 学习版",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", "index.html"], ["实验PPT", null], ["切片自测", "../patho/lab-review.html"], ["70片核验", "../patho/index.html"], ["刷题", "practice.html"]],
       "v3_migrated": true
     },
     {
@@ -169,7 +182,7 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "index.html"], ["刷题", null], ["切片", "../patho/index.html"]],
+      "segmentedPeers": [["总览", "index.html"], ["实验PPT", "labs.html"], ["切片自测", "../patho/lab-review.html"], ["70片核验", "../patho/index.html"], ["刷题", null]],
       "v3_migrated": true
     },
     {
@@ -274,7 +287,7 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", null], ["期末刷题", "practice.html"]],
+      "segmentedPeers": [["总览", null], ["考试大纲", "outline.html"], ["期末刷题", "practice.html"], ["桶卡", "cards.html"]],
       "v3_migrated": true
     },
     {
@@ -286,7 +299,65 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "index.html"], ["期末刷题", null]],
+      "segmentedPeers": [["总览", "index.html"], ["考试大纲", "outline.html"], ["期末刷题", null], ["桶卡", "cards.html"]],
+      "v3_migrated": true
+    },
+    {
+      "path": "diagnostics-finals/outline.html",
+      "pageId": "diagnosis-outline",
+      "subject": "诊断学",
+      "title": "诊断学第 10 版大纲",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [
+        [
+          "总览",
+          "index.html"
+        ],
+        [
+          "考试大纲",
+          null
+        ],
+        [
+          "期末刷题",
+          "practice.html"
+        ],
+        [
+          "桶卡",
+          "cards.html"
+        ]
+      ],
+      "v3_migrated": true
+    },
+    {
+      "path": "diagnostics-finals/cards.html",
+      "pageId": "diagnosis-cards",
+      "subject": "诊断学",
+      "title": "诊断学桶卡",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [
+        [
+          "总览",
+          "index.html"
+        ],
+        [
+          "考试大纲",
+          "outline.html"
+        ],
+        [
+          "期末刷题",
+          "practice.html"
+        ],
+        [
+          "桶卡",
+          null
+        ]
+      ],
       "v3_migrated": true
     },
     {
@@ -408,21 +479,18 @@
   "companion_repos": [
     {
       "repo": "diagnostics-atlas",
-      "local_path": "D:\\文献\\AAA\\大三\\诊断学\\02_其他内容\\github-pages-diagnostics",
       "files": ["index.html", "cranial.html", "referred-pain.html"],
       "archetype": "atlas-recall",
       "notes": "Keep 430KB inline WebP assets untouched; apply v3 tokens + OLED dark toggle + darkroom container around diagrams."
     },
     {
       "repo": "xinxiang-ecg-learning",
-      "local_path": "D:\\tool\\ecg-vector-learning\\github-backup",
       "files": ["index.html", "src/style.css", "src/anatomy.css", "src/detail.css"],
       "archetype": "atlas-recall",
       "notes": "Keep WebGL 3D heart & 12-lead ECG canvas high contrast; sync warm paper / OLED charcoal chrome; run npm test && npm run build."
     },
     {
       "repo": "deepseek-quick-drill",
-      "local_path": "D:\\tool\\deepseek-quick-drill",
       "files": ["app/assets/index.html"],
       "archetype": "flow-quiz",
       "notes": "DO NOT touch probe/src/.../NativeDrillPage.java or uncommitted 0.6.3 WIP; update Web style to v3 tokens + OLED charcoal."

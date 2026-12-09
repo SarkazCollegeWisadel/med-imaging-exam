@@ -1773,6 +1773,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filter = byId('filter');
   const groupFilter = byId('flow-group');
   const size = byId('flow-size');
+  const scopeFilters = [...document.querySelectorAll('select[data-flow-scope]')];
   const groupNodes = [...paper.querySelectorAll('details.group')];
   const groups = groupNodes.map((element, index) => ({
     element,
@@ -1783,6 +1784,7 @@ document.addEventListener("DOMContentLoaded", () => {
     element,
     group,
     stem: element.querySelector('h3').textContent,
+    sharedCase: element.querySelector('[data-shared-case]')?.textContent,
     tag: element.querySelector('.tag, small')?.textContent || group.title,
     mark: element.querySelector('[data-mark]'),
     grade: element.querySelector('[data-grade]'),
@@ -1805,10 +1807,19 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const group of groups) groupFilter.add(new Option(group.title, group.key));
 
   const marked = card => card.mark.getAttribute('aria-pressed') === 'true';
+  const matchesScope = (control, card) => {
+    if (control.value === 'all') return true;
+    const values = control.selectedOptions[0]?.dataset.flowValues?.split(/\s+/) ?? [control.value];
+    return values.includes(card.element.dataset[control.dataset.flowScope]);
+  };
+  const resetScopes = () => {
+    for (const control of scopeFilters) control.value = 'all';
+  };
   const scope = () => cards.filter(card => (
     (groupFilter.value === 'all' || card.group.key === groupFilter.value)
     && (filter.value !== 'again' || marked(card))
     && (filter.value !== 'check' || card.element.dataset.check)
+    && scopeFilters.every(control => matchesScope(control, card))
   ));
   const current = () => round.cards[round.cursor];
   const stopAuto = () => clearTimeout(autoTimer);
@@ -1816,7 +1827,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateFilter() {
     const groupName = groups.find(group => group.key === groupFilter.value)?.title || '全部题目';
     const scopeName = filter.value === 'all' ? groupName : filter.selectedOptions[0].textContent;
-    byId('filter-summary').textContent = `${scopeName} · ${size.value === 'all' ? '全部' : size.value + ' 题'}`;
+    const selectedScopes = scopeFilters.filter(control => control.value !== 'all')
+      .map(control => control.selectedOptions[0].dataset.short ?? control.selectedOptions[0].textContent);
+    byId('filter-summary').textContent = [scopeName, ...selectedScopes, size.value === 'all' ? '全部' : size.value + ' 题'].join(' · ');
     byId('menu-wrong-count').textContent = `${cards.filter(marked).length} 题`;
     byId('count').textContent = `${scope().length} 题`;
   }
@@ -1899,7 +1912,9 @@ document.addEventListener("DOMContentLoaded", () => {
       badge.dataset.kind = 'recall';
       top.append(badge);
     }
-    prompt.append(top, node('h2', card.stem, 'flow-stem'));
+    prompt.append(top);
+    if (card.sharedCase) prompt.append(node('p', card.sharedCase, 'sub'));
+    prompt.append(node('h2', card.stem, 'flow-stem'));
 
     if (card.grade && card.options.length) {
       const options = node('div', '', 'flow-options');
@@ -2034,7 +2049,7 @@ document.addEventListener("DOMContentLoaded", () => {
     start();
     focusPractice();
   };
-  for (const control of [filter, groupFilter, size]) control.addEventListener('change', () => {
+  for (const control of [filter, groupFilter, size, ...scopeFilters]) control.addEventListener('change', () => {
     updateFilter();
     if (mode === 'paper') renderPaper();
   });
@@ -2064,6 +2079,7 @@ document.addEventListener("DOMContentLoaded", () => {
   byId('menu-wrong-btn').onclick = () => {
     filter.value = 'again';
     groupFilter.value = 'all';
+    resetScopes();
     closeMenu();
     toggleDrawer(false);
     setMode('flow');
@@ -2112,6 +2128,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!linkedGroup) return;
     filter.value = 'all';
     groupFilter.value = linkedGroup.key;
+    resetScopes();
     const list = scope();
     const offset = linkedCard ? list.indexOf(linkedCard) : 0;
     start(list, offset);
@@ -2124,7 +2141,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }, { once: true });
 </script>
 </head>
-<body data-course="diagnosis" class="study-page" data-desk-page="diagnosis-practice" data-desk-subject="诊断学" data-desk-title="诊断学期末刷题" data-desk-kind="quiz" data-desk-flow="review">
+<body data-course="diagnosis" class="study-page" data-desk-page="diagnosis-practice" data-desk-subject="诊断学" data-desk-title="诊断学期末刷题" data-desk-kind="quiz" data-desk-flow="review" data-desk-mask="on">
 <header class="desk-topbar" role="banner">
   <div class="desk-topbar-inner">
     <div class="desk-topbar-left">
@@ -2134,7 +2151,9 @@ document.addEventListener("DOMContentLoaded", () => {
     <div class="desk-topbar-center">
       <nav class="desk-segment" aria-label="学科内切换">
         <a href="index.html">总览</a>
+        <a href="outline.html">考试大纲</a>
         <span aria-current="page">期末刷题</span>
+        <a href="cards.html">桶卡</a>
       </nav>
     </div>
     <div class="desk-topbar-right">
@@ -2188,13 +2207,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <section class="controls" id="filter-drawer" aria-label="选题设置" hidden>
     <div class="tools">
+      <label>题源 <select id="flow-pool" data-flow-scope="pool">
+        <option value="all">全部题源</option>
+        <option value="school" data-short="本校一类">本校一类原题（已核 5/10 套）</option>
+        <option value="ecg" data-short="ECG 作业">心电图课堂作业（15 题）</option>
+        <option value="reinforcement" data-short="二类强化">人卫第 4 版与执医二类病例强化</option>
+      </select></label>
+      <label>题型 <select id="flow-format" data-flow-scope="format">
+        <option value="single" data-flow-values="A1 A2 B A3A4" selected>全部单选</option>
+        <option value="A1">A1 单项最佳</option>
+        <option value="A2">A2 独立病例</option>
+        <option value="B">B 型共用选项</option>
+        <option value="A3A4">A3/A4 共用病例</option>
+        <option value="all">含旧判断、多选与口述</option>
+      </select></label>
       <label>题组 <select id="flow-group"><option value="all">全部题组</option></select></label>
       <label>每轮题量 <select id="flow-size"><option value="10">10 题一小轮</option><option value="all">全部</option></select></label>
     </div>
 <div class="tools" id="filters" hidden>
 <label>查看 <select id="filter"><option value="all">全部题目</option><option value="again">我的回练</option><option value="check">有核对提示</option></select>
 </label><span role="status" id="count"></span></div>    <div class="tools"><button type="button" id="flow-start" class="primary">按此范围开始</button></div>
-<header class="study-hero"><h1>诊断学题库</h1><p class="sub">按作业名称或题号回练，保留每一道题的来源与核对提示。</p></header><nav class="actions"><a class="btn" href="index.html#outline">查本章重点</a><a class="btn" href="plan.html">复习计划</a><a class="btn" href="materials.html">查原资料</a></nav><p><a href="#ecg">直达课堂心电图 15 题</a></p><h2 id="practice">遮答回练</h2>
+<header class="study-hero"><h1>诊断学题库</h1><p class="sub">按题源和题型筛选。当前覆盖本校 5 套原题、15 道课堂心电图单选及按执医题型编写的病例强化。</p></header><nav class="actions"><a class="btn" href="index.html#outline">查本章重点</a><a class="btn" href="plan.html">复习计划</a><a class="btn" href="materials.html">查原资料</a></nav><p><a href="#ecg-choice">直达课堂心电图 15 道单选</a>　<a href="#ecg">旧口述练习</a></p><h2 id="practice">遮答回练</h2>
 <p>选好答案后点“核对作答”。答错的题会加入回练，填空和简答可先闭卷口述。平台题标明作业名和原题号；暑假附件保留自身的编号和答案措辞。</p>
   </section>
   <section class="flow-stage" id="flow-stage" aria-live="polite"></section>
@@ -2203,7 +2236,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <details class="group" id="set-1">
 <summary>脊柱四肢神经检查 <small>· 10 题</small>
 </summary>
-<article id="g1-q1" class="question"><small class="tag">脊柱四肢神经检查 · 第 1 题 · 单选题</small>
+<article id="g1-q1" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 1 题 · 单选题</small>
 <h3>下列哪项是检查脑膜刺激征?</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q1" value="A"><span>A. Babinski征</span></label><label><input type="radio" name="g1-q1" value="B"><span>B. Oppenheim征</span></label><label><input type="radio" name="g1-q1" value="C"><span>C. Hoffmann征</span></label><label><input type="radio" name="g1-q1" value="D"><span>D. Kernig征</span></label><label><input type="radio" name="g1-q1" value="E"><span>E. Chaddock征</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2212,7 +2245,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q2" class="question"><small class="tag">脊柱四肢神经检查 · 第 2 题 · 单选题</small>
+<article id="g1-q2" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 2 题 · 单选题</small>
 <h3>下列哪项是上肢锥体束征:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q2" value="A"><span>A. Babinski征</span></label><label><input type="radio" name="g1-q2" value="B"><span>B. Oppenheim征</span></label><label><input type="radio" name="g1-q2" value="C"><span>C. Gordon征</span></label><label><input type="radio" name="g1-q2" value="D"><span>D. Hoffmann征</span></label><label><input type="radio" name="g1-q2" value="E"><span>E. Chaddock征</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2221,7 +2254,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q3" class="question"><small class="tag">脊柱四肢神经检查 · 第 3 题 · 单选题</small>
+<article id="g1-q3" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 3 题 · 单选题</small>
 <h3>关于病理反射,正确的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q3" value="A"><span>A. 指锥体束病损时,大脑失去了对脑干和脊髓的抑制作用而出现的异常反射</span></label><label><input type="radio" name="g1-q3" value="B"><span>B. 1岁半以内的婴幼儿由于神经系统发育不完善,不会出现病理反射</span></label><label><input type="radio" name="g1-q3" value="C"><span>C. 成人在正常时亦可出现病理反射</span></label><label><input type="radio" name="g1-q3" value="D"><span>D. 跟腱反射和膝反射属于病理反射</span></label><label><input type="radio" name="g1-q3" value="E"><span>E. 巴氏征不属于病理反射</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2230,7 +2263,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q4" class="question"><small class="tag">脊柱四肢神经检查 · 第 4 题 · 单选题</small>
+<article id="g1-q4" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 4 题 · 单选题</small>
 <h3>患者为缺铁性贫血,检查时常见:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q4" value="A"><span>A. 杵状指</span></label><label><input type="radio" name="g1-q4" value="B"><span>B. 匙状指</span></label><label><input type="radio" name="g1-q4" value="C"><span>C. 膝内翻</span></label><label><input type="radio" name="g1-q4" value="D"><span>D. 水肿</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2239,7 +2272,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q5" class="question"><small class="tag">脊柱四肢神经检查 · 第 5 题 · 单选题</small>
+<article id="g1-q5" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 5 题 · 单选题</small>
 <h3>浮髌现象阳性,常提示患者有:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q5" value="A"><span>A. 关节内结核病变</span></label><label><input type="radio" name="g1-q5" value="B"><span>B. 类风湿性关节炎</span></label><label><input type="radio" name="g1-q5" value="C"><span>C. 腱鞘囊肿</span></label><label><input type="radio" name="g1-q5" value="D"><span>D. 关节腔积液</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2248,7 +2281,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q6" class="question"><small class="tag">脊柱四肢神经检查 · 第 6 题 · 单选题</small>
+<article id="g1-q6" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 6 题 · 单选题</small>
 <h3>尺神经损伤可见:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q6" value="A"><span>A. 腕垂症</span></label><label><input type="radio" name="g1-q6" value="B"><span>B. 猿掌</span></label><label><input type="radio" name="g1-q6" value="C"><span>C. 爪形手</span></label><label><input type="radio" name="g1-q6" value="D"><span>D. 餐叉样畸形</span></label><label><input type="radio" name="g1-q6" value="E"><span>E. 以上都不是</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2257,7 +2290,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q7" class="question"><small class="tag">脊柱四肢神经检查 · 第 7 题 · 单选题</small>
+<article id="g1-q7" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 7 题 · 单选题</small>
 <h3>引起膝内外翻最常见的病因是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q7" value="A"><span>A. 缺铁性贫血</span></label><label><input type="radio" name="g1-q7" value="B"><span>B. 脊髓灰质炎</span></label><label><input type="radio" name="g1-q7" value="C"><span>C. 慢性肺气肿</span></label><label><input type="radio" name="g1-q7" value="D"><span>D. 佝偻病</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2266,7 +2299,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q8" class="question"><small class="tag">脊柱四肢神经检查 · 第 8 题 · 单选题</small>
+<article id="g1-q8" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 8 题 · 单选题</small>
 <h3>关于类风湿性关节炎关节病变的特点,下列哪项是错误的：</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q8" value="A"><span>A. 为指间关节增生、肿胀呈梭形畸形</span></label><label><input type="radio" name="g1-q8" value="B"><span>B. 多为对称性病变</span></label><label><input type="radio" name="g1-q8" value="C"><span>C. 早期局部红、肿及痛</span></label><label><input type="radio" name="g1-q8" value="D"><span>D. 晚期明显强直,活动受限,手腕及手指向尺侧偏斜</span></label><label><input type="radio" name="g1-q8" value="E"><span>E. 可见痛风结石</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2275,7 +2308,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q9" class="question"><small class="tag">脊柱四肢神经检查 · 第 9 题 · 单选题</small>
+<article id="g1-q9" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 9 题 · 单选题</small>
 <h3>下列情况中,往往会出现脊柱前凸的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q9" value="A"><span>A. 佝偻病</span></label><label><input type="radio" name="g1-q9" value="B"><span>B. 大量腹水</span></label><label><input type="radio" name="g1-q9" value="C"><span>C. 骨质退行性变</span></label><label><input type="radio" name="g1-q9" value="D"><span>D. 胸椎结核</span></label><label><input type="radio" name="g1-q9" value="E"><span>E. 强直性脊柱炎</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2284,7 +2317,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g1-q10" class="question"><small class="tag">脊柱四肢神经检查 · 第 10 题 · 单选题</small>
+<article id="g1-q10" class="question" data-pool="school" data-format="A1"><small class="tag">脊柱四肢神经检查 · 第 10 题 · 单选题</small>
 <h3>脊柱器质性侧凸的特点是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g1-q10" value="A"><span>A. 可见于正常人</span></label><label><input type="radio" name="g1-q10" value="B"><span>B. 改变体位不能使侧弯得到纠正</span></label><label><input type="radio" name="g1-q10" value="C"><span>C. 平卧时可消失</span></label><label><input type="radio" name="g1-q10" value="D"><span>D. 向前弯腰时可消失</span></label><label><input type="radio" name="g1-q10" value="E"><span>E. 解除病理因素不可纠正</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2297,7 +2330,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <details class="group" id="set-2">
 <summary>一般状态头颈部检查课后作业 <small>· 10 题</small>
 </summary>
-<article id="g2-q1" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 1 题 · 单选题</small>
+<article id="g2-q1" class="question" data-pool="school" data-format="A1"><small class="tag">一般状态头颈部检查课后作业 · 第 1 题 · 单选题</small>
 <h3>关于蜘蛛痣的描述不正确的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q1" value="A"><span>A. 大小不等</span></label><label><input type="radio" name="g2-q1" value="B"><span>B. 是皮肤小动脉末端扩张所致</span></label><label><input type="radio" name="g2-q1" value="C"><span>C. 多见于下腔静脉分布区</span></label><label><input type="radio" name="g2-q1" value="D"><span>D. 是雌激素增高所致</span></label><label><input type="radio" name="g2-q1" value="E"><span>E. 多分布于头部、上臂及肩背部等处</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2306,7 +2339,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q2" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 2 题 · 单选题</small>
+<article id="g2-q2" class="question" data-pool="school" data-format="A2"><small class="tag">一般状态头颈部检查课后作业 · 第 2 题 · 单选题</small>
 <h3>某肾病患者,长期用药治疗,检查面部饱满,皮肤发红,伴痤疮,该患者属何种面容:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q2" value="A"><span>A. 肾病面容</span></label><label><input type="radio" name="g2-q2" value="B"><span>B. 满月面容</span></label><label><input type="radio" name="g2-q2" value="C"><span>C. 甲亢面容</span></label><label><input type="radio" name="g2-q2" value="D"><span>D. 急性病容</span></label><label><input type="radio" name="g2-q2" value="E"><span>E. 二尖瓣面容</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2315,7 +2348,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q3" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 3 题 · 单选题</small>
+<article id="g2-q3" class="question" data-pool="school" data-format="A2"><small class="tag">一般状态头颈部检查课后作业 · 第 3 题 · 单选题</small>
 <h3>某患者 21 岁,左颈部有 3 个肿大的淋巴结,质地稍硬,其中一个坏死、破溃,形成瘘管,该患者下列哪种疾病可能性较大:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q3" value="A"><span>A. 急性淋巴结炎</span></label><label><input type="radio" name="g2-q3" value="B"><span>B. 慢性淋巴结炎</span></label><label><input type="radio" name="g2-q3" value="C"><span>C. 淋巴结结核</span></label><label><input type="radio" name="g2-q3" value="D"><span>D. 淋巴瘤</span></label><label><input type="radio" name="g2-q3" value="E"><span>E. 恶性肿瘤淋巴结转移</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2324,7 +2357,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q4" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 4 题 · 单选题</small>
+<article id="g2-q4" class="question" data-pool="school" data-format="A1"><small class="tag">一般状态头颈部检查课后作业 · 第 4 题 · 单选题</small>
 <h3>缺铁性贫血患者舌呈</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q4" value="A"><span>A. 地图舌</span></label><label><input type="radio" name="g2-q4" value="B"><span>B. 草莓舌</span></label><label><input type="radio" name="g2-q4" value="C"><span>C. 牛肉舌</span></label><label><input type="radio" name="g2-q4" value="D"><span>D. 镜面舌</span></label><label><input type="radio" name="g2-q4" value="E"><span>E. 以上均不是</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2333,7 +2366,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q5" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 5 题 · 单选题</small>
+<article id="g2-q5" class="question" data-pool="school" data-format="A1"><small class="tag">一般状态头颈部检查课后作业 · 第 5 题 · 单选题</small>
 <h3>外耳道有血液或脑脊液流出，应考虑到为</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q5" value="A"><span>A. 外耳道炎</span></label><label><input type="radio" name="g2-q5" value="B"><span>B. 颅底骨折</span></label><label><input type="radio" name="g2-q5" value="C"><span>C. 急性中耳炎</span></label><label><input type="radio" name="g2-q5" value="D"><span>D. 疖肿</span></label><label><input type="radio" name="g2-q5" value="E"><span>E. 外耳道狭窄、耵聍</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2342,7 +2375,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q6" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 6 题 · 单选题</small>
+<article id="g2-q6" class="question" data-pool="school" data-format="A1"><small class="tag">一般状态头颈部检查课后作业 · 第 6 题 · 单选题</small>
 <h3>颈静脉怒张见于</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q6" value="A"><span>A. 右心功能不全</span></label><label><input type="radio" name="g2-q6" value="B"><span>B. 主动脉瓣关闭不全</span></label><label><input type="radio" name="g2-q6" value="C"><span>C. 贫血</span></label><label><input type="radio" name="g2-q6" value="D"><span>D. 甲亢</span></label><label><input type="radio" name="g2-q6" value="E"><span>E. 营养不良</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2351,7 +2384,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q7" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 7 题 · 单选题</small>
+<article id="g2-q7" class="question" data-pool="school" data-format="A1"><small class="tag">一般状态头颈部检查课后作业 · 第 7 题 · 单选题</small>
 <h3>气管向患侧移位见于</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q7" value="A"><span>A. 大量胸腔积液</span></label><label><input type="radio" name="g2-q7" value="B"><span>B. 气胸</span></label><label><input type="radio" name="g2-q7" value="C"><span>C. 肺气肿</span></label><label><input type="radio" name="g2-q7" value="D"><span>D. 广泛胸腔粘连</span></label><label><input type="radio" name="g2-q7" value="E"><span>E. 肺炎</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2360,7 +2393,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q8" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 8 题 · 单选题</small>
+<article id="g2-q8" class="question" data-pool="school" data-format="A1"><small class="tag">一般状态头颈部检查课后作业 · 第 8 题 · 单选题</small>
 <h3>可鉴别肿大的甲状腺与颈前其他包块的是：</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q8" value="A"><span>A. 表面是否光滑</span></label><label><input type="radio" name="g2-q8" value="B"><span>B. 是否位于甲状软骨下方</span></label><label><input type="radio" name="g2-q8" value="C"><span>C. 是否可随吞咽动作上下移动</span></label><label><input type="radio" name="g2-q8" value="D"><span>D. 是否为弥漫性肿大</span></label><label><input type="radio" name="g2-q8" value="E"><span>E. 是否为对称性肿大</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2369,7 +2402,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q9" class="question" data-check="yes"><small class="tag">一般状态头颈部检查课后作业 · 第 9 题 · 单选题</small>
+<article id="g2-q9" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">一般状态头颈部检查课后作业 · 第 9 题 · 单选题</small>
 <h3>甲状腺功能亢进会出现</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q9" value="A"><span>A. 甲状腺肿大并低调的连续性静脉“嗡鸣”音</span></label><label><input type="radio" name="g2-q9" value="B"><span>B. 甲状腺肿大，包块有结节感，不规则，质硬</span></label><label><input type="radio" name="g2-q9" value="C"><span>C. 甲状腺肿大，并收缩期动脉杂音</span></label><label><input type="radio" name="g2-q9" value="D"><span>D. 甲状腺肿大很突出，不伴有甲亢体征</span></label><label><input type="radio" name="g2-q9" value="E"><span>E. 青年女性，甲状腺稍大，无症状</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2379,7 +2412,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g2-q10" class="question"><small class="tag">一般状态头颈部检查课后作业 · 第 10 题 · 单选题</small>
+<article id="g2-q10" class="question" data-pool="school" data-format="A1"><small class="tag">一般状态头颈部检查课后作业 · 第 10 题 · 单选题</small>
 <h3>双侧瞳孔缩小见于</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g2-q10" value="A"><span>A. 阿托品中毒</span></label><label><input type="radio" name="g2-q10" value="B"><span>B. 有机磷中毒</span></label><label><input type="radio" name="g2-q10" value="C"><span>C. 视神经萎缩</span></label><label><input type="radio" name="g2-q10" value="D"><span>D. 颈交感神经受刺激</span></label><label><input type="radio" name="g2-q10" value="E"><span>E. 以上均不是</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2392,7 +2425,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <details class="group" id="set-3">
 <summary>血尿 <small>· 8 题</small>
 </summary>
-<article id="g3-q1" class="question" data-check="yes"><small class="tag">血尿 · 第 1 题 · 单选题</small>
+<article id="g3-q1" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">血尿 · 第 1 题 · 单选题</small>
 <h3>血尿伴肾绞痛最常见的疾病是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q1" value="A"><span>A. 肾小球肾炎</span></label><label><input type="radio" name="g3-q1" value="B"><span>B. 输尿管结石</span></label><label><input type="radio" name="g3-q1" value="C"><span>C. 多囊肾</span></label><label><input type="radio" name="g3-q1" value="D"><span>D. 膀胱结石</span></label><label><input type="radio" name="g3-q1" value="E"><span>E. 肾结核</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2402,7 +2435,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g3-q2" class="question"><small class="tag">血尿 · 第 2 题 · 单选题</small>
+<article id="g3-q2" class="question" data-pool="school" data-format="A1"><small class="tag">血尿 · 第 2 题 · 单选题</small>
 <h3>血尿是指尿离心沉淀后镜检每高倍视野红细胞</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q2" value="A"><span>A. 0个以上</span></label><label><input type="radio" name="g3-q2" value="B"><span>B. 3个以上</span></label><label><input type="radio" name="g3-q2" value="C"><span>C. 5个</span></label><label><input type="radio" name="g3-q2" value="D"><span>D. 2个</span></label><label><input type="radio" name="g3-q2" value="E"><span>E. 1一2个</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2411,7 +2444,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g3-q3" class="question" data-check="yes"><small class="tag">血尿 · 第 3 题 · 单选题</small>
+<article id="g3-q3" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">血尿 · 第 3 题 · 单选题</small>
 <h3>下列情况可出现红细胞尿,但除外:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q3" value="A"><span>A. SLE</span></label><label><input type="radio" name="g3-q3" value="B"><span>B. 白血病</span></label><label><input type="radio" name="g3-q3" value="C"><span>C. 肾结核</span></label><label><input type="radio" name="g3-q3" value="D"><span>D. 急性溶血</span></label><label><input type="radio" name="g3-q3" value="E"><span>E. 感染性心内膜炎</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2421,7 +2454,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g3-q4" class="question" data-check="yes"><small class="tag">血尿 · 第 4 题 · 单选题</small>
+<article id="g3-q4" class="question" data-pool="school" data-format="A2" data-check="yes"><small class="tag">血尿 · 第 4 题 · 单选题</small>
 <h3>男,19岁,受凉后咽痛,发热,咳嗽,一周后出现颜面及下肢浮肿,查尿蛋白++,尿红细胞125000/ml,异形为80%,血尿最可能的诊断为:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q4" value="A"><span>A. 慢性肾小球肾炎</span></label><label><input type="radio" name="g3-q4" value="B"><span>B. 急性肾小球肾炎</span></label><label><input type="radio" name="g3-q4" value="C"><span>C. 败血症</span></label><label><input type="radio" name="g3-q4" value="D"><span>D. 猩红热</span></label><label><input type="radio" name="g3-q4" value="E"><span>E. 感染性间质性肾炎</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2431,7 +2464,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g3-q5" class="question"><small class="tag">血尿 · 第 5 题 · 单选题</small>
+<article id="g3-q5" class="question" data-pool="school" data-format="A2"><small class="tag">血尿 · 第 5 题 · 单选题</small>
 <h3>一60岁男性,无症状性血尿首先应考虑:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q5" value="A"><span>A. 膀胱结核</span></label><label><input type="radio" name="g3-q5" value="B"><span>B. 膀胱炎</span></label><label><input type="radio" name="g3-q5" value="C"><span>C. 肾结石</span></label><label><input type="radio" name="g3-q5" value="D"><span>D. 前列腺增生</span></label><label><input type="radio" name="g3-q5" value="E"><span>E. 膀胱癌</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2440,7 +2473,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g3-q6" class="question"><small class="tag">血尿 · 第 6 题 · 单选题</small>
+<article id="g3-q6" class="question" data-pool="school" data-format="A1"><small class="tag">血尿 · 第 6 题 · 单选题</small>
 <h3>下列药物中,哪种可引起假性血尿:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q6" value="A"><span>A. 磺胺药</span></label><label><input type="radio" name="g3-q6" value="B"><span>B. 吲哚美辛</span></label><label><input type="radio" name="g3-q6" value="C"><span>C. 利福平</span></label><label><input type="radio" name="g3-q6" value="D"><span>D. 环磷酞胺</span></label><label><input type="radio" name="g3-q6" value="E"><span>E. 甘露醇</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2449,7 +2482,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g3-q7" class="question"><small class="tag">血尿 · 第 7 题 · 单选题</small>
+<article id="g3-q7" class="question" data-pool="school" data-format="A1"><small class="tag">血尿 · 第 7 题 · 单选题</small>
 <h3>下列引起血尿的疾病中哪种不属于全身性疾病:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q7" value="A"><span>A. 肾病综合征</span></label><label><input type="radio" name="g3-q7" value="B"><span>B. 狼疮肾病全</span></label><label><input type="radio" name="g3-q7" value="C"><span>C. 败血症</span></label><label><input type="radio" name="g3-q7" value="D"><span>D. 再障</span></label><label><input type="radio" name="g3-q7" value="E"><span>E. 紫癜性肾炎</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2458,7 +2491,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g3-q8" class="question" data-check="yes"><small class="tag">血尿 · 第 8 题 · 单选题</small>
+<article id="g3-q8" class="question" data-pool="school" data-format="A2" data-check="yes"><small class="tag">血尿 · 第 8 题 · 单选题</small>
 <h3>男,21岁,自幼发现心脏杂音,最近因淋雨后出现高热,活动后气促,并出现肉眼血尿,可能的原因是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g3-q8" value="A"><span>A. 心力衰竭</span></label><label><input type="radio" name="g3-q8" value="B"><span>B. 再障</span></label><label><input type="radio" name="g3-q8" value="C"><span>C. 亚急性细菌性心内膜炎</span></label><label><input type="radio" name="g3-q8" value="D"><span>D. 猩红热</span></label><label><input type="radio" name="g3-q8" value="E"><span>E. 败血症</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2472,7 +2505,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <details class="group" id="set-4">
 <summary>呕血 <small>· 10 题</small>
 </summary>
-<article id="g4-q1" class="question"><small class="tag">呕血 · 第 1 题 · 单选题</small>
+<article id="g4-q1" class="question" data-pool="school" data-format="A1"><small class="tag">呕血 · 第 1 题 · 单选题</small>
 <h3>呕血伴黄疸最常见于：</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q1" value="A"><span>A. 消化性溃疡</span></label><label><input type="radio" name="g4-q1" value="B"><span>B. 胆道结石并梗阻</span></label><label><input type="radio" name="g4-q1" value="C"><span>C. 幽门撕裂</span></label><label><input type="radio" name="g4-q1" value="D"><span>D. 胃粘膜脱垂</span></label><label><input type="radio" name="g4-q1" value="E"><span>E. 慢性胃炎</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2481,7 +2514,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q2" class="question"><small class="tag">呕血 · 第 2 题 · 单选题</small>
+<article id="g4-q2" class="question" data-pool="school" data-format="A1"><small class="tag">呕血 · 第 2 题 · 单选题</small>
 <h3>呕血是指：</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q2" value="A"><span>A. 十二指肠以上的消化道出血</span></label><label><input type="radio" name="g4-q2" value="B"><span>B. 幽门以上的消化道出血</span></label><label><input type="radio" name="g4-q2" value="C"><span>C. 小肠以上的消化道出血</span></label><label><input type="radio" name="g4-q2" value="D"><span>D. 屈氏韧带以上的消化道出血</span></label><label><input type="radio" name="g4-q2" value="E"><span>E. 结肠以上的消化道出血</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2490,7 +2523,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q3" class="question"><small class="tag">呕血 · 第 3 题 · 单选题</small>
+<article id="g4-q3" class="question" data-pool="school" data-format="A2"><small class="tag">呕血 · 第 3 题 · 单选题</small>
 <h3>中老年男性反复腹痛10余年，近1月明显纳差，乏力，体重下降5公斤，突发呕血，应考虑：</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q3" value="A"><span>A. 慢性胃炎</span></label><label><input type="radio" name="g4-q3" value="B"><span>B. 胃癌</span></label><label><input type="radio" name="g4-q3" value="C"><span>C. 慢性胰腺炎</span></label><label><input type="radio" name="g4-q3" value="D"><span>D. 消化性溃疡</span></label><label><input type="radio" name="g4-q3" value="E"><span>E. 食管胃底静脉曲张破裂出血</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2499,7 +2532,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q4" class="question"><small class="tag">呕血 · 第 4 题 · 单选题</small>
+<article id="g4-q4" class="question" data-pool="school" data-format="A1"><small class="tag">呕血 · 第 4 题 · 单选题</small>
 <h3>呕血的颜色：</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q4" value="A"><span>A. 出血量小时鲜红色</span></label><label><input type="radio" name="g4-q4" value="B"><span>B. 出血速度快时咖啡色</span></label><label><input type="radio" name="g4-q4" value="C"><span>C. 出血量大速度快时鲜红色</span></label><label><input type="radio" name="g4-q4" value="D"><span>D. 出血速度慢时鲜红色</span></label><label><input type="radio" name="g4-q4" value="E"><span>E. 出血量大时咖啡色</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2508,7 +2541,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q5" class="question"><small class="tag">呕血 · 第 5 题 · 单选题</small>
+<article id="g4-q5" class="question" data-pool="school" data-format="A1"><small class="tag">呕血 · 第 5 题 · 单选题</small>
 <h3>呕血最常见的疾病是：</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q5" value="A"><span>A. 消化性溃疡</span></label><label><input type="radio" name="g4-q5" value="B"><span>B. 食管胃底静脉曲张破裂出血</span></label><label><input type="radio" name="g4-q5" value="C"><span>C. 急性出血性胃炎</span></label><label><input type="radio" name="g4-q5" value="D"><span>D. 恒径动脉综合征</span></label><label><input type="radio" name="g4-q5" value="E"><span>E. 胃癌</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2517,7 +2550,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q6" class="question" data-check="yes"><small class="tag">呕血 · 第 6 题 · 单选题</small>
+<article id="g4-q6" class="question" data-pool="school" data-format="A2" data-check="yes"><small class="tag">呕血 · 第 6 题 · 单选题</small>
 <h3>女性40岁，有消化性溃疡病史1年，2小时前因呕血入院。自觉心慌，出汗。查体：心率120次/分，四肢湿冷。请问你估计出血量至少有多少？</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q6" value="A"><span>A. ＞300ml</span></label><label><input type="radio" name="g4-q6" value="B"><span>B. ＞100ml</span></label><label><input type="radio" name="g4-q6" value="C"><span>C. ＞350ml</span></label><label><input type="radio" name="g4-q6" value="D"><span>D. ＞200ml</span></label><label><input type="radio" name="g4-q6" value="E"><span>E. ＞400ml</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2527,7 +2560,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q7" class="question"><small class="tag">呕血 · 第 7 题 · 单选题</small>
+<article id="g4-q7" class="question" data-pool="school" data-format="A1"><small class="tag">呕血 · 第 7 题 · 单选题</small>
 <h3>关于呕血下列哪项不正确？</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q7" value="A"><span>A. 呕血前有上腹部不适，恶心，呕吐</span></label><label><input type="radio" name="g4-q7" value="B"><span>B. 血中可混有食物残渣</span></label><label><input type="radio" name="g4-q7" value="C"><span>C. 有黑便一定有呕血</span></label><label><input type="radio" name="g4-q7" value="D"><span>D. 消化性溃疡是最常见的病因</span></label><label><input type="radio" name="g4-q7" value="E"><span>E. 出血方式多为呕出</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2536,7 +2569,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q8" class="question"><small class="tag">呕血 · 第 8 题 · 多选题</small>
+<article id="g4-q8" class="question" data-pool="school" data-format="archive"><small class="tag">呕血 · 第 8 题 · 多选题</small>
 <h3>大量呕血后可出现</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="checkbox" name="g4-q8" value="A"><span>A. 黑便</span></label><label><input type="checkbox" name="g4-q8" value="B"><span>B. 氮质血症</span></label><label><input type="checkbox" name="g4-q8" value="C"><span>C. 周围循环衰竭</span></label><label><input type="checkbox" name="g4-q8" value="D"><span>D. 发热</span></label><label><input type="checkbox" name="g4-q8" value="E"><span>E. 肝脾大</span></label></fieldset><button hidden type="button" data-grade="ABCD">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2545,7 +2578,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q9" class="question"><small class="tag">呕血 · 第 9 题 · 判断题</small>
+<article id="g4-q9" class="question" data-pool="school" data-format="archive"><small class="tag">呕血 · 第 9 题 · 判断题</small>
 <h3>呕血与咯血的区别可根据是否有黑便</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q9" value="A"><span>A. 对</span></label><label><input type="radio" name="g4-q9" value="B"><span>B. 错</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2554,7 +2587,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g4-q10" class="question"><small class="tag">呕血 · 第 10 题 · 判断题</small>
+<article id="g4-q10" class="question" data-pool="school" data-format="archive"><small class="tag">呕血 · 第 10 题 · 判断题</small>
 <h3>有呕血一定是上消化道出血，上消化道出血一定有呕血</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g4-q10" value="A"><span>A. 对</span></label><label><input type="radio" name="g4-q10" value="B"><span>B. 错</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2567,7 +2600,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <details class="group" id="set-5">
 <summary>黄疸课后作业 <small>· 10 题</small>
 </summary>
-<article id="g5-q1" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 1 题 · 单选题</small>
+<article id="g5-q1" class="question" data-pool="school" data-format="A2" data-check="yes"><small class="tag">黄疸课后作业 · 第 1 题 · 单选题</small>
 <h3>全身黄疸,粪便呈白陶土色,可见于:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q1" value="A"><span>A. 溶血性贫血</span></label><label><input type="radio" name="g5-q1" value="B"><span>B. 肝硬化</span></label><label><input type="radio" name="g5-q1" value="C"><span>C. 重症肝炎</span></label><label><input type="radio" name="g5-q1" value="D"><span>D. 钩端螺旋体病</span></label><label><input type="radio" name="g5-q1" value="E"><span>E. 胰头癌</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2577,7 +2610,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q2" class="question"><small class="tag">黄疸课后作业 · 第 2 题 · 单选题</small>
+<article id="g5-q2" class="question" data-pool="school" data-format="A1"><small class="tag">黄疸课后作业 · 第 2 题 · 单选题</small>
 <h3>引起黄疸的疾病中,下列不是后天获得性溶血性黄疸的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q2" value="A"><span>A. 海洋性贫血</span></label><label><input type="radio" name="g5-q2" value="B"><span>B. 自身免疫性溶血性贫血</span></label><label><input type="radio" name="g5-q2" value="C"><span>C. 新生儿溶血</span></label><label><input type="radio" name="g5-q2" value="D"><span>D. 蛇毒引起的贫血</span></label><label><input type="radio" name="g5-q2" value="E"><span>E. 伯氨喹啉引起的溶血</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2586,7 +2619,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q3" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 3 题 · 单选题</small>
+<article id="g5-q3" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">黄疸课后作业 · 第 3 题 · 单选题</small>
 <h3>下列有助于鉴别肝细胞性黄疸和胆汁瘀积性黄疸的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q3" value="A"><span>A. 有无血红蛋白尿</span></label><label><input type="radio" name="g5-q3" value="B"><span>B. 尿胆原定性和定量检查</span></label><label><input type="radio" name="g5-q3" value="C"><span>C. 血中结合胆红素增高</span></label><label><input type="radio" name="g5-q3" value="D"><span>D. 尿胆红素阳性</span></label><label><input type="radio" name="g5-q3" value="E"><span>E. 皮肤粘膜颜色</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2596,7 +2629,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q4" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 4 题 · 单选题</small>
+<article id="g5-q4" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">黄疸课后作业 · 第 4 题 · 单选题</small>
 <h3>下列不属于先天性黄疸的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q4" value="A"><span>A. Mirizzi综合征</span></label><label><input type="radio" name="g5-q4" value="B"><span>B. Roter综合征</span></label><label><input type="radio" name="g5-q4" value="C"><span>C. Dubin-Johnson综合征</span></label><label><input type="radio" name="g5-q4" value="D"><span>D. Girlbert综合征</span></label><label><input type="radio" name="g5-q4" value="E"><span>E. Charcot三联征</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2606,7 +2639,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q5" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 5 题 · 单选题</small>
+<article id="g5-q5" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">黄疸课后作业 · 第 5 题 · 单选题</small>
 <h3>旁路胆红素不包括</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q5" value="A"><span>A. 幼稚红细胞</span></label><label><input type="radio" name="g5-q5" value="B"><span>B. 细胞色素氧化酶</span></label><label><input type="radio" name="g5-q5" value="C"><span>C. 衰老红细胞</span></label><label><input type="radio" name="g5-q5" value="D"><span>D. 肌红蛋白</span></label><label><input type="radio" name="g5-q5" value="E"><span>E. 过氧化物酶</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2616,7 +2649,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q6" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 6 题 · 单选题</small>
+<article id="g5-q6" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">黄疸课后作业 · 第 6 题 · 单选题</small>
 <h3>下列可引起肝细胞性疾病黄疸的疾病是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q6" value="A"><span>A. 毛细胆管型炎病毒性肝炎</span></label><label><input type="radio" name="g5-q6" value="B"><span>B. 原发性胆汁性肝硬化</span></label><label><input type="radio" name="g5-q6" value="C"><span>C. 胆总管结石</span></label><label><input type="radio" name="g5-q6" value="D"><span>D. 中毒性肝炎</span></label><label><input type="radio" name="g5-q6" value="E"><span>E. 蚕豆病</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2626,7 +2659,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q7" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 7 题 · 单选题</small>
+<article id="g5-q7" class="question" data-pool="school" data-format="A2" data-check="yes"><small class="tag">黄疸课后作业 · 第 7 题 · 单选题</small>
 <h3>血总胆红素,非结合胆红素增高,结合胆红素下降,粪便颜色加深,提示:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q7" value="A"><span>A. 胆汁瘀积性黄疸</span></label><label><input type="radio" name="g5-q7" value="B"><span>B. Roter综合征</span></label><label><input type="radio" name="g5-q7" value="C"><span>C. 核黄疸</span></label><label><input type="radio" name="g5-q7" value="D"><span>D. 肝细胞性黄疸</span></label><label><input type="radio" name="g5-q7" value="E"><span>E. 溶血性黄疸</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2636,7 +2669,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q8" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 8 题 · 单选题</small>
+<article id="g5-q8" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">黄疸课后作业 · 第 8 题 · 单选题</small>
 <h3>区别肝外或肝内胆管阻塞的部位,下列最好的检查是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q8" value="A"><span>A. X线检查</span></label><label><input type="radio" name="g5-q8" value="B"><span>B. B型超声波</span></label><label><input type="radio" name="g5-q8" value="C"><span>C. ERCP</span></label><label><input type="radio" name="g5-q8" value="D"><span>D. CT</span></label><label><input type="radio" name="g5-q8" value="E"><span>E. PTC</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2646,7 +2679,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q9" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 9 题 · 单选题</small>
+<article id="g5-q9" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">黄疸课后作业 · 第 9 题 · 单选题</small>
 <h3>下列不属于胆汁瘀积性黄疸的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q9" value="A"><span>A. 肝内胆管结石</span></label><label><input type="radio" name="g5-q9" value="B"><span>B. 毛细胆管型病毒性肝炎</span></label><label><input type="radio" name="g5-q9" value="C"><span>C. 肝硬化</span></label><label><input type="radio" name="g5-q9" value="D"><span>D. 妊娠复发性黄疸</span></label><label><input type="radio" name="g5-q9" value="E"><span>E. 长期服用甲基睾丸酮所致黄疸</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2656,7 +2689,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
-<article id="g5-q10" class="question" data-check="yes"><small class="tag">黄疸课后作业 · 第 10 题 · 单选题</small>
+<article id="g5-q10" class="question" data-pool="school" data-format="A1" data-check="yes"><small class="tag">黄疸课后作业 · 第 10 题 · 单选题</small>
 <h3>主下述药物易出现溶血性黄疸的是:</h3>
 <fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g5-q10" value="A"><span>A. 卡铂</span></label><label><input type="radio" name="g5-q10" value="B"><span>B. 甲基睾丸酮</span></label><label><input type="radio" name="g5-q10" value="C"><span>C. 甲基硫氧嘧啶</span></label><label><input type="radio" name="g5-q10" value="D"><span>D. 伯氨喹啉</span></label><label><input type="radio" name="g5-q10" value="E"><span>E. 氯丙嗪</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
 <details class="solution">
@@ -2666,6 +2699,51 @@ document.addEventListener("DOMContentLoaded", () => {
 </details>
 <button type="button" data-mark hidden>加入回练</button>
 </article>
+</details>
+<details class="group" id="ecg-choice"><summary>心电图课堂作业 <small>· 15 道单选</small></summary>
+<article id="ecg-choice-1" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 1 · A1</small><h3>一般情况下心电图记录纸上一小格代表电压为( )MV:</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-1" value="A"><span>A. 0.2</span></label><label><input type="radio" name="ecg-choice-1" value="B"><span>B. 0.05</span></label><label><input type="radio" name="ecg-choice-1" value="C"><span>C. 0.1</span></label><label><input type="radio" name="ecg-choice-1" value="D"><span>D. 0.4</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>1 mm ÷ 10 mm/mV = 0.1 mV。先看定标，再报振幅。</p><p class="note">教师 9.9.9-1 P.02；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-2" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 2 · A1</small><h3>QT间期正常为( )秒?</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-2" value="A"><span>A. 0.12-0.20</span></label><label><input type="radio" name="ecg-choice-2" value="B"><span>B. 0.32-0.44</span></label><label><input type="radio" name="ecg-choice-2" value="C"><span>C. 0.40-0.60</span></label><label><input type="radio" name="ecg-choice-2" value="D"><span>D. 0.12</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>课件第 2 题的选项中有 0.32–0.44 秒。QT 随心率变化，解释实测值要考虑心率与校正方法，不能把该选项当所有人的正常界限。</p><p class="note">教师 9.9.9-1 P.02；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-3" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 3 · A1</small><h3>心电图记录纸上一小格代表时间为( )秒:</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-3" value="A"><span>A. 0.02</span></label><label><input type="radio" name="ecg-choice-3" value="B"><span>B. 0.04</span></label><label><input type="radio" name="ecg-choice-3" value="C"><span>C. 0.06</span></label><label><input type="radio" name="ecg-choice-3" value="D"><span>D. 0.08</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>1 mm ÷ 25 mm/s = 0.04 秒。若纸速加倍，同样一格代表的时间减半。</p><p class="note">教师 9.9.9-1 P.03；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-4" class="question" data-pool="ecg" data-format="A2"><small class="tag">心电图课堂 · 原题 4 · A2</small><h3>一25岁女性患者心电图PR间期时间为0.28秒,其余都正常,此心电图是?</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-4" value="A"><span>A. 正常</span></label><label><input type="radio" name="ecg-choice-4" value="B"><span>B. 一度房室传导阻滞</span></label><label><input type="radio" name="ecg-choice-4" value="C"><span>C. 心率慢</span></label><label><input type="radio" name="ecg-choice-4" value="D"><span>D. 左心室肥大</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>PR 超过 0.20 秒且仍保持 1∶1 房室传导，符合一度房室传导阻滞。把传导时间和有无脱落分别说清。</p><p class="note">教师 9.9.9-1 P.03；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-5" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 5 · A1</small><h3>当RR间期为0.8秒，心率为（ ）次/分？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-5" value="A"><span>A. 60</span></label><label><input type="radio" name="ecg-choice-5" value="B"><span>B. 75</span></label><label><input type="radio" name="ecg-choice-5" value="C"><span>C. 80</span></label><label><input type="radio" name="ecg-choice-5" value="D"><span>D. 100</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>每分钟 60 秒，60 ÷ 0.8 = 75 次/分。节律明显不齐时，单个 RR 只代表该心动周期。</p><p class="note">教师 9.9.9-1 P.04；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-6" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 6 · A1</small><h3>平均心电轴指的是?</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-6" value="A"><span>A. 额面QRS电轴</span></label><label><input type="radio" name="ecg-choice-6" value="B"><span>B. 额面P电轴</span></label><label><input type="radio" name="ecg-choice-6" value="C"><span>C. 额面T电轴</span></label><label><input type="radio" name="ecg-choice-6" value="D"><span>D. 横面QRS电轴</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>额面平均 QRS 电轴，描述心室除极平均电向量在额面的方向。</p><p class="note">教师 9.9.9-1 P.04；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-7" class="question" data-pool="ecg" data-format="A2"><small class="tag">心电图课堂 · 原题 7 · A2</small><h3>Ⅰ,AVF导联QRS主波都向上,心电轴为?</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-7" value="A"><span>A. 正常</span></label><label><input type="radio" name="ecg-choice-7" value="B"><span>B. 左偏</span></label><label><input type="radio" name="ecg-choice-7" value="C"><span>C. 右偏</span></label><label><input type="radio" name="ecg-choice-7" value="D"><span>D. 不确定</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>在 0° 至 +90° 之间，位于通常的正常象限。</p><p class="note">教师 9.9.9-1 P.05；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-8" class="question" data-pool="ecg" data-format="A2"><small class="tag">心电图课堂 · 原题 8 · A2</small><h3>一患者心电图V1R/S&lt;1,V3&lt;1,V5导联R/S=1,说明该图有?</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-8" value="A"><span>A. 顺时针转位</span></label><label><input type="radio" name="ecg-choice-8" value="B"><span>B. 逆时针转位</span></label><label><input type="radio" name="ecg-choice-8" value="C"><span>C. 正常位</span></label><label><input type="radio" name="ecg-choice-8" value="D"><span>D. 电轴左偏</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>过渡区向左胸导联延迟，题中对应顺时针转位；这是胸前导联过渡区的描述。</p><p class="note">教师 9.9.9-1 P.05；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-9" class="question" data-pool="ecg" data-format="A2"><small class="tag">心电图课堂 · 原题 9 · A2</small><h3>一患者心电图I导联P波有1小格高和2小格宽,请问该P波时间和电压分别是多少秒和MV?</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-9" value="A"><span>A. 0.1;0.1</span></label><label><input type="radio" name="ecg-choice-9" value="B"><span>B. 0.1;0.2</span></label><label><input type="radio" name="ecg-choice-9" value="C"><span>C. 0.08;0.1</span></label><label><input type="radio" name="ecg-choice-9" value="D"><span>D. 0.1;0.08</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>时间 = 2 × 0.04 = 0.08 秒；电压 = 1 × 0.1 = 0.1 mV。</p><p class="note">教师 9.9.9-1 P.06；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-10" class="question" data-pool="ecg" data-format="A1" data-check="yes"><small class="tag">心电图课堂 · 原题 10 · A1</small><h3>如何目测计算心电轴？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-10" value="A"><span>A. 观察I,III导联QRS主波方向或者I,AVF导联QRS主波方向</span></label><label><input type="radio" name="ecg-choice-10" value="B"><span>B. 观察I,II导联QRS主波方向</span></label><label><input type="radio" name="ecg-choice-10" value="C"><span>C. 观察I,II导联P波主波方向</span></label><label><input type="radio" name="ecg-choice-10" value="D"><span>D. 观察II,III导联QRS主波方向</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>比较肢体导联的 QRS 净方向，常从 Ⅰ、aVF 入手；Ⅰ 正而 aVF 负时，可用 Ⅱ 导联进一步判断。</p><p class="note">教师 9.9.9-1 P.06；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-11" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 11 · A1</small><h3>反映心室复极的心电图波形是</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-11" value="A"><span>A. Q波</span></label><label><input type="radio" name="ecg-choice-11" value="B"><span>B. R波</span></label><label><input type="radio" name="ecg-choice-11" value="C"><span>C. T波</span></label><label><input type="radio" name="ecg-choice-11" value="D"><span>D. P波</span></label><label><input type="radio" name="ecg-choice-11" value="E"><span>E. U波</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>T 波。读图时将它与代表心室除极的 QRS 波群区分。</p><p class="note">教师 9.9.9-1 P.07；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-12" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 12 · A1</small><h3>探查电极置于左锁骨中线平第五肋间的胸导联为</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-12" value="A"><span>A. Vl</span></label><label><input type="radio" name="ecg-choice-12" value="B"><span>B. V2</span></label><label><input type="radio" name="ecg-choice-12" value="C"><span>C. V3</span></label><label><input type="radio" name="ecg-choice-12" value="D"><span>D. V4</span></label><label><input type="radio" name="ecg-choice-12" value="E"><span>E. V5</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>V4。先找肋间再找锁骨中线。</p><p class="note">教师 9.9.9-1 P.07；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-13" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 13 · A1</small><h3>探查电极置于左腋前线的胸导联为</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-13" value="A"><span>A. Vl</span></label><label><input type="radio" name="ecg-choice-13" value="B"><span>B. V2</span></label><label><input type="radio" name="ecg-choice-13" value="C"><span>C. V3</span></label><label><input type="radio" name="ecg-choice-13" value="D"><span>D. V4</span></label><label><input type="radio" name="ecg-choice-13" value="E"><span>E. V5</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>V5。原题只写腋前线；实际定位还要与 V4 同一水平。</p><p class="note">教师 9.9.9-1 P.08；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-14" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 14 · A1</small><h3>正常时下列哪一个导联P波必须倒置?( )</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-14" value="A"><span>A. AVR</span></label><label><input type="radio" name="ecg-choice-14" value="B"><span>B. AVL</span></label><label><input type="radio" name="ecg-choice-14" value="C"><span>C. I</span></label><label><input type="radio" name="ecg-choice-14" value="D"><span>D. II</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>aVR。正常心房除极的主方向背离该导联的正极。</p><p class="note">教师 9.9.9-1 P.08；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="ecg-choice-15" class="question" data-pool="ecg" data-format="A1"><small class="tag">心电图课堂 · 原题 15 · A1</small><h3>QRS波中R波指的是</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="ecg-choice-15" value="A"><span>A. QRS波中第一个方向为正的波</span></label><label><input type="radio" name="ecg-choice-15" value="B"><span>B. QRS波中方向为正的波</span></label><label><input type="radio" name="ecg-choice-15" value="C"><span>C. QRS波中第一个方向为负的波</span></label><label><input type="radio" name="ecg-choice-15" value="D"><span>D. QRS波中第二个方向为正的波</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>R 波。若继首次正向波后再有正向偏转，后者记作 R′。</p><p class="note">教师 9.9.9-1 P.09；参考解析以课件与人卫第10版核对。</p></details><button type="button" data-mark hidden>加入回练</button></article>
+</details>
+<details class="group" id="case-pulmonary"><summary>胸肺四种体征组合 <small>· 二类强化</small></summary>
+<article id="rp-1" class="question" data-pool="reinforcement" data-format="A1"><small class="tag">二类强化 · A1 · 自编</small><h3>叩诊浊音的病灶中，哪一项最支持肺泡实变且病变区支气管通畅？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-1" value="A"><span>A. 病变区语音震颤增强</span></label><label><input type="radio" name="rp-1" value="B"><span>B. 病变区语音震颤消失</span></label><label><input type="radio" name="rp-1" value="C"><span>C. 叩诊改为鼓音</span></label><label><input type="radio" name="rp-1" value="D"><span>D. 患侧肋间隙明显膨隆</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>密实肺组织能更好传导语音，仍需通畅支气管把声振动传入。积液区与支气管阻塞区的语颤常弱。</p><p class="note">人卫第10版 P.130–140；教师 8.3-2 P.14、18–19</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-2" class="question" data-pool="reinforcement" data-format="A2"><small class="tag">二类强化 · A2 · 自编</small><h3>一侧胸壁呼吸动度减弱，患区叩浊、语音震颤弱，气管向患侧偏。哪一项最能统一这组体征？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-2" value="A"><span>A. 大量单侧胸腔积液</span></label><label><input type="radio" name="rp-2" value="B"><span>B. 单侧气胸</span></label><label><input type="radio" name="rp-2" value="C"><span>C. 阻塞性肺不张</span></label><label><input type="radio" name="rp-2" value="D"><span>D. 支气管通畅的局灶性实变</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>阻塞降低语音的传入，肺容积减少可牵拉气管向患侧。大量积液造成的占位通常把纵隔推向健侧。</p><p class="note">人卫第10版 P.130–140；教师 8.3-2 P.14、18–19</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-3" class="question" data-pool="reinforcement" data-format="A2"><small class="tag">二类强化 · A2 · 自编</small><h3>胸部一侧呼吸音和语音震颤明显减弱，叩诊呈鼓音。四项中哪一项最符合？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-3" value="A"><span>A. 同侧肺泡实变</span></label><label><input type="radio" name="rp-3" value="B"><span>B. 同侧胸膜腔积气</span></label><label><input type="radio" name="rp-3" value="C"><span>C. 同侧胸膜腔积液</span></label><label><input type="radio" name="rp-3" value="D"><span>D. 同侧阻塞性肺不张</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>胸膜腔气体使叩诊偏鼓，并妨碍呼吸音和语音震颤传向胸壁。</p><p class="note">人卫第10版 P.130–140；教师 8.3-2 P.14、18–19</p></details><button type="button" data-mark hidden>加入回练</button></article>
+</details>
+<details class="group" id="case-auscultation"><summary>心音、杂音与周围血管征 <small>· 二类强化</small></summary>
+<article id="rp-4" class="question" data-pool="reinforcement" data-format="A1"><small class="tag">二类强化 · A1 · 自编</small><h3>在仍有有效心房收缩时，舒张末期血流冲入顺应性下降的心室，常与哪一额外心音有关？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-4" value="A"><span>A. S3</span></label><label><input type="radio" name="rp-4" value="B"><span>B. 二尖瓣开放拍击音</span></label><label><input type="radio" name="rp-4" value="C"><span>C. S4</span></label><label><input type="radio" name="rp-4" value="D"><span>D. 收缩早期喷射音</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>S4 与心房收缩时向低顺应性心室充盈有关。S3 出现在舒张早期快速充盈时。</p><p class="note">教师 9.3.3-1 P.3–12、9.3.4-1 P.11–12、9.4-1 P.9–10</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-5" class="question" data-pool="reinforcement" data-format="A2"><small class="tag">二类强化 · A2 · 自编</small><h3>触诊颈动脉以确定收缩期。心尖区听到粗糙的全收缩期吹风样杂音，向左腋下传导。最相符的瓣膜病变是？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-5" value="A"><span>A. 主动脉瓣狭窄</span></label><label><input type="radio" name="rp-5" value="B"><span>B. 二尖瓣关闭不全</span></label><label><input type="radio" name="rp-5" value="C"><span>C. 二尖瓣狭窄</span></label><label><input type="radio" name="rp-5" value="D"><span>D. 主动脉瓣关闭不全</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>收缩期二尖瓣应关闭，关闭不全产生返流。心尖最响并向左腋下传导支持这一判断。</p><p class="note">教师 9.3.3-1 P.3–12、9.3.4-1 P.11–12、9.4-1 P.9–10</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-6" class="question" data-pool="reinforcement" data-format="A1"><small class="tag">二类强化 · A1 · 自编</small><h3>外周动脉脉搏骤起骤落，提示脉压增大时的典型脉搏名称是？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-6" value="A"><span>A. 交替脉</span></label><label><input type="radio" name="rp-6" value="B"><span>B. 奇脉</span></label><label><input type="radio" name="rp-6" value="C"><span>C. 重搏脉</span></label><label><input type="radio" name="rp-6" value="D"><span>D. 水冲脉</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>水冲脉表现为脉搏迅速升起并迅速回落。交替脉的特征是强、弱脉搏交替。</p><p class="note">教师 9.3.3-1 P.3–12、9.3.4-1 P.11–12、9.4-1 P.9–10</p></details><button type="button" data-mark hidden>加入回练</button></article>
+</details>
+<details class="group" id="case-coagulation"><summary>止血功能与肾功能配伍 <small>· 二类强化</small></summary>
+<article id="rp-7" class="question" data-pool="reinforcement" data-format="B"><small class="tag">二类强化 · B · 自编</small><h3>用于课堂途径筛检。PT 延长，APTT 正常。首先考虑哪一途径异常？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-7" value="A"><span>A. 远端肾小管浓缩功能异常</span></label><label><input type="radio" name="rp-7" value="B"><span>B. 凝血外源途径异常</span></label><label><input type="radio" name="rp-7" value="C"><span>C. 凝血内源途径异常</span></label><label><input type="radio" name="rp-7" value="D"><span>D. 肾小球滤过功能下降</span></label><label><input type="radio" name="rp-7" value="E"><span>E. 全面凝血激活与消耗</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>PT 对外源凝血途径相关异常较敏感。解释实际结果还需考虑药物、标本和共同途径。</p><p class="note">教师 12.2-1 P.14–15、P.30、P.34；12.6-3 P.17、P.27</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-8" class="question" data-pool="reinforcement" data-format="B"><small class="tag">二类强化 · B · 自编</small><h3>用于课堂途径筛检。APTT 延长，PT 正常。首先考虑哪一途径异常？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-8" value="A"><span>A. 远端肾小管浓缩功能异常</span></label><label><input type="radio" name="rp-8" value="B"><span>B. 凝血外源途径异常</span></label><label><input type="radio" name="rp-8" value="C"><span>C. 凝血内源途径异常</span></label><label><input type="radio" name="rp-8" value="D"><span>D. 肾小球滤过功能下降</span></label><label><input type="radio" name="rp-8" value="E"><span>E. 全面凝血激活与消耗</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>APTT 对内源凝血途径相关异常较敏感。药物或抑制物也可使试验延长。</p><p class="note">教师 12.2-1 P.14–15、P.30、P.34；12.6-3 P.17、P.27</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-9" class="question" data-pool="reinforcement" data-format="B"><small class="tag">二类强化 · B · 自编</small><h3>评估昼夜尿量及尿比密变化，目的是判断哪一种功能异常？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-9" value="A"><span>A. 远端肾小管浓缩功能异常</span></label><label><input type="radio" name="rp-9" value="B"><span>B. 凝血外源途径异常</span></label><label><input type="radio" name="rp-9" value="C"><span>C. 凝血内源途径异常</span></label><label><input type="radio" name="rp-9" value="D"><span>D. 肾小球滤过功能下降</span></label><label><input type="radio" name="rp-9" value="E"><span>E. 全面凝血激活与消耗</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>在规定测量条件下，昼夜尿量与尿比密变化帮助判断远端肾小管的浓缩、稀释功能。</p><p class="note">教师 12.2-1 P.14–15、P.30、P.34；12.6-3 P.17、P.27</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-10" class="question" data-pool="reinforcement" data-format="A2"><small class="tag">二类强化 · A2 · 自编</small><h3>感染恶化伴皮肤出血。复查见血小板下降、PT 延长、纤维蛋白原下降和 D-二聚体升高。哪一机制最能解释这组趋势？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-10" value="A"><span>A. 单纯血小板破坏</span></label><label><input type="radio" name="rp-10" value="B"><span>B. 凝血激活、消耗并伴继发性纤溶增强</span></label><label><input type="radio" name="rp-10" value="C"><span>C. 单纯失水造成血液浓缩</span></label><label><input type="radio" name="rp-10" value="D"><span>D. 孤立性因子Ⅷ缺乏</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>结果组合支持广泛凝血激活、止血成分消耗和继发性纤溶。单项 D-二聚体升高的特异性有限。</p><p class="note">教师 12.2-1 P.14–15、P.30、P.34；12.6-3 P.17、P.27</p></details><button type="button" data-mark hidden>加入回练</button></article>
+</details>
+<details class="group" id="case-ischemia"><summary>胸痛与相邻导联总病例 <small>· 二类强化</small></summary>
+<article id="rp-11" class="question" data-pool="reinforcement" data-format="A3A4"><small class="tag">二类强化 · A3A4 · 自编</small><p class="sub" data-shared-case>病例共用题干。一位成年人突然持续胸部压榨痛，伴出汗。首张 ECG 的Ⅱ、Ⅲ、aVF 导联出现相邻的 ST 段抬高。</p><h3>这组导联支持优先定位在哪一壁？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-11" value="A"><span>A. 前间壁</span></label><label><input type="radio" name="rp-11" value="B"><span>B. 下壁</span></label><label><input type="radio" name="rp-11" value="C"><span>C. 高侧壁</span></label><label><input type="radio" name="rp-11" value="D"><span>D. 后壁</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>相邻的Ⅱ、Ⅲ、aVF 导联主要观察下壁。需要同时结合临床与相邻导联变化。</p><p class="note">教师 9.7-1、9.9.7-1 P.38–40、12.8-1 P.36–37；人卫第10版 P.372–373</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-12" class="question" data-pool="reinforcement" data-format="A3A4"><small class="tag">二类强化 · A3A4 · 自编</small><p class="sub" data-shared-case>病例共用题干。一位成年人突然持续胸部压榨痛，伴出汗。首张 ECG 的Ⅱ、Ⅲ、aVF 导联出现相邻的 ST 段抬高。</p><h3>若后续肌钙蛋白呈动态升高，这项结果增加了哪一条证据？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-12" value="A"><span>A. 动态心肌损伤</span></label><label><input type="radio" name="rp-12" value="B"><span>B. 肺部语音传导增强</span></label><label><input type="radio" name="rp-12" value="C"><span>C. 单独证明病灶位于右心房</span></label><label><input type="radio" name="rp-12" value="D"><span>D. 独立确定是哪支冠状动脉闭塞</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>肌钙蛋白的动态变化用于识别急性心肌损伤；该病例的缺血性胸痛和相邻导联改变支持缺血病因。</p><p class="note">教师 9.7-1、9.9.7-1 P.38–40、12.8-1 P.36–37；人卫第10版 P.372–373</p></details><button type="button" data-mark hidden>加入回练</button></article>
+</details>
+<details class="group" id="case-conduction"><summary>房室传导序贯病例 <small>· 二类强化</small></summary>
+<article id="rp-13" class="question" data-pool="reinforcement" data-format="A3A4"><small class="tag">二类强化 · A3A4 · 自编</small><p class="sub" data-shared-case>病例共用题干。成人静息心电图节律规则，PR 间期 0.28 s，每个 P 波后均有 QRS 波群。</p><h3>首次记录最符合哪项？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-13" value="A"><span>A. 二度Ⅰ型房室传导阻滞</span></label><label><input type="radio" name="rp-13" value="B"><span>B. 完全性房室传导阻滞</span></label><label><input type="radio" name="rp-13" value="C"><span>C. 一度房室传导阻滞</span></label><label><input type="radio" name="rp-13" value="D"><span>D. 房颤</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>所有 P 波均下传而 PR 延长，符合一度房室传导阻滞的心电表现。</p><p class="note">教师 9.9.8-1 P.65–66、P.112；人卫第10版 P.459</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-14" class="question" data-pool="reinforcement" data-format="A3A4"><small class="tag">二类强化 · A3A4 · 自编</small><p class="sub" data-shared-case>病例共用题干。成人静息心电图节律规则，PR 间期 0.28 s，每个 P 波后均有 QRS 波群。</p><h3>新记录改为 PR 逐搏延长，直到一个 P 波后无 QRS，随后重复。哪项更符合此记录？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-14" value="A"><span>A. 二度Ⅰ型房室传导阻滞</span></label><label><input type="radio" name="rp-14" value="B"><span>B. 一度房室传导阻滞</span></label><label><input type="radio" name="rp-14" value="C"><span>C. 窦性心动过缓</span></label><label><input type="radio" name="rp-14" value="D"><span>D. 短 PR 间期</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>文氏型过程有 PR 逐渐延长，随后一次下传脱漏，然后再开始新周期。</p><p class="note">教师 9.9.8-1 P.65–66、P.112；人卫第10版 P.459</p></details><button type="button" data-mark hidden>加入回练</button></article>
+</details>
+<details class="group" id="case-neurology"><summary>意识与反射 <small>· 二类强化</small></summary>
+<article id="rp-15" class="question" data-pool="reinforcement" data-format="A2"><small class="tag">二类强化 · A2 · 自编</small><h3>成年人下肢无力、膝反射亢进，划足底外缘时拇趾背伸并伴其余各趾扇形展开。哪一解释最符合？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-15" value="A"><span>A. 成人正常跖反射</span></label><label><input type="radio" name="rp-15" value="B"><span>B. 孤立的感觉末梢损害</span></label><label><input type="radio" name="rp-15" value="C"><span>C. 锥体束病变相关病理反射</span></label><label><input type="radio" name="rp-15" value="D"><span>D. 此现象证明小脑共济失调</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>此表现符合成人 Babinski 征。结合肌力及深反射方向，优先考虑锥体束病变。</p><p class="note">教师 11.5-1 P.13–16、11.7-1 P.9–12；人卫第10版 第三篇第九章</p></details><button type="button" data-mark hidden>加入回练</button></article>
+<article id="rp-16" class="question" data-pool="reinforcement" data-format="A2"><small class="tag">二类强化 · A2 · 自编</small><h3>呼唤即能唤醒，能答简单问题，停止刺激又很快入睡。最符合哪种意识障碍表现？</h3><fieldset class="choices"><legend>作答</legend><label><input type="radio" name="rp-16" value="A"><span>A. 嗜睡</span></label><label><input type="radio" name="rp-16" value="B"><span>B. 昏睡</span></label><label><input type="radio" name="rp-16" value="C"><span>C. 深昏迷</span></label><label><input type="radio" name="rp-16" value="D"><span>D. 谵妄</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span><details class="solution"><summary>核对答案</summary><p>嗜睡者可以被普通刺激唤醒并作短暂应答。更深的昏睡通常需要较强刺激。</p><p class="note">教师 11.5-1 P.13–16、11.7-1 P.9–12；人卫第10版 第三篇第九章</p></details><button type="button" data-mark hidden>加入回练</button></article>
 </details>
 <details class="group" id="ecg"><summary>心电图课堂作业 · 15 道口述练习</summary><p>按学习通 9.9.9《心电图课堂作业》题序改为闭卷提问。第 2–9 页有原题和选项，参考解析由学习台编写。课堂课件题与平台已批作业分别计数。</p><article id="ecg-q1" class="question"><small>课件第 2 页 · 原题 1</small><h3>标定为 10 mm/mV，纵向一小格相当于多少电压？</h3><details class="solution"><summary>查看解析</summary><p>1 mm ÷ 10 mm/mV = 0.1 mV。先看定标，再报振幅。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q2" class="question"><small>课件第 2 页 · 原题 2</small><h3>QT 间期能否脱离心率，用一个固定秒数判正常？</h3><details class="solution"><summary>查看解析</summary><p>课件第 2 题的选项中有 0.32–0.44 秒。QT 随心率变化，解释实测值要考虑心率与校正方法，不能把该选项当所有人的正常界限。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q3" class="question"><small>课件第 3 页 · 原题 3</small><h3>纸速为 25 mm/s，横向一小格等于多久？</h3><details class="solution"><summary>查看解析</summary><p>1 mm ÷ 25 mm/s = 0.04 秒。若纸速加倍，同样一格代表的时间减半。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q4" class="question"><small>课件第 3 页 · 原题 4</small><h3>成年人的 PR 间期为 0.28 秒，每个 P 波后均有 QRS，这提示什么？</h3><details class="solution"><summary>查看解析</summary><p>PR 超过 0.20 秒且仍保持 1∶1 房室传导，符合一度房室传导阻滞。把传导时间和有无脱落分别说清。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q5" class="question"><small>课件第 4 页 · 原题 5</small><h3>规则心律，RR 为 0.8 秒，心率是多少？</h3><details class="solution"><summary>查看解析</summary><p>每分钟 60 秒，60 ÷ 0.8 = 75 次/分。节律明显不齐时，单个 RR 只代表该心动周期。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q6" class="question"><small>课件第 4 页 · 原题 6</small><h3>通常所说的平均心电轴指哪一平面、哪一组波？</h3><details class="solution"><summary>查看解析</summary><p>额面平均 QRS 电轴，描述心室除极平均电向量在额面的方向。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q7" class="question"><small>课件第 5 页 · 原题 7</small><h3>Ⅰ 和 aVF 导联 QRS 主波均向上，电轴落在哪个象限？</h3><details class="solution"><summary>查看解析</summary><p>在 0° 至 +90° 之间，位于通常的正常象限。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q8" class="question"><small>课件第 5 页 · 原题 8</small><h3>胸前导联 R/S 过渡直到 V5 才出现，按本题术语怎样描述？</h3><details class="solution"><summary>查看解析</summary><p>过渡区向左胸导联延迟，题中对应顺时针转位；这是胸前导联过渡区的描述。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q9" class="question"><small>课件第 6 页 · 原题 9</small><h3>标准纸速和增益下，P 波宽两格、高一格。分别换算。</h3><details class="solution"><summary>查看解析</summary><p>时间 = 2 × 0.04 = 0.08 秒；电压 = 1 × 0.1 = 0.1 mV。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q10" class="question"><small>课件第 6 页 · 原题 10</small><h3>目测额面电轴时，看哪组导联、哪一组波？</h3><details class="solution"><summary>查看解析</summary><p>比较肢体导联的 QRS 净方向，常从 Ⅰ、aVF 入手；Ⅰ 正而 aVF 负时，可用 Ⅱ 导联进一步判断。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q11" class="question"><small>课件第 7 页 · 原题 11</small><h3>哪一个波形主要反映心室复极？</h3><details class="solution"><summary>查看解析</summary><p>T 波。读图时将它与代表心室除极的 QRS 波群区分。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q12" class="question"><small>课件第 7 页 · 原题 12</small><h3>左锁骨中线与第五肋间交点是哪一个胸导联？</h3><details class="solution"><summary>查看解析</summary><p>V4。先找肋间再找锁骨中线。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q13" class="question"><small>课件第 8 页 · 原题 13</small><h3>与 V4 在同一水平、位于左腋前线的是哪一个胸导联？</h3><details class="solution"><summary>查看解析</summary><p>V5。原题只写腋前线；实际定位还要与 V4 同一水平。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q14" class="question"><small>课件第 8 页 · 原题 14</small><h3>正常窦性 P 波在哪个加压肢体导联呈倒置？</h3><details class="solution"><summary>查看解析</summary><p>aVR。正常心房除极的主方向背离该导联的正极。</p></details><button type="button" hidden data-mark>加入回练</button></article><article id="ecg-q15" class="question"><small>课件第 9 页 · 原题 15</small><h3>QRS 波群里第一个正向偏转叫什么？</h3><details class="solution"><summary>查看解析</summary><p>R 波。若继首次正向波后再有正向偏转，后者记作 R′。</p></details><button type="button" hidden data-mark>加入回练</button></article><p><a href="materials.html#source-9">回查心电图课堂课件</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/19228821/">QT 测量及校正的学会声明</a></p></details>  </section>
 </main>

@@ -1,0 +1,245 @@
+[
+  {
+    "id": "ecg-choice-1",
+    "number": 1,
+    "page": 2,
+    "type": "A1",
+    "stem": "一般情况下心电图记录纸上一小格代表电压为( )MV:",
+    "options": [
+      "0.2",
+      "0.05",
+      "0.1",
+      "0.4"
+    ],
+    "answer": "C",
+    "explain": "1 mm ÷ 10 mm/mV = 0.1 mV。先看定标，再报振幅。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-2",
+    "number": 2,
+    "page": 2,
+    "type": "A1",
+    "stem": "QT间期正常为( )秒?",
+    "options": [
+      "0.12-0.20",
+      "0.32-0.44",
+      "0.40-0.60",
+      "0.12"
+    ],
+    "answer": "B",
+    "explain": "课件第 2 题的选项中有 0.32–0.44 秒。QT 随心率变化，解释实测值要考虑心率与校正方法，不能把该选项当所有人的正常界限。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-3",
+    "number": 3,
+    "page": 3,
+    "type": "A1",
+    "stem": "心电图记录纸上一小格代表时间为( )秒:",
+    "options": [
+      "0.02",
+      "0.04",
+      "0.06",
+      "0.08"
+    ],
+    "answer": "B",
+    "explain": "1 mm ÷ 25 mm/s = 0.04 秒。若纸速加倍，同样一格代表的时间减半。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-4",
+    "number": 4,
+    "page": 3,
+    "type": "A2",
+    "stem": "一25岁女性患者心电图PR间期时间为0.28秒,其余都正常,此心电图是?",
+    "options": [
+      "正常",
+      "一度房室传导阻滞",
+      "心率慢",
+      "左心室肥大"
+    ],
+    "answer": "B",
+    "explain": "PR 超过 0.20 秒且仍保持 1∶1 房室传导，符合一度房室传导阻滞。把传导时间和有无脱落分别说清。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-5",
+    "number": 5,
+    "page": 4,
+    "type": "A1",
+    "stem": "当RR间期为0.8秒，心率为（ ）次/分？",
+    "options": [
+      "60",
+      "75",
+      "80",
+      "100"
+    ],
+    "answer": "B",
+    "explain": "每分钟 60 秒，60 ÷ 0.8 = 75 次/分。节律明显不齐时，单个 RR 只代表该心动周期。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-6",
+    "number": 6,
+    "page": 4,
+    "type": "A1",
+    "stem": "平均心电轴指的是?",
+    "options": [
+      "额面QRS电轴",
+      "额面P电轴",
+      "额面T电轴",
+      "横面QRS电轴"
+    ],
+    "answer": "A",
+    "explain": "额面平均 QRS 电轴，描述心室除极平均电向量在额面的方向。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-7",
+    "number": 7,
+    "page": 5,
+    "type": "A2",
+    "stem": "Ⅰ,AVF导联QRS主波都向上,心电轴为?",
+    "options": [
+      "正常",
+      "左偏",
+      "右偏",
+      "不确定"
+    ],
+    "answer": "A",
+    "explain": "在 0° 至 +90° 之间，位于通常的正常象限。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-8",
+    "number": 8,
+    "page": 5,
+    "type": "A2",
+    "stem": "一患者心电图V1R/S<1,V3<1,V5导联R/S=1,说明该图有?",
+    "options": [
+      "顺时针转位",
+      "逆时针转位",
+      "正常位",
+      "电轴左偏"
+    ],
+    "answer": "A",
+    "explain": "过渡区向左胸导联延迟，题中对应顺时针转位；这是胸前导联过渡区的描述。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-9",
+    "number": 9,
+    "page": 6,
+    "type": "A2",
+    "stem": "一患者心电图I导联P波有1小格高和2小格宽,请问该P波时间和电压分别是多少秒和MV?",
+    "options": [
+      "0.1;0.1",
+      "0.1;0.2",
+      "0.08;0.1",
+      "0.1;0.08"
+    ],
+    "answer": "C",
+    "explain": "时间 = 2 × 0.04 = 0.08 秒；电压 = 1 × 0.1 = 0.1 mV。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-10",
+    "number": 10,
+    "page": 6,
+    "type": "A1",
+    "stem": "如何目测计算心电轴？",
+    "options": [
+      "观察I,III导联QRS主波方向或者I,AVF导联QRS主波方向",
+      "观察I,II导联QRS主波方向",
+      "观察I,II导联P波主波方向",
+      "观察II,III导联QRS主波方向"
+    ],
+    "answer": "A",
+    "explain": "比较肢体导联的 QRS 净方向，常从 Ⅰ、aVF 入手；Ⅰ 正而 aVF 负时，可用 Ⅱ 导联进一步判断。",
+    "review": true
+  },
+  {
+    "id": "ecg-choice-11",
+    "number": 11,
+    "page": 7,
+    "type": "A1",
+    "stem": "反映心室复极的心电图波形是",
+    "options": [
+      "Q波",
+      "R波",
+      "T波",
+      "P波",
+      "U波"
+    ],
+    "answer": "C",
+    "explain": "T 波。读图时将它与代表心室除极的 QRS 波群区分。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-12",
+    "number": 12,
+    "page": 7,
+    "type": "A1",
+    "stem": "探查电极置于左锁骨中线平第五肋间的胸导联为",
+    "options": [
+      "Vl",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "answer": "D",
+    "explain": "V4。先找肋间再找锁骨中线。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-13",
+    "number": 13,
+    "page": 8,
+    "type": "A1",
+    "stem": "探查电极置于左腋前线的胸导联为",
+    "options": [
+      "Vl",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "answer": "E",
+    "explain": "V5。原题只写腋前线；实际定位还要与 V4 同一水平。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-14",
+    "number": 14,
+    "page": 8,
+    "type": "A1",
+    "stem": "正常时下列哪一个导联P波必须倒置?( )",
+    "options": [
+      "AVR",
+      "AVL",
+      "I",
+      "II"
+    ],
+    "answer": "A",
+    "explain": "aVR。正常心房除极的主方向背离该导联的正极。",
+    "review": false
+  },
+  {
+    "id": "ecg-choice-15",
+    "number": 15,
+    "page": 9,
+    "type": "A1",
+    "stem": "QRS波中R波指的是",
+    "options": [
+      "QRS波中第一个方向为正的波",
+      "QRS波中方向为正的波",
+      "QRS波中第一个方向为负的波",
+      "QRS波中第二个方向为正的波"
+    ],
+    "answer": "A",
+    "explain": "R 波。若继首次正向波后再有正向偏转，后者记作 R′。",
+    "review": false
+  }
+]

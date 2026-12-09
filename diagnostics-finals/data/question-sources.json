@@ -1,0 +1,81 @@
+{
+  "school": [
+    {
+      "title": "脊柱四肢神经检查",
+      "questions": 10,
+      "options_complete": 10,
+      "conflicts": 0,
+      "types": {
+        "单选题": 10
+      }
+    },
+    {
+      "title": "一般状态头颈部检查课后作业",
+      "questions": 10,
+      "options_complete": 10,
+      "conflicts": 0,
+      "types": {
+        "单选题": 10
+      }
+    },
+    {
+      "title": "血尿",
+      "questions": 8,
+      "options_complete": 8,
+      "conflicts": 4,
+      "types": {
+        "单选题": 8
+      }
+    },
+    {
+      "title": "呕血",
+      "questions": 10,
+      "options_complete": 10,
+      "conflicts": 0,
+      "types": {
+        "单选题": 7,
+        "多选题": 1,
+        "判断题": 2
+      }
+    },
+    {
+      "title": "黄疸课后作业",
+      "questions": 10,
+      "options_complete": 10,
+      "conflicts": 9,
+      "types": {
+        "单选题": 10
+      }
+    }
+  ],
+  "missing_papers": [
+    "症状学复习（一）",
+    "症状学复习（二）",
+    "胸肺部体格检查作业",
+    "心脏检查",
+    "腹部检查作业"
+  ],
+  "source_questions": 48,
+  "types": {
+    "单选题": 45,
+    "多选题": 1,
+    "判断题": 2
+  },
+  "conflicts": 13,
+  "questions_needing_review": 15,
+  "exercise_chapters": 65,
+  "exercise_chapters_with_explicit_objectives": 65,
+  "exercise_objective_headers": {
+    "目标": 45,
+    "要求": 20
+  },
+  "exercise_types_by_chapter": {
+    "A1": 62,
+    "A2": 46,
+    "A3A4": 31,
+    "B": 51,
+    "B1": 35,
+    "B2": 26
+  },
+  "exercise_chapters_with_explicit_multi_choice": 0
+}

@@ -1775,6 +1775,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filter = byId('filter');
   const groupFilter = byId('flow-group');
   const size = byId('flow-size');
+  const scopeFilters = [...document.querySelectorAll('select[data-flow-scope]')];
   const groupNodes = [...paper.querySelectorAll('details.group')];
   const groups = groupNodes.map((element, index) => ({
     element,
@@ -1785,6 +1786,7 @@ document.addEventListener("DOMContentLoaded", () => {
     element,
     group,
     stem: element.querySelector('h3').textContent,
+    sharedCase: element.querySelector('[data-shared-case]')?.textContent,
     tag: element.querySelector('.tag, small')?.textContent || group.title,
     mark: element.querySelector('[data-mark]'),
     grade: element.querySelector('[data-grade]'),
@@ -1807,10 +1809,19 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const group of groups) groupFilter.add(new Option(group.title, group.key));
 
   const marked = card => card.mark.getAttribute('aria-pressed') === 'true';
+  const matchesScope = (control, card) => {
+    if (control.value === 'all') return true;
+    const values = control.selectedOptions[0]?.dataset.flowValues?.split(/\s+/) ?? [control.value];
+    return values.includes(card.element.dataset[control.dataset.flowScope]);
+  };
+  const resetScopes = () => {
+    for (const control of scopeFilters) control.value = 'all';
+  };
   const scope = () => cards.filter(card => (
     (groupFilter.value === 'all' || card.group.key === groupFilter.value)
     && (filter.value !== 'again' || marked(card))
     && (filter.value !== 'check' || card.element.dataset.check)
+    && scopeFilters.every(control => matchesScope(control, card))
   ));
   const current = () => round.cards[round.cursor];
   const stopAuto = () => clearTimeout(autoTimer);
@@ -1818,7 +1829,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateFilter() {
     const groupName = groups.find(group => group.key === groupFilter.value)?.title || '全部题目';
     const scopeName = filter.value === 'all' ? groupName : filter.selectedOptions[0].textContent;
-    byId('filter-summary').textContent = `${scopeName} · ${size.value === 'all' ? '全部' : size.value + ' 题'}`;
+    const selectedScopes = scopeFilters.filter(control => control.value !== 'all')
+      .map(control => control.selectedOptions[0].dataset.short ?? control.selectedOptions[0].textContent);
+    byId('filter-summary').textContent = [scopeName, ...selectedScopes, size.value === 'all' ? '全部' : size.value + ' 题'].join(' · ');
     byId('menu-wrong-count').textContent = `${cards.filter(marked).length} 题`;
     byId('count').textContent = `${scope().length} 题`;
   }
@@ -1901,7 +1914,9 @@ document.addEventListener("DOMContentLoaded", () => {
       badge.dataset.kind = 'recall';
       top.append(badge);
     }
-    prompt.append(top, node('h2', card.stem, 'flow-stem'));
+    prompt.append(top);
+    if (card.sharedCase) prompt.append(node('p', card.sharedCase, 'sub'));
+    prompt.append(node('h2', card.stem, 'flow-stem'));
 
     if (card.grade && card.options.length) {
       const options = node('div', '', 'flow-options');
@@ -2036,7 +2051,7 @@ document.addEventListener("DOMContentLoaded", () => {
     start();
     focusPractice();
   };
-  for (const control of [filter, groupFilter, size]) control.addEventListener('change', () => {
+  for (const control of [filter, groupFilter, size, ...scopeFilters]) control.addEventListener('change', () => {
     updateFilter();
     if (mode === 'paper') renderPaper();
   });
@@ -2066,6 +2081,7 @@ document.addEventListener("DOMContentLoaded", () => {
   byId('menu-wrong-btn').onclick = () => {
     filter.value = 'again';
     groupFilter.value = 'all';
+    resetScopes();
     closeMenu();
     toggleDrawer(false);
     setMode('flow');
@@ -2114,6 +2130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!linkedGroup) return;
     filter.value = 'all';
     groupFilter.value = linkedGroup.key;
+    resetScopes();
     const list = scope();
     const offset = linkedCard ? list.indexOf(linkedCard) : 0;
     start(list, offset);

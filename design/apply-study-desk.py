@@ -20,6 +20,8 @@ PAGES = {
     "diagnostics-finals/index.html": "diagnosis-index",
     "diagnostics-finals/plan.html": "diagnosis-plan",
     "diagnostics-finals/practice.html": "diagnosis-practice",
+    "diagnostics-finals/outline.html": "diagnosis-outline",
+    "diagnostics-finals/cards.html": "diagnosis-cards",
     "diagnostics-finals/materials.html": "diagnosis-materials",
     "真题卡片.html": "imaging-exam",
     "阅片列表.html": "imaging-list",
