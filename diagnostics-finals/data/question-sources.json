@@ -46,23 +46,70 @@
       "types": {
         "单选题": 10
       }
+    },
+    {
+      "title": "腹部检查作业",
+      "questions": 27,
+      "options_complete": 27,
+      "conflicts": 0,
+      "types": {
+        "单选题": 27
+      },
+      "practice_cards_added": 27
+    },
+    {
+      "title": "心脏检查",
+      "questions": 10,
+      "options_complete": 10,
+      "conflicts": 0,
+      "types": {
+        "单选题": 9,
+        "多选题": 1
+      },
+      "practice_cards_added": 10
+    },
+    {
+      "title": "胸肺部体格检查作业",
+      "questions": 20,
+      "options_complete": 20,
+      "conflicts": 0,
+      "types": {
+        "单选题": 20
+      },
+      "practice_cards_added": 20
+    },
+    {
+      "title": "症状学复习（二）",
+      "questions": 37,
+      "options_complete": 37,
+      "conflicts": 0,
+      "types": {
+        "单选题": 27,
+        "多选题": 10
+      },
+      "practice_cards_added": 34
+    },
+    {
+      "title": "症状学复习（一）",
+      "questions": 31,
+      "options_complete": 31,
+      "conflicts": 0,
+      "types": {
+        "单选题": 29,
+        "多选题": 2
+      },
+      "practice_cards_added": 31
     }
   ],
-  "missing_papers": [
-    "症状学复习（一）",
-    "症状学复习（二）",
-    "胸肺部体格检查作业",
-    "心脏检查",
-    "腹部检查作业"
-  ],
-  "source_questions": 48,
+  "missing_papers": [],
+  "source_questions": 173,
   "types": {
-    "单选题": 45,
-    "多选题": 1,
+    "单选题": 157,
+    "多选题": 14,
     "判断题": 2
   },
   "conflicts": 13,
-  "questions_needing_review": 15,
+  "questions_needing_review": 19,
   "exercise_chapters": 65,
   "exercise_chapters_with_explicit_objectives": 65,
   "exercise_objective_headers": {
@@ -77,5 +124,29 @@
     "B1": 35,
     "B2": 26
   },
-  "exercise_chapters_with_explicit_multi_choice": 0
+  "exercise_chapters_with_explicit_multi_choice": 0,
+  "practice_cards": 170,
+  "shared_questions": [
+    {
+      "assignment": "症状学复习（二）",
+      "number": 16,
+      "card": "g5-q5"
+    },
+    {
+      "assignment": "症状学复习（二）",
+      "number": 20,
+      "card": "g5-q1"
+    },
+    {
+      "assignment": "症状学复习（二）",
+      "number": 21,
+      "card": "g5-q7"
+    }
+  ],
+  "practice_types": {
+    "单选题": 154,
+    "多选题": 14,
+    "判断题": 2
+  },
+  "new_questions_needing_review": 4
 }

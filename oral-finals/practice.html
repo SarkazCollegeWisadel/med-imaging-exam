@@ -1788,6 +1788,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tag: element.querySelector('.tag, small')?.textContent || group.title,
     mark: element.querySelector('[data-mark]'),
     grade: element.querySelector('[data-grade]'),
+    multiple: Boolean(element.querySelector('.choices input[type="checkbox"]')),
     reply: element.querySelector('.reply'),
     solution: element.querySelector('.solution'),
     options: [...element.querySelectorAll('.choices input')].map(input => ({
@@ -1882,14 +1883,27 @@ document.addEventListener("DOMContentLoaded", () => {
     round.results.set(card, outcome);
   }
 
-  function choose(card, option) {
+  function submitChoice(card) {
     if (!card.grade || round.results.has(card)) return;
-    option.input.checked = true;
     verifyChoice(card);
     render();
     if (round.results.get(card) === 'right' && autoSwitch.checked) {
       autoTimer = setTimeout(() => step(1), 950);
     }
+  }
+
+  function choose(card, option) {
+    if (!card.grade || round.results.has(card)) return;
+    if (card.multiple) {
+      option.input.checked = !option.input.checked;
+      const row = stage.querySelectorAll('.flow-opt')[card.options.indexOf(option)];
+      row.setAttribute('aria-pressed', String(option.input.checked));
+      row.classList.toggle('is-picked', option.input.checked);
+      stage.querySelector('.flow-submit-choice').disabled = !card.options.some(({ input }) => input.checked);
+      return;
+    }
+    option.input.checked = true;
+    submitChoice(card);
   }
 
   function step(delta) {
@@ -1922,15 +1936,25 @@ document.addEventListener("DOMContentLoaded", () => {
         const { input, label } = option;
         const row = button('', () => choose(card, option), 'flow-opt');
         row.append(node('span', input.value, 'flow-opt-key'), node('span', label));
+        if (card.multiple) row.setAttribute('aria-pressed', String(input.checked));
         if (outcome) {
           row.disabled = true;
-          if (!reviewOnly && card.grade.dataset.grade === input.value) row.classList.add('is-correct');
+          const correct = card.multiple ? card.grade.dataset.grade.includes(input.value)
+            : card.grade.dataset.grade === input.value;
+          if (!reviewOnly && correct) row.classList.add('is-correct');
           else if (!reviewOnly && input.checked) row.classList.add('is-miss');
           else if (input.checked) row.classList.add('is-picked');
-        }
+        } else if (card.multiple && input.checked) row.classList.add('is-picked');
         options.append(row);
       }
       prompt.append(options);
+      if (card.multiple && !outcome) {
+        const actions = node('div', '', 'flow-summary-actions');
+        const submit = button('核对作答', () => submitChoice(card), 'primary flow-submit-choice');
+        submit.disabled = !card.options.some(({ input }) => input.checked);
+        actions.append(submit);
+        prompt.append(actions);
+      }
     } else if (!outcome) {
       const actions = node('div', '', 'flow-summary-actions');
       actions.append(button('翻开参考要点', () => {
@@ -2107,6 +2131,9 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (round.results.has(card) && (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowRight')) {
       event.preventDefault();
       step(1);
+    } else if (card.multiple && event.key === 'Enter' && card.options.some(({ input }) => input.checked)) {
+      event.preventDefault();
+      submitChoice(card);
     } else if (/^[1-5a-e]$/i.test(event.key)) {
       const option = /^[1-5]$/.test(event.key) ? card.options[Number(event.key) - 1]
         : card.options.find(({ input }) => input.value === event.key.toUpperCase());
@@ -2219,6 +2246,8 @@ document.addEventListener("DOMContentLoaded", () => {
         <option value="A2">A2 独立病例</option>
         <option value="B">B1 共用备选答案</option>
         <option value="A3A4">A3/A4 共用病例（待补）</option>
+        <option value="multi">多选题</option>
+        <option value="judgment">判断题</option>
       </select></label>
       <label>每轮题量 <select id="flow-size"><option value="10">10 题一小轮</option><option value="all">全部</option></select></label>
     </div>
@@ -2227,7 +2256,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </label><span role="status" id="count"></span></div>
     <div class="tools"><button type="button" id="flow-start" class="primary">按此范围开始</button></div>
 <header class="study-hero"><h1>口腔组织病理学题库</h1><p class="sub">按题组、分池和题型练。先练二类病例与镜下鉴别，再用一类补术语与固定对应。</p></header><nav class="actions"><a class="btn" href="index.html#outline">查本章重点</a><a class="btn" href="plan.html">复习计划</a><a class="btn" href="materials.html">查原资料</a></nav><h2 id="practice">遮答回练</h2>
-<p>选好答案后点“核对作答”。答错的题会加入回练，填空和简答可先闭卷口述。学习通作业和暑假附件按原题号核答。补练卡标明原题出处和教师课件页码。A3/A4 共用病例题待原卷与答案补齐。</p>
+<p>共 214 张卡。新增的四套学习通作业保留原题号，并标注正确答案栏或满分批阅依据。单选点选核对，多选选齐后提交，填空和简答可闭卷口述。有核对提示的题按出处自评。A3/A4 共用病例题待原卷与答案补齐。</p>
 
   </section>
   <section class="flow-stage" id="flow-stage" aria-live="polite"></section>
@@ -3851,6 +3880,459 @@ document.addEventListener("DOMContentLoaded", () => {
 </article>
 </details>
 
+<details class="group" id="set-20">
+<summary>作业第一章 <small>· 15 题</small></summary>
+<article id="g20-q1" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第一章 · 第 1 题 · 单选题</small>
+<h3>鳃瘘形成的原因是( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q1" value="A"><span>A. 鼻泪管病变</span></label><label><input type="radio" name="g20-q1" value="B"><span>B. 拉特克囊未消失</span></label><label><input type="radio" name="g20-q1" value="C"><span>C. 颈窦未消失</span></label><label><input type="radio" name="g20-q1" value="D"><span>D. 鼻鳍未消失</span></label><label><input type="radio" name="g20-q1" value="E"><span>E. 甲状舌管未消失</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 颈窦未消失</p>
+<p class="source">出处　学习通《作业第一章》第 1 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q2" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第一章 · 第 2 题 · 单选题</small>
+<h3>形成腭裂的原因 ( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q2" value="A"><span>A. 侧腭突和鼻中隔未融合或部分融合</span></label><label><input type="radio" name="g20-q2" value="B"><span>B. 上下颌突未联合或部分联合</span></label><label><input type="radio" name="g20-q2" value="C"><span>C. 一侧或两侧的球状突或上颌突未联合或部分联合</span></label><label><input type="radio" name="g20-q2" value="D"><span>D. 上颌突与侧鼻突未联合</span></label><label><input type="radio" name="g20-q2" value="E"><span>E. 前腭突与上颌突未能联合或部分联合</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　A · 侧腭突和鼻中隔未融合或部分融合</p>
+<p class="source">出处　学习通《作业第一章》第 2 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+<p class="note">教师课件第 46 页的完整表述包含一侧侧腭突与对侧侧腭突及鼻中隔未融合或部分融合。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q3" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 3 题 · 单选题</small>
+<h3>鳃弓是在第几周开始形成的( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q3" value="A"><span>A. 胚胎第6周</span></label><label><input type="radio" name="g20-q3" value="B"><span>B. 胚胎第3周</span></label><label><input type="radio" name="g20-q3" value="C"><span>C. 胚胎第2周</span></label><label><input type="radio" name="g20-q3" value="D"><span>D. 胚胎第4周</span></label><label><input type="radio" name="g20-q3" value="E"><span>E. 胚胎第5周</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　D · 胚胎第4周</p>
+<p class="source">出处　学习通《作业第一章》第 3 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q4" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第一章 · 第 4 题 · 单选题</small>
+<h3>一侧球状突和上颌突未联合或部分联合 ( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q4" value="A"><span>A. 单侧唇裂</span></label><label><input type="radio" name="g20-q4" value="B"><span>B. 下唇唇裂</span></label><label><input type="radio" name="g20-q4" value="C"><span>C. 斜面裂</span></label><label><input type="radio" name="g20-q4" value="D"><span>D. 上唇正中裂</span></label><label><input type="radio" name="g20-q4" value="E"><span>E. 横面裂</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　A · 单侧唇裂</p>
+<p class="source">出处　学习通《作业第一章》第 4 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q5" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 5 题 · 单选题</small>
+<h3>形成舌体的突起来源于( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q5" value="A"><span>A. 侧鼻突</span></label><label><input type="radio" name="g20-q5" value="B"><span>B. 上颌突</span></label><label><input type="radio" name="g20-q5" value="C"><span>C. 下颌突</span></label><label><input type="radio" name="g20-q5" value="D"><span>D. 中鼻突</span></label><label><input type="radio" name="g20-q5" value="E"><span>E. 球状突</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 下颌突</p>
+<p class="source">出处　学习通《作业第一章》第 5 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q6" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 6 题 · 单选题</small>
+<h3>面部的发育从哪一周开始( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q6" value="A"><span>A. 胚胎第2周</span></label><label><input type="radio" name="g20-q6" value="B"><span>B. 胚胎第4周</span></label><label><input type="radio" name="g20-q6" value="C"><span>C. 胚胎第3周</span></label><label><input type="radio" name="g20-q6" value="D"><span>D. 胚胎第5周</span></label><label><input type="radio" name="g20-q6" value="E"><span>E. 胚胎第6周</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 胚胎第3周</p>
+<p class="source">出处　学习通《作业第一章》第 6 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q7" class="question" data-tier="foundation" data-format="A1" data-check="yes"><small class="tag">作业第一章 · 第 7 题 · 单选题</small>
+<h3>面部的发育来自( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q7" value="A"><span>A. 侧腭突和侧鼻突</span></label><label><input type="radio" name="g20-q7" value="B"><span>B. 侧腭突和球状突</span></label><label><input type="radio" name="g20-q7" value="C"><span>C. 侧腭突和上颌突</span></label><label><input type="radio" name="g20-q7" value="D"><span>D. 额鼻突和下颌突</span></label><label><input type="radio" name="g20-q7" value="E"><span>E. 上颌突和球状突</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　D · 额鼻突和下颌突</p>
+<p class="source">出处　学习通《作业第一章》第 7 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+<p class="note">教师课件第 66 页例题同样选“额鼻突和下颌突”。第 24–30 页讲的是完整过程，随后出现并参与分区发育的还有上颌突、中鼻突、侧鼻突和球状突。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q8" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 8 题 · 单选题</small>
+<h3>侧腭突来源于( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q8" value="A"><span>A. 侧鼻突</span></label><label><input type="radio" name="g20-q8" value="B"><span>B. 下颌突</span></label><label><input type="radio" name="g20-q8" value="C"><span>C. 上颌突</span></label><label><input type="radio" name="g20-q8" value="D"><span>D. 球状突</span></label><label><input type="radio" name="g20-q8" value="E"><span>E. 额鼻突</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 上颌突</p>
+<p class="source">出处　学习通《作业第一章》第 8 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q9" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 9 题 · 单选题</small>
+<h3>胚胎发育至何时,颜面各部已初具人形 ( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q9" value="A"><span>A. 胚胎第8个月</span></label><label><input type="radio" name="g20-q9" value="B"><span>B. 胚胎第4周</span></label><label><input type="radio" name="g20-q9" value="C"><span>C. 胚胎第3个月</span></label><label><input type="radio" name="g20-q9" value="D"><span>D. 胚胎第6个月</span></label><label><input type="radio" name="g20-q9" value="E"><span>E. 胚胎第8周</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　E · 胚胎第8周</p>
+<p class="source">出处　学习通《作业第一章》第 9 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q10" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 10 题 · 单选题</small>
+<h3>致畸因子影响,面部突起联合失败致面部畸形的时间( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q10" value="A"><span>A. 胚胎第14~15周</span></label><label><input type="radio" name="g20-q10" value="B"><span>B. 胚胎第8~9周</span></label><label><input type="radio" name="g20-q10" value="C"><span>C. 胚胎第6~7周</span></label><label><input type="radio" name="g20-q10" value="D"><span>D. 胚胎第12~13周</span></label><label><input type="radio" name="g20-q10" value="E"><span>E. 胚胎第10~11周</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 胚胎第6~7周</p>
+<p class="source">出处　学习通《作业第一章》第 10 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+<p class="note">教师课件第 67 页同题选第 6–7 周。第 31 页把面突联合期讲为第 6–8 周。遇到问完整发育阶段的题，按完整时间段复习。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q11" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 11 题 · 单选题</small>
+<h3>神经嵴可衍化为下列细胞除了 ( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q11" value="A"><span>A. 牙髓细胞</span></label><label><input type="radio" name="g20-q11" value="B"><span>B. 成牙骨质细胞</span></label><label><input type="radio" name="g20-q11" value="C"><span>C. 成釉细胞</span></label><label><input type="radio" name="g20-q11" value="D"><span>D. 成牙本质细胞</span></label><label><input type="radio" name="g20-q11" value="E"><span>E. 牙周膜成纤维细胞</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 成釉细胞</p>
+<p class="source">出处　学习通《作业第一章》第 11 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q12" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 12 题 · 单选题</small>
+<h3>神经嵴是指 ( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q12" value="A"><span>A. 神经板的外侧缘隆起</span></label><label><input type="radio" name="g20-q12" value="B"><span>B. 神经板的中轴处形成凹陷</span></label><label><input type="radio" name="g20-q12" value="C"><span>C. 脊索和邻近的间充质诱导其表面的外胚层形成</span></label><label><input type="radio" name="g20-q12" value="D"><span>D. 两侧神经褶在背侧中线汇合形成</span></label><label><input type="radio" name="g20-q12" value="E"><span>E. 神经褶的顶端与周围外胚层交界处</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　E · 神经褶的顶端与周围外胚层交界处</p>
+<p class="source">出处　学习通《作业第一章》第 12 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q13" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第一章 · 第 13 题 · 单选题</small>
+<h3>耳屏前形成的皮肤盲管可能是由于( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q13" value="A"><span>A. 第三鳃沟发育异常</span></label><label><input type="radio" name="g20-q13" value="B"><span>B. 第四鳃弓发育异常</span></label><label><input type="radio" name="g20-q13" value="C"><span>C. 第一鳃沟发育异常</span></label><label><input type="radio" name="g20-q13" value="D"><span>D. 第三鳃弓发育异常</span></label><label><input type="radio" name="g20-q13" value="E"><span>E. 面突发育异常</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 第一鳃沟发育异常</p>
+<p class="source">出处　学习通《作业第一章》第 13 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q14" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 14 题 · 单选题</small>
+<h3>参与舌发育的突起来源于( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q14" value="A"><span>A. 第二鳃弓</span></label><label><input type="radio" name="g20-q14" value="B"><span>B. 第三鳃弓</span></label><label><input type="radio" name="g20-q14" value="C"><span>C. 第四鳃弓</span></label><label><input type="radio" name="g20-q14" value="D"><span>D. 第一鳃弓</span></label><label><input type="radio" name="g20-q14" value="E"><span>E. 以上都是</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　E · 以上都是</p>
+<p class="source">出处　学习通《作业第一章》第 14 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g20-q15" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第一章 · 第 15 题 · 单选题</small>
+<h3>前腭突来源于( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g20-q15" value="A"><span>A. 球状突</span></label><label><input type="radio" name="g20-q15" value="B"><span>B. 下颌突</span></label><label><input type="radio" name="g20-q15" value="C"><span>C. 上颌突</span></label><label><input type="radio" name="g20-q15" value="D"><span>D. 额鼻突</span></label><label><input type="radio" name="g20-q15" value="E"><span>E. 侧鼻突</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　A · 球状突</p>
+<p class="source">出处　学习通《作业第一章》第 15 题 · 对照教师课件 1.1《第一章口腔颌面部的发育（贾）》</p>
+<p class="note">教材第一章把来源进一步追溯到中鼻突。两侧中鼻突的球状突联合，参与形成前腭突。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+</details>
+<details class="group" id="set-21">
+<summary>作业第二章 <small>· 10 题</small></summary>
+<article id="g21-q1" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第二章 · 第 1 题 · 单选题</small>
+<h3>牙发育过程中最先形成的组织是 ( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q1" value="A"><span>A. 牙髓</span></label><label><input type="radio" name="g21-q1" value="B"><span>B. 牙本质</span></label><label><input type="radio" name="g21-q1" value="C"><span>C. 牙骨质</span></label><label><input type="radio" name="g21-q1" value="D"><span>D. 牙槽骨</span></label><label><input type="radio" name="g21-q1" value="E"><span>E. 牙釉质</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　B · 牙本质</p>
+<p class="source">出处　学习通《作业第二章》第 1 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+<p class="note">教师课件第 48 页问的是最先形成的牙体硬组织，指牙本质。平台题干省略了“硬”字。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q2" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第二章 · 第 2 题 · 单选题</small>
+<h3>牙体硬组织的形成始于( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q2" value="A"><span>A. 帽状晚期</span></label><label><input type="radio" name="g21-q2" value="B"><span>B. 帽状早期</span></label><label><input type="radio" name="g21-q2" value="C"><span>C. 钟状晚期</span></label><label><input type="radio" name="g21-q2" value="D"><span>D. 钟状早期</span></label><label><input type="radio" name="g21-q2" value="E"><span>E. 牙板形成期</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 钟状晚期</p>
+<p class="source">出处　学习通《作业第二章》第 2 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q3" class="question" data-tier="foundation" data-format="A1" data-check="yes"><small class="tag">作业第二章 · 第 3 题 · 单选题</small>
+<h3>牙乳头形成( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q3" value="A"><span>A. 牙髓</span></label><label><input type="radio" name="g21-q3" value="B"><span>B. 牙本质</span></label><label><input type="radio" name="g21-q3" value="C"><span>C. 牙骨质</span></label><label><input type="radio" name="g21-q3" value="D"><span>D. 牙槽骨</span></label><label><input type="radio" name="g21-q3" value="E"><span>E. 牙釉质</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　A · 牙髓</p>
+<p class="source">出处　学习通《作业第二章》第 3 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+<p class="note">课件第 91 页同题所列选项中为“牙髓”。本题同时给了牙髓和牙本质，而课件第 16、35 页均明确牙乳头可形成这两种组织。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q4" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第二章 · 第 4 题 · 单选题</small>
+<h3>形成Serres上皮剩余的是( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q4" value="A"><span>A. 牙板</span></label><label><input type="radio" name="g21-q4" value="B"><span>B. 釉小皮</span></label><label><input type="radio" name="g21-q4" value="C"><span>C. 上皮根鞘</span></label><label><input type="radio" name="g21-q4" value="D"><span>D. 缩余釉上皮</span></label><label><input type="radio" name="g21-q4" value="E"><span>E. 星网状层</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　A · 牙板</p>
+<p class="source">出处　学习通《作业第二章》第 4 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q5" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第二章 · 第 5 题 · 单选题</small>
+<h3>关于缩余釉上皮的结局,正确的描述是( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q5" value="A"><span>A. 逐渐退化消失</span></label><label><input type="radio" name="g21-q5" value="B"><span>B. 以上皮岛或上皮团的形式存在于颌骨或牙龈中</span></label><label><input type="radio" name="g21-q5" value="C"><span>C. 又称为Serre上皮剩余</span></label><label><input type="radio" name="g21-q5" value="D"><span>D. 形成“马牙”,可自行脱落</span></label><label><input type="radio" name="g21-q5" value="E"><span>E. 演变为结合上皮</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　E · 演变为结合上皮</p>
+<p class="source">出处　学习通《作业第二章》第 5 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q6" class="question" data-tier="foundation" data-format="A1" data-check="yes"><small class="tag">作业第二章 · 第 6 题 · 单选题</small>
+<h3>决定牙尖的数目是由什么( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q6" value="A"><span>A. 成釉器</span></label><label><input type="radio" name="g21-q6" value="B"><span>B. 牙板</span></label><label><input type="radio" name="g21-q6" value="C"><span>C. 牙乳头和成釉器的相互诱导</span></label><label><input type="radio" name="g21-q6" value="D"><span>D. 生长中心</span></label><label><input type="radio" name="g21-q6" value="E"><span>E. 牙乳头</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　E · 牙乳头</p>
+<p class="source">出处　学习通《作业第二章》第 6 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+<p class="note">课件第 35、92 页讲牙乳头参与决定牙的总体形态。第 46 页讲后牙硬组织在牙尖区的生长中心起始。牙尖数目与排列还涉及成釉器釉结及上皮、间充质相互作用，因此这道单选的限定不足。 <a href="https://www.ncbi.nlm.nih.gov/books/NBK27071/">牙发育中釉结的形态调控</a></p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q7" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第二章 · 第 7 题 · 单选题</small>
+<h3>牙板的发生始于( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q7" value="A"><span>A. 胚胎第3周</span></label><label><input type="radio" name="g21-q7" value="B"><span>B. 胚胎第4周</span></label><label><input type="radio" name="g21-q7" value="C"><span>C. 胚胎第5周</span></label><label><input type="radio" name="g21-q7" value="D"><span>D. 胚胎第6周</span></label><label><input type="radio" name="g21-q7" value="E"><span>E. 胚胎第7周</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　E · 胚胎第7周</p>
+<p class="source">出处　学习通《作业第二章》第 7 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q8" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第二章 · 第 8 题 · 单选题</small>
+<h3>下列哪项不属于外胚层间充质形成的组织( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q8" value="A"><span>A. 牙髓</span></label><label><input type="radio" name="g21-q8" value="B"><span>B. 牙本质</span></label><label><input type="radio" name="g21-q8" value="C"><span>C. 牙骨质</span></label><label><input type="radio" name="g21-q8" value="D"><span>D. 牙槽骨</span></label><label><input type="radio" name="g21-q8" value="E"><span>E. 牙釉质</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　E · 牙釉质</p>
+<p class="source">出处　学习通《作业第二章》第 8 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q9" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第二章 · 第 9 题 · 单选题</small>
+<h3>牙胚由那几个部分组成( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q9" value="A"><span>A. 成釉器</span></label><label><input type="radio" name="g21-q9" value="B"><span>B. 牙乳头,成釉器</span></label><label><input type="radio" name="g21-q9" value="C"><span>C. 成釉器,牙乳头,牙囊</span></label><label><input type="radio" name="g21-q9" value="D"><span>D. 成釉器,牙囊</span></label><label><input type="radio" name="g21-q9" value="E"><span>E. 牙乳头,牙囊</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　C · 成釉器,牙乳头,牙囊</p>
+<p class="source">出处　学习通《作业第二章》第 9 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g21-q10" class="question" data-tier="foundation" data-format="A1" data-check="yes"><small class="tag">作业第二章 · 第 10 题 · 单选题</small>
+<h3>在胚胎第5周时覆盖在原始口腔的上皮细胞有几层?( )</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g21-q10" value="A"><span>A. 1</span></label><label><input type="radio" name="g21-q10" value="B"><span>B. 2</span></label><label><input type="radio" name="g21-q10" value="C"><span>C. 3</span></label><label><input type="radio" name="g21-q10" value="D"><span>D. 4</span></label><label><input type="radio" name="g21-q10" value="E"><span>E. 以上都不是</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>满分批阅核对　B · 2</p>
+<p class="source">出处　学习通《作业第二章》第 10 题 · 对照教师课件 2.1《第二章牙的发育（贾）》</p>
+<p class="note">满分批阅支持本题选 2 层。教材第二章描述约第 6 周牙板始发时口腔表面有 2–3 层细胞，另配第 5 周示意切片。两题涉及不同的时间点，现有课件未给出本题逐字判据。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+</details>
+<details class="group" id="set-22">
+<summary>第四章.xls <small>· 10 题</small></summary>
+<article id="g22-q1" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 1 题 · 单选题</small>
+<h3>牙龈当中的胶原纤维束存在于</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q1" value="A"><span>A. 上皮层</span></label><label><input type="radio" name="g22-q1" value="B"><span>B. 固有层</span></label><label><input type="radio" name="g22-q1" value="C"><span>C. 黏膜层</span></label><label><input type="radio" name="g22-q1" value="D"><span>D. 黏膜下层</span></label><label><input type="radio" name="g22-q1" value="E"><span>E. 棘层</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　B · 固有层</p>
+<p class="source">出处　学习通《第四章.xls》第 1 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q2" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 2 题 · 单选题</small>
+<h3>覆盖在游离龈龈沟内壁的牙龈上皮为</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q2" value="A"><span>A. 结合上皮</span></label><label><input type="radio" name="g22-q2" value="B"><span>B. 龈沟上皮</span></label><label><input type="radio" name="g22-q2" value="C"><span>C. 龈谷上皮</span></label><label><input type="radio" name="g22-q2" value="D"><span>D. 上皮根鞘</span></label><label><input type="radio" name="g22-q2" value="E"><span>E. 口腔黏膜上皮</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　B · 龈沟上皮</p>
+<p class="source">出处　学习通《第四章.xls》第 2 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q3" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 3 题 · 单选题</small>
+<h3>结合上皮</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q3" value="A"><span>A. 是牙龈上皮附着在牙表面的一条带状上皮</span></label><label><input type="radio" name="g22-q3" value="B"><span>B. 是牙龈上皮在游离龈的边缘转向内侧覆盖的龈沟壁形成的上皮</span></label><label><input type="radio" name="g22-q3" value="C"><span>C. 是有角化的复层鳞状上皮，有上皮钉突</span></label><label><input type="radio" name="g22-q3" value="D"><span>D. 连接牙槽骨和牙骨质之间的致密结缔组织</span></label><label><input type="radio" name="g22-q3" value="E"><span>E. 属于成熟分化的上皮组织</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　A · 是牙龈上皮附着在牙表面的一条带状上皮</p>
+<p class="source">出处　学习通《第四章.xls》第 3 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q4" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 4 题 · 单选题</small>
+<h3>什么结构能够使结合上皮与牙表面紧密附着</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q4" value="A"><span>A. 透明板和密板</span></label><label><input type="radio" name="g22-q4" value="B"><span>B. 微绒毛</span></label><label><input type="radio" name="g22-q4" value="C"><span>C. 胶原纤维</span></label><label><input type="radio" name="g22-q4" value="D"><span>D. 桥粒</span></label><label><input type="radio" name="g22-q4" value="E"><span>E. 半桥粒</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　E · 半桥粒</p>
+<p class="source">出处　学习通《第四章.xls》第 4 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q5" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 5 题 · 单选题</small>
+<h3>牙周膜的血液供应来自</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q5" value="A"><span>A. 牙槽动脉</span></label><label><input type="radio" name="g22-q5" value="B"><span>B. 上唇动脉</span></label><label><input type="radio" name="g22-q5" value="C"><span>C. 下唇动脉</span></label><label><input type="radio" name="g22-q5" value="D"><span>D. 面横动脉</span></label><label><input type="radio" name="g22-q5" value="E"><span>E. 眶下动脉</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　A · 牙槽动脉</p>
+<p class="source">出处　学习通《第四章.xls》第 5 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q6" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 6 题 · 单选题</small>
+<h3>下列有关牙周膜的功能，除外</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q6" value="A"><span>A. 支持功能</span></label><label><input type="radio" name="g22-q6" value="B"><span>B. 感觉功能</span></label><label><input type="radio" name="g22-q6" value="C"><span>C. 形成功能</span></label><label><input type="radio" name="g22-q6" value="D"><span>D. 营养功能</span></label><label><input type="radio" name="g22-q6" value="E"><span>E. 保护功能</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　E · 保护功能</p>
+<p class="source">出处　学习通《第四章.xls》第 6 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q7" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 7 题 · 单选题</small>
+<h3>牙槽嵴组纤维分布于</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q7" value="A"><span>A. 牙体的四周</span></label><label><input type="radio" name="g22-q7" value="B"><span>B. 牙体的近远中侧</span></label><label><input type="radio" name="g22-q7" value="C"><span>C. 牙体的唇侧</span></label><label><input type="radio" name="g22-q7" value="D"><span>D. 牙体的颊舌侧</span></label><label><input type="radio" name="g22-q7" value="E"><span>E. 牙体舌侧</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　D · 牙体的颊舌侧</p>
+<p class="source">出处　学习通《第四章.xls》第 7 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+<p class="note">教材“牙周韧带”写作唇（颊）侧及舌（腭）侧、邻面无此组纤维，平台选项以颊舌侧概括。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q8" class="question" data-tier="reasoning" data-format="A1"><small class="tag">第四章.xls · 第 8 题 · 单选题</small>
+<h3>关于固有牙槽骨不正确的为</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q8" value="A"><span>A. 衬于牙槽窝的内壁</span></label><label><input type="radio" name="g22-q8" value="B"><span>B. 又称筛状板</span></label><label><input type="radio" name="g22-q8" value="C"><span>C. 属于束状骨</span></label><label><input type="radio" name="g22-q8" value="D"><span>D. X线上称硬骨板</span></label><label><input type="radio" name="g22-q8" value="E"><span>E. X线片上为围绕牙根的黑色透光带</span></label></fieldset><button hidden type="button" data-grade="E">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　E · X线片上为围绕牙根的黑色透光带</p>
+<p class="source">出处　学习通《第四章.xls》第 8 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q9" class="question" data-tier="reasoning" data-format="A1"><small class="tag">第四章.xls · 第 9 题 · 单选题</small>
+<h3>牙槽骨的生物学特点是</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q9" value="A"><span>A. 一般不发生吸收</span></label><label><input type="radio" name="g22-q9" value="B"><span>B. 对压力有强的耐受</span></label><label><input type="radio" name="g22-q9" value="C"><span>C. 受牵拉时增生</span></label><label><input type="radio" name="g22-q9" value="D"><span>D. 形态结构稳定</span></label><label><input type="radio" name="g22-q9" value="E"><span>E. 不受牙齿的影响</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　C · 受牵拉时增生</p>
+<p class="source">出处　学习通《第四章.xls》第 9 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+<p class="note">保留这一版作业的备选答案。“暑假资料 · 单选”也有同题干、不同备选项的一题，分别核对选项文字。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g22-q10" class="question" data-tier="foundation" data-format="A1"><small class="tag">第四章.xls · 第 10 题 · 单选题</small>
+<h3>属于人体骨骼中最活跃的部分，具有高度可塑性的是</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g22-q10" value="A"><span>A. 上颌骨</span></label><label><input type="radio" name="g22-q10" value="B"><span>B. 腭骨</span></label><label><input type="radio" name="g22-q10" value="C"><span>C. 骨骺端</span></label><label><input type="radio" name="g22-q10" value="D"><span>D. 牙槽骨</span></label><label><input type="radio" name="g22-q10" value="E"><span>E. 软骨</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　D · 牙槽骨</p>
+<p class="source">出处　学习通《第四章.xls》第 10 题 · 对照教师课件 4.1《第四章牙周组织》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+</details>
+<details class="group" id="set-23">
+<summary>作业第十三章（一） <small>· 8 题</small></summary>
+<article id="g23-q1" class="question" data-tier="foundation" data-format="A1"><small class="tag">作业第十三章（一） · 第 1 题 · 单选题</small>
+<h3>被称为大疱的一般直径应超过</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g23-q1" value="A"><span>A. 2mm</span></label><label><input type="radio" name="g23-q1" value="B"><span>B. 3mm</span></label><label><input type="radio" name="g23-q1" value="C"><span>C. 4mm</span></label><label><input type="radio" name="g23-q1" value="D"><span>D. 5mm</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　D · 5mm</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 1 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g23-q2" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第十三章（一） · 第 2 题 · 单选题</small>
+<h3>下列属角化不良的是</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g23-q2" value="A"><span>A. 角化层增厚</span></label><label><input type="radio" name="g23-q2" value="B"><span>B. 角化层变薄</span></label><label><input type="radio" name="g23-q2" value="C"><span>C. 基底层细胞角化</span></label><label><input type="radio" name="g23-q2" value="D"><span>D. 角化层细胞含细胞核</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　C · 基底层细胞角化</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 2 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g23-q3" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第十三章（一） · 第 3 题 · 单选题</small>
+<h3>基底细胞溶解破碎，排列不齐，基底膜不清，甚至消失，称</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g23-q3" value="A"><span>A. 基底细胞空泡样变性</span></label><label><input type="radio" name="g23-q3" value="B"><span>B. 基底细胞气球样变性</span></label><label><input type="radio" name="g23-q3" value="C"><span>C. 基底细胞液化</span></label><label><input type="radio" name="g23-q3" value="D"><span>D. 糜烂</span></label></fieldset><button hidden type="button" data-grade="C">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　C · 基底细胞液化</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 3 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g23-q4" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第十三章（一） · 第 4 题 · 单选题</small>
+<h3>疱在基底层之下，基底细胞变性，使上皮全层剥离称</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g23-q4" value="A"><span>A. 上皮内疱</span></label><label><input type="radio" name="g23-q4" value="B"><span>B. 基层下疱</span></label><label><input type="radio" name="g23-q4" value="C"><span>C. 棘层内疱</span></label><label><input type="radio" name="g23-q4" value="D"><span>D. 基底细胞空泡性变</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　B · 基层下疱</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 4 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g23-q5" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第十三章（一） · 第 5 题 · 单选题</small>
+<h3>上皮棘细胞层细胞间张力原纤维及黏合物质发生变性，断裂破坏，细胞间桥溶解，棘细胞间联系力松弛、解离称</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g23-q5" value="A"><span>A. 糜烂</span></label><label><input type="radio" name="g23-q5" value="B"><span>B. 基层下疱</span></label><label><input type="radio" name="g23-q5" value="C"><span>C. 棘细胞层增生</span></label><label><input type="radio" name="g23-q5" value="D"><span>D. 棘细胞层松解</span></label></fieldset><button hidden type="button" data-grade="D">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　D · 棘细胞层松解</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 5 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g23-q6" class="question" data-tier="reasoning" data-format="A1"><small class="tag">作业第十三章（一） · 第 6 题 · 单选题</small>
+<h3>疣状白斑和均质性白斑主要病理区别是</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g23-q6" value="A"><span>A. 表层有过度角化</span></label><label><input type="radio" name="g23-q6" value="B"><span>B. 上上皮表面高低不平呈刺状或乳头状增生</span></label><label><input type="radio" name="g23-q6" value="C"><span>C. 粒层明显</span></label><label><input type="radio" name="g23-q6" value="D"><span>D. 棘层增生</span></label></fieldset><button hidden type="button" data-grade="B">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　B · 上上皮表面高低不平呈刺状或乳头状增生</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 6 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g23-q7" class="question" data-tier="foundation" data-format="judgment"><small class="tag">作业第十三章（一） · 第 7 题 · 判断题</small>
+<h3>均质型白斑常为良性。</h3>
+<fieldset class="choices"><legend>作答</legend><label><input type="radio" name="g23-q7" value="A"><span>A. 对</span></label><label><input type="radio" name="g23-q7" value="B"><span>B. 错</span></label></fieldset><button hidden type="button" data-grade="A">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　对</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 7 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+<p class="note">教师课件第 58、65–66 页区分临床分型与病理分型。均质型总体恶变风险低于非均质型，个体仍需结合组织学。</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+<article id="g23-q8" class="question" data-tier="foundation" data-format="multi"><small class="tag">作业第十三章（一） · 第 8 题 · 多选题</small>
+<h3>与白斑发病相关的因素有</h3>
+<fieldset class="choices"><legend>可选多项</legend><label><input type="checkbox" name="g23-q8" value="A"><span>A. 吸烟</span></label><label><input type="checkbox" name="g23-q8" value="B"><span>B. 咀嚼槟榔</span></label><label><input type="checkbox" name="g23-q8" value="C"><span>C. 摩擦</span></label><label><input type="checkbox" name="g23-q8" value="D"><span>D. 酗酒</span></label></fieldset><button hidden type="button" data-grade="ABCD">核对作答</button><span role="status" class="reply"></span>
+<details class="solution">
+<summary>核对答案</summary>
+<p>学习通正确答案栏　A · 吸烟；B · 咀嚼槟榔；C · 摩擦；D · 酗酒</p>
+<p class="source">出处　学习通《作业第十三章（一）》第 8 题 · 对照教师课件 11.1《第十三章口腔黏膜病（一）》</p>
+</details>
+<button type="button" data-mark hidden>加入回练</button>
+</article>
+</details>
   </section>
 </main>
 

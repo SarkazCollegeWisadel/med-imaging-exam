@@ -35,6 +35,7 @@
     tag: element.querySelector('.tag, small')?.textContent || group.title,
     mark: element.querySelector('[data-mark]'),
     grade: element.querySelector('[data-grade]'),
+    multiple: Boolean(element.querySelector('.choices input[type="checkbox"]')),
     reply: element.querySelector('.reply'),
     solution: element.querySelector('.solution'),
     options: [...element.querySelectorAll('.choices input')].map(input => ({
@@ -129,14 +130,27 @@
     round.results.set(card, outcome);
   }
 
-  function choose(card, option) {
+  function submitChoice(card) {
     if (!card.grade || round.results.has(card)) return;
-    option.input.checked = true;
     verifyChoice(card);
     render();
     if (round.results.get(card) === 'right' && autoSwitch.checked) {
       autoTimer = setTimeout(() => step(1), 950);
     }
+  }
+
+  function choose(card, option) {
+    if (!card.grade || round.results.has(card)) return;
+    if (card.multiple) {
+      option.input.checked = !option.input.checked;
+      const row = stage.querySelectorAll('.flow-opt')[card.options.indexOf(option)];
+      row.setAttribute('aria-pressed', String(option.input.checked));
+      row.classList.toggle('is-picked', option.input.checked);
+      stage.querySelector('.flow-submit-choice').disabled = !card.options.some(({ input }) => input.checked);
+      return;
+    }
+    option.input.checked = true;
+    submitChoice(card);
   }
 
   function step(delta) {
@@ -169,15 +183,25 @@
         const { input, label } = option;
         const row = button('', () => choose(card, option), 'flow-opt');
         row.append(node('span', input.value, 'flow-opt-key'), node('span', label));
+        if (card.multiple) row.setAttribute('aria-pressed', String(input.checked));
         if (outcome) {
           row.disabled = true;
-          if (!reviewOnly && card.grade.dataset.grade === input.value) row.classList.add('is-correct');
+          const correct = card.multiple ? card.grade.dataset.grade.includes(input.value)
+            : card.grade.dataset.grade === input.value;
+          if (!reviewOnly && correct) row.classList.add('is-correct');
           else if (!reviewOnly && input.checked) row.classList.add('is-miss');
           else if (input.checked) row.classList.add('is-picked');
-        }
+        } else if (card.multiple && input.checked) row.classList.add('is-picked');
         options.append(row);
       }
       prompt.append(options);
+      if (card.multiple && !outcome) {
+        const actions = node('div', '', 'flow-summary-actions');
+        const submit = button('核对作答', () => submitChoice(card), 'primary flow-submit-choice');
+        submit.disabled = !card.options.some(({ input }) => input.checked);
+        actions.append(submit);
+        prompt.append(actions);
+      }
     } else if (!outcome) {
       const actions = node('div', '', 'flow-summary-actions');
       actions.append(button('翻开参考要点', () => {
@@ -354,6 +378,9 @@
     } else if (round.results.has(card) && (event.key === ' ' || event.key === 'Enter' || event.key === 'ArrowRight')) {
       event.preventDefault();
       step(1);
+    } else if (card.multiple && event.key === 'Enter' && card.options.some(({ input }) => input.checked)) {
+      event.preventDefault();
+      submitChoice(card);
     } else if (/^[1-5a-e]$/i.test(event.key)) {
       const option = /^[1-5]$/.test(event.key) ? card.options[Number(event.key) - 1]
         : card.options.find(({ input }) => input.value === event.key.toUpperCase());
