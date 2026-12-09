@@ -1,0 +1,2092 @@
+{
+  "meta": {
+    "title": "口腔组织病理学实验切片灯箱（43页Word核心 + 实验一～九PPT补充）",
+    "wordDocTitle": "口腔组织病理学实验知识点复习.docx（邱珊 12-01 上传，43页）",
+    "wordCardCount": 43,
+    "suppCardCount": 33,
+    "totalCount": 76,
+    "updatedAt": "2026-12-09"
+  },
+  "groups": [
+    "全部",
+    "实验一～三 · 正常组织学",
+    "实验四 · 龋髓根尖牙周",
+    "实验五 · 口腔黏膜病",
+    "实验六 · 唾液腺疾病",
+    "实验七 · 牙源性肿瘤",
+    "实验八 · 颌骨囊肿瘤样变",
+    "实验九 · 综合点名"
+  ],
+  "cards": [
+    {
+      "id": "word-w01",
+      "name": "成釉细胞瘤（滤泡型）",
+      "viewLabel": "",
+      "image": "./word-slices/w01.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        1
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": true,
+      "highYield": true,
+      "slice70Id": "55",
+      "question": "观察这张镜下视野（实验七）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "多个近圆或椭圆、相对孤立的上皮岛。岛周围为栅栏状高柱状细胞，核远离基底膜，中心像星网状层，可发生囊性变。",
+      "contrast": "丛状型以上皮条索互相连结为主。棘皮瘤型岛中央有广泛鳞状化生，可有角化。",
+      "sourceRef": "43页Word 第1项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.6",
+          "page": 6,
+          "text": "肿瘤细胞形成孤立的上皮岛；外围单层高柱状细胞，内为星网状细胞。：岛中央常发生囊性变中央细胞变性液化成大小不等囊腔，周边细胞受压呈扁状。间质为疏松结缔组织。 ameloblastoma 滤泡型"
+        },
+        {
+          "src": "实验七PPT P.15",
+          "page": 15,
+          "text": "生物学特点：：（1）良性肿瘤，滤泡型、丛状型最常见，棘皮瘤型，基底细胞型预后较差； （2）沿松质骨的骨小梁间隙向周围浸润，单纯切除术后易复发； （3）部位影响预后特别是下颌升支和上颌磨牙区，可直接扩展到眼眶、上颌窦或颅底部而危及生命； (4)偶见转移至肺、脑、骨等器官。"
+        }
+      ]
+    },
+    {
+      "id": "word-w02",
+      "name": "扁平苔藓",
+      "viewLabel": "Word图 1/2",
+      "image": "./word-slices/w02.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        2
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "32",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "基底细胞液化变性，固有层浅表有密集的带状淋巴细胞浸润，部分见锯齿状钉突或胶样小体。",
+      "contrast": "盘状狼疮的炎症可向深部并围绕血管，角质栓和结缔组织血管变化更有提示。",
+      "sourceRef": "43页Word 第2项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w03",
+      "name": "成釉器（帽状期）",
+      "viewLabel": "",
+      "image": "./word-slices/w03.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        3
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "02",
+      "question": "观察这张镜下视野（实验一～三）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "上皮团底部内凹，围住凝聚的牙乳头。可辨认外釉上皮、内釉上皮和星网状层，外围间充质凝聚成牙囊。",
+      "contrast": "比蕾状期多凹陷和分层，比钟状期少了可辨认的中间层。",
+      "sourceRef": "43页Word 第3项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论2.1·牙的发育】上皮团底部内凹呈帽状，已分出外釉上皮、内釉上皮与星网状层三层；凹内凝聚间充质为牙乳头，外围为牙囊。"
+        }
+      ]
+    },
+    {
+      "id": "word-w04",
+      "name": "多形性腺瘤",
+      "viewLabel": "Word图 1/2",
+      "image": "./word-slices/w04.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        4
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": true,
+      "highYield": true,
+      "slice70Id": "41",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "可见导管、小巢或条索样的上皮及肌上皮细胞，与黏液样或软骨样间质相混。成分比例可有差异。",
+      "contrast": "腺淋巴瘤主见双层嗜酸性上皮与淋巴间质，缺少典型的黏液软骨样基质。",
+      "sourceRef": "43页Word 第4项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w05",
+      "name": "多形性腺瘤",
+      "viewLabel": "Word图 2/2",
+      "image": "./word-slices/w05.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        4
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": true,
+      "highYield": true,
+      "slice70Id": "41",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "可见导管、小巢或条索样的上皮及肌上皮细胞，与黏液样或软骨样间质相混。成分比例可有差异。",
+      "contrast": "腺淋巴瘤主见双层嗜酸性上皮与淋巴间质，缺少典型的黏液软骨样基质。",
+      "sourceRef": "43页Word 第4项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w06",
+      "name": "根尖周肉芽肿",
+      "viewLabel": "",
+      "image": "./word-slices/w06.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        5
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "26",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "死髓牙根尖周正常组织被炎性肉芽组织取代，伴新生小血管和慢性炎细胞，可见泡沫细胞、胆固醇裂隙及增生上皮岛或网。",
+      "contrast": "根尖周囊肿须找到由上皮衬里的囊腔。仅见上皮岛或上皮网仍可为本项。",
+      "sourceRef": "43页Word 第5项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.41",
+          "page": 41,
+          "text": "思考题：根尖周肉芽肿的病理变化特点？"
+        }
+      ]
+    },
+    {
+      "id": "word-w07",
+      "name": "口腔黏膜下纤维性变",
+      "viewLabel": "",
+      "image": "./word-slices/w07.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        6
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "34",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "黏膜固有层的胶原纤维增多、玻璃样变，可形成上皮下均质带并使血管狭窄；上皮常萎缩，重时玻璃样变向深部伸展。",
+      "contrast": "扁平苔藓突出的改变是界面液化与浅表淋巴细胞带。本项突出的是致密玻璃样胶原和血管改变。",
+      "sourceRef": "43页Word 第6项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.11",
+          "page": 11,
+          "text": "oral submucous fibrosis 口腔黏膜下纤维化"
+        },
+        {
+          "src": "实验六PPT P.21",
+          "page": 21,
+          "text": "病因： 导管阻塞 自身免疫病好发部位： 颌下腺最多 涎腺、泪腺：临床表现： 颌下区红肿、胀痛导管口脓液流出口干、 眼干， 全身结缔组织病 肉眼： 涎腺弥漫肿大、单侧 弥漫或结节状、可双侧对称 镜下： a. 淋巴细胞浸润从间质向小叶进展浸润从小叶中央开始 b. 小叶轮廓破坏 轮廓存在 c. 小叶纤维修复 无纤维修复 d. 导管上皮化脓性炎症 导管上皮增生形成实性上皮岛 e.…"
+        }
+      ]
+    },
+    {
+      "id": "word-w08",
+      "name": "鳞状细胞癌（高分化）",
+      "viewLabel": "",
+      "image": "./word-slices/w08.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        7
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": true,
+      "highYield": true,
+      "slice70Id": "65",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "侵犯间质的鳞状上皮癌巢较接近正常鳞状上皮，细胞间桥容易辨认，角化显著并多见角化珠，核多形性相对轻。",
+      "contrast": "中分化仍可有角化，但更少且不规则，核异型和核分裂更明显。",
+      "sourceRef": "43页Word 第7项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.20",
+          "page": 20,
+          "text": "其中的淋巴细胞可恶变为淋巴肉瘤上皮成分可恶变为鳞状细胞癌恶变预 后"
+        },
+        {
+          "src": "实验七PPT P.10",
+          "page": 10,
+          "text": "ameloblastoma 肿瘤上皮出现鳞状上皮化生，形成大量同心圆形排列的鳞状细胞团， 细胞胞浆变红可见角化珠棘皮瘤型"
+        },
+        {
+          "src": "实验八PPT P.19",
+          "page": 19,
+          "text": "鳞状细胞癌：(squamous cell carcinoma)"
+        }
+      ]
+    },
+    {
+      "id": "word-w09",
+      "name": "慢性增生性牙髓炎（溃疡型）",
+      "viewLabel": "",
+      "image": "./word-slices/w09.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        8
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "20",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "暴露的牙髓内炎性肉芽组织增生并伸入龋洞。表面覆盖炎性渗出及坏死物，深部见新生毛细血管、成纤维细胞和炎细胞。",
+      "contrast": "上皮型组织表面有复层鳞状上皮覆盖。与闭锁性牙髓炎鉴别时先看是否穿髓。",
+      "sourceRef": "43页Word 第8项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.18",
+          "page": 18,
+          "text": "慢性增生性牙髓炎：【临床表现】 无明显疼痛增生的牙髓呈粉红色充满龋洞进食易出血、温度刺激为钝痛探痛不明显"
+        },
+        {
+          "src": "实验四PPT P.19",
+          "page": 19,
+          "text": "慢性增生性牙髓炎：【病理】溃疡型、上皮型溃疡型： 肉眼：红色、暗红色，探之易出血 镜下：表面－炎性渗出物和坏死组织下方－炎性肉芽组织充填龋洞深部－新生毛细血管、成纤维细胞、炎细胞"
+        },
+        {
+          "src": "实验四PPT P.21",
+          "page": 21,
+          "text": "慢性增生性牙髓炎上皮型：：肉眼：粉红色、坚实，探之不易出血 镜下：息肉由大量成纤维细胞和胶原纤维构成，散在淋巴细胞、浆细胞浸润，表面被覆复层鳞状上皮"
+        },
+        {
+          "src": "实验四PPT P.22",
+          "page": 22,
+          "text": "慢性增生性牙髓炎(上皮型)：增生的炎性肉芽组织突出龋洞，表面被覆复层鳞状上皮"
+        }
+      ]
+    },
+    {
+      "id": "word-w10",
+      "name": "天疱疮",
+      "viewLabel": "",
+      "image": "./word-slices/w10.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        9
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "35",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "棘层细胞松解，常在基底层上方形成上皮内疱，疱内见圆形游离棘细胞。基底细胞仍贴在结缔组织侧。",
+      "contrast": "黏膜类天疱疮的分离面在上皮下，整个上皮作为疱顶且无棘层松解。",
+      "sourceRef": "43页Word 第9项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.43",
+          "page": 43,
+          "text": "histopathological feature：1.特征：棘层松解和上皮内疱形成。 2. 天疱疮细胞（Tzanck）：松解的棘细胞肿胀呈圆形有胞浆晕环绕着核，单个或成团。 3. 基底细胞粘附在结缔组织固有层乳头上，形成绒毛状突起。 4.上皮细胞间有IgG沉积，见翠绿明亮的荧光环围绕着棘细胞 。 5.固有层有炎性细胞（淋巴细胞）浸润。"
+        },
+        {
+          "src": "实验五PPT P.47",
+          "page": 47,
+          "text": "细胞肿胀呈圆形，核染色深，常有胞浆晕环绕着核周围，这种游离单个或数个成团的细胞称之为天疱疮细胞"
+        },
+        {
+          "src": "实验五PPT P.49",
+          "page": 49,
+          "text": "【病理变化】：（1）上皮基底层下疱，病损部位的上皮全层剥脱； （2）胶原纤维水肿，大量淋巴细胞浸润； （3）晚期固有层纤维结缔组织增生； （4）上皮层内无棘层松解，可与寻常性天疱疮进行区别。"
+        }
+      ]
+    },
+    {
+      "id": "word-w11",
+      "name": "黏液表皮样癌",
+      "viewLabel": "",
+      "image": "./word-slices/w11.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        10
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "43",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "同一肿瘤可见黏液细胞、表皮样细胞和中间细胞。较高分化病变常有明显的囊性成分，黏液细胞可衬于腔壁。",
+      "contrast": "低分化时表皮样细胞增多，易与鳞癌混淆。鉴别时主动寻找黏液细胞和黏液分化。",
+      "sourceRef": "43页Word 第10项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.42",
+          "page": 42,
+          "text": "高分化黏液表皮样癌: 腔内有红染粘液，若粘液积聚过多，囊壁破裂，则粘液溢入间质中形成粘液湖。"
+        }
+      ]
+    },
+    {
+      "id": "word-w12",
+      "name": "窝沟龋",
+      "viewLabel": "",
+      "image": "./word-slices/w12.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        11
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "15",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "病损由窝沟侧壁开始，沿釉柱向深部扩展，来自两壁的脱矿区可融合。釉质内三角形的尖朝窝沟，底朝釉质-牙本质界。",
+      "contrast": "平滑面龋的釉质三角底朝牙表面。到牙本质内，扩展方向可再改变。",
+      "sourceRef": "43页Word 第11项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.6",
+          "page": 6,
+          "text": "二、釉质窝沟龋病变过程、组织学特征与平滑面龋相似不同：：按釉柱的排列方向从窝沟的侧壁向深部扩展。 窝沟底部侧壁的病损相互融合三角形的龋损区基底部：釉质牙本质界，顶部：围绕窝沟壁。"
+        }
+      ]
+    },
+    {
+      "id": "word-w13",
+      "name": "纤维结构不良",
+      "viewLabel": "",
+      "image": "./word-slices/w13.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        12
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "38",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "正常骨被纤维组织替代，其中散在弯曲、分支或形似字母的纤细未成熟骨小梁。小梁表面通常无连续的成骨细胞镶边，病灶和邻骨常渐变。",
+      "contrast": "骨化纤维瘤通常边界清楚，矿化结构常较规则，可见成骨细胞镶边。单个骨小梁形状不足以排除另一项。",
+      "sourceRef": "43页Word 第12项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.24",
+          "page": 24,
+          "text": "histopathological feature 上皮粘液软骨纤维腺管上皮：单层立方或柱状细胞，外围肌上皮细胞鳞状上皮：似棘细胞，有细胞间桥，有角化肌上皮：片状排列，细胞小，胞浆少，界限清楚上皮性：位于腺管内，均质，红染间质性：位于上皮间，细胞多边形，有突起，疏松片状，淡蓝色或粉红色，胞浆空泡状，核固缩位于细胞间或肿瘤外，形成包膜，可玻变或骨化"
+        },
+        {
+          "src": "实验八PPT P.25",
+          "page": 25,
+          "text": "思考题：1、骨纤维结构不良的病理变化特点？"
+        }
+      ]
+    },
+    {
+      "id": "word-w14",
+      "name": "腺淋巴瘤",
+      "viewLabel": "",
+      "image": "./word-slices/w14.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        13
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": true,
+      "highYield": true,
+      "slice70Id": "42",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "囊腔内有乳头突入，乳头覆以双层嗜酸性上皮。间质含丰富淋巴组织，常形成滤泡。",
+      "contrast": "多形性腺瘤以黏液或软骨样间质为特征。淋巴上皮性炎症缺少这种典型的囊性乳头和双层嗜酸细胞组合。",
+      "sourceRef": "43页Word 第13项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w15",
+      "name": "腺样囊性癌（筛状型）",
+      "viewLabel": "",
+      "image": "./word-slices/w15.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        14,
+        24
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "44",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "深染的肿瘤细胞围成许多圆形囊样空隙，整体呈筛孔或藕断面样。假腔中可见基底膜样物质。",
+      "contrast": "管状型以真正的双层小导管为主。筛孔外形和假腔内容是本型关键。",
+      "sourceRef": "43页Word 第14项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.10",
+          "page": 10,
+          "text": "(三)黏膜下层黏膜下层为疏松的结缔组织，含有小唾液腺、血管 、淋巴管、神经及脂肪组织，为固有层提供营养和支持。"
+        },
+        {
+          "src": "实验六PPT P.30",
+          "page": 30,
+          "text": "biological behaviour ：：良性肿瘤，但有恶性行为 1. 复发：单纯切除复发率高； 2. 浸润：瘤细胞侵入包膜甚至在包膜外形成卫星结节； 3. 恶变：术后反复复发或长时间生长者可恶变。 a. 生长加快，疼痛，面神经症状，粘膜溃疡； b. 病理：可分为三个区域： 良性区：组织学上为良性肿瘤； 移行区：大片坏死、变性无结构物，散在癌细胞团； 恶变区：表现为腺…"
+        },
+        {
+          "src": "实验六PPT P.46",
+          "page": 46,
+          "text": "adenoid cystic carcinoma 腺样囊性癌"
+        },
+        {
+          "src": "实验六PPT P.47",
+          "page": 47,
+          "text": "histoppathological feature 组成 导管内衬上皮细胞和肌上皮细胞排列 筛状型：肿瘤团块中央有囊状腔隙；腔内有均质、 红染的粘液；此型最常见最典型。：腺管型：导管上皮细胞和肌上皮细胞双层排列实性型：肿瘤细胞排列成大小不等的实性团块间质 结缔组织玻变，呈均质、红染"
+        }
+      ]
+    },
+    {
+      "id": "word-w16",
+      "name": "牙源性角化囊肿",
+      "viewLabel": "",
+      "image": "./word-slices/w16.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        15
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "46",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "衬里是薄且厚薄较一致的复层鳞状上皮，表层呈波纹样不全角化，基底细胞深染、栅栏状排列。上皮可从囊壁剥离，囊壁可有子囊。",
+      "contrast": "正角化牙源性囊肿常见正角化和明显颗粒层。钙化囊肿的题眼是影细胞。",
+      "sourceRef": "43页Word 第15项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.32",
+          "page": 32,
+          "text": "牙源性角化囊性瘤 keratocystic odontogenic tumor"
+        },
+        {
+          "src": "实验七PPT P.43",
+          "page": 43,
+          "text": "思考题：1、牙源性角化囊性瘤病理变化特点与术后复发的原因？"
+        }
+      ]
+    },
+    {
+      "id": "word-w17",
+      "name": "牙源性腺样瘤",
+      "viewLabel": "Word图 1/2",
+      "image": "./word-slices/w17.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        16,
+        21
+      ],
+      "wordRepeat": 3,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "59",
+      "question": "观察这张镜下视野（实验七）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "小的梭形或立方上皮细胞组成玫瑰花样结构及腺管样结构。部分腔隙内见嗜酸性物质，可伴散在细小钙化。",
+      "contrast": "成釉细胞瘤以栅栏周边和星网状样中心为主。牙源性钙化囊肿有影细胞衬里灶。",
+      "sourceRef": "43页Word 第16项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.21",
+          "page": 21,
+          "text": "牙源性腺样瘤 adenomatoid odontogenic tumor"
+        },
+        {
+          "src": "实验七PPT P.23",
+          "page": 23,
+          "text": "1.结节状实性细胞巢：：由梭形或立方状上皮细胞呈分层同心圆样排列， 每层细胞间可见嗜酸性物质—玫瑰花样结构，为牙源性腺样瘤的特征性结构。"
+        }
+      ]
+    },
+    {
+      "id": "word-w18",
+      "name": "白斑",
+      "viewLabel": "Word图 1/4",
+      "image": "./word-slices/w18.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        17
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "30",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "临床为不能归入其他疾病的持续性白色病损。镜下可见正角化或不全角化过度、棘层增生，可伴不同程度的上皮异常增生。",
+      "contrast": "不能凭单一角化象与摩擦性角化区分，应结合病史和临床。红斑通常为鲜红色病损。",
+      "sourceRef": "43页Word 第17项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.18",
+          "page": 18,
+          "text": "pathological classification 上皮增生，过度正角化或/和过度不全角化。分型：：（1）上皮良性过角化：单纯增生，疣状增生，无恶变，不属于癌前病变。 （2）上皮异常增生性白斑：癌前病变，上皮异常增生的程度不同，预示其恶变危险也不同。"
+        }
+      ]
+    },
+    {
+      "id": "word-w19",
+      "name": "白斑",
+      "viewLabel": "Word图 2/4",
+      "image": "./word-slices/w19.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        17
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "30",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "临床为不能归入其他疾病的持续性白色病损。镜下可见正角化或不全角化过度、棘层增生，可伴不同程度的上皮异常增生。",
+      "contrast": "不能凭单一角化象与摩擦性角化区分，应结合病史和临床。红斑通常为鲜红色病损。",
+      "sourceRef": "43页Word 第17项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.18",
+          "page": 18,
+          "text": "pathological classification 上皮增生，过度正角化或/和过度不全角化。分型：：（1）上皮良性过角化：单纯增生，疣状增生，无恶变，不属于癌前病变。 （2）上皮异常增生性白斑：癌前病变，上皮异常增生的程度不同，预示其恶变危险也不同。"
+        }
+      ]
+    },
+    {
+      "id": "word-w20",
+      "name": "舍格伦综合征",
+      "viewLabel": "",
+      "image": "./word-slices/w20.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        18
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "40",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "腺小叶可被密集淋巴细胞取代并形成滤泡，腺泡萎缩或消失，可见上皮肌上皮岛。在课件示例中小叶轮廓仍可辨。",
+      "contrast": "慢性唾液腺炎常以导管扩张、围管纤维化为主。该综合征的诊断还须结合干燥症状等资料。",
+      "sourceRef": "43页Word 第18项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.17",
+          "page": 17,
+          "text": "上皮肌上皮岛：小叶内导管上皮细胞增生，细胞圆形或多边形，具有泡状核。：团块内有嗜伊红无定形物质。"
+        },
+        {
+          "src": "实验六PPT P.55",
+          "page": 55,
+          "text": "思考题：从病因、好发部位、临床表现、病理变化（肉眼、镜下）、预后这几个方面来鉴别慢性唾液腺炎和舍格伦综合征？"
+        }
+      ]
+    },
+    {
+      "id": "word-w21",
+      "name": "牙髓钙化",
+      "viewLabel": "",
+      "image": "./word-slices/w21.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        19
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "23",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "髓腔中出现有同心环样层次的钙化团块，也可见沿根髓纤维走行的散在细长钙化。",
+      "contrast": "这类矿化结构位于髓组织内。修复性牙本质多从受刺激部位对应的髓腔壁沉积。",
+      "sourceRef": "43页Word 第19项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w22",
+      "name": "牙源性钙化囊肿",
+      "viewLabel": "Word图 1/2",
+      "image": "./word-slices/w22.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        20
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "47",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "囊衬上皮可呈成釉器样，基底细胞多为立方或柱状。上皮内或囊壁可见红染、无细胞核的影细胞，部分伴钙化。",
+      "contrast": "牙源性角化囊肿主要表现为波纹样不全角化与基底栅栏，无典型影细胞灶。",
+      "sourceRef": "43页Word 第20项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.39",
+          "page": 39,
+          "text": "牙源性钙化囊性瘤 calcifying cystic odontogenic tumor"
+        },
+        {
+          "src": "实验七PPT P.40",
+          "page": 40,
+          "text": "病理变化：：a.衬里上皮基底细胞呈立方状或柱状，胞核远离基底膜—似内釉上皮外层 b.衬里上皮上方—似星网状细胞 c.在衬里上皮和纤维囊壁可见影细胞(ghost cell) （细胞体积大、圆形、胞浆红染，核消失留下空隙）灶，并可见不同程度的钙化 d.有时衬里上皮下方可见发育不良的牙本质"
+        }
+      ]
+    },
+    {
+      "id": "word-w23",
+      "name": "鳞状细胞乳头状瘤",
+      "viewLabel": "",
+      "image": "./word-slices/w23.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        22
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "63",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "多个外生性指状突起，各有纤维血管轴心，表面覆盖成熟复层鳞状上皮，可伴表层角化及棘层增生。",
+      "contrast": "疣状癌通常基底宽，向下呈推挤式生长。本项看向外伸展的细长乳头和血管轴心。",
+      "sourceRef": "43页Word 第22项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验八PPT P.16",
+          "page": 16,
+          "text": "鳞状细胞乳头状瘤 （squamous cell papilloma）"
+        }
+      ]
+    },
+    {
+      "id": "word-w24",
+      "name": "牙周炎",
+      "viewLabel": "",
+      "image": "./word-slices/w24.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        23
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "29",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "结合上皮向根方迁移，见附着丧失、牙周袋及牙槽骨吸收。活动区还可见胶原破坏及破骨细胞性吸收陷窝。",
+      "contrast": "边缘性龈炎局限于牙龈，龈袋加深不等于附着丧失。",
+      "sourceRef": "43页Word 第23项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.34",
+          "page": 34,
+          "text": "[：病理改变 ] 1. 牙周炎发展的过程（四个阶段） 始发期 → 早期 → 病损确定期 → 进展期 2. 活动期牙周炎的病理改变 3. 静止期（修复期）牙周炎的病理变化牙周炎"
+        },
+        {
+          "src": "实验四PPT P.35",
+          "page": 35,
+          "text": "（：）始发期： 龈沟 区急性渗出性炎症反应， 中性粒细胞浸润，持续2~4 天 1. 牙周炎 发展的过程"
+        },
+        {
+          "src": "实验四PPT P.38",
+          "page": 38,
+          "text": "（：）进展期： 深牙周袋形成， 牙槽骨吸收， 胶原纤维变性、溶解，出现明显的牙周溢脓 ， 牙齿松动 （典型牙周炎） 浆细胞"
+        }
+      ]
+    },
+    {
+      "id": "word-w25",
+      "name": "牙本质龋",
+      "viewLabel": "",
+      "image": "./word-slices/w25.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        25
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "16",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "釉质-牙本质界下方病损可横向扩展，在牙本质中整体尖朝髓腔。部分小管因细菌侵入而扩张呈串珠样，严重处液化并形成裂隙。",
+      "contrast": "釉质龋优先看釉柱和脱矿四层。本项看小管受侵、扩大和组织崩解。",
+      "sourceRef": "43页Word 第25项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.9",
+          "page": 9,
+          "text": "三、牙本质龋三角形病变：尖：髓腔，基底部：釉牙本质界，透明层（侧面和底部）"
+        },
+        {
+          "src": "实验四PPT P.12",
+          "page": 12,
+          "text": "细菌侵入层，牙本质小管内细菌侵入，部分区域小管扩张呈串珠状，被破坏的小管融合成液化坏死灶，临床：备洞彻底清除该层"
+        },
+        {
+          "src": "实验四PPT P.17",
+          "page": 17,
+          "text": "急性化脓期牙髓炎髓腔内局部组织液化坏死 ，早期局限小脓肿形成"
+        }
+      ]
+    },
+    {
+      "id": "word-w26",
+      "name": "鳃裂囊肿",
+      "viewLabel": "Word图 1/2",
+      "image": "./word-slices/w26.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        26
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "50",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "颈侧部囊肿常有复层鳞状上皮衬里，囊壁内紧贴上皮有丰富淋巴组织，可形成淋巴滤泡。",
+      "contrast": "甲状舌管囊肿常位于颈中线，囊壁可见甲状腺滤泡。皮样囊肿主要看皮肤附属器。",
+      "sourceRef": "43页Word 第26项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w27",
+      "name": "釉梭",
+      "viewLabel": "",
+      "image": "./word-slices/w27.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        27
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "05",
+      "question": "观察这张镜下视野（实验一～三）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "在釉质-牙本质界附近见短小、末端可膨大的结构，从牙本质侧跨界伸入釉质，可与牙本质小管相续。",
+      "contrast": "与釉丛相比，走行短小，着重看与小管连续。釉丛在釉质侧呈多条束状分支。",
+      "sourceRef": "43页Word 第27项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】起始于釉牙本质界、伸入釉质内的短小纺锤状膨大结构，为成牙本质细胞突起末端膨大穿入釉质形成，与牙本质小管相延续（牙尖处多见）。"
+        }
+      ]
+    },
+    {
+      "id": "word-w28",
+      "name": "慢性唾液腺炎",
+      "viewLabel": "Word图 1/2",
+      "image": "./word-slices/w28.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        28
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "39",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "导管扩张，导管周围及间质有淋巴细胞、浆细胞浸润和纤维化。腺泡萎缩，晚期被增生纤维组织替代。",
+      "contrast": "舍格伦综合征的炎细胞聚集常位于小叶内或导管周围，可见上皮肌上皮岛，小叶轮廓仍在。应结合临床。",
+      "sourceRef": "43页Word 第28项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.55",
+          "page": 55,
+          "text": "思考题：从病因、好发部位、临床表现、病理变化（肉眼、镜下）、预后这几个方面来鉴别慢性唾液腺炎和舍格伦综合征？"
+        }
+      ]
+    },
+    {
+      "id": "word-w29",
+      "name": "急性浆液性牙髓炎",
+      "viewLabel": "",
+      "image": "./word-slices/w29.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        29
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "17",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "髓角或局部髓组织血管扩张充血、水肿、浆液渗出，可见中性粒细胞游出，但未形成明确脓肿。",
+      "contrast": "牙髓充血的渗出和炎细胞较轻。化脓期出现中性粒细胞坏死和局部液化脓腔。",
+      "sourceRef": "43页Word 第29项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.16",
+          "page": 16,
+          "text": "二、急性牙髓炎：病理表现 化脓期 中性白细胞聚集、变性坏死，形成脓液局部脓肿形成脓肿周围血管扩张、充血大量中性白细胞浸润"
+        }
+      ]
+    },
+    {
+      "id": "word-w30",
+      "name": "白斑",
+      "viewLabel": "Word图 3/4",
+      "image": "./word-slices/w30.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        30
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "30",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "临床为不能归入其他疾病的持续性白色病损。镜下可见正角化或不全角化过度、棘层增生，可伴不同程度的上皮异常增生。",
+      "contrast": "不能凭单一角化象与摩擦性角化区分，应结合病史和临床。红斑通常为鲜红色病损。",
+      "sourceRef": "43页Word 第30项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.18",
+          "page": 18,
+          "text": "pathological classification 上皮增生，过度正角化或/和过度不全角化。分型：：（1）上皮良性过角化：单纯增生，疣状增生，无恶变，不属于癌前病变。 （2）上皮异常增生性白斑：癌前病变，上皮异常增生的程度不同，预示其恶变危险也不同。"
+        }
+      ]
+    },
+    {
+      "id": "word-w31",
+      "name": "白斑",
+      "viewLabel": "Word图 4/4",
+      "image": "./word-slices/w31.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        30
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "30",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "临床为不能归入其他疾病的持续性白色病损。镜下可见正角化或不全角化过度、棘层增生，可伴不同程度的上皮异常增生。",
+      "contrast": "不能凭单一角化象与摩擦性角化区分，应结合病史和临床。红斑通常为鲜红色病损。",
+      "sourceRef": "43页Word 第30项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.18",
+          "page": 18,
+          "text": "pathological classification 上皮增生，过度正角化或/和过度不全角化。分型：：（1）上皮良性过角化：单纯增生，疣状增生，无恶变，不属于癌前病变。 （2）上皮异常增生性白斑：癌前病变，上皮异常增生的程度不同，预示其恶变危险也不同。"
+        }
+      ]
+    },
+    {
+      "id": "word-w32",
+      "name": "成釉细胞瘤（丛状型）",
+      "viewLabel": "",
+      "image": "./word-slices/w32.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        31
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": true,
+      "highYield": true,
+      "slice70Id": "56",
+      "question": "观察这张镜下视野（实验七）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "上皮细胞呈长条索，条索互相交织、连成网。外周仍有成釉上皮样细胞，条索之间的间质可水肿并囊变。",
+      "contrast": "滤泡型以孤立上皮岛为主，囊变常在岛内。此型重点看条索连通而不是圆岛。",
+      "sourceRef": "43页Word 第31项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.8",
+          "page": 8,
+          "text": "ameloblastoma 丛状型肿瘤细胞呈条索状连结成网，条索周边为高柱状细胞， 两层柱状细胞间为星网状细胞,周围间质常发生水肿变性形成间质囊肿"
+        },
+        {
+          "src": "实验七PPT P.15",
+          "page": 15,
+          "text": "生物学特点：：（1）良性肿瘤，滤泡型、丛状型最常见，棘皮瘤型，基底细胞型预后较差； （2）沿松质骨的骨小梁间隙向周围浸润，单纯切除术后易复发； （3）部位影响预后特别是下颌升支和上颌磨牙区，可直接扩展到眼眶、上颌窦或颅底部而危及生命； (4)偶见转移至肺、脑、骨等器官。"
+        }
+      ]
+    },
+    {
+      "id": "word-w33",
+      "name": "成釉器（蕾状期）",
+      "viewLabel": "",
+      "image": "./word-slices/w33.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        32
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "01",
+      "question": "观察这张镜下视野（实验一～三）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "牙板末端向外胚间充质伸入，形成实心圆形或卵圆形上皮团。周边细胞与中央细胞排列可不同，尚无明显内凹及分层。",
+      "contrast": "与帽状期相比，看牙蕾底部是否凹陷并包绕牙乳头。",
+      "sourceRef": "43页Word 第32项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论2.1·牙的发育】牙板末端细胞增生形成圆形/卵圆形上皮芽，尚未分化分层，周围外胚间充质开始凝聚。"
+        }
+      ]
+    },
+    {
+      "id": "word-w34",
+      "name": "鳃裂囊肿",
+      "viewLabel": "Word图 2/2",
+      "image": "./word-slices/w34.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        33
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "50",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "颈侧部囊肿常有复层鳞状上皮衬里，囊壁内紧贴上皮有丰富淋巴组织，可形成淋巴滤泡。",
+      "contrast": "甲状舌管囊肿常位于颈中线，囊壁可见甲状腺滤泡。皮样囊肿主要看皮肤附属器。",
+      "sourceRef": "43页Word 第33项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w35",
+      "name": "扁平苔藓",
+      "viewLabel": "Word图 2/2",
+      "image": "./word-slices/w35.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        34
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "32",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "基底细胞液化变性，固有层浅表有密集的带状淋巴细胞浸润，部分见锯齿状钉突或胶样小体。",
+      "contrast": "盘状狼疮的炎症可向深部并围绕血管，角质栓和结缔组织血管变化更有提示。",
+      "sourceRef": "43页Word 第34项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": []
+    },
+    {
+      "id": "word-w36",
+      "name": "黏膜类天疱疮",
+      "viewLabel": "",
+      "image": "./word-slices/w36.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        35
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "36",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "在基底膜区，上皮全层与固有层分离，形成上皮下疱或裂隙。可以有固有层炎症，未见棘层松解。",
+      "contrast": "天疱疮的裂隙在上皮内，并有松解细胞。本项的疱顶是完整的上皮。",
+      "sourceRef": "43页Word 第35项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.37",
+          "page": 37,
+          "text": "histopathological feature：1. 上皮层： a. 角化异常： 过度正角化，角质栓塞(特征)； b.棘层萎缩变薄，基底细胞液化—— 上皮下疱。 2. 固有层： a. 淋巴细胞浸润(血管套)； b. 胶原肿胀、断裂、溶解； c. 血管扩张，管壁纤维素沉积、透明血栓 ； d.基底膜处堆积带状免疫荧光阳性物质， 称“狼疮带”。"
+        }
+      ]
+    },
+    {
+      "id": "word-w37",
+      "name": "慢性唾液腺炎",
+      "viewLabel": "Word图 2/2",
+      "image": "./word-slices/w37.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        36
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "39",
+      "question": "观察这张镜下视野（实验六）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "导管扩张，导管周围及间质有淋巴细胞、浆细胞浸润和纤维化。腺泡萎缩，晚期被增生纤维组织替代。",
+      "contrast": "舍格伦综合征的炎细胞聚集常位于小叶内或导管周围，可见上皮肌上皮岛，小叶轮廓仍在。应结合临床。",
+      "sourceRef": "43页Word 第36项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.55",
+          "page": 55,
+          "text": "思考题：从病因、好发部位、临床表现、病理变化（肉眼、镜下）、预后这几个方面来鉴别慢性唾液腺炎和舍格伦综合征？"
+        }
+      ]
+    },
+    {
+      "id": "word-w38",
+      "name": "牙源性腺样瘤",
+      "viewLabel": "Word图 2/2",
+      "image": "./word-slices/w38.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        37
+      ],
+      "wordRepeat": 3,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "59",
+      "question": "观察这张镜下视野（实验七）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "小的梭形或立方上皮细胞组成玫瑰花样结构及腺管样结构。部分腔隙内见嗜酸性物质，可伴散在细小钙化。",
+      "contrast": "成釉细胞瘤以栅栏周边和星网状样中心为主。牙源性钙化囊肿有影细胞衬里灶。",
+      "sourceRef": "43页Word 第37项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.21",
+          "page": 21,
+          "text": "牙源性腺样瘤 adenomatoid odontogenic tumor"
+        },
+        {
+          "src": "实验七PPT P.23",
+          "page": 23,
+          "text": "1.结节状实性细胞巢：：由梭形或立方状上皮细胞呈分层同心圆样排列， 每层细胞间可见嗜酸性物质—玫瑰花样结构，为牙源性腺样瘤的特征性结构。"
+        }
+      ]
+    },
+    {
+      "id": "word-w39",
+      "name": "牙源性钙化囊肿",
+      "viewLabel": "Word图 2/2",
+      "image": "./word-slices/w39.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        38
+      ],
+      "wordRepeat": 2,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "47",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "囊衬上皮可呈成釉器样，基底细胞多为立方或柱状。上皮内或囊壁可见红染、无细胞核的影细胞，部分伴钙化。",
+      "contrast": "牙源性角化囊肿主要表现为波纹样不全角化与基底栅栏，无典型影细胞灶。",
+      "sourceRef": "43页Word 第38项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.39",
+          "page": 39,
+          "text": "牙源性钙化囊性瘤 calcifying cystic odontogenic tumor"
+        },
+        {
+          "src": "实验七PPT P.40",
+          "page": 40,
+          "text": "病理变化：：a.衬里上皮基底细胞呈立方状或柱状，胞核远离基底膜—似内釉上皮外层 b.衬里上皮上方—似星网状细胞 c.在衬里上皮和纤维囊壁可见影细胞(ghost cell) （细胞体积大、圆形、胞浆红染，核消失留下空隙）灶，并可见不同程度的钙化 d.有时衬里上皮下方可见发育不良的牙本质"
+        }
+      ]
+    },
+    {
+      "id": "word-w40",
+      "name": "根尖周囊肿",
+      "viewLabel": "",
+      "image": "./word-slices/w40.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        39
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "48",
+      "question": "观察这张镜下视野（实验八）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "失活牙根尖处有一上皮衬里的囊腔，衬里多为厚薄不一的非角化复层鳞状上皮，纤维囊壁内有慢性炎细胞。",
+      "contrast": "根尖周肉芽肿可有增生上皮岛，但没有形成该上皮衬里囊腔。",
+      "sourceRef": "43页Word 第39项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验八PPT P.7",
+          "page": 7,
+          "text": "根尖周囊肿：radicular cyst"
+        }
+      ]
+    },
+    {
+      "id": "word-w41",
+      "name": "慢性龈炎",
+      "viewLabel": "",
+      "image": "./word-slices/w41.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        40
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "",
+      "question": "观察这张镜下视野（实验四）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "炎症局限于牙龈游离龈与龈沟区，龈沟上皮糜烂或网状增生，上皮下大量淋巴细胞、浆细胞浸润，结合上皮仍位于釉牙骨质界处，无附着丧失及牙槽骨吸收。",
+      "contrast": "与牙周炎的关键区别：慢性龈炎无结合上皮根方迁移、无牙周袋形成、无牙槽骨吸收（对应70片标准中的边缘性龈炎/增生性龈炎）。",
+      "sourceRef": "43页Word 第40项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.32",
+          "page": 32,
+          "text": "慢性牙龈炎：边缘性龈炎 牙龈沟底炎症浸润范围局限，牙槽骨及牙周膜尚未被侵"
+        },
+        {
+          "src": "实验四PPT P.33",
+          "page": 33,
+          "text": "边缘性牙龈炎牙龈沟内上皮表层糜烂，上皮向结缔组织增生呈网眼状， 其周围见炎症细胞浸润"
+        },
+        {
+          "src": "实验四PPT P.34",
+          "page": 34,
+          "text": "[：病理改变 ] 1. 牙周炎发展的过程（四个阶段） 始发期 → 早期 → 病损确定期 → 进展期 2. 活动期牙周炎的病理改变 3. 静止期（修复期）牙周炎的病理变化牙周炎"
+        },
+        {
+          "src": "实验四PPT P.35",
+          "page": 35,
+          "text": "（：）始发期： 龈沟 区急性渗出性炎症反应， 中性粒细胞浸润，持续2~4 天 1. 牙周炎 发展的过程"
+        }
+      ]
+    },
+    {
+      "id": "word-w42",
+      "name": "半月板",
+      "viewLabel": "",
+      "image": "./word-slices/w42.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        41
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": true,
+      "highYield": true,
+      "slice70Id": "",
+      "question": "观察这张镜下视野（实验一～三）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "混合性唾液腺（如下颌下腺、舌下腺）的混合性腺泡中，黏液性腺泡末端常套有一群呈半月形排列的浆液性细胞，胞质嗜碱性、含酶原颗粒，称为半月板（浆半月）。",
+      "contrast": "注意与纯浆液性腺泡（腮腺）和纯黏液性腺泡区分；半月板是下颌下腺/舌下腺混合腺泡的标志性正常组织学结构（实验三/实验九下颌下腺切片必看）。",
+      "sourceRef": "43页Word 第41项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论6.1·唾液腺 & 实验九·下颌下腺】混合性腺泡末端帽状覆盖的浆液细胞群（浆半月）；下颌下腺以浆液腺泡为主、混合腺泡常见半月板，闰管短、纹管长。"
+        }
+      ]
+    },
+    {
+      "id": "word-w43",
+      "name": "慢性盘状红斑狼疮",
+      "viewLabel": "",
+      "image": "./word-slices/w43.webp",
+      "origin": "word43",
+      "originLabel": "43页Word原图",
+      "wordEntries": [
+        42
+      ],
+      "wordRepeat": 1,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "33",
+      "question": "观察这张镜下视野（实验五）：先说关键镜下特征，再判断标准切片名。",
+      "clue": "上皮可萎缩、正角化过度并见角质栓，基底细胞液化。固有层炎症可较深并呈血管周围浸润，可有胶原变性。",
+      "contrast": "扁平苔藓更典型的是紧贴上皮下的带状淋巴细胞。两者都能出现基底层液化，需结合深浅分布和临床。",
+      "sourceRef": "43页Word 第42项 · 教师 43 页《口腔组织病理学实验知识点复习.docx》",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.36",
+          "page": 36,
+          "text": "chronic discoid lupus erythematosus 慢性盘状红斑狼疮"
+        },
+        {
+          "src": "实验五PPT P.37",
+          "page": 37,
+          "text": "histopathological feature：1. 上皮层： a. 角化异常： 过度正角化，角质栓塞(特征)； b.棘层萎缩变薄，基底细胞液化—— 上皮下疱。 2. 固有层： a. 淋巴细胞浸润(血管套)； b. 胶原肿胀、断裂、溶解； c. 血管扩张，管壁纤维素沉积、透明血栓 ； d.基底膜处堆积带状免疫荧光阳性物质， 称“狼疮带”。"
+        }
+      ]
+    },
+    {
+      "id": "supp-03",
+      "name": "成釉器（钟状期）",
+      "viewLabel": "",
+      "image": "../patho/photos/03.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "03",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。",
+      "clue": "底部凹陷明显加深，牙冠轮廓逐渐成形。外釉上皮、星网状层、中间层和内釉上皮可以分辨。",
+      "contrast": "帽状期通常辨认三层。这里在内釉上皮和星网状层之间多出中间层。",
+      "sourceRef": "70片标准 #03 · 教材P.53 图2-6",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论2.1·牙的发育】四层结构齐备：外釉上皮、星网状层、中间层（新出现！与釉质矿化密切相关）和内釉上皮；可见颈环与牙冠雏形。"
+        }
+      ]
+    },
+    {
+      "id": "supp-04",
+      "name": "釉柱",
+      "viewLabel": "",
+      "image": "../patho/photos/04.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "04",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。 提示：图为扫描电镜下的横断面，H、T 标注同一结构的头、尾。",
+      "clue": "釉质中由晶体有序排列形成的柱状基本结构，从釉质-牙本质界行向牙表面。横断面呈鱼鳞样排列，常见钥匙孔样头尾。",
+      "contrast": "与无釉柱釉质相比，这里能分辨头尾和相邻结构的轮廓。",
+      "sourceRef": "70片标准 #04 · 教材P.93 图3-9",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】釉质基本结构单位，横断面呈鱼鳞状/钥匙孔样（头部含晶体平行长轴，尾部晶体倾斜）。"
+        },
+        {
+          "src": "实验四PPT P.6",
+          "page": 6,
+          "text": "二、釉质窝沟龋病变过程、组织学特征与平滑面龋相似不同：：按釉柱的排列方向从窝沟的侧壁向深部扩展。 窝沟底部侧壁的病损相互融合三角形的龋损区基底部：釉质牙本质界，顶部：围绕窝沟壁。"
+        }
+      ]
+    },
+    {
+      "id": "supp-06",
+      "name": "釉丛",
+      "viewLabel": "",
+      "image": "../patho/photos/06.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "06",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。",
+      "clue": "由釉质-牙本质界起，在釉质内向表面伸展一段距离，纵断磨片常呈草丛状分支。其矿化程度较周围釉质低。",
+      "contrast": "釉梭是短小且可与小管相连的结构。釉板多从釉质表面向深部连续伸入。",
+      "sourceRef": "70片标准 #06 · 教材P.94 图3-13",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】起自釉牙本质界向釉质内伸展约1/5–1/3厚度，纵断磨片呈草丛状分支，属低矿化高有机物区。"
+        }
+      ]
+    },
+    {
+      "id": "supp-07",
+      "name": "釉板",
+      "viewLabel": "",
+      "image": "../patho/photos/07.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "07",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。",
+      "clue": "牙磨片见细长裂隙样结构，从釉质表面伸向不同深度，部分可抵达釉质-牙本质界。片内可含较多有机物。",
+      "contrast": "釉丛从界面起且分支束状。制片的人工裂隙也可呈直线，须结合走向、内容及视野判断。",
+      "sourceRef": "70片标准 #07 · 教材P.95 图3-14",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】自釉质表面垂直伸向釉质深层（可达釉牙本质界）的薄板状低矿化裂隙，可为龋病细菌侵入通道。"
+        }
+      ]
+    },
+    {
+      "id": "supp-08",
+      "name": "绞釉",
+      "viewLabel": "",
+      "image": "../patho/photos/08.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "08",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。",
+      "clue": "牙尖或切缘附近，深层多束柱状结构交错扭曲，近表层的走行相对较直。",
+      "contrast": "施雷格线是柱方向交替造成的宽明暗带，本项重点是近牙尖的实际绞绕排列。",
+      "sourceRef": "70片标准 #08 · 教材P.96 图3-17B",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】牙尖及切缘处近釉牙本质界内2/3釉柱相互缠绕弯曲，增强抗咬合力与防劈裂能力。"
+        }
+      ]
+    },
+    {
+      "id": "supp-09",
+      "name": "牙本质小管",
+      "viewLabel": "",
+      "image": "../patho/photos/09.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "09",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。",
+      "clue": "牙本质内呈许多近平行的细管，由牙髓面延伸到釉质-牙本质界或牙骨质-牙本质界。冠部多数轻度呈 S 形，根尖附近较直。",
+      "contrast": "这是管腔及走行。环绕管腔的高矿化管壁和管壁之间的基质分别是另外两项。",
+      "sourceRef": "70片标准 #09 · 教材P.103 图4-3",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】贯穿牙本质全层，冠部呈S形弯曲、根尖较直；近髓端管径粗且密集（越近髓腔穿髓/细菌扩散越快）。"
+        },
+        {
+          "src": "实验四PPT P.12",
+          "page": 12,
+          "text": "细菌侵入层，牙本质小管内细菌侵入，部分区域小管扩张呈串珠状，被破坏的小管融合成液化坏死灶，临床：备洞彻底清除该层"
+        }
+      ]
+    },
+    {
+      "id": "supp-10",
+      "name": "管周牙本质",
+      "viewLabel": "",
+      "image": "../patho/photos/10.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "10",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。 提示：找每个小管腔周围紧贴的亮环，选择这圈组织的名称。",
+      "clue": "截面上，每个牙本质小管腔外可见一个高矿化的环，胶原纤维很少。",
+      "contrast": "管腔是小管本身，环与环之间较宽的胶原性基质是管间牙本质。",
+      "sourceRef": "70片标准 #10 · 教材P.104 图4-6",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】环绕每个牙本质小管管壁的环形高矿化带，胶原纤维极少，磨片或横切面折光明显。"
+        }
+      ]
+    },
+    {
+      "id": "supp-11",
+      "name": "管间牙本质",
+      "viewLabel": "",
+      "image": "../patho/photos/11.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "11",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。 提示：图中 ID 标注小管外侧两圈管壁之间的基质。该基质叫什么？",
+      "clue": "在相邻高矿化小管壁之间，含较多胶原纤维，矿化程度低于小管壁，构成牙本质的大部分。",
+      "contrast": "紧贴管腔呈环的是管周牙本质。近釉牙本质界的低矿化不规则灶属于球间牙本质。",
+      "sourceRef": "70片标准 #11 · 教材P.104 图4-7",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】位于管周牙本质之间、占牙本质主体的基质，含丰富胶原纤维，矿化程度低于管周牙本质。"
+        }
+      ]
+    },
+    {
+      "id": "supp-12",
+      "name": "球间牙本质",
+      "viewLabel": "",
+      "image": "../patho/photos/12.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "12",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。 提示：图中 I 标注牙冠浅层、罩牙本质内侧的不规则区域。",
+      "clue": "牙冠近釉质-牙本质界的髓周牙本质中，可见不规则低矿化区；由矿化小球未完全融合产生，牙本质小管可穿过。",
+      "contrast": "托姆斯颗粒层主要位于牙根周边、牙骨质深侧，位置与本项不同。",
+      "sourceRef": "70片标准 #12 · 教材P.106 图4-9A",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】冠部近釉牙本质界处钙化球未融合留下的不规则低矿化区，牙本质小管可穿过，无管周牙本质。"
+        }
+      ]
+    },
+    {
+      "id": "supp-13",
+      "name": "牙骨质细胞",
+      "viewLabel": "",
+      "image": "../patho/photos/13.webp",
+      "origin": "ppt-supp",
+      "originLabel": "实验一～三·正常补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验一～三 · 正常组织学",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "13",
+      "question": "【实验一～三·正常补充】观察这张镜下切片（实验一～三）：先找结构锚点，再报标准切片名。",
+      "clue": "细胞埋在细胞性牙骨质的陷窝内，细胞突起多朝向牙周韧带，常见于根尖及根分叉区。",
+      "contrast": "成牙骨质细胞排在牙骨质表面。此处要找的是已被矿化基质包埋的细胞。",
+      "sourceRef": "70片标准 #13 · 教材P.124 图6-2",
+      "pptSupplements": [
+        {
+          "src": "正常组织学·理论PPT补充",
+          "page": null,
+          "text": "【理论3.1·牙体组织】位于细胞性牙骨质陷窝内（根尖1/3及根分叉多见），细胞突起朝向牙周膜侧以获取营养。"
+        }
+      ]
+    },
+    {
+      "id": "supp-14",
+      "name": "平滑面龋",
+      "viewLabel": "",
+      "image": "../patho/photos/14.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT补充·常考",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "14",
+      "question": "【PPT补充·常考】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。",
+      "clue": "牙的平滑表面下见脱矿区，釉质纵切磨片的病损底朝牙表面、尖朝釉质-牙本质界。",
+      "contrast": "窝沟龋釉质内的三角方向相反，底靠釉质-牙本质界，尖向窝沟。",
+      "sourceRef": "70片标准 #14 · 课件18.1 P.5",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.5",
+          "page": 5,
+          "text": "1、表层（出现率90 ％ ）：完整，表层下脱矿 2、病损体部（100%出现范围最广）生长线、 横纹较清晰，较透明 3、暗层（出现率85％- 90％）混浊 4、透明层（出现率50 ％）透明 一、釉质平滑面龋纵切面三角形，基底部－釉质表面，顶－釉牙本质界"
+        },
+        {
+          "src": "实验四PPT P.6",
+          "page": 6,
+          "text": "二、釉质窝沟龋病变过程、组织学特征与平滑面龋相似不同：：按釉柱的排列方向从窝沟的侧壁向深部扩展。 窝沟底部侧壁的病损相互融合三角形的龋损区基底部：釉质牙本质界，顶部：围绕窝沟壁。"
+        },
+        {
+          "src": "实验四PPT P.33",
+          "page": 33,
+          "text": "边缘性牙龈炎牙龈沟内上皮表层糜烂，上皮向结缔组织增生呈网眼状， 其周围见炎症细胞浸润"
+        },
+        {
+          "src": "实验五PPT P.8",
+          "page": 8,
+          "text": "角质细胞（非角化上皮）深→表，4层细胞构成：：1.基底层 同角化上皮 2.棘层 细胞圆形、体积大，间桥不明显 3.中间层 过渡层 4.表层 有细胞核、胞质色浅"
+        }
+      ]
+    },
+    {
+      "id": "supp-18",
+      "name": "急性化脓性牙髓炎",
+      "viewLabel": "",
+      "image": "../patho/photos/18.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT补充·常考",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "18",
+      "question": "【PPT补充·常考】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。",
+      "clue": "髓腔内集中出现大量中性粒细胞并变性坏死，牙髓局部液化成脓，可形成小脓肿。",
+      "contrast": "浆液期以血管扩张、水肿和渗出为主。若脓灶位于根尖孔外，应转查根尖周病变。",
+      "sourceRef": "70片标准 #18 · 课件18.1 P.17",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.16",
+          "page": 16,
+          "text": "二、急性牙髓炎：病理表现 化脓期 中性白细胞聚集、变性坏死，形成脓液局部脓肿形成脓肿周围血管扩张、充血大量中性白细胞浸润"
+        },
+        {
+          "src": "实验四PPT P.17",
+          "page": 17,
+          "text": "急性化脓期牙髓炎髓腔内局部组织液化坏死 ，早期局限小脓肿形成"
+        },
+        {
+          "src": "实验六PPT P.21",
+          "page": 21,
+          "text": "病因： 导管阻塞 自身免疫病好发部位： 颌下腺最多 涎腺、泪腺：临床表现： 颌下区红肿、胀痛导管口脓液流出口干、 眼干， 全身结缔组织病 肉眼： 涎腺弥漫肿大、单侧 弥漫或结节状、可双侧对称 镜下： a. 淋巴细胞浸润从间质向小叶进展浸润从小叶中央开始 b. 小叶轮廓破坏 轮廓存在 c. 小叶纤维修复 无纤维修复 d. 导管上皮化脓性炎症 导管上皮增生形成实性上皮岛 e.…"
+        }
+      ]
+    },
+    {
+      "id": "supp-19",
+      "name": "慢性闭锁性牙髓炎",
+      "viewLabel": "",
+      "image": "../patho/photos/19.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "19",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。",
+      "clue": "深龋接近髓腔但未穿髓，髓腔仍与口腔隔开。局灶可见血管扩张、慢性炎细胞浸润，可伴小脓肿或修复性牙本质。",
+      "contrast": "与开放型相比，关键是没有露髓，没有向龋洞外突的息肉。",
+      "sourceRef": "70片标准 #19 · 教材P.236 图12-38",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-21",
+      "name": "慢性增生性牙髓炎（上皮型）",
+      "viewLabel": "",
+      "image": "../patho/photos/21.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "21",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。",
+      "clue": "炎性增生组织从露髓处突入龋洞，形成牙髓息肉。息肉表面覆盖复层鳞状上皮，下方可见纤维和慢性炎细胞。",
+      "contrast": "溃疡型表面以渗出和坏死为主，这一型重点找覆盖的上皮。",
+      "sourceRef": "70片标准 #21 · 课件18.1 P.22",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.18",
+          "page": 18,
+          "text": "慢性增生性牙髓炎：【临床表现】 无明显疼痛增生的牙髓呈粉红色充满龋洞进食易出血、温度刺激为钝痛探痛不明显"
+        },
+        {
+          "src": "实验四PPT P.19",
+          "page": 19,
+          "text": "慢性增生性牙髓炎：【病理】溃疡型、上皮型溃疡型： 肉眼：红色、暗红色，探之易出血 镜下：表面－炎性渗出物和坏死组织下方－炎性肉芽组织充填龋洞深部－新生毛细血管、成纤维细胞、炎细胞"
+        },
+        {
+          "src": "实验四PPT P.21",
+          "page": 21,
+          "text": "慢性增生性牙髓炎上皮型：：肉眼：粉红色、坚实，探之不易出血 镜下：息肉由大量成纤维细胞和胶原纤维构成，散在淋巴细胞、浆细胞浸润，表面被覆复层鳞状上皮"
+        },
+        {
+          "src": "实验四PPT P.22",
+          "page": 22,
+          "text": "慢性增生性牙髓炎(上皮型)：增生的炎性肉芽组织突出龋洞，表面被覆复层鳞状上皮"
+        }
+      ]
+    },
+    {
+      "id": "supp-22",
+      "name": "成牙本质细胞层空泡变性",
+      "viewLabel": "",
+      "image": "../patho/photos/22.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "22",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。",
+      "clue": "贴近前期牙本质的细胞层出现局限的大小不等空泡，细胞被挤成堆，呈稻草束样。重者局部细胞消失。",
+      "contrast": "牙髓网状萎缩的空泡样间隙散布于髓组织中，本项主要定位在髓腔周缘一层。",
+      "sourceRef": "70片标准 #22 · 教材P.238 图12-40",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-24",
+      "name": "牙髓网状萎缩",
+      "viewLabel": "",
+      "image": "../patho/photos/24.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "24",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。",
+      "clue": "牙髓内部布满大小不等的空泡样间隙，剩下的纤维构成疏松网状结构，牙髓细胞、血管与神经减少。",
+      "contrast": "成牙本质细胞层空泡变性主要在髓腔周缘，局部呈细胞被挤成束的形态。",
+      "sourceRef": "70片标准 #24 · 课件9.1 P.36",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-25",
+      "name": "急性根尖周脓肿",
+      "viewLabel": "",
+      "image": "../patho/photos/25.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "25",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。 提示：学习通这一视野取自急性期病理图。化脓中心位于根尖孔附近的牙周膜。",
+      "clue": "根尖孔附近牙周膜内见大量中性粒细胞聚集及组织液化坏死，形成急性局灶脓液积聚。脓液可向骨髓、骨膜和黏膜下扩展。",
+      "contrast": "根尖周肉芽肿以炎性肉芽组织为主。慢性根尖周脓肿往往已有肉芽或纤维包绕。",
+      "sourceRef": "70片标准 #25 · 课件9.1 P.63",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-27",
+      "name": "边缘性龈炎",
+      "viewLabel": "",
+      "image": "../patho/photos/27.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验四 · 龋髓根尖牙周",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "27",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验四）：先找结构锚点，再报标准切片名。",
+      "clue": "炎症集中于游离龈及龈沟附近。龈沟上皮可糜烂或呈网状增生，上皮下有炎细胞浸润，深部支持组织未受侵。",
+      "contrast": "牙周炎可出现附着丧失和牙槽骨吸收。增生性龈炎进一步突出成束的粗大胶原增生。",
+      "sourceRef": "70片标准 #27 · 课件18.1 P.32",
+      "pptSupplements": [
+        {
+          "src": "实验四PPT P.32",
+          "page": 32,
+          "text": "慢性牙龈炎：边缘性龈炎 牙龈沟底炎症浸润范围局限，牙槽骨及牙周膜尚未被侵"
+        },
+        {
+          "src": "实验四PPT P.33",
+          "page": 33,
+          "text": "边缘性牙龈炎牙龈沟内上皮表层糜烂，上皮向结缔组织增生呈网眼状， 其周围见炎症细胞浸润"
+        },
+        {
+          "src": "实验四PPT P.34",
+          "page": 34,
+          "text": "[：病理改变 ] 1. 牙周炎发展的过程（四个阶段） 始发期 → 早期 → 病损确定期 → 进展期 2. 活动期牙周炎的病理改变 3. 静止期（修复期）牙周炎的病理变化牙周炎"
+        },
+        {
+          "src": "实验四PPT P.35",
+          "page": 35,
+          "text": "（：）始发期： 龈沟 区急性渗出性炎症反应， 中性粒细胞浸润，持续2~4 天 1. 牙周炎 发展的过程"
+        }
+      ]
+    },
+    {
+      "id": "supp-31",
+      "name": "红斑",
+      "viewLabel": "",
+      "image": "../patho/photos/31.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "31",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验五）：先找结构锚点，再报标准切片名。 提示：临床是不能归为其他疾病的鲜红、天鹅绒样黏膜斑。教材这一视野为其中一种组织学表现。",
+      "clue": "临床为排除其他病因后界限较清楚的鲜红色斑。上皮可薄、表面角化少，显著异常增生可累及全层，部分病例为原位癌或浸润癌。",
+      "contrast": "与白斑的区别首先是临床外观。仅凭一张异常增生图不能区分红斑和白斑。",
+      "sourceRef": "70片标准 #31 · 教材P.278 图14-15A",
+      "pptSupplements": [
+        {
+          "src": "实验五PPT P.36",
+          "page": 36,
+          "text": "chronic discoid lupus erythematosus 慢性盘状红斑狼疮"
+        }
+      ]
+    },
+    {
+      "id": "supp-37",
+      "name": "复发性阿弗他溃疡",
+      "viewLabel": "",
+      "image": "../patho/photos/37.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验五 · 口腔黏膜病",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "37",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验五）：先找结构锚点，再报标准切片名。 提示：非角化黏膜上反复发生疼痛性浅溃疡，间歇期可自行愈合。图为该临床情境对应的教材切片。",
+      "clue": "黏膜反复出现疼痛性浅溃疡，间歇期可自愈。镜下见上皮中断，表面有纤维蛋白及中性粒细胞，下方为炎性肉芽组织。",
+      "contrast": "创伤性溃疡等也能有非特异性炎症和坏死，需要用复发、自愈及病史鉴别。",
+      "sourceRef": "70片标准 #37 · 教材P.298 图14-38",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-45",
+      "name": "腺样囊性癌（管状型）",
+      "viewLabel": "",
+      "image": "../patho/photos/45.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验六 · 唾液腺疾病",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "45",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验六）：先找结构锚点，再报标准切片名。",
+      "clue": "肿瘤以小管状结构为主，管腔内侧为导管上皮，外侧可见肌上皮细胞，间质可呈玻璃样变。",
+      "contrast": "与筛状型区分时看双层真导管是否为主，筛状型可见多个假腔汇在瘤团内。",
+      "sourceRef": "70片标准 #45 · 教材P.353 图16-44",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.33",
+          "page": 33,
+          "text": "histopathological feature 组成排列形状腺管上皮和淋巴组织腺上皮排列成管状、囊状，有乳头向囊内生长， 淋巴组织位于上皮之间上皮为双层，近管腔面为单层、栅栏状排列的柱状细胞，内为排列锥形细胞参差不齐的囊腔内有红染的物质和胆固醇结晶 囊腔"
+        },
+        {
+          "src": "实验六PPT P.46",
+          "page": 46,
+          "text": "adenoid cystic carcinoma 腺样囊性癌"
+        }
+      ]
+    },
+    {
+      "id": "supp-49",
+      "name": "皮样囊肿",
+      "viewLabel": "",
+      "image": "../patho/photos/49.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "49",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。",
+      "clue": "囊腔内有层状角化物，衬里为角化复层鳞状上皮。纤维囊壁内有皮肤附属器，可包括毛囊和皮脂腺。",
+      "contrast": "表皮样囊肿也可有角化鳞状衬里和腔内角蛋白，但囊壁内没有皮肤附属器。",
+      "sourceRef": "70片标准 #49 · 课件15.1 P.74",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-51",
+      "name": "甲状舌管囊肿",
+      "viewLabel": "",
+      "image": "../patho/photos/51.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT补充·常考",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "51",
+      "question": "【PPT补充·常考】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。",
+      "clue": "颈前中线或近中线的囊肿，衬里可为假复层纤毛柱状或复层鳞状上皮。纤维囊壁内可有甲状腺滤泡。",
+      "contrast": "与鳃裂囊肿比较，优先核对中线部位和甲状腺组织，后者更常见淋巴滤泡。",
+      "sourceRef": "70片标准 #51 · 课件15.1 P.96",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-52",
+      "name": "外渗性黏液囊肿",
+      "viewLabel": "",
+      "image": "../patho/photos/52.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT补充·常考",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "52",
+      "question": "【PPT补充·常考】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。",
+      "clue": "唾液腺导管或腺泡损伤后，黏液漏入结缔组织形成黏液池，外周为炎性肉芽组织或纤维组织。无真正上皮衬里。",
+      "contrast": "潴留性黏液囊肿由导管扩张形成，有导管上皮衬里。",
+      "sourceRef": "70片标准 #52 · 课件15.1 P.107",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-53",
+      "name": "潴留性黏液囊肿",
+      "viewLabel": "",
+      "image": "../patho/photos/53.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "53",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。",
+      "clue": "唾液腺导管受阻、扩张，囊腔内有黏液，腔壁有导管上皮，可呈立方、柱状或假复层形态。",
+      "contrast": "外渗型的黏液位于组织间，外周为肉芽或纤维组织，无导管上皮囊壁。",
+      "sourceRef": "70片标准 #53 · 课件15.1 P.112",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-57",
+      "name": "成釉细胞瘤（棘皮瘤型）",
+      "viewLabel": "",
+      "image": "../patho/photos/57.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "57",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验七）：先找结构锚点，再报标准切片名。",
+      "clue": "上皮岛仍保留周边成釉细胞样栅栏，岛内出现广泛鳞状化生，可形成同心排列的角化珠。",
+      "contrast": "牙源性鳞状细胞瘤周边通常无典型高柱栅栏和反极性。鳞癌还需找浸润性异型癌巢。",
+      "sourceRef": "70片标准 #57 · 课件21.1 P.10",
+      "pptSupplements": [
+        {
+          "src": "实验七PPT P.10",
+          "page": 10,
+          "text": "ameloblastoma 肿瘤上皮出现鳞状上皮化生，形成大量同心圆形排列的鳞状细胞团， 细胞胞浆变红可见角化珠棘皮瘤型"
+        },
+        {
+          "src": "实验七PPT P.15",
+          "page": 15,
+          "text": "生物学特点：：（1）良性肿瘤，滤泡型、丛状型最常见，棘皮瘤型，基底细胞型预后较差； （2）沿松质骨的骨小梁间隙向周围浸润，单纯切除术后易复发； （3）部位影响预后特别是下颌升支和上颌磨牙区，可直接扩展到眼眶、上颌窦或颅底部而危及生命； (4)偶见转移至肺、脑、骨等器官。"
+        }
+      ]
+    },
+    {
+      "id": "supp-58",
+      "name": "牙源性鳞状细胞瘤",
+      "viewLabel": "",
+      "image": "../patho/photos/58.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "58",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验七）：先找结构锚点，再报标准切片名。",
+      "clue": "成熟纤维间质内有边界整齐、细胞分化良好的鳞状上皮岛，周缘细胞扁平或呈立方，缺乏典型成釉细胞样栅栏和核反极性。",
+      "contrast": "成釉细胞瘤（棘皮瘤型）仍可保留栅栏状周边。鳞状细胞癌常有侵袭性异型鳞状上皮巢。",
+      "sourceRef": "70片标准 #58 · 教材P.433 图20-9",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-60",
+      "name": "组合性牙瘤",
+      "viewLabel": "",
+      "image": "../patho/photos/60.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT补充·常考",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "60",
+      "question": "【PPT补充·常考】观察这张镜下切片（实验七）：先找结构锚点，再报标准切片名。",
+      "clue": "切片内有多个小牙样结构，各自可辨认牙体组织相对有序的排列。",
+      "contrast": "混合性牙瘤也有牙釉质、牙本质等成分，但这些组织混杂为团，缺少逐个小牙的结构。",
+      "sourceRef": "70片标准 #60 · 教材P.437 图20-16B",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-61",
+      "name": "混合性牙瘤",
+      "viewLabel": "",
+      "image": "../patho/photos/61.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT补充·常考",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验七 · 牙源性肿瘤",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "61",
+      "question": "【PPT补充·常考】观察这张镜下切片（实验七）：先找结构锚点，再报标准切片名。",
+      "clue": "釉质、牙本质等成熟牙体组织量不一，互相混杂排列，形成不规则硬组织团块。",
+      "contrast": "组合性牙瘤有多个牙样小体，这项可辨认成分，但形不成组织有序的小牙。",
+      "sourceRef": "70片标准 #61 · 教材P.436 图20-15B",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-62",
+      "name": "骨化纤维瘤",
+      "viewLabel": "",
+      "image": "../patho/photos/62.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT补充·常考",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": true,
+      "slice70Id": "62",
+      "question": "【PPT补充·常考】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。 提示：此病例对应教材中边界清楚的颌骨病灶。镜下富细胞的纤维间质内有矿化物。",
+      "clue": "界限较清楚的纤维骨性病灶。富含成纤维细胞的间质中可见骨小梁或圆形类牙骨质样矿化物，部分小梁有成骨细胞镶边。",
+      "contrast": "纤维结构不良多渐变过渡，细而弯曲的小梁常缺少镶边。重叠时要用边界及影像来鉴别。",
+      "sourceRef": "70片标准 #62 · 教材P.445 图20-27B",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-64",
+      "name": "口腔黏膜色素痣",
+      "viewLabel": "",
+      "image": "../patho/photos/64.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "64",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。",
+      "clue": "病变由良性痣细胞组成，可见色素。痣细胞成巢位于交界处、固有层或两者，随类型而异。图示可考上皮下巢。",
+      "contrast": "口腔黑斑以基底层黑色素增多为主，不形成痣细胞巢。怀疑黑色素瘤要看异型性和异常生长模式。",
+      "sourceRef": "70片标准 #64 · 教材P.289 图14-30",
+      "pptSupplements": []
+    },
+    {
+      "id": "supp-66",
+      "name": "鳞状细胞癌（中分化）",
+      "viewLabel": "",
+      "image": "../patho/photos/66.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "66",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。",
+      "clue": "浸润性鳞状上皮巢保留部分鳞状分化，但角化较少，细胞间桥较难辨认，可见更明显的核多形性、核分裂及偶见异常核分裂。",
+      "contrast": "高分化的角化珠、细胞间桥较明显。低分化的鳞状特点更少。",
+      "sourceRef": "70片标准 #66 · 课件22.1 P.21",
+      "pptSupplements": [
+        {
+          "src": "实验六PPT P.20",
+          "page": 20,
+          "text": "其中的淋巴细胞可恶变为淋巴肉瘤上皮成分可恶变为鳞状细胞癌恶变预 后"
+        },
+        {
+          "src": "实验八PPT P.19",
+          "page": 19,
+          "text": "鳞状细胞癌：(squamous cell carcinoma)"
+        }
+      ]
+    },
+    {
+      "id": "supp-67",
+      "name": "疣状癌",
+      "viewLabel": "",
+      "image": "../patho/photos/67.webp",
+      "origin": "ppt-supp",
+      "originLabel": "PPT/70片补充",
+      "wordEntries": [],
+      "wordRepeat": 0,
+      "labGroup": "实验八 · 颌骨囊肿瘤样变",
+      "lab9": false,
+      "highYield": false,
+      "slice70Id": "67",
+      "question": "【PPT/70片补充】观察这张镜下切片（实验八）：先找结构锚点，再报标准切片名。",
+      "clue": "表面厚角化、疣状或乳头状。深部见宽钝的上皮突向下推挤，细胞外观相对温和，可见角化裂隙及慢性炎症。",
+      "contrast": "鳞状细胞乳头状瘤以指状外生为主，无宽而深的推挤边缘。普通鳞癌常见更不规则的浸润性异型癌巢。",
+      "sourceRef": "70片标准 #67 · 教材P.461 图21-21",
+      "pptSupplements": []
+    }
+  ]
+}
