@@ -1,1 +1,16 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>口腔组织病理学期末学习台</title><script>const h=location.hash;const dest=/^#(?:practice|set-|g\d+-q)/.test(h)?'../oral-finals/practice.html':'../oral-finals/index.html';location.replace(dest+location.search+h);</script><noscript><meta http-equiv="refresh" content="0;url=../oral-finals/index.html"></noscript></head><body><a href="../oral-finals/index.html">口腔组织病理学期末学习台</a></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>口腔组织病理学期末学习台</title>
+<script>
+  const hash = location.hash;
+  const practice = /^#(?:practice$|set-\d+$|g\d+-q\d+$)/.test(hash);
+  const sources = hash === '#sources';
+  const page = sources ? 'materials.html' : practice ? 'practice.html' : 'index.html';
+  location.replace('../oral-finals/' + page + location.search + (sources ? '#documents' : hash));
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../oral-finals/index.html"></noscript>
+</head>
+<body><a href="../oral-finals/index.html">口腔组织病理学期末学习台</a></body>
+</html>

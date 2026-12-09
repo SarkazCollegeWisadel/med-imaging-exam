@@ -6,6 +6,24 @@
     "dental-materials/quiz.html",
     "index.html"
   ],
+  "subject_navigation": [
+    {
+      "subject": "口腔组织病理学",
+      "primary": [["总览", "oral-finals/index.html"], ["实验灯箱", "oral-finals/labs.html"], ["70片核验", "patho/index.html"], ["刷题", "oral-finals/practice.html"]],
+      "secondary": [["课件原图归档（64卡·118图）", "patho/lab-review.html"], ["复习计划", "oral-finals/plan.html"], ["资料来源与出处", "oral-finals/materials.html"]],
+      "additional_pages": ["odontogenic/index.html"]
+    },
+    {
+      "subject": "诊断学",
+      "primary": [["总览", "diagnostics-finals/index.html"], ["大纲", "diagnostics-finals/outline.html"], ["桶卡", "diagnostics-finals/cards.html"], ["刷题", "diagnostics-finals/practice.html"]],
+      "secondary": [["复习计划", "diagnostics-finals/plan.html"], ["资料与出处", "diagnostics-finals/materials.html"]]
+    },
+    {
+      "subject": "医学影像学",
+      "primary": [["大纲指南", "guide.html"], ["阅片灯箱", "index.html"], ["重点阅片", "quiz/index.html"], ["真题卡片", "真题卡片.html"]],
+      "secondary": [["阅片列表", "阅片列表.html"], ["阅片速记", "阅片速记.html"]]
+    }
+  ],
   "med_imaging_exam": [
     {
       "path": "learn/index.html",
@@ -52,7 +70,6 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["大纲指南", null], ["阅片灯箱", "./index.html"], ["重点阅片", "./quiz/index.html"], ["真题卡片", "./真题卡片.html"]],
       "v3_migrated": true
     },
     {
@@ -64,7 +81,6 @@
       "kind": "atlas",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["大纲指南", "./guide.html"], ["阅片灯箱", null], ["重点阅片", "./quiz/index.html"], ["真题卡片", "./真题卡片.html"]],
       "immutablePayloads": ["script#case-data"],
       "v3_migrated": true
     },
@@ -77,7 +93,6 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["大纲指南", "../guide.html"], ["阅片灯箱", "../index.html"], ["重点阅片", null], ["真题卡片", "../真题卡片.html"]],
       "v3_migrated": true
     },
     {
@@ -89,7 +104,6 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["大纲指南", "./guide.html"], ["阅片灯箱", "./index.html"], ["重点阅片", "./quiz/index.html"], ["真题卡片", null]],
       "v3_migrated": true
     },
     {
@@ -123,7 +137,6 @@
       "kind": "atlas",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "../oral-finals/"], ["实验PPT", "../oral-finals/labs.html"], ["切片自测", "lab-review.html"], ["70片核验", null], ["刷题", "../oral-finals/practice.html"]],
       "v3_migrated": true
     },
     {
@@ -135,7 +148,6 @@
       "kind": "atlas",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "../oral-finals/"], ["实验PPT", "../oral-finals/labs.html"], ["切片自测", null], ["70片核验", "index.html"], ["刷题", "../oral-finals/practice.html"]],
       "v3_migrated": true
     },
     {
@@ -158,7 +170,6 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", null], ["实验PPT", "labs.html"], ["切片自测", "../patho/lab-review.html"], ["70片核验", "../patho/index.html"], ["刷题", "practice.html"]],
       "v3_migrated": true
     },
     {
@@ -170,7 +181,6 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "index.html"], ["实验PPT", null], ["切片自测", "../patho/lab-review.html"], ["70片核验", "../patho/index.html"], ["刷题", "practice.html"]],
       "v3_migrated": true
     },
     {
@@ -182,7 +192,6 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "index.html"], ["实验PPT", "labs.html"], ["切片自测", "../patho/lab-review.html"], ["70片核验", "../patho/index.html"], ["刷题", null]],
       "v3_migrated": true
     },
     {
@@ -287,7 +296,6 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", null], ["考试大纲", "outline.html"], ["期末刷题", "practice.html"], ["桶卡", "cards.html"]],
       "v3_migrated": true
     },
     {
@@ -299,7 +307,6 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "index.html"], ["考试大纲", "outline.html"], ["期末刷题", null], ["桶卡", "cards.html"]],
       "v3_migrated": true
     },
     {
@@ -311,24 +318,6 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [
-        [
-          "总览",
-          "index.html"
-        ],
-        [
-          "考试大纲",
-          null
-        ],
-        [
-          "期末刷题",
-          "practice.html"
-        ],
-        [
-          "桶卡",
-          "cards.html"
-        ]
-      ],
       "v3_migrated": true
     },
     {
@@ -340,24 +329,6 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [
-        [
-          "总览",
-          "index.html"
-        ],
-        [
-          "考试大纲",
-          "outline.html"
-        ],
-        [
-          "期末刷题",
-          "practice.html"
-        ],
-        [
-          "桶卡",
-          null
-        ]
-      ],
       "v3_migrated": true
     },
     {

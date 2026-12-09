@@ -767,6 +767,8 @@ body.study-page {
   -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
+:root { scroll-padding-top: 64px; }
+
 .desk-topbar-inner {
   max-width: var(--desk-topbar-max, 1080px);
   margin: 0 auto;
@@ -1730,9 +1732,45 @@ body.study-page {
   .archive-jars { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 680px) {
+  :root { scroll-padding-top: 108px; }
+  .desk-topbar-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 10px 7px;
+  }
+  .desk-topbar-left { grid-column: 1; grid-row: 1; gap: 5px; }
+  .desk-back { flex: none; padding-inline: 5px 7px; }
+  .desk-brand-title { display: block; font-size: .95rem; white-space: normal; }
+  .desk-topbar-right { position: static; grid-column: 2; grid-row: 1; gap: 2px; }
+  .desk-topbar-center { grid-column: 1 / -1; grid-row: 2; }
+  .desk-topbar-center:empty { display: none; }
+  .desk-segment { display: flex; width: 100%; }
+  .desk-segment > :is(a, button, span) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .desk-popover { right: 10px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
+
+.desk-section-menu .desk-popover-actions { display: grid; }
+.desk-section-menu [aria-current="page"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
 @media (max-width: 540px) {
-  .desk-segment a,
-  .desk-segment button { padding: 0 10px; font-size: 12.5px; }
   .flow-dock {
     width: calc(100% - 16px);
     padding: 7px 8px;
@@ -2286,6 +2324,7 @@ body.study-page {
   </div>
 </main>
 
+<script type="application/json" id="desk-resume-routes">{"premed-environment": "premed/environment.html", "imaging-desk": "index.html", "imaging-guide": "guide.html", "oral-index": "oral-finals/index.html", "oral-labs": "oral-finals/labs.html", "oral-plan": "oral-finals/plan.html", "oral-practice": "oral-finals/practice.html", "oral-materials": "oral-finals/materials.html", "diagnosis-index": "diagnostics-finals/index.html", "diagnosis-plan": "diagnostics-finals/plan.html", "diagnosis-practice": "diagnostics-finals/practice.html", "diagnosis-outline": "diagnostics-finals/outline.html", "diagnosis-cards": "diagnostics-finals/cards.html", "diagnosis-materials": "diagnostics-finals/materials.html", "imaging-exam": "真题卡片.html", "imaging-list": "阅片列表.html", "imaging-notes": "阅片速记.html", "imaging-quiz": "quiz/index.html", "patho": "patho/index.html", "patho-lab-review": "patho/lab-review.html", "odontogenic": "odontogenic/index.html", "premed-guide": "premed/index.html", "premed-quiz": "premed/quiz.html", "epi-guide": "epi/index.html", "epi-quiz": "epi/quiz.html", "dental-materials-guide": "dental-materials/index.html", "dental-materials-quiz": "dental-materials/quiz.html", "pharm": "pharm/index.html", "pharm-guide": "pharm/guide/index.html", "pharm-mock": "pharm/mock/index.html", "pharm-endodontic": "pharm/endodontic/index.html", "pharm-perio": "pharm/perio/index.html", "psych-index": "psych/index.html", "psych-guide": "psych/guide.html", "psych-practice": "psych/practice.html", "psych-terms": "psych/terms.html"}</script>
 <script>
 (() => {
   const field = document.getElementById('search');
@@ -2312,15 +2351,27 @@ body.study-page {
   let wasFiltering = false;
 
   const last = window.StudyDeskShell?.getLastVisit?.();
-  if (last?.href && last?.title) {
+  const routes = JSON.parse(document.getElementById('desk-resume-routes').textContent);
+  if (last?.title && Object.hasOwn(routes, last.pageId)) {
     const text = document.getElementById('resume-text');
     const link = document.getElementById('resume-link');
+    const route = '../' + routes[last.pageId];
+    const destination = new URL(route, location.href);
+    try {
+      const saved = new URL(last.href, location.href);
+      const normalize = path => path.replace(/\/index\.html$/, '/');
+      if (saved.protocol === destination.protocol && saved.host === destination.host
+          && normalize(saved.pathname) === normalize(destination.pathname)) {
+        destination.search = saved.search;
+        destination.hash = saved.hash;
+      }
+    } catch {}
     const label = last.subject ? `${last.subject} · ${last.title}` : last.title;
     text.replaceChildren();
     const tag = document.createElement('span');
     tag.textContent = '继续上次';
     text.append(tag, document.createTextNode(label));
-    link.href = last.href;
+    link.href = route + destination.search + destination.hash;
     link.textContent = last.kind === 'quiz' ? '继续刷题 →' : '继续 →';
   }
 

@@ -358,7 +358,13 @@ async function run() {
           }
 
           // Contract 2: No visible duplicate in-page nav.actions bar under .desk-topbar
-          const dupNav = await page.locator('main nav.actions').evaluateAll(els => els.filter(el => el.offsetParent !== null).length);
+          const dupNav = await page.locator('main nav.actions').evaluateAll(navGroups => {
+            const destinations = new Set([...document.querySelectorAll('.desk-segment a, .desk-section-menu a')].map(a => a.href));
+            return navGroups.filter(nav => {
+              const links = [...nav.querySelectorAll('a[href]')];
+              return nav.offsetParent !== null && links.length && links.every(link => destinations.has(link.href));
+            }).length;
+          });
           if (dupNav > 0) errs.push('redundant visible in-page nav.actions duplicates .desk-topbar');
 
           // Contract 3: Intra-subject .desk-segment order & labels must stay identical across pages

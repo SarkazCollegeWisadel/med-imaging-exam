@@ -444,6 +444,8 @@ body.study-page {
   -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
+:root { scroll-padding-top: 64px; }
+
 .desk-topbar-inner {
   max-width: var(--desk-topbar-max, 1080px);
   margin: 0 auto;
@@ -1407,9 +1409,45 @@ body.study-page {
   .archive-jars { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 680px) {
+  :root { scroll-padding-top: 108px; }
+  .desk-topbar-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 10px 7px;
+  }
+  .desk-topbar-left { grid-column: 1; grid-row: 1; gap: 5px; }
+  .desk-back { flex: none; padding-inline: 5px 7px; }
+  .desk-brand-title { display: block; font-size: .95rem; white-space: normal; }
+  .desk-topbar-right { position: static; grid-column: 2; grid-row: 1; gap: 2px; }
+  .desk-topbar-center { grid-column: 1 / -1; grid-row: 2; }
+  .desk-topbar-center:empty { display: none; }
+  .desk-segment { display: flex; width: 100%; }
+  .desk-segment > :is(a, button, span) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .desk-popover { right: 10px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
+
+.desk-section-menu .desk-popover-actions { display: grid; }
+.desk-section-menu [aria-current="page"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
 @media (max-width: 540px) {
-  .desk-segment a,
-  .desk-segment button { padding: 0 10px; font-size: 12.5px; }
   .flow-dock {
     width: calc(100% - 16px);
     padding: 7px 8px;
@@ -1721,7 +1759,7 @@ body.study-page {
 <hr>
 <details class="desk-fold"><summary>前言：这门课和医学影像学，根本不是同一种考试</summary>
 <div class="desk-fold-body">
-<h2>前言：这门课和医学影像学，根本不是同一种考试</h2>
+<h2 id="前言这门课和医学影像学根本不是同一种考试">前言：这门课和医学影像学，根本不是同一种考试</h2>
 <p>你刚考完影像学，那门课的肌肉记忆是「<strong>看片子 → 认征象 → 报诊断</strong>」。那张 PPT 小结照片（铅/汞/苯中毒）也还是那个路子——一个毒物对应一个临床表现、一个解毒剂，像阅片一样做「一对一映射」。</p>
 <p><strong>预防医学不是这个路子。</strong> 我把两门课的题目放在一起数过，差异是结构性的：</p>
 <table>
@@ -1746,7 +1784,7 @@ body.study-page {
 </details>
 <details class="desk-fold"><summary>一、作业考了什么：77 题的分布</summary>
 <div class="desk-fold-body">
-<h2>一、作业考了什么：77 题的分布</h2>
+<h2 id="一作业考了什么-77-题的分布">一、作业考了什么：77 题的分布</h2>
 <p>这套作业标题是「<strong>第一章、第六章作业</strong>」，但实际覆盖了三大块：</p>
 <table>
 <tr><th>知识块</th><th>题数</th><th>占比</th><th>说明</th></tr>
@@ -1771,7 +1809,7 @@ body.study-page {
 </details>
 <details class="desk-fold"><summary>二、出题偏好：老师的三个习惯</summary>
 <div class="desk-fold-body">
-<h2>二、出题偏好：老师的三个习惯</h2>
+<h2 id="二出题偏好老师的三个习惯">二、出题偏好：老师的三个习惯</h2>
 <h3>习惯一：拿真实病例当题干，答案是「模式匹配」</h3>
 <p>9 道病例题全是这个套路——给一段进食史 + 症状，问「最可能是」。</p>
 <table>
@@ -1817,7 +1855,7 @@ body.study-page {
 </details>
 <details class="desk-fold"><summary>三、按大纲，这科该学什么</summary>
 <div class="desk-fold-body">
-<h2>三、按大纲，这科该学什么</h2>
+<h2 id="三按大纲这科该学什么">三、按大纲，这科该学什么</h2>
 <p>教学大纲（24B0703110）规定 <strong>48 学时 = 理论 32 + 实验 16</strong>，考核 <strong>形成性 30% + 终结性笔试 70%</strong>，考试 90 分钟。</p>
 <p>大纲列的十章内容，对照你网课实际开出的七章，<strong>章号是两套体系</strong>（大纲用教材第 8 版章号，网课用另一版）：</p>
 <table>
@@ -1841,7 +1879,7 @@ body.study-page {
 </details>
 <details class="desk-fold"><summary>四、你现在该做什么（按优先级）</summary>
 <div class="desk-fold-body">
-<h2>四、你现在该做什么（按优先级）</h2>
+<h2 id="四你现在该做什么按优先级">四、你现在该做什么（按优先级）</h2>
 <h3>第一优先：补上多选和填空的漏洞</h3>
 <p>多选错 7/10、填空错 5/10，这两块合计 26 分，你丢了 17.5 分。<strong>这两类题不靠理解能救回来，靠背。</strong></p>
 <p>多选 7 道错题的正确答案（逐字取自平台）：</p>
@@ -1879,7 +1917,7 @@ body.study-page {
 </details>
 <details class="desk-fold"><summary>五、客观边界（必须说清）</summary>
 <div class="desk-fold-body">
-<h2>五、客观边界（必须说清）</h2>
+<h2 id="五客观边界必须说清">五、客观边界（必须说清）</h2>
 <ol>
 <li><strong>本页 77 道题全部逐字取自 OCS 平台你的作业原文</strong>（<code>预防医学.detail.json</code>，2026-11-17 抓取）。标准答案也是平台原始标注，我没有改动、没有补写。</li>
 </ol>
@@ -1918,21 +1956,5 @@ body.study-page {
   题目与标准答案逐字取自 OCS《预防医学》第一章、第六章作业（2026-11-17 抓取）<br>
   课件文字取自《第六章 食物与健康》290 页原文 · 断网可用 · 不代答作业
 </div>
-<script>
-// 给 h1/h2 自动加锚点，并让导航跳到实际生成的 id
-function slug(t){
-  return t.replace(/[^\u4e00-\u9fa5a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
-}
-const heads=[...document.querySelectorAll('main h1,main h2')];
-heads.forEach(h=>{ const id=slug(h.textContent.trim()); if(id) h.id=id; });
-// 导航按顺序重绑：第 n 个 a 对应第 n 个标题
-document.querySelectorAll('.nav a').forEach((a,i)=>{
-  a.addEventListener('click',e=>{
-    e.preventDefault();
-    const el=heads[i] || document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
-    if(el) window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-54,behavior:'smooth'});
-  });
-});
-</script>
 </body>
 </html>

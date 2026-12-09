@@ -405,6 +405,8 @@ body.study-page {
   -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
+:root { scroll-padding-top: 64px; }
+
 .desk-topbar-inner {
   max-width: var(--desk-topbar-max, 1080px);
   margin: 0 auto;
@@ -1368,9 +1370,45 @@ body.study-page {
   .archive-jars { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 680px) {
+  :root { scroll-padding-top: 108px; }
+  .desk-topbar-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 10px 7px;
+  }
+  .desk-topbar-left { grid-column: 1; grid-row: 1; gap: 5px; }
+  .desk-back { flex: none; padding-inline: 5px 7px; }
+  .desk-brand-title { display: block; font-size: .95rem; white-space: normal; }
+  .desk-topbar-right { position: static; grid-column: 2; grid-row: 1; gap: 2px; }
+  .desk-topbar-center { grid-column: 1 / -1; grid-row: 2; }
+  .desk-topbar-center:empty { display: none; }
+  .desk-segment { display: flex; width: 100%; }
+  .desk-segment > :is(a, button, span) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .desk-popover { right: 10px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
+
+.desk-section-menu .desk-popover-actions { display: grid; }
+.desk-section-menu [aria-current="page"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
 @media (max-width: 540px) {
-  .desk-segment a,
-  .desk-segment button { padding: 0 10px; font-size: 12.5px; }
   .flow-dock {
     width: calc(100% - 16px);
     padding: 7px 8px;
@@ -1631,17 +1669,24 @@ body.study-page {
     </div>
     <div class="desk-topbar-center">
       <nav class="desk-segment" aria-label="学科内切换">
-        <a href="../oral-finals/">总览</a>
-        <a href="../oral-finals/labs.html">实验PPT</a>
-        <a href="lab-review.html">切片自测</a>
-        <span aria-current="page">70片核验</span>
-        <a href="../oral-finals/practice.html">刷题</a>
-      </nav>
+          <a href="../oral-finals/index.html">总览</a>
+          <a href="../oral-finals/labs.html">实验灯箱</a>
+          <span aria-current="page">70片核验</span>
+          <a href="../oral-finals/practice.html">刷题</a>
+        </nav>
     </div>
     <div class="desk-topbar-right">
       <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
       <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
       <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <nav class="desk-popover-group desk-section-menu" aria-label="本学科其他页面">
+          <span class="desk-popover-label">本学科其他页面</span>
+          <div class="desk-popover-actions">
+            <a href="./lab-review.html">课件原图归档（64卡·118图）</a>
+            <a href="../oral-finals/plan.html">复习计划</a>
+            <a href="../oral-finals/materials.html">资料来源与出处</a>
+          </div>
+        </nav>
         <div class="desk-popover-group">
           <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
           <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">

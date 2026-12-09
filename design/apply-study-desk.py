@@ -2,7 +2,9 @@
 
 import argparse
 import json
+import posixpath
 import re
+from html import escape
 from pathlib import Path
 
 
@@ -52,6 +54,44 @@ SHELL_BLOCK = re.compile(r'<script id="study-desk-shell">.*?</script>\n?', re.S)
 REVIEW_FLOW_BLOCK = re.compile(r'<script id="study-desk-review-flow">.*?</script>\n?', re.S)
 SOURCE_FLOW_BLOCK = re.compile(r'<script id="study-desk-source-flow">.*?</script>\n?', re.S)
 BODY = re.compile(r"<body\b([^>]*)>")
+SEGMENT = re.compile(r'(<nav class="desk-segment"[^>]*>).*?(</nav>)', re.S)
+POPOVER = re.compile(r'<div class="desk-popover"[^>]*\bdata-desk-popover\b[^>]*>')
+SECTION_MENU = re.compile(r'\n        <nav class="desk-popover-group desk-section-menu".*?</nav>', re.S)
+RESUME_ROUTES = re.compile(r'(<script type="application/json" id="desk-resume-routes">).*?(</script>)', re.S)
+
+
+def site_nav_item(page, label, destination):
+    if page == destination:
+        return f'<span aria-current="page">{escape(label)}</span>'
+    href = posixpath.relpath(destination, posixpath.dirname(page) or ".")
+    if not href.startswith("../"):
+        href = "./" + href
+    return f'<a href="{escape(href)}">{escape(label)}</a>'
+
+
+def apply_navigation(source, page, navigation):
+    if page == "learn/index.html":
+        routes = json.dumps({page_id: p for p, page_id in PAGES.items() if p != page}, ensure_ascii=False)
+        source = RESUME_ROUTES.sub(lambda match: match[1] + routes + match[2], source, count=1)
+    if not (group := navigation.get(page)):
+        return source
+
+    primary = [site_nav_item(page, label, target) for label, target in group["primary"]]
+    secondary = [site_nav_item(page, label, target) for label, target in group["secondary"]]
+    markup = "\n          " + "\n          ".join(primary) + "\n        "
+    source, segments = SEGMENT.subn(lambda match: match[1] + markup + match[2], source, count=1)
+    menu = (
+        '\n        <nav class="desk-popover-group desk-section-menu" aria-label="本学科其他页面">\n'
+        '          <span class="desk-popover-label">本学科其他页面</span>\n'
+        '          <div class="desk-popover-actions">\n'
+        + "".join(f"            {item}\n" for item in secondary)
+        + "          </div>\n        </nav>"
+    )
+    source = SECTION_MENU.sub("", source, count=1)
+    source, popovers = POPOVER.subn(lambda match: match[0] + menu, source, count=1)
+    if segments != 1 or popovers != 1:
+        raise ValueError(f"{page}: expected primary navigation and a preferences menu")
+    return source
 
 
 def mark_body(match, page_id):
@@ -140,12 +180,19 @@ def main():
     }
     stale = []
     pages = args.page if args.page else list(PAGES.keys())
+    groups = json.loads((DESIGN / "pages-manifest.json").read_text(encoding="utf-8"))["subject_navigation"]
+    navigation = {}
+    for group in groups:
+        destinations = [target for _, target in group["primary"] + group["secondary"]]
+        for page in destinations + group.get("additional_pages", []):
+            navigation[page] = group
     for name in pages:
         file = ROOT / name
         before = file.read_bytes()
         source = before.decode("utf-8")
         newline = "\r\n" if "\r\n" in source else "\n"
         updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, flows)
+        updated = apply_navigation(updated, name, navigation)
         after = updated.replace("\n", newline).encode("utf-8")
         if before != after:
             stale.append(name)

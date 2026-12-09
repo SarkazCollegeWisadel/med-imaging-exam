@@ -1,1 +1,16 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>诊断学期末学习台</title><script>const h=location.hash;const dest=/^#(?:practice|set-|g\d+-q)/.test(h)?'../diagnostics-finals/practice.html':'../diagnostics-finals/index.html';location.replace(dest+location.search+h);</script><noscript><meta http-equiv="refresh" content="0;url=../diagnostics-finals/index.html"></noscript></head><body><a href="../diagnostics-finals/index.html">诊断学期末学习台</a></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>诊断学期末学习台</title>
+<script>
+  const hash = location.hash;
+  const practice = /^#(?:practice$|set-\d+$|g\d+-q\d+$|ecg(?:-choice|-q\d+)?$)/.test(hash);
+  const moved = {'#sources':['materials.html', '#documents'], '#recall':['cards.html', '']};
+  const [page, anchor] = moved[hash] ?? [practice ? 'practice.html' : 'index.html', hash];
+  location.replace('../diagnostics-finals/' + page + location.search + anchor);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../diagnostics-finals/index.html"></noscript>
+</head>
+<body><a href="../diagnostics-finals/index.html">诊断学期末学习台</a></body>
+</html>
