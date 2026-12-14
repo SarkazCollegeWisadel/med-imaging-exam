@@ -111,33 +111,42 @@ def mark_body(match, page_id):
     return "<body" + attrs + ">"
 
 
-# Only opted-in pages receive the agenda. Copy the shared code inline so the four
-# lightweight pages also work after file:// export, without a server or network.
+# Each course is standalone. Only the separate calendar includes multiple subjects.
 DECEMBER_SLOT = re.compile(r"<!-- december:(style|script) -->.*?<!-- /december -->", re.S)
 
 
 def apply_december(source, page_id):
-    if page_id not in {"learn", "dec26-x", "dec26-p", "dec26-y", "dec26-plan"}:
+    if page_id not in {"dec26-x", "dec26-p", "dec26-y", "dec26-plan"}:
         return source
     folder = DESIGN / "december"
 
     def read(name):
         return (folder / name).read_text(encoding="utf-8").strip()
 
+    course = None if page_id == "dec26-plan" else page_id[-1]
+
+    def payload(key, data):
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        return f'<script id="{key}" type="application/json">{text}</script>'
+
     def embed(match):
         kind = match[1]
         if kind == "style":
-            css = read("agenda.css")
-            if page_id != "learn":
-                css += "\n" + read("pages.css")
+            css = read("pages.css" if course else "agenda.css")
             body = f'<style id="december-css">\n{css}\n</style>'
         else:
-            plan = json.dumps(json.loads(read("plan.json")), ensure_ascii=False, separators=(",", ":"))
-            if "</" in plan:
-                raise ValueError("Unexpected markup in December data")
-            parts = [f'<script id="december-plan" type="application/json">{plan}</script>',
+            plan = json.loads(read("plan.json"))
+            if course:
+                plan["courses"] = {course: plan["courses"][course]}
+                plan["tasks"] = [t for t in plan["tasks"] if t["k"] == course]
+            parts = [payload("december-plan", plan),
                      '<script id="december-agenda">\n' + read("agenda.js") + '\n</script>']
-            if page_id not in {"learn", "dec26-plan"}:
+            if course:
+                prompts = json.loads(read("prompts.json"))[course]
+                data = json.loads(re.search(r'id="deck-data">(.*?)</script>', source, re.S)[1])
+                if data["id"] != course or len(prompts) != sum(len(u["cards"]) for u in data["units"]):
+                    raise ValueError(f"{page_id}: prompt and card sets differ")
+                parts.append(payload("short-prompts", prompts))
                 parts.append('<script id="december-review">\n' + read("review.js") + '\n</script>')
             body = "\n".join(parts)
         return f"<!-- december:{kind} -->\n{body}\n<!-- /december -->"
@@ -176,6 +185,17 @@ def verify_v3_contract(pages, *, candidates=False):
             errors.append(f"{name}: missing <style id='study-desk-theme'>")
         if '<script id="study-desk-shell">' not in text:
             errors.append(f"{name}: missing <script id='study-desk-shell'>")
+        # Keep the first step local to the subject, including on regeneration.
+        if PAGES[name] in {"dec26-x", "dec26-p", "dec26-y"}:
+            nav = SEGMENT.search(text)
+            if not nav or re.search(r'href="(?:\.\./|/|https?:)', nav[0]):
+                errors.append(f"{name}: the subject switcher must stay inside this course")
+            if 'id="dec-agenda"' in text or 'id="after-task"' in text:
+                errors.append(f"{name}: keep the cross-course agenda on the schedule page")
+            if not 0 < text.find('id="stem"') < text.find('id="outline"'):
+                errors.append(f"{name}: a question must precede the outline")
+            if re.search(r'<details [^>]*id="(?:outline|sources)"[^>]*\bopen\b', text):
+                errors.append(f"{name}: start with reference material folded")
         if meta.get("v3_migrated") or (candidates and meta):
             if 'class="desk-topbar"' not in text:
                 errors.append(f"{name}: v3_migrated page missing minimalist .desk-topbar")

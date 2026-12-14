@@ -4,152 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>医学心理学 · 期末轻量复习</title>
+<title>医学心理学 · 自测卡</title>
 <!-- december:style -->
 <style id="december-css">
-.dec-agenda {
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  border:1px solid var(--desk-line);border-radius:var(--radius-md);
-  padding:13px 18px;margin:0 0 14px;background:var(--desk-paper);
-  box-shadow:var(--desk-shadow-xs);color:var(--desk-ink);
+/* Keep the shared flow card first, with all reference material folded below it. */
+*{box-sizing:border-box}
+body{margin:0}
+html{scroll-padding-top:76px}
+.light{width:min(728px,calc(100% - 44px));margin:clamp(24px,6vh,70px) auto 56px}
+.light [hidden]{display:none!important}
+.light :is(a,button){font:inherit;cursor:pointer;color:var(--desk-accent-ink);text-underline-offset:4px}
+.light button{padding:0;border:0;background:none;line-height:1.45}
+.light a:hover,.light .text:hover{text-decoration:underline}
+.light .practice:focus{outline:none}
+.light .flow-meta-bar{padding:0 3px;margin:0 0 14px}
+.light .flow-counter{font-size:15px;font-weight:560}
+.light button.flow-filter-chip{
+  font-size:13px;min-height:36px;color:var(--desk-ink-secondary);background:var(--desk-paper);
+  border:1px solid var(--desk-line);padding:5px 14px;
 }
-.light .dec-agenda { margin:18px 0 0 }
-.dec-agenda[hidden], .dec-agenda [hidden] { display:none!important }
-.dec-agenda .dec-copy { min-width:0;display:flex;align-items:center;gap:14px;line-height:1.5 }
-.dec-agenda #dec-label { flex:none;color:var(--desk-accent-ink);font-size:13px;font-weight:620;font-variant-numeric:tabular-nums }
-.dec-agenda #dec-title { font-size:15px;font-weight:550;overflow-wrap:anywhere }
-.dec-agenda .dec-actions { flex:none;display:flex;align-items:center;gap:14px }
-.dec-agenda a { font-weight:580;font-size:14px;text-decoration:none }
-.dec-agenda #dec-more { color:var(--desk-accent-ink);font-size:13px }
-.dec-agenda #dec-go {
-  display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.3;
-  padding:6px 16px;border-radius:var(--radius-pill);background:var(--desk-accent-soft);color:var(--desk-accent-ink);
-  transition:background 160ms,color 160ms
+.light .flow-filter-chip[aria-expanded=true]{background:var(--desk-accent-soft);color:var(--desk-accent-ink)}
+.light .flow-card{padding:clamp(22px,4vw,36px)}
+.light .flow-stem{font-family:var(--desk-sans);font-size:clamp(20px,2.3vw,24px);font-weight:560;line-height:1.65;letter-spacing:.01em;margin:0 0 14px}
+.light #note-panel,.light #compare{font-size:14px;color:var(--desk-muted)}
+.light #note-panel summary,.light #compare summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;list-style:none;min-height:38px}
+.light :is(#note-panel,#compare) summary::-webkit-details-marker{display:none}
+.light :is(#note-panel,#compare) summary:before{content:"＋";font-size:15px}
+.light :is(#note-panel,#compare)[open] summary:before{content:"−"}
+.light #draft{display:block;resize:vertical;width:100%;font:inherit;font-size:16px;color:var(--desk-ink);line-height:1.6;background:var(--desk-bg);border:1px solid var(--desk-line-strong);border-radius:var(--radius-sm);padding:10px 12px;margin-top:6px}
+.light #reveal-area,.light .ops{display:flex;align-items:center;gap:12px;margin-top:24px}
+.light .ops{justify-content:space-between;flex-wrap:wrap}
+.light button.primary,.light button.retry{
+  padding:12px 24px;border-radius:var(--radius-sm);min-height:48px;font-size:15px;font-weight:550;
+  color:var(--desk-paper);background:var(--desk-ink);transition:transform .18s var(--desk-spring-press)
 }
-.dec-agenda #dec-go:hover { background:var(--desk-accent-ink);color:var(--desk-paper);text-decoration:none }
-.hub-main .dec-agenda .dec-copy { display:block }
-.hub-main .dec-agenda #dec-title { display:block;margin-top:3px }
-@media(max-width:850px) {
-  .light .dec-agenda{margin-top:12px}
-  .dec-agenda { padding:12px 13px;gap:10px }
-  .dec-agenda .dec-copy{display:block}
-  .dec-agenda #dec-title{display:block;margin-top:2px;font-size:14px}
-  .dec-agenda #dec-go{padding:7px 12px;font-size:13px}
-  .dec-agenda #dec-label{font-size:12px}
+.light button.primary:active,.light button.retry:active{transform:scale(.975)}
+.light #reveal{min-width:152px}
+.light button.retry{color:var(--desk-accent-ink);background:var(--desk-accent-soft)}
+.light .flow-explain{padding:18px 20px;margin-top:16px}
+.light .flow-explain-title{font-weight:620;font-size:17px}
+.light .flow-explain p{font-size:15px;line-height:1.75}
+.light #compare{margin-top:12px}
+.light .original{color:var(--desk-ink-secondary);font-size:15px}
+.light .original p{margin:8px 0}
+.light .links,.light .modes{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:14px}
+.light .actions,.light .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;padding:0 4px;color:var(--desk-muted);font-size:13px}
+.light .actions{display:grid;grid-template-columns:1fr auto 1fr;margin-top:5px}
+.light .actions #prev{justify-self:start}
+.light .actions #next{justify-self:end}
+.light .actions button:disabled{visibility:hidden}
+.light .text{min-height:40px;color:var(--desk-ink-secondary);font-size:14px}
+.light .meta:has(> [hidden]+[hidden]){display:none}
+.light #undo{color:var(--desk-accent-ink);margin-left:auto}
+.light #storage-alert{font-size:13px;color:var(--desk-muted)}
+.light #filter-drawer{margin:0 0 18px;padding:0 3px;font-size:13px;color:var(--desk-muted)}
+.light .modes{gap:6px}
+.light .modes button{background:var(--desk-surface-subtle);color:var(--desk-ink-secondary);padding:8px 14px;border-radius:var(--radius-pill)}
+.light .modes button[aria-pressed=true]{background:var(--desk-accent-soft);color:var(--desk-accent-ink)}
+.light #storage,.light #selection{font-size:13px;margin:4px 0}
+.light #round h2{margin:0;font-size:22px;font-weight:570}
+.light #round p{color:var(--desk-muted);font-size:14px;margin:8px 0}
+.light #round #again-btn{color:var(--desk-accent-ink);background:var(--desk-accent-soft);padding-inline:16px}
+.light #outline{margin-top:26px}
+.light .desk-fold{font-size:15px}
+.light .desk-fold-body{color:var(--desk-ink-secondary)}
+.light .topic{margin:0;border:0;border-top:1px solid var(--desk-line);border-radius:0}
+.light .topic>summary{padding:10px 0;justify-content:flex-start}
+.light .topic>summary::after{margin-left:auto;content:"＋"}
+.light .topic[open]>summary::after{content:"−"}
+.light .topic .desk-fold-body{padding:0;border:0}
+.light .topic p{margin:8px 0}
+.light .topic .clue{font-weight:600;color:var(--desk-ink)}
+.light .line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.light .num,.light .unit-state,.light .source,.my-exam{font-size:13px;color:var(--desk-muted)}
+.light [data-practice]{padding:10px 0;font-weight:550}
+.light .unit-state{color:var(--ok)}
+@media(max-width:800px){html{scroll-padding-top:118px}}
+@media(max-width:550px){
+  .light{width:calc(100% - 32px);margin-top:24px}
+  .light .flow-card{padding:21px 19px}
+  .light #reveal{width:100%}
+  .light .ops{gap:8px}
+  .light button.retry,.light button.primary{padding:12px 13px;font-size:14px}
+  .light .flow-explain{padding:13px 14px}
+  .light .desk-fold>.desk-fold-body{padding-inline:16px}
+  .light .topic>.desk-fold-body{padding-inline:0}
+  .light .topic>summary{font-size:14px;gap:6px}
 }
-@media(max-width:580px){
-  .hub-main .dec-agenda .dec-actions{flex-direction:column-reverse;gap:6px}
-}
-@media print{.dec-agenda{display:none!important}}
-*{box-sizing:border-box}body{margin:0}html{scroll-padding-top:86px}body.study-page{--desk-topbar-max:1148px}
-.light{width:min(1100px,calc(100% - 64px));margin-inline:auto;padding:0 0 44px}
-.light [hidden]{display:none!important}.light :is(p,h1,h2,h3,ul){margin:0}
-.light a{color:var(--desk-accent-ink);text-underline-offset:4px}.light a:hover{text-decoration:underline}
-.light button,.light select,.light input{font:inherit;color:inherit;cursor:pointer}.light button{background:none;border:0;padding:0;line-height:1.35}
-.light .hero{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:17px 0 26px;border-bottom:1px solid var(--desk-line-strong)}
-.light .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--desk-accent-ink);font-weight:700;display:flex;align-items:center;gap:10px}
-.light .eyebrow:before{content:"";height:2px;width:26px;background:var(--desk-accent)}
-.light h1{font-size:clamp(33px,4vw,48px);font-weight:650;line-height:1.28;letter-spacing:.015em;margin:8px 0}
-.light .sub{font-size:15px;color:var(--desk-ink-secondary)}
-.light .exam{padding:5px 8px 4px 24px;border-left:1px solid var(--desk-line-strong);flex:none;line-height:1.55}
-.light .exam strong{font:600 28px/1.3 var(--desk-display);letter-spacing:.025em}.light .exam small{font-size:13px;margin-left:12px}
-.light .exam .clock{display:block;color:var(--desk-ink-secondary);font-size:15px;font-variant-numeric:tabular-nums}
-.light .exam>a{font-size:13px;display:inline-block;margin-top:5px;text-decoration:none}
-.light .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(26px,4vw,56px);align-items:start;padding-top:25px}
-.light .sectionhead,.light .line,.light .ops,.light .actions,.light .score{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.light h2{font-size:22px;font-weight:620;line-height:1.35}.light .caption,.light .source,.light .eyeline{font-size:13px;color:var(--desk-muted);line-height:1.65}
-.light .lead{font-size:15px;color:var(--desk-ink-secondary);margin:12px 0 16px}
-.light .topics{border-top:1px solid var(--desk-line)}
-.light details.topic{background:none;margin:0;border:0;border-radius:0;border-bottom:1px solid var(--desk-line);padding:0}
-.light .topic>summary{padding:12px 0;justify-content:flex-start;min-height:57px;font-size:16px;gap:12px;line-height:1.48}
-.light .topic>summary:hover{color:var(--desk-accent-ink)}.light .topic>summary:after{content:"＋";margin-left:auto;font-size:17px;font-weight:400}
-.light .topic[open]>summary:after{content:"−"}.light .topic[open]>summary{color:var(--desk-accent-ink)}
-.light .num{font-family:Georgia,serif;color:var(--desk-accent-ink);font-size:17px;font-variant-numeric:tabular-nums;font-weight:400}
-.light .topic .desk-fold-body{border:none;padding:0 4px 18px 32px;color:var(--desk-ink-secondary);font-size:14.5px;line-height:1.8}
-.light .topic p{margin-bottom:7px}.light .topic .clue{color:var(--desk-ink);font-weight:630}
-.light .topic .line{flex-wrap:wrap;margin-top:11px}.light .topic .source{font-size:12px;flex:1 1 172px}.light .line button,.light .text{font-size:13px;color:var(--desk-accent-ink);font-weight:600}
-.light .line button{padding:7px 0}.light .line button:hover,.light button.text:hover{text-decoration:underline}
-.light .practice{position:sticky;top:87px;min-width:0}
-.light .score{font-size:13px;color:var(--desk-muted);font-variant-numeric:tabular-nums}.light .meter{overflow:hidden;display:flex;gap:3px;margin:13px 0 15px}
-.light .meter i{flex:1;height:5px;border-radius:10px;background:var(--desk-line)}.light .meter i.yes{background:var(--ok)}.light .meter i.again{background:var(--desk-accent)}
-.light .modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.light .modes button{border-radius:24px;color:var(--desk-ink-secondary);background:var(--desk-surface-subtle);font-size:13px;padding:9px 13px;min-height:36px}
-.light .modes button[aria-pressed=true]{color:var(--desk-accent-ink);background:var(--desk-accent-soft);box-shadow:inset 0 0 0 1px var(--desk-accent-ring);font-weight:620}
-.light .sheet{border:1px solid var(--desk-line);background:var(--desk-paper);border-radius:var(--radius-lg);padding:clamp(18px,2.5vw,28px);box-shadow:var(--desk-shadow)}
-.light .eyeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.light .eyeline .pos{font-variant-numeric:tabular-nums;margin-left:auto}
-.light .eyeline .sect{color:var(--desk-accent-ink);font-weight:610}
-.light .stemline{font-size:clamp(19px,2vw,23px);line-height:1.55;font-weight:600;margin:18px 0 14px;min-height:3.1em;overflow-wrap:anywhere}
-.light .back{margin:15px 0 17px;padding:15px 0 0;border-top:1px dashed var(--desk-line-strong);font-size:15px}
-.light .back strong{display:block;color:var(--desk-accent-ink);font-size:17px;line-height:1.65;margin-bottom:7px}
-.light .back p{color:var(--desk-ink-secondary)}.light .back small{display:block;margin-top:10px}
-.light .ops{margin-top:24px}.light .btn,.light .ops button{border:1px solid var(--desk-line-strong);padding:12px 14px;border-radius:var(--radius-sm);font-weight:560;font-size:15px;min-height:46px;min-width:0;flex:1}
-.light .ops button.primary,.light .primary{background:var(--desk-ink);border-color:var(--desk-ink);color:var(--desk-paper)}
-.light .ops button.retry{color:var(--desk-accent-ink);background:var(--desk-accent-soft);border-color:var(--desk-accent-ring)}
-.light .ops button:hover,.light .btn:hover,.light .modes button:hover{transform:translateY(-1px);box-shadow:var(--desk-shadow)}
-.light .actions{margin-top:14px;font-size:13px;color:var(--desk-muted);gap:4px}
-.light .actions button{padding:8px 3px;font-size:14px}.light .actions button:disabled{opacity:.42;cursor:default}
-.light .actions .flag{font-size:12px}.light .action-note{font-size:12px;margin-top:12px;color:var(--desk-muted)}
-.light .origin{margin-top:22px}.light .origin .desk-fold-body{font-size:14px}.light .origin p{margin:10px 0}.light .links{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:13px;margin:13px 0}
-.light .evidence{border-left:2px solid var(--desk-accent);padding:0 0 0 13px;font-size:13px;color:var(--desk-muted);margin-top:21px}
-.light .studyref{display:inline-block;margin:13px 13px 0 0;font-size:14px}
-.light .quicknav{display:none}.light .bottom{margin-top:26px;border-top:1px solid var(--desk-line);padding:15px 0;display:flex;gap:12px 22px;flex-wrap:wrap;font-size:14px}
-.light table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}
-.light th,.light td{padding:14px 13px;vertical-align:middle;border-bottom:1px solid var(--desk-line)}.light th{font-size:13px;color:var(--desk-muted);font-weight:520}
-.light .daynum{font-variant-numeric:tabular-nums;font-weight:600}.light .weekday{font-size:13px;font-weight:450;margin-left:8px;color:var(--desk-muted)}
-.light .task{display:flex;gap:10px;align-items:baseline}.light .task+.task{margin-top:5px}.light .task a{text-decoration:none;color:var(--desk-ink)}.light .task a:hover{text-decoration:underline}
-.light .task b{color:var(--desk-accent-ink);min-width:65px;display:inline-block;font-size:13px;font-weight:600}.light .mins{font-size:13px;color:var(--desk-muted);white-space:nowrap}
-.light .examday{background:var(--desk-accent-soft)}.light .examtag{display:inline-block;color:var(--desk-accent-ink);font-weight:620;font-size:14px;margin:0 0 4px}
-.light input[type=checkbox]{appearance:auto;flex:none;align-self:flex-start;width:17px;height:17px;accent-color:var(--ok);margin:4px 0 2px}
-.light .task:has(input:checked) a{text-decoration:line-through;opacity:.62}
-.light .today{box-shadow:inset 3px 0 var(--desk-accent)}.light .today .daynum{color:var(--desk-accent-ink)}
-.light .schedule-note{margin:16px 0 0;font-size:14px;color:var(--desk-muted)}
-@media(max-width:850px){.light{width:min(680px,calc(100% - 42px))}.light .columns{grid-template-columns:1fr;gap:25px;padding-top:17px}.light .practice{position:static}
-.light .quicknav{display:flex;gap:15px;font-size:14px;align-items:center;margin-top:14px;justify-content:flex-start;flex-wrap:wrap}
-.light .quicknav a{text-decoration:none}.light .quicknav a:first-child{background:var(--desk-ink);color:var(--desk-paper);padding:8px 16px;border-radius:24px}
-.light .hero{padding:4px 0 16px;gap:18px}.light h1{font-size:34px}.light .exam{padding:4px 0 4px 16px}.light .exam strong{font-size:24px}.light .exam small{margin-left:8px}
-.light .topic .desk-fold-body{padding-left:0}.light .topic>summary{font-size:15px;min-height:52px}.light .topic>summary:after{font-size:16px}
-html{scroll-padding-top:120px}}
-@media(max-width:590px){.light{width:calc(100% - 32px)}.light .sub{font-size:14px}.light .hero{display:block}.light .exam{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;padding:0;border:0;gap:4px 14px}.light .exam strong{font-size:20px}.light .exam .clock{font-size:14px}.light .exam>a{margin:0 0 0 auto}
-.light .eyebrow{font-size:11px}.light .modes{gap:5px}.light .modes button{padding:9px 11px}.light h2{font-size:20px}.light .lead{font-size:14px;margin:8px 0 12px}.light .topic>summary{gap:8px}
-.light table,.light tbody,.light td,.light tr{display:block}.light thead{display:none}.light tr{padding:14px 8px;border-bottom:1px solid var(--desk-line);display:grid;grid-template-columns:1fr auto;gap:8px}.light td{padding:0;border:0}.light td:nth-child(2){grid-row:2;grid-column:1/-1}.light .task{gap:8px;font-size:14px}.light .task b{min-width:auto;margin-right:8px}.light .task+.task{margin-top:10px}.light .task a{flex:1}.light .task input{width:19px;height:19px;margin-top:2px}.light .examtag{margin-bottom:9px}.light .stemline{min-height:auto}.light .caption{font-size:12px}.light .ops button{font-size:14px;padding-inline:9px}}
-@media(max-width:380px){.light .modes button{padding:9px 8px;font-size:12px}.light .eyeline{gap:6px;font-size:12px}.light .exam>a{margin-left:0}}
-@media(max-height:760px){.light .practice{position:static}}
-@media print{html{font-size:12px}body.study-page{background:white;color:#222}body.study-page .desk-topbar,.light .bottom,.light .btn,.light .exam>a,.light .quicknav,.light .practice,.light .action-note{display:none!important}.light{width:100%;padding:0!important;margin:0!important}.light .hero{padding:0 0 8px}.light .hero h1{font-size:25px}.light .hero .sub{font-size:12px}.light table{font-size:12px}.light th,.light td{padding:6px 8px}.light .task+.task{margin-top:1px}.light .task b,.light .mins,.light .weekday,.light .examtag,.light .schedule-note{font-size:11px}.light .task input{height:11px;width:11px}.light .columns{display:block}.light tr{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 portrait;margin:12mm}}
-
-.light .source-note{font-size:12.5px;line-height:1.6;color:var(--desk-muted);margin:-5px 0 15px}.light .source-note a{white-space:nowrap;margin-left:9px;text-decoration:none}.light .source-note a:hover{text-decoration:underline}.light .back .links:empty{display:none}.light #jumps a{padding:4px 0}
-@media print{body.study-page{background:white!important}html{color-scheme:light!important}.light .hero .eyebrow{margin-top:6px}.light .hero h1{margin-top:8px}.light .task input{margin:4px 0 1px}.light th,.light td{padding-block:6.8px}}
-
-/* Keep the session cues visible without adding a second toolbar. */
-.light .topic .unit-state {font-size:12px;font-weight:480;color:var(--desk-muted);margin-left:auto;white-space:nowrap}
-.light .topic .unit-state[data-mark=yes]{color:var(--ok)}
-.light .topic .unit-state[data-mark=again]{color:var(--desk-accent-ink)}
-.light .topic:has(.unit-state)>summary:after{margin-left:0}
-.light .signal {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;color:var(--desk-accent-ink);font-size:13px}
-.light .signal button{font-size:13px;text-decoration:underline;text-underline-offset:4px}
-.light #selection{padding:0 2px 10px;color:var(--desk-muted);font-size:13px}
-.light #practice:focus{outline:none}
-.light #note-panel{margin:0 0 12px}
-.light #note-panel summary{color:var(--desk-accent-ink);font-size:14px;cursor:pointer;padding:5px 0;display:inline-flex;align-items:center;gap:6px;list-style:none}
-.light #note-panel summary::before{content:'＋'}
-.light #note-panel[open] summary::before{content:'−'}
-.light #note-panel summary::-webkit-details-marker{display:none}
-.light #draft{
-  display:block;resize:vertical;width:100%;font:inherit;font-size:16px;color:var(--desk-ink);line-height:1.6;
-  background:var(--desk-bg);border:1px solid var(--desk-line-strong);border-radius:var(--radius-sm);padding:10px 12px;margin-top:6px;
-}
-.light #draft::placeholder{color:var(--desk-muted);font-size:14px}
-.light #after-task{display:block;text-decoration:none;font-size:14px;font-weight:570;margin-top:16px;line-height:1.7}
-.light #after-task:hover{text-decoration:underline}
-.light #undo{font-size:13px;color:var(--desk-accent-ink);padding:10px 4px 6px}
-.light .actions button{min-height:40px}
-.light #calendar{margin-top:8px}
-.light tr.complete .daynum{color:var(--ok)}
-.light tr.complete .daynum::after{content:' ✓';font-size:12px}
-.light tr.today .weekday::after{content:' · 今天';color:var(--desk-accent-ink)}
-#dec-go,#outline,#practice,.light .topic {scroll-margin-block-start:12px}
-@media(max-width:850px){.light .topic>summary{gap:8px}.light .topic>summary .unit-state{font-size:11px}.light #note-panel summary{padding:8px 0}}
-@media(max-width:370px){.light h2{font-size:19px}.light .modes{gap:5px}.light .line button{padding-block:10px}}
-@media print{.light #calendar{margin-top:0}.light .weekday::after,.light .daynum::after{content:none!important}}
+@media(max-width:360px){.light button.primary,.light button.retry{padding-inline:8px}.light .flow-stem{font-size:19px}}
 </style>
 <!-- /december -->
 <style id="study-desk-theme">
@@ -1802,20 +1744,31 @@ body.study-page {
 })();
 </script>
 </head>
-<body class="study-page" data-desk-page="dec26-p" data-desk-kind="guide" data-desk-subject="医学心理学" data-desk-title="期末轻量复习">
+<body class="study-page" data-desk-page="dec26-p" data-desk-kind="recall" data-desk-subject="医学心理学" data-desk-title="自测卡">
 <header class="desk-topbar" role="banner">
   <div class="desk-topbar-inner">
     <div class="desk-topbar-left">
       <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
-      <span class="desk-brand-title">期末轻量复习</span>
+      <span class="desk-brand-title">医学心理学</span>
     </div>
     <div class="desk-topbar-center">
-      <nav class="desk-segment" aria-label="期末三科与日程"><a data-peer href="../xigai/index.html">习概</a><span aria-current="page">医学心理学</span><a data-peer href="../premed/final.html">预防医学</a><a data-peer href="../learn/december.html">日程</a></nav>
+      <nav class="desk-segment" aria-label="学科内切换">
+          <a href="./index.html">总览</a>
+          <span aria-current="page">自测卡</span>
+          <a href="./practice.html">刷题</a>
+        </nav>
     </div>
     <div class="desk-topbar-right">
       <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
       <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
       <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <nav class="desk-popover-group desk-section-menu" aria-label="本学科其他页面">
+          <span class="desk-popover-label">本学科其他页面</span>
+          <div class="desk-popover-actions">
+            <a href="./terms.html">名词与案例</a>
+            <a href="./guide.html">详细考纲对照</a>
+          </div>
+        </nav>
         <div class="desk-popover-group">
           <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
           <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
@@ -1824,225 +1777,186 @@ body.study-page {
             <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
           </div>
         </div>
+        <div class="desk-popover-group"><span class="desk-popover-label">医学心理学考试</span><div class="my-exam">12 月 25 日 周五 10:30–12:00<span data-private="room"></span></div></div>
       </div>
     </div>
   </div>
 </header>
 <main class="light">
-<div class="hero">
-<div><div class="eyebrow">期末复习　/　2026 年 12 月</div><h1>医学心理学</h1><p class="sub">同样一件事，改变哪一步，人的反应就会不同？</p></div>
-<div class="exam"><div><strong>12.25</strong><small>周五<span data-private="room"></span></small></div><span class="clock">10:30–12:00</span><a data-peer href="../learn/december.html">查看日程 →</a></div>
+<section class="practice" id="practice" tabindex="-1" aria-label="自测卡">
+<div class="flow-meta-bar">
+<span id="sect" class="flow-counter"></span>
+<button class="flow-filter-chip" id="filter-toggle" aria-controls="filter-drawer" aria-expanded="false">换一组 <span aria-hidden="true">▾</span></button>
 </div>
-<section id="dec-agenda" class="dec-agenda" aria-label="三科复习安排" hidden>
-  <div class="dec-copy"><span id="dec-label"></span><span id="dec-title"></span></div>
-  <div class="dec-actions"><a id="dec-more" hidden>三科日程</a><a id="dec-go"></a></div>
+<div id="filter-drawer" hidden>
+<div class="modes" role="group" aria-label="练习范围">
+<button id="unitmode" data-mode="unit">这一节</button><button data-mode="review" id="review-label">回看</button><button data-mode="quick">考前四张</button><button data-mode="all">全套</button>
+</div>
+<p id="selection" hidden></p><div class="meta"><span id="known"></span><button id="restart" class="text">这组从头看</button></div>
+<p id="storage">只在当前浏览器保存进度。看完一节的两张卡，日程会自动勾选。考前四张只在考试当天勾选。</p>
+</div>
+<div class="flow-card" id="sheet">
+<div id="question">
+<div aria-live="polite" aria-atomic="true"><h1 id="stem" class="flow-stem"></h1></div>
+<details id="note-panel"><summary>写下想法</summary>
+<textarea id="draft" rows="2" autocomplete="off" spellcheck="false" aria-label="本卡思路" placeholder="我觉得……因为……（换卡时清空）"></textarea></details>
+<div id="reveal-area"><button class="primary" id="reveal" aria-controls="back" aria-expanded="false">看思路</button></div>
+<div id="back" hidden><div class="flow-explain" aria-live="polite"><strong id="answer" class="flow-explain-title"></strong><p id="why"></p></div>
+<details id="compare"><summary id="compare-label">完整自测与出处</summary><div class="original"><div id="full-card"><p id="full-q"></p><strong id="full-a"></strong><p id="full-why"></p></div>
+<small id="cite"></small><div id="jumps" class="links"></div></div></details></div>
+<div id="rate" class="ops" hidden><button class="retry" id="retry">留着再看</button><button class="primary" id="yes">明白了 →</button></div>
+</div>
+<div id="round" hidden><h2 id="end-heading"></h2><p id="end-note"></p><div class="ops"><button id="reset-round" class="text">再看一遍</button><button id="again-btn" class="primary"></button></div></div>
+</div>
+<div class="actions"><button id="prev" class="text">← 上一张</button><span id="pos"></span><button id="next" class="text">换一张 →</button></div>
+<div class="meta"><span id="resume-msg" hidden>已接续上次</span><button id="undo" class="text" hidden>撤销上次自评</button></div>
+<div id="storage-alert" role="status" hidden></div>
 </section>
-<div class="quicknav"><a href="#practice">自测 12 张 ↓</a><a href="#outline">复习大纲</a><a href="#sources">看出处</a></div>
-<div class="columns"><div id="outline">
-<div class="sectionhead"><h2>大纲与重点</h2><span class="caption">6 节 · 每节 2 张卡</span></div>
-<p class="lead">先抓心理基础、干预与评估。学习通章节练习分别有 32、24、19 题。再用病例串起应激、医患沟通与患者角色。</p>
-<p class="source-note">OCS 作业快照 0 份 · 依学习通章节练习与课件改编<a href="#sources" class="src-link">11 月 17 日记录 ↘</a></p>
-<div class="topics"><details class="desk-fold topic" id="topic-1" open>
+<details class="desk-fold" id="outline">
+<summary>大纲与重点</summary>
+<div class="desk-fold-body"><p>先抓心理基础、干预与评估。学习通章节练习分别有 32、24、19 题。再用病例串起应激、医患沟通与患者角色。</p><div class="topics"><details class="desk-fold topic" id="topic-1">
 <summary><span class="num">01</span><span>认知、情绪与动机</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">题干只要换一个线索，概念就会变。</p><p>用诊室的气味来分。闻到一种气味是感觉，辨认出它属于某类材料是知觉，待久后觉得气味变淡是感觉适应。熟悉的器械放在眼前能认出叫再认，闭眼说出名字靠回忆。</p><p>看情绪的强度和持续时间。微弱持久、影响许多体验的是心境，强烈短暂的是激情。动机冲突先数目标，再看每个目标是吸引还是排斥。</p>
-<div class="line"><span class="source">练习二 · 32 题｜课件第三章</span><button data-practice="1">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-2">
+<div class="line"><span class="source">练习二 · 32 题｜课件第三章</span><button data-practice="1">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-2">
 <summary><span class="num">02</span><span>流派与干预方法</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">看干预改变了什么，别只盯着主诉。</p><p>同样怕看牙，讨论“治疗一定很糟”这一信念，指向认知干预。练习放松并按恐惧等级逐步接触情境，指向系统脱敏。借自由联想探查潜意识，指向精神分析。</p><p>人本主义看重共情、真诚和无条件积极关注。咨询情境还会考保密与中立。公共场合不主动暴露咨询关系，涉及个人抉择时帮助权衡。</p>
-<div class="line"><span class="source">练习六 · 24 题｜课件第二、九章</span><button data-practice="2">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-3">
+<div class="line"><span class="source">练习六 · 24 题｜课件第二、九章</span><button data-practice="2">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-3">
 <summary><span class="num">03</span><span>心理评估与量表</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">测得稳、测得准、和谁比，是三个问题。</p><p>多次测量一致支持信度。分数能否反映目标特征，要看效度。解释一个分数所处的相对位置，要选合适的常模。标准化要求施测和评分遵循统一程序。</p><p>智力测验看韦氏、瑞文。人格问卷看 EPQ、16PF、MMPI。让受试者解释模糊图形时看投射测验，如洛夏墨迹。选工具前先说测量目的。</p>
-<div class="line"><span class="source">练习五 · 19 题｜课件第八章</span><button data-practice="3">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-4">
+<div class="line"><span class="source">练习五 · 19 题｜课件第八章</span><button data-practice="3">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-4">
 <summary><span class="num">04</span><span>应激与认知评价</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">同样的压力事件，为什么有人先制定计划，有人先心跳加快？</p><p>把过程接回病生的应激反应。生活事件是输入，个体先评价威胁和可用资源，应对方式、社会支持等参与调节，最后可表现为情绪、生理和行为变化。</p><p>例如临时加试是事件，“这下肯定完了”是评价，心悸是生理反应，主动找同伴练习是应对。说到心身疾病，要说明心理社会因素与躯体过程的相互作用。</p>
-<div class="line"><span class="source">练习四 · 10 题｜课件第五章</span><button data-practice="4">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-5">
+<div class="line"><span class="source">练习四 · 10 题｜课件第五章</span><button data-practice="4">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-5">
 <summary><span class="num">05</span><span>医患沟通与患者角色</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">判断谁有能力参与，谁在做决定，再选关系模式。</p><p>教材典型场景中，患者无法参与时偏主动－被动型。患者可以按专业指导配合时偏指导－合作型。长期管理中双方共同制定目标、反馈调整时偏共同参与型。</p><p>沟通要同时看言语和非言语信息。言语传达内容，目光、语气和姿态影响感受。患者角色题要找是否承认患病、是否履行角色、是否过度依赖。</p>
-<div class="line"><span class="source">练习七、八 · 12 与 8 题｜课件第十章</span><button data-practice="5">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-6">
+<div class="line"><span class="source">练习七、八 · 12 与 8 题｜课件第十章</span><button data-practice="5">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-6">
 <summary><span class="num">06</span><span>医学模式与发展阶段</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">用一个复诊案例同时检查生物、心理、社会三个层面。</p><p>患者因为疼痛、害怕再痛和交通不便而没有复诊。三条线索分别落在生物、心理、社会层面。面对同一种行为，先看材料给了哪些解释。</p><p>发展题结合年龄任务。儿童看安全感和照料关系，青少年看自我意识与同伴，老年人看角色变化和支持。年龄只能提供背景，还要看本人具体困难。</p>
-<div class="line"><span class="source">练习一、三 · 13 与 5 题｜课件第一、四章</span><button data-practice="6">练这两张 →</button></div></div></details></div>
-<a class="studyref" href="practice.html">章节练习与历年题 ↗</a><a class="studyref" href="terms.html">名词与案例 ↗</a>
-<p class="evidence">11 月 17 日 OCS 作业栏为 0/0。暂按学习通资料区八章练习和第二版课件归纳，卡片为改编题，题号按练习册标注。</p>
-<details class="desk-fold origin" id="sources"><summary>资料与出处</summary><div class="desk-fold-body"><p><strong>医学心理学</strong></p><p>八章练习共 123 题，前三组占 75 题。题量仅用于安排练习顺序。课件章号与练习册不同，以下同时列出。执业医师考纲用来补漏，尚未核实本校期末专纲和各题型分值。</p><div class="links"><a href="practice.html">章节练习与历年题</a><a href="terms.html">名词与案例</a><a href="guide.html">考纲对照</a><a href="https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings">测量的信效度 · OpenStax</a><a href="https://openstax.org/books/psychology-2e/pages/16-2-types-of-treatment">心理干预 · OpenStax</a></div></div></details>
-</div><section class="practice" id="practice" tabindex="-1" aria-labelledby="ptest">
-<div class="sectionhead"><h2 id="ptest">自测卡片</h2><span id="known" class="score"></span></div>
-<div class="meter" id="meter" aria-hidden="true"></div>
-<div class="modes" role="group" aria-label="选择练习范围">
-<button data-mode="all">全套</button><button id="unitmode" data-mode="unit">本节</button><button data-mode="review" id="review-label">待回练</button><button data-mode="quick">考前四张</button>
-</div>
-<div id="resume-msg" class="signal" hidden><span>已接续上次练习</span><button id="restart">从头练</button></div>
-<p id="selection" hidden></p>
-<div class="sheet">
-<div aria-live="polite" aria-atomic="true">
-<div id="question"><div class="eyeline"><span id="sect" class="sect"></span><span id="pos" class="pos"></span></div>
-<h3 id="stem" class="stemline"></h3>
-<details id="note-panel"><summary>写下思路</summary>
-<textarea id="draft" rows="2" autocomplete="off" spellcheck="false" aria-label="本卡思路" placeholder="我的判断是……因为……（切换卡片即清空）"></textarea></details>
-<div id="reveal-area"><p id="hint" class="caption"></p><div class="ops"><button class="primary" id="reveal" aria-controls="back">查看答案与思路</button></div></div>
-<div id="back" class="back" hidden><strong id="answer"></strong><p id="why"></p><small id="cite" class="source"></small><div id="jumps" class="links"></div></div>
-<div id="rate" class="ops" hidden><button class="retry" id="retry">还不稳</button><button class="primary" id="yes">已掌握 →</button></div>
-</div>
-<div id="round" hidden><h3 id="end-heading"></h3><p id="end-note" class="lead"></p><div class="ops"><button id="reset-round">再来一轮</button><button id="again-btn" class="primary"></button></div><a id="after-task" hidden></a></div></div>
-<div class="actions"><button id="prev">← 上一张</button><span class="flag" id="flag"></span><button id="next">下一张 →</button></div><button id="undo" hidden>撤销上次自评</button></div>
-<p class="action-note" id="storage">从日程或“练这两张”进入，全部自评后自动勾选。考前四张只在考试当天计入。进度保存在当前浏览器。</p>
-</section></div>
-<footer class="bottom"><a data-peer href="../xigai/index.html">习概</a><a data-peer href="../premed/final.html">预防医学</a><a data-peer href="../learn/december.html">15 天日程</a></footer>
+<div class="line"><span class="source">练习一、三 · 13 与 5 题｜课件第一、四章</span><button data-practice="6">看这一节 →</button></div></div></details></div></div>
+</details>
+<details class="desk-fold" id="sources"><summary>资料与出处</summary><div class="desk-fold-body">
+<p><strong>医学心理学</strong></p>
+<p>11 月 17 日 OCS 作业快照为 0 份。按学习通章节练习与课件编写自测。</p>
+<p>11 月 17 日 OCS 作业栏为 0/0。暂按学习通资料区八章练习和第二版课件归纳，卡片为改编题，题号按练习册标注。</p><p>八章练习共 123 题，前三组占 75 题。题量仅用于安排练习顺序。课件章号与练习册不同，以下同时列出。执业医师考纲用来补漏，尚未核实本校期末专纲和各题型分值。</p><div class="links"><a href="practice.html">章节练习与历年题</a><a href="terms.html">名词与案例</a><a href="guide.html">考纲对照</a><a href="https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings">测量的信效度 · OpenStax</a><a href="https://openstax.org/books/psychology-2e/pages/16-2-types-of-treatment">心理干预 · OpenStax</a></div></div></details>
 </main>
 <script type="application/json" id="deck-data">{"routes":[[["练习第 18 题","practice.html#ch1599-A18"],["练习第 6 题","practice.html#ch1599-A6"]],[["练习第 15 题","practice.html#ch1599-A15"]],[["练习第 14 题","practice.html#ch9008-A14"],["练习第 17 题","practice.html#ch9008-A17"]],[["练习第 4 题","practice.html#ch9008-A4"],["练习第 19 题","practice.html#ch9008-A19"]],[["练习第 6 题","practice.html#ch2862-A6"],["练习第 15 题","practice.html#ch2862-A15"]],[["练习第 8 题","practice.html#ch2862-A8"],["练习第 12 题","practice.html#ch2862-A12"]],[],[],[["练习第 4 题","practice.html#ch6660-A4"],["练习第 6 题","practice.html#ch6660-A6"]],[["练习第 6 题","practice.html#ch7952-A6"]],[["练习第 1 题","practice.html#ch1044-A1"]],[["练习第 11 题","practice.html#ch6660-A11"]]],"id":"p","quick":[1,4,7,11],"units":[{"name":"认知、情绪与动机","cards":[["半","闻久了觉得消毒水气味变淡。换到黄灯下，仍觉得白色模型是白色。分别是什么现象？","感觉适应、知觉恒常性。","前者是同一刺激持续作用，感觉强度改变。后者是照明条件变了，对物体颜色的判断仍相对稳定。","章节练习二 · 第 6、18、23 题"],["半","想参加比赛，又怕这次比赛失利。若改成两个都想去的活动撞期，冲突类型怎样变？","前者是趋避冲突，后者是双趋冲突。","同一目标有吸引和排斥两面，属于趋避。两个目标都吸引却只能选一个，属于双趋。两个都不想选又必须选一个，属于双避。","章节练习二 · 第 15 题"]]},{"name":"流派与干预方法","cards":[["半","同样是怕牙钻，甲从听录音到走进诊室，逐级配合放松。乙讨论“一听牙钻就一定很痛”的证据。两种方法差在哪？","甲是系统脱敏，乙是认知干预。","甲的线索是放松、恐惧等级和逐级接触。乙直接检验信念。只有“紧张”这个症状还不能确定流派。","章节练习六 · 第 14、17 题，课件第二章第 93–101 页"],["半","自由联想、无条件积极关注、检验绝对化要求，分别提示哪一派？","精神分析、人本主义、认知学派。","看工作对象。依次在探查潜意识、建立接纳的关系、检验想法。若来访者要你代做人生选择，还要想起中立原则。","章节练习六 · 第 4、15、19 题，课件第二章"]]},{"name":"心理评估与量表","cards":[["半","一张焦虑量表重测结果很稳定，却主要反映阅读水平。哪项有支持，哪项还存疑？","有重测信度的证据，测量焦虑的效度存疑。","同一个偏差能稳定地重复。若问把分数放在同龄人中比较，则需要常模。","章节练习五 · 第 6、15 题，课件第八章第 20–23 页"],["桶","艾森克人格问卷的 E、N、P、L 中，哪项与情绪稳定性相关？看墨迹说联想又是哪类？","N 量表测神经质，与情绪稳定性相关。洛夏墨迹属于投射测验。","E 看内外向，P 指精神质，L 是掩饰倾向。区分按选项自报与解释模糊刺激。","章节练习五 · 第 4、8、12 题"]]},{"name":"应激与认知评价","cards":[["半","两人收到相同考试通知，一人觉得有挑战，另一人觉得无力应付。首先不同的环节是什么？","认知评价。","相同事件在两人眼中的意义和可控性不同。进一步看准备资源、应对方式和社会支持，最后才比较反应。","学习通 6.3 应激过程的中介机制，课件第五章第 12 页"],["半","按 Ellis 的 ABC 模型，失利后想到“一次失败就证明我什么都做不好”，继而沮丧。哪一项是 B？","B 是“一次失败就证明我什么都做不好”的信念。","失利是 A，沮丧是 C。把一次结果扩大到全部能力，是过分概括。改变评价可以改变后续反应。","学习通第二版课件 · 第二章第 93–97 页"]]},{"name":"医患沟通与患者角色","cards":[["半","患者能配合完成一次处置，后来又与医生共同制订长期维护方案。两段互动分别更像哪种模式？","指导－合作型，随后是共同参与型。","看参与方式。遵照指导与共同决策是两个层次。昏迷、无法参与是另一端的主动－被动型。","章节练习七 · 第 4、6 题"],["半","病情已允许恢复原有生活，患者仍倾向长期留院、依赖照顾。若从一开始就否认需要扮演患者角色，答案怎样变？","前者是患者角色行为强化，后者是角色行为缺如。","强化是已经进入角色后过度依赖，缺如是未能进入角色。先辨认起点。","章节练习八 · 第 6 题，学习通患者心理资料"]]},{"name":"医学模式与发展阶段","cards":[["桶","把疼痛、恐惧、就医不便放进同一解释框架，会想到谁提出的什么医学模式？","恩格尔提出的生物－心理－社会医学模式。","疼痛属于躯体体验，恐惧是心理因素，可及性受社会环境影响。三者可以共同影响就医行为。","章节练习一 · 第 1 题，课件第一章"],["半","一位老人退休后觉得自己不再被需要。题干在突出哪种变化？医生放慢语速并保持眼神交流，又是哪种沟通？","社会角色变化。语速和眼神属于非言语沟通线索。","退休改变了社会参与方式。判断沟通类型时，把说了什么与怎样表达分开。","章节练习三 · 第 1 题，练习七 · 第 11 题"]]}]}</script>
 <!-- december:script -->
-<script id="december-plan" type="application/json">{"courses":{"x":{"name":"习概","date":"2026-12-22","start":"12:30","end":"14:00","path":"xigai/index.html"},"p":{"name":"医学心理学","date":"2026-12-25","start":"10:30","end":"12:00","path":"psych/final.html"},"y":{"name":"预防医学","date":"2026-12-29","start":"12:30","end":"14:00","path":"premed/final.html"}},"tasks":[{"date":"2026-12-15","id":"15-0","k":"x","part":1,"minutes":15,"text":"理清理论、方略、成就"},{"date":"2026-12-15","id":"15-1","k":"x","part":2,"minutes":10,"text":"用两步走串起总任务"},{"date":"2026-12-16","id":"16-0","k":"x","part":3,"minutes":15,"text":"区分阶段、理念、格局"},{"date":"2026-12-16","id":"16-1","k":"p","part":1,"minutes":10,"text":"判断感觉、知觉与动机冲突"},{"date":"2026-12-17","id":"17-0","k":"x","part":4,"minutes":15,"text":"同一材料分辨两套布局"},{"date":"2026-12-17","id":"17-1","k":"y","part":1,"minutes":10,"text":"按时间线填三级预防别名"},{"date":"2026-12-18","id":"18-0","k":"x","part":5,"minutes":15,"text":"分清安全与外交的关键词"},{"date":"2026-12-18","id":"18-1","k":"p","part":2,"minutes":10,"text":"同一症状换两种干预方法"},{"date":"2026-12-19","id":"19-0","k":"x","part":6,"minutes":15,"text":"区分确立、维护与人民立场"},{"date":"2026-12-19","id":"19-1","k":"y","part":2,"minutes":10,"text":"对照营养参考值与蛋白质互补"},{"date":"2026-12-20","id":"20-0","k":"x","part":7,"minutes":15,"text":"用县乡医疗写三句材料题"},{"date":"2026-12-20","id":"20-1","k":"p","part":3,"minutes":10,"text":"判信效度，选对测验工具"},{"date":"2026-12-21","id":"21-0","k":"x","part":"review","minutes":20,"text":"回练标记卡，口述两步走与两套布局"},{"date":"2026-12-22","id":"22-0","k":"x","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-23","id":"23-0","k":"p","part":4,"minutes":15,"text":"从事件推到评价、应对、反应"},{"date":"2026-12-23","id":"23-1","k":"p","part":5,"minutes":10,"text":"辨别医患模式和患者角色"},{"date":"2026-12-24","id":"24-0","k":"p","part":6,"minutes":10,"text":"用复诊案例串起医学模式"},{"date":"2026-12-24","id":"24-1","k":"p","part":"review","minutes":15,"text":"回练干预、测量和沟通易混点"},{"date":"2026-12-25","id":"25-0","k":"p","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-26","id":"26-0","k":"y","part":3,"minutes":15,"text":"食物与症状配对，回看原作业"},{"date":"2026-12-26","id":"26-1","k":"y","part":4,"minutes":10,"text":"用水源案例推环境暴露"},{"date":"2026-12-27","id":"27-0","k":"y","part":5,"minutes":15,"text":"比较罹患率，分清食物中毒分类"},{"date":"2026-12-27","id":"27-1","k":"y","part":6,"minutes":10,"text":"职业防护和戒烟咨询各过一遍"},{"date":"2026-12-28","id":"28-0","k":"y","part":"review","minutes":20,"text":"回练标记卡，再对照作业填空和环卫"},{"date":"2026-12-29","id":"29-0","k":"y","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
+<script id="december-plan" type="application/json">{"courses":{"p":{"name":"医学心理学","date":"2026-12-25","start":"10:30","end":"12:00","path":"psych/final.html"}},"tasks":[{"date":"2026-12-16","id":"16-1","k":"p","part":1,"minutes":10,"text":"判断感觉、知觉与动机冲突"},{"date":"2026-12-18","id":"18-1","k":"p","part":2,"minutes":10,"text":"同一症状换两种干预方法"},{"date":"2026-12-20","id":"20-1","k":"p","part":3,"minutes":10,"text":"判信效度，选对测验工具"},{"date":"2026-12-23","id":"23-0","k":"p","part":4,"minutes":15,"text":"从事件推到评价、应对、反应"},{"date":"2026-12-23","id":"23-1","k":"p","part":5,"minutes":10,"text":"辨别医患模式和患者角色"},{"date":"2026-12-24","id":"24-0","k":"p","part":6,"minutes":10,"text":"用复诊案例串起医学模式"},{"date":"2026-12-24","id":"24-1","k":"p","part":"review","minutes":15,"text":"回练干预、测量和沟通易混点"},{"date":"2026-12-25","id":"25-0","k":"p","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
 <script id="december-agenda">
-// Inlined only on the hub and the four December pages. No study data leaves this browser.
+// A course receives only its own dates and tasks. The full schedule lives in learn/.
 const DecemberDesk = (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
-  const {courses, tasks} = JSON.parse($('#december-plan').textContent);
+  const {courses,tasks} = JSON.parse($('#december-plan').textContent);
   const prefix = 'study-desk:dec26:';
   const calendar = $('#calendar');
-  const hub = document.body.dataset.deskPage === 'learn';
-  const id = $('#deck-data') ? JSON.parse($('#deck-data').textContent).id : null;
   const memory = new Map();
-  const storageNote = $('#storage');
-  const group = $('#dec-agenda');
-  const mobileNotes = new URLSearchParams(location.hash.slice(1));
   const room = {};
-  let unavailable = false;
-  let position = null;
-  function read(key, fallback) {
-    if (memory.has(key)) return memory.get(key) ?? fallback;
-    try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback; }
-    catch { return fallback; }
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  function read(key,fallback){
+    if(memory.has(key))return memory.get(key) ?? fallback;
+    try{return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback;}
+    catch{return fallback;}
   }
-  function write(key, value) {
-    try {
-      if (value == null) localStorage.removeItem(prefix+key);
+  function write(key,value){
+    try{
+      if(value==null)localStorage.removeItem(prefix+key);
       else localStorage.setItem(prefix+key,JSON.stringify(value));
       memory.delete(key);
-    } catch {
-      unavailable = true;
-      memory.set(key, value);
-      if (storageNote) storageNote.textContent = '浏览器未允许保存。进度只在当前页面有效。';
+    }catch{
+      memory.set(key,value);
+      const note=$('#storage-alert') || $('#storage');
+      note.textContent='浏览器未允许保存。进度只在当前页面有效。';
+      note.hidden=false;
     }
   }
-  function done(t) { return !!t && read('task:'+t.id,false) === true; }
-  function taskFor(k,part) { return tasks.find(t => t.k === k && t.part === part); }
-  function setDone(task,value) {
-    if (!task) return;
+  function done(t){return !!t && read('task:'+t.id,false)===true;}
+  function taskFor(k,part){return tasks.find(t=>t.k===k && t.part===part);}
+  function setDone(task,value){
+    if(!task)return;
     write('task:'+task.id,value);
-    refresh();
+    if(calendar)refresh();
   }
-  // Use UTC+8 also when a phone has a different local time zone.
-  function clock(time=Date.now()) {
-    const iso = new Date(time+8*3600000).toISOString();
-    return {date:iso.slice(0,10), time:iso.slice(11,16)};
+  function clock(time=Date.now()){
+    const iso=new Date(time+8*3600000).toISOString();
+    return {date:iso.slice(0,10),time:iso.slice(11,16)};
   }
-  function code(t) { return typeof t.part === 'number' ? 'unit='+t.part : 'mode='+t.part; }
-  function link(t) {
-    const dest = new URL('../'+(t?courses[t.k].path+'?'+code(t):'learn/december.html'),location.href);
-    dest.hash = new URLSearchParams(room).toString();
-    return dest.href;
+  function today(now=clock()){
+    return tasks.find(t=>t.date===now.date && !done(t) &&
+      (t.part!=='quick'||now.time<courses[t.k].start));
   }
-  function active(k,now) {
-    const c = courses[k];
-    return now.date < c.date || (now.date === c.date && now.time < c.start);
+  function link(t){
+    const code=(typeof t.part==='number'?'unit=':'mode=')+t.part;
+    const u=new URL('../'+courses[t.k].path+'?'+code,location.href);
+    const key=t.k==='p'?'room':t.k==='y'?'seat':null;
+    if(key && room[key])u.hash=key+'='+room[key];
+    return u.href;
   }
-  // Late tasks stay accessible in the schedule. Don't stack them onto a new day's plan.
-  function choose(scope=id,now=clock()) {
-    const relevant = tasks.filter(t => !scope || t.k===scope);
-    const exam = Object.entries(courses).find(([k,c]) => (!scope || scope===k) && now.date===c.date);
-    if (exam) {
-      const [k,c] = exam;
-      if (now.time>=c.start) {
-        return {title:c.name+(now.time<c.end?' · 考试中':' · 已考完'),detail:now.time<c.end?c.start+'–'+c.end:'今天的复习到这里，休息一下。'};
-      }
-      const task = taskFor(k,'quick');
-      if (!done(task)) return {title:'考前 · '+c.start+' 开考',task};
-      return {title:c.name+' · 考前复习完成',detail:'今天 '+c.start+'–'+c.end+' 考试'};
+  for(const key of ['room','seat']){
+    const slots=all('[data-private="'+key+'"]');
+    if(!slots.length)continue;
+    let value=fragment.get(key);
+    try{
+      if(/^\d{1,8}$/.test(value))sessionStorage.setItem(prefix+key,value);
+      else value=sessionStorage.getItem(prefix+key);
+    }catch{}
+    if(/^\d{1,8}$/.test(value)){
+      room[key]=value;
+      slots.forEach(el=>el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value);
     }
-    const today = relevant.filter(t=>t.date===now.date);
-    const task = today.find(t=>!done(t));
-    if (task) return {title:'今天 · '+(today.indexOf(task)+1)+' / '+today.length,task};
-    const next = relevant.find(t=>t.date>now.date && !done(t));
-    if (today.length) {
-      const more=next?'下一次在 '+next.date.slice(5).replace('-',' 月 ')+' 日复习'+courses[next.k].name+'。':'可以收工了。';
-      return {title:'今天已完成',detail:more};
-    }
-    if (next) return {title:next.date.slice(5).replace('-',' 月 ')+' 日'+(now.date<tasks[0].date?' · 预习':''),task:next};
-    return {title:scope?courses[scope].name+' · 复习收尾':'三科复习收尾',
-      detail:now.date>tasks.at(-1).date?'本轮日程已结束，仍可自由查阅。':'没有新的计划，已学内容可以随时回看。'};
   }
-  function refresh() {
+  if(location.protocol==='file:')$('#storage').textContent='本地打开时，进度可能无法跨页同步。可手动勾选日程。';
+
+  function refresh(){
     const now=clock();
-    if (calendar) {
-      const boxes=all('[data-task]');
-      for (const b of boxes) b.checked = read('task:'+b.dataset.task,false) === true;
-      $('#progress').textContent = boxes.filter(b=>b.checked).length+' / '+boxes.length+' 项';
-      for (const row of all('[data-date]')) {
-        row.classList.toggle('today',row.dataset.date===now.date);
-        row.classList.toggle('complete',[...row.querySelectorAll('[data-task]')].every(b=>b.checked));
-      }
+    const boxes=all('[data-task]');
+    for(const b of boxes)b.checked=read('task:'+b.dataset.task,false)===true;
+    $('#progress').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length+' 项';
+    for(const row of all('[data-date]')){
+      row.classList.toggle('today',row.dataset.date===now.date);
+      row.classList.toggle('complete',[...row.querySelectorAll('[data-task]')].every(b=>b.checked));
     }
-    if (hub && (now.date<'2026-12-14' || now.date>tasks.at(-1).date)) {
-      group.hidden=true;
-      return;
+    const exam=Object.values(courses).find(c=>c.date===now.date);
+    const preview=now.date<tasks[0].date;
+    const t=preview?tasks.find(t=>!done(t)):today(now);
+    const go=$('#dec-go'), label=$('#dec-label'), title=$('#dec-title');
+    go.hidden=!t;
+    if(t){
+      const c=courses[t.k];
+      const when=preview?'12 月 '+t.date.slice(8)+' 日':'今天';
+      label.textContent=when+' · '+c.name+(exam?'　'+exam.start+' 开考':'');
+      title.textContent=t.text;
+      go.href=link(t);
+      go.textContent='打开'+c.name+' →';
+    }else if(exam){
+      label.textContent=exam.name+'　'+exam.start+'–'+exam.end;
+      title.textContent=now.time<exam.start?'考前复习已完成':now.time<exam.end?'考试中':'考试已结束';
+    }else{
+      label.textContent='复习日程';
+      title.textContent=now.date>tasks.at(-1).date?'本轮复习已结束':'今天先到这里。';
     }
-    const {title,detail,task} = choose(id,now);
-    const c=task && courses[task.k];
-    const continuing = position && active(id,now) && position.index>0 &&
-      (!task || task.date!==now.date || task.part===position.part);
-    const copy = continuing ? position.label+' · 第 '+(position.index+1)+' 张' :
-        task ? (id?'':c.name+' · ')+task.text : detail;
-    $('#dec-label').textContent=continuing?'接着上次':title+(task?'　'+task.minutes+' 分钟':'');
-    $('#dec-title').textContent=copy;
-    const action=$('#dec-go');
-    const same = task && position && task.part===position.part;
-    action.hidden=!continuing && !task && !!calendar;
-    action.textContent=continuing?'继续自测 →':same?'练习 ↓':task?(task.date===now.date?'开始 →':'提前看 →'):'查看日程 →';
-    action.href=continuing||same ? '#practice' : link(task);
-    const more=$('#dec-more');
-    more.hidden=!hub || !task;
-    more.href=link(null);
-    group.hidden=false;
   }
-  if (!hub) {
-    for (const key of ['room','seat']) {
-      let value=mobileNotes.get(key);
-      try {
-        if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(prefix+key,value);
-        else value=sessionStorage.getItem(prefix+key);
-      } catch {}
-      if (/^\d{1,8}$/.test(value)) {
-        room[key]=value;
-        all('[data-private="'+key+'"]').forEach(el=>{
-          el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value;
-        });
-      }
-    }
-    for (const el of all('a[data-peer]')) {
-      if (!Object.keys(room).length) break;
-      const u=new URL(el.href);
-      u.hash=new URLSearchParams(room);
-      el.href=u.href;
-    }
-    if (location.protocol==='file:' && storageNote) storageNote.textContent='本地文件可能无法跨页同步。日程可手动勾选。';
-  }
-  if (calendar) {
-    for (const box of all('[data-task]')) {
-      box.onchange=()=>setDone(tasks.find(t=>t.id===box.dataset.task),box.checked);
+  if(calendar){
+    for(const box of all('[data-task]')){
+      const task=tasks.find(t=>t.id===box.dataset.task);
+      box.onchange=()=>setDone(task,box.checked);
+      box.nextElementSibling.href=link(task);
     }
     $('#print').onclick=()=>window.print();
+    let wasOpen;
+    addEventListener('beforeprint',()=>{wasOpen=$('#all-days').open;$('#all-days').open=true;});
+    addEventListener('afterprint',()=>{$('#all-days').open=wasOpen;});
+    addEventListener('pageshow',refresh);
+    addEventListener('storage',e=>{if(!e.key || e.key.startsWith(prefix))refresh();});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+    setInterval(()=>{if(!document.hidden)refresh();},60000);
+    refresh();
   }
-  addEventListener('pageshow',refresh);
-  addEventListener('storage',event=>{if(!event.key || event.key.startsWith(prefix))refresh();});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-  setInterval(()=>{if(!document.hidden)refresh();},60000);
-  refresh();
-  return {read,write,clock,taskFor,setDone,done,choose,refresh,link,courses,
-          showCard(info){position=info;refresh();},
-          saved:()=>!unavailable && location.protocol!=='file:'};
+  return {read,write,clock,taskFor,setDone,done,today,courses};
 })();
 </script>
+<script id="short-prompts" type="application/json">[["刚进诊室时消毒水味很重，待久了却不明显了。为什么？","这是感觉适应。","同一种气味持续刺激，感觉强度逐渐减弱。气味本身未必变淡了。"],["想参加比赛，又怕这场比赛失利。这是哪种动机冲突？","趋避冲突。","吸引和顾虑指向同一场比赛。若是两场都想去的比赛撞期，才是双趋冲突。"],["从听牙钻录音到走进诊室，每一步都配合放松。这是哪种方法？","系统脱敏。","关键线索是排出恐惧等级，逐级接触，同时练习放松。"],["“无条件积极关注”最容易让你想到哪个流派？","人本主义。","这句话强调建立接纳的关系。自由联想指向精神分析，检验想法指向认知学派。"],["焦虑量表每次都测得很稳定，就能说明它测准了焦虑吗？","还不能。","重复测量稳定支持重测信度。若分数主要反映阅读水平，测量焦虑的效度仍有疑问。"],["艾森克人格问卷中，哪一个字母和情绪稳定性有关？","N。","N 量表反映神经质。E 看内外向，P 指精神质，L 是掩饰倾向。"],null,null,["医生和患者一起决定长期维护方案，属于哪种医患关系？","共同参与型。","两人一起作决策。只由医生提出方案、患者配合，则更接近指导－合作型。"],["病情允许恢复日常生活，患者仍过度依赖照顾。这是哪种角色变化？","患者角色行为强化。","患者已经进入了角色，之后过度依赖。如果从一开始就否认患者身份，要考虑角色行为缺如。"],["同时考虑疼痛、看牙的恐惧和就医不便，用的是哪种医学模式？","生物－心理－社会医学模式。","疼痛是躯体体验，恐惧是心理因素，就医是否方便又受社会环境影响。"],["医生放慢语速，保持眼神交流。这类沟通叫什么？","非言语沟通。","语速和眼神传达的是怎样表达。即使说的话一样，传递给患者的感受也会改变。"]]</script>
 <script id="december-review">
 (() => {
   'use strict';
@@ -2050,6 +1964,7 @@ const DecemberDesk = (() => {
   const $ = selector=>document.querySelector(selector);
   const all = selector=>[...document.querySelectorAll(selector)];
   const deck=JSON.parse($('#deck-data').textContent);
+  const prompts=JSON.parse($('#short-prompts').textContent);
   const id=deck.id;
   const exam=desk.courses[id];
   const day=86400000;
@@ -2133,107 +2048,93 @@ const DecemberDesk = (() => {
   }
   function stats(){
     const n=cards.filter(c=>marks[c.id]==='yes').length;
-    $('#known').textContent='已掌握 '+n+' / '+cards.length;
-    $('#review-label').textContent=round.mode==='planned'?'查漏 '+round.ids.length+' 张':'待回练 '+weak().length;
-    $('#meter').replaceChildren(...cards.map(c=>{
-      const el=document.createElement('i');
-      el.className=marks[c.id]||'';
-      return el;
-    }));
-    for (const [i,sec] of sections.entries()) {
+    $('#known').textContent='有把握 '+n+' / '+cards.length;
+    $('#review-label').textContent='回看'+(weak().length?' '+weak().length:'');
+    for(const [i,sec] of sections.entries()){
       const part=cards.filter(c=>c.unit===i+1);
-      const ok=part.filter(c=>marks[c.id]==='yes').length;
       const flag=part.some(c=>marks[c.id]==='again');
       const s=sec.querySelector('.unit-state');
-      s.textContent=flag?'待回练':ok===2?'已掌握':ok?'1 / 2':'';
-      s.dataset.mark=flag?'again':ok===2?'yes':'';
-    }
-    if (round && card(round.ids[round.index])) {
-      const n=round.ids[round.index];
-      $('#flag').textContent=marks[n]==='again'?'待回练':due(n,desk.clock().date)?'到期复习':marks[n]==='yes'?'已掌握':'未自评';
+      s.textContent=flag?'可回看':part.every(c=>marks[c.id]==='yes')?'✓':'';
     }
   }
-  function end() {
-    const {ids,rated}=round;
-    const missing=pending(), count=weak().length;
-    const studied=ids.filter(n=>rated[n]).length;
-    const passed=ids.filter(n=>rated[n]==='yes').length;
-    const label=$('#end-heading'), detail=$('#end-note'), action=$('#again-btn');
-    const next=$('#after-task');
-    next.hidden=true;
+  function end(){
+    const {ids}=round;
+    const missing=pending();
+    const heading=$('#end-heading'),detail=$('#end-note'),action=$('#again-btn');
     $('#reset-round').hidden=!ids.length;
     action.hidden=false;
-    if (!ids.length) {
-      label.textContent='暂时没有待回练卡';
-      detail.textContent='标记“还不稳”的卡会出现在这里。';
-      action.textContent='抽四张查漏';
-      action.onclick=()=>activate('quick',currentUnit,true);
-      return;
-    }
-    if(missing.length){
-      label.textContent='还有 '+missing.length+' 张没自评';
-      detail.textContent='本轮已自评 '+studied+' / '+ids.length+' 张。跳过的卡不计完成。';
-      action.textContent='补答 '+missing.length+' 张';
+    detail.textContent='';
+    if(!ids.length){
+      heading.textContent='还没有留着回看的卡';
+      detail.textContent='看到想再想想的题，可以点“留着再看”。';
+      action.textContent='回到这一节';
+      action.onclick=()=>activate('unit');
+    }else if(missing.length){
+      heading.textContent='先看到这里。';
+      detail.textContent='略过的卡留在原处，下次可以接着看。';
+      action.textContent='看刚才略过的卡';
       action.onclick=()=>{round.index=ids.indexOf(missing[0]);round.catchUp=true;persist();paint();focusCard();};
-      return;
-    }
-    label.textContent='本轮完成 · '+studied+' 张';
-    const synced=task() && desk.done(task()) && desk.saved();
-    detail.textContent='已掌握 '+passed+' 张，待巩固 '+(studied-passed)+' 张。'+(synced?'已勾选对应日程。':'');
-    if(count){
-      action.textContent='回练 '+count+' 张';
-      action.onclick=()=>activate('review',currentUnit,true);
     }else{
-      action.textContent='返回日程';
-      action.onclick=()=>location.href=desk.link(null);
-    }
-    if(synced){
-      const recommendation=desk.choose(null);
-      if(recommendation.task?.date===desk.clock().date){
-        next.textContent='下一项 · '+desk.courses[recommendation.task.k].name+'　'+recommendation.task.text+' →';
-        next.href=desk.link(recommendation.task);
-        next.hidden=false;
-      }
+      heading.textContent=round.mode==='unit'?'这一节看完了。':'这一组看完了。';
+      const kept=ids.some(n=>marks[n]==='again');
+      if(kept)detail.textContent='留着再看的卡，放在“换一组”里的“回看”了。';
+      if(round.mode==='unit' && validUnit(currentUnit+1)){
+        action.textContent='看看下一节 →';
+        action.onclick=()=>activate('unit',currentUnit+1);
+      }else if(kept && round.mode!=='quick'){
+        action.textContent='回看刚才的卡';
+        action.onclick=()=>activate('review',currentUnit,true);
+      }else action.hidden=true;
     }
   }
   function paint(){
     stats();
     const {ids,index,mode}=round;
     const c=card(ids[index]);
-    desk.showCard(c?{part:task()?.part,label:label(),index}:null);
     revealed=false;
     $('#draft').value='';
     $('#note-panel').open=false;
-    $('#back').hidden=true;
-    $('#rate').hidden=true;
-    $('#reveal-area').hidden=!c;
-    $('#question').hidden=!c;
+    $('#compare').open=false;
+    $('#back').hidden=$('#rate').hidden=true;
+    $('#reveal').setAttribute('aria-expanded','false');
+    $('#reveal-area').hidden=$('#question').hidden=!c;
     $('#round').hidden=!!c;
     $('#prev').disabled=index===0;
     $('#next').disabled=!c;
-    $('#next').textContent=index===ids.length-1?'本轮小结 →':'下一张 →';
+    $('#next').textContent=index===ids.length-1?'先到这里':'换一张 →';
     $('#undo').hidden=!undo;
-    $('#undo').textContent=undo?'撤销上次自评':'';
-    const selection=$('#selection');
-    selection.hidden=!c || !['quick','planned','review'].includes(mode);
-    if(!selection.hidden)selection.textContent=mode==='review'?'只练标记过“还不稳”的卡。':
-      (mode==='quick'?'选 4 张':'最多 6 张')+' · 先练不稳和到期的卡，再补重点。';
-    if(!c){$('#flag').textContent='';end();return;}
-    $('#pos').textContent=num(index+1)+' / '+num(ids.length);
-    $('#sect').textContent=num(c.unit)+'  '+c.name;
-    $('#stem').textContent=c.q;
-    $('#answer').textContent=c.a;
-    $('#why').textContent=c.why;
+    $('#selection').hidden=!['quick','planned','review'].includes(mode);
+    $('#selection').textContent=mode==='review'?'回看自己留下的卡。':'先看留过标记和到期的卡，再补重点。';
+    $('#pos').textContent=c?(index+1)+' / '+ids.length:'';
+    $('#sect').textContent=c?c.name:label();
+    if(!c){end();return;}
+    // A single cue comes first. Original cards and source pointers stay intact.
+    const short=prompts[c.id-1];
+    const [question,answer,why]=short || [c.q,c.a,c.why];
+    $('#stem').textContent=question;
+    $('#answer').textContent=answer;
+    $('#why').textContent=why;
+    $('#compare-label').textContent=short?'完整自测与出处':'查看出处';
+    $('#full-card').hidden=!short;
+    $('#full-q').textContent=c.q;
+    $('#full-a').textContent=c.a;
+    $('#full-why').textContent=c.why;
     $('#cite').textContent=c.src;
+    $('#yes').textContent=pending().some(n=>n!==c.id)?'明白了，下一张 →':'明白了';
     $('#jumps').replaceChildren(...deck.routes[c.id-1].map(([title,url])=>{
       const a=document.createElement('a');
       a.textContent=title+' ↗';a.href=url;
       a.target='_blank';a.rel='noopener noreferrer';
       return a;
     }));
-    $('#hint').textContent=c.tag==='桶'?'先说准关键词，再核对。':'先给结论，再说一条判断依据。';
   }
+  function drawer(open){
+    $('#filter-drawer').hidden=!open;
+    $('#filter-toggle').setAttribute('aria-expanded',String(open));
+  }
+  $('#filter-toggle').onclick=()=>drawer($('#filter-drawer').hidden);
   function begin(mode,unit=currentUnit,fresh=false){
+    drawer(false);
     refreshRatings();
     clearLabel();
     undo=null;
@@ -2256,7 +2157,7 @@ const DecemberDesk = (() => {
       }
     }
     if(mode==='unit')currentUnit=unit;
-    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(mode==='planned'?'review':mode))));
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
     paint();
   }
@@ -2285,15 +2186,16 @@ const DecemberDesk = (() => {
     round.index=Math.max(0,Math.min(max,round.index+step));
     persist();
     paint();
-    if($('#practice').getBoundingClientRect().top<0)focusCard();
+    if($('#practice').getBoundingClientRect().top<60)focusCard();
   }
   function reveal(){
     if(!round.ids[round.index])return;
     revealed=true;
+    $('#reveal').setAttribute('aria-expanded','true');
     $('#back').hidden=false;
     $('#rate').hidden=false;
     $('#reveal-area').hidden=true;
-    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#rate').scrollIntoView({block:'nearest'});
+    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#back').scrollIntoView({block:'start'});
   }
   function grade(value){
     const n=round.ids[round.index];
@@ -2338,40 +2240,60 @@ const DecemberDesk = (() => {
   $('#retry').onclick=()=>grade('again');
   $('#prev').onclick=()=>move(-1);
   $('#next').onclick=()=>move(1);
-  const reset=()=>{begin(round.mode,round.unit,true);desk.refresh();};
+  const reset=()=>begin(round.mode,round.unit,true);
   $('#reset-round').onclick=reset;
   $('#restart').onclick=reset;
   modes.forEach(b=>b.onclick=()=>{
-    const mode=b.dataset.mode;
-    if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])return;
-    activate(mode);
+    if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])drawer(false);
+    else activate(b.dataset.mode);
   });
-  all('[data-practice]').forEach(b=>b.onclick=()=>{activate('unit',Number(b.dataset.practice));focusCard();});
-  all('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true;}));
+  all('[data-practice]').forEach(b=>b.onclick=()=>{
+    activate('unit',Number(b.dataset.practice));
+    $('#outline').open=false;
+    focusCard();
+  });
+  function followLink(){
+    const hash=location.hash;
+    if(hash==='#outline'||/^#topic-\d+$/.test(hash)||hash==='#sources'){
+      const target=document.getElementById(hash.slice(1));
+      if(!target)return;
+      if(hash!=='#sources')$('#outline').open=true;
+      target.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+  }
+  all('a[href="#outline"]').forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    $('#outline').open=true;
+    $('#outline').scrollIntoView({block:'start'});
+  });
+  addEventListener('hashchange',followLink);
   const params=new URLSearchParams(location.search);
   const sel=Number(params.get('unit'));
   const m=params.get('mode');
   const resume=desk.read(lastKey,null);
-  let initial=validUnit(sel)?sel:1;
-  let selected=m==='quick'?'quick':m==='review'?'planned':m==='weak'?'review':validUnit(sel)?'unit':'all';
+  const today=desk.today()?.part;
   refreshRatings();
-  if(!m && !sel && resume && ['all','unit','quick','planned','review'].includes(resume.mode)
-     && validUnit(resume.unit) && valid(desk.read(saveKey(resume.mode,resume.unit),null),resume.mode,resume.unit)){
-    initial=resume.unit;
-    selected=resume.mode;
+  // No launcher and no full-deck commitment. A direct link always wins.
+  let initial=validUnit(sel)?sel:1;
+  let selected=m==='quick'?'quick':m==='review'?'planned':m==='weak'?'review':m==='all'?'all':'unit';
+  if(!m && !validUnit(sel)){
+    if(today==='quick'){
+      selected='quick';
+    }else if(resume && ['all','unit','quick','planned','review'].includes(resume.mode)
+      && validUnit(resume.unit) && valid(desk.read(saveKey(resume.mode,resume.unit),null),resume.mode,resume.unit)){
+      initial=resume.unit;
+      selected=resume.mode;
+    }else if(today==='review'){
+      selected='planned';
+    }else{
+      const untouched=cards.find(c=>!marks[c.id]);
+      initial=validUnit(today)?today:untouched?.unit || weak()[0]?.unit || 1;
+    }
   }
   currentUnit=initial;
-  const current=$('#topic-'+initial);
-  sections.forEach(t=>t.open=t===current);
   begin(selected,initial);
-  if(m)requestAnimationFrame(focusCard);
-  else if (validUnit(sel) && initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
-  sections.forEach((node,i)=>node.addEventListener('toggle',()=>{
-    if(!node.open || currentUnit===i+1)return;
-    currentUnit=i+1;
-    if(round.mode==='unit')activate('unit',currentUnit);
-    else $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
-  }));
+  followLink();
   function sync(){
     refreshRatings();
     stats();
@@ -2380,6 +2302,7 @@ const DecemberDesk = (() => {
   addEventListener('storage',sync);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
   addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('#filter-drawer').hidden){drawer(false);$('#filter-toggle').focus();return;}
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden)return;
     if(e.key==='ArrowRight'&&!$('#next').disabled)move(1);
     else if(e.key==='ArrowLeft'&&!$('#prev').disabled)move(-1);

@@ -4,6 +4,7 @@
   const $ = selector=>document.querySelector(selector);
   const all = selector=>[...document.querySelectorAll(selector)];
   const deck=JSON.parse($('#deck-data').textContent);
+  const prompts=JSON.parse($('#short-prompts').textContent);
   const id=deck.id;
   const exam=desk.courses[id];
   const day=86400000;
@@ -87,107 +88,93 @@
   }
   function stats(){
     const n=cards.filter(c=>marks[c.id]==='yes').length;
-    $('#known').textContent='已掌握 '+n+' / '+cards.length;
-    $('#review-label').textContent=round.mode==='planned'?'查漏 '+round.ids.length+' 张':'待回练 '+weak().length;
-    $('#meter').replaceChildren(...cards.map(c=>{
-      const el=document.createElement('i');
-      el.className=marks[c.id]||'';
-      return el;
-    }));
-    for (const [i,sec] of sections.entries()) {
+    $('#known').textContent='有把握 '+n+' / '+cards.length;
+    $('#review-label').textContent='回看'+(weak().length?' '+weak().length:'');
+    for(const [i,sec] of sections.entries()){
       const part=cards.filter(c=>c.unit===i+1);
-      const ok=part.filter(c=>marks[c.id]==='yes').length;
       const flag=part.some(c=>marks[c.id]==='again');
       const s=sec.querySelector('.unit-state');
-      s.textContent=flag?'待回练':ok===2?'已掌握':ok?'1 / 2':'';
-      s.dataset.mark=flag?'again':ok===2?'yes':'';
-    }
-    if (round && card(round.ids[round.index])) {
-      const n=round.ids[round.index];
-      $('#flag').textContent=marks[n]==='again'?'待回练':due(n,desk.clock().date)?'到期复习':marks[n]==='yes'?'已掌握':'未自评';
+      s.textContent=flag?'可回看':part.every(c=>marks[c.id]==='yes')?'✓':'';
     }
   }
-  function end() {
-    const {ids,rated}=round;
-    const missing=pending(), count=weak().length;
-    const studied=ids.filter(n=>rated[n]).length;
-    const passed=ids.filter(n=>rated[n]==='yes').length;
-    const label=$('#end-heading'), detail=$('#end-note'), action=$('#again-btn');
-    const next=$('#after-task');
-    next.hidden=true;
+  function end(){
+    const {ids}=round;
+    const missing=pending();
+    const heading=$('#end-heading'),detail=$('#end-note'),action=$('#again-btn');
     $('#reset-round').hidden=!ids.length;
     action.hidden=false;
-    if (!ids.length) {
-      label.textContent='暂时没有待回练卡';
-      detail.textContent='标记“还不稳”的卡会出现在这里。';
-      action.textContent='抽四张查漏';
-      action.onclick=()=>activate('quick',currentUnit,true);
-      return;
-    }
-    if(missing.length){
-      label.textContent='还有 '+missing.length+' 张没自评';
-      detail.textContent='本轮已自评 '+studied+' / '+ids.length+' 张。跳过的卡不计完成。';
-      action.textContent='补答 '+missing.length+' 张';
+    detail.textContent='';
+    if(!ids.length){
+      heading.textContent='还没有留着回看的卡';
+      detail.textContent='看到想再想想的题，可以点“留着再看”。';
+      action.textContent='回到这一节';
+      action.onclick=()=>activate('unit');
+    }else if(missing.length){
+      heading.textContent='先看到这里。';
+      detail.textContent='略过的卡留在原处，下次可以接着看。';
+      action.textContent='看刚才略过的卡';
       action.onclick=()=>{round.index=ids.indexOf(missing[0]);round.catchUp=true;persist();paint();focusCard();};
-      return;
-    }
-    label.textContent='本轮完成 · '+studied+' 张';
-    const synced=task() && desk.done(task()) && desk.saved();
-    detail.textContent='已掌握 '+passed+' 张，待巩固 '+(studied-passed)+' 张。'+(synced?'已勾选对应日程。':'');
-    if(count){
-      action.textContent='回练 '+count+' 张';
-      action.onclick=()=>activate('review',currentUnit,true);
     }else{
-      action.textContent='返回日程';
-      action.onclick=()=>location.href=desk.link(null);
-    }
-    if(synced){
-      const recommendation=desk.choose(null);
-      if(recommendation.task?.date===desk.clock().date){
-        next.textContent='下一项 · '+desk.courses[recommendation.task.k].name+'　'+recommendation.task.text+' →';
-        next.href=desk.link(recommendation.task);
-        next.hidden=false;
-      }
+      heading.textContent=round.mode==='unit'?'这一节看完了。':'这一组看完了。';
+      const kept=ids.some(n=>marks[n]==='again');
+      if(kept)detail.textContent='留着再看的卡，放在“换一组”里的“回看”了。';
+      if(round.mode==='unit' && validUnit(currentUnit+1)){
+        action.textContent='看看下一节 →';
+        action.onclick=()=>activate('unit',currentUnit+1);
+      }else if(kept && round.mode!=='quick'){
+        action.textContent='回看刚才的卡';
+        action.onclick=()=>activate('review',currentUnit,true);
+      }else action.hidden=true;
     }
   }
   function paint(){
     stats();
     const {ids,index,mode}=round;
     const c=card(ids[index]);
-    desk.showCard(c?{part:task()?.part,label:label(),index}:null);
     revealed=false;
     $('#draft').value='';
     $('#note-panel').open=false;
-    $('#back').hidden=true;
-    $('#rate').hidden=true;
-    $('#reveal-area').hidden=!c;
-    $('#question').hidden=!c;
+    $('#compare').open=false;
+    $('#back').hidden=$('#rate').hidden=true;
+    $('#reveal').setAttribute('aria-expanded','false');
+    $('#reveal-area').hidden=$('#question').hidden=!c;
     $('#round').hidden=!!c;
     $('#prev').disabled=index===0;
     $('#next').disabled=!c;
-    $('#next').textContent=index===ids.length-1?'本轮小结 →':'下一张 →';
+    $('#next').textContent=index===ids.length-1?'先到这里':'换一张 →';
     $('#undo').hidden=!undo;
-    $('#undo').textContent=undo?'撤销上次自评':'';
-    const selection=$('#selection');
-    selection.hidden=!c || !['quick','planned','review'].includes(mode);
-    if(!selection.hidden)selection.textContent=mode==='review'?'只练标记过“还不稳”的卡。':
-      (mode==='quick'?'选 4 张':'最多 6 张')+' · 先练不稳和到期的卡，再补重点。';
-    if(!c){$('#flag').textContent='';end();return;}
-    $('#pos').textContent=num(index+1)+' / '+num(ids.length);
-    $('#sect').textContent=num(c.unit)+'  '+c.name;
-    $('#stem').textContent=c.q;
-    $('#answer').textContent=c.a;
-    $('#why').textContent=c.why;
+    $('#selection').hidden=!['quick','planned','review'].includes(mode);
+    $('#selection').textContent=mode==='review'?'回看自己留下的卡。':'先看留过标记和到期的卡，再补重点。';
+    $('#pos').textContent=c?(index+1)+' / '+ids.length:'';
+    $('#sect').textContent=c?c.name:label();
+    if(!c){end();return;}
+    // A single cue comes first. Original cards and source pointers stay intact.
+    const short=prompts[c.id-1];
+    const [question,answer,why]=short || [c.q,c.a,c.why];
+    $('#stem').textContent=question;
+    $('#answer').textContent=answer;
+    $('#why').textContent=why;
+    $('#compare-label').textContent=short?'完整自测与出处':'查看出处';
+    $('#full-card').hidden=!short;
+    $('#full-q').textContent=c.q;
+    $('#full-a').textContent=c.a;
+    $('#full-why').textContent=c.why;
     $('#cite').textContent=c.src;
+    $('#yes').textContent=pending().some(n=>n!==c.id)?'明白了，下一张 →':'明白了';
     $('#jumps').replaceChildren(...deck.routes[c.id-1].map(([title,url])=>{
       const a=document.createElement('a');
       a.textContent=title+' ↗';a.href=url;
       a.target='_blank';a.rel='noopener noreferrer';
       return a;
     }));
-    $('#hint').textContent=c.tag==='桶'?'先说准关键词，再核对。':'先给结论，再说一条判断依据。';
   }
+  function drawer(open){
+    $('#filter-drawer').hidden=!open;
+    $('#filter-toggle').setAttribute('aria-expanded',String(open));
+  }
+  $('#filter-toggle').onclick=()=>drawer($('#filter-drawer').hidden);
   function begin(mode,unit=currentUnit,fresh=false){
+    drawer(false);
     refreshRatings();
     clearLabel();
     undo=null;
@@ -210,7 +197,7 @@
       }
     }
     if(mode==='unit')currentUnit=unit;
-    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(mode==='planned'?'review':mode))));
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
     paint();
   }
@@ -239,15 +226,16 @@
     round.index=Math.max(0,Math.min(max,round.index+step));
     persist();
     paint();
-    if($('#practice').getBoundingClientRect().top<0)focusCard();
+    if($('#practice').getBoundingClientRect().top<60)focusCard();
   }
   function reveal(){
     if(!round.ids[round.index])return;
     revealed=true;
+    $('#reveal').setAttribute('aria-expanded','true');
     $('#back').hidden=false;
     $('#rate').hidden=false;
     $('#reveal-area').hidden=true;
-    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#rate').scrollIntoView({block:'nearest'});
+    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#back').scrollIntoView({block:'start'});
   }
   function grade(value){
     const n=round.ids[round.index];
@@ -292,40 +280,60 @@
   $('#retry').onclick=()=>grade('again');
   $('#prev').onclick=()=>move(-1);
   $('#next').onclick=()=>move(1);
-  const reset=()=>{begin(round.mode,round.unit,true);desk.refresh();};
+  const reset=()=>begin(round.mode,round.unit,true);
   $('#reset-round').onclick=reset;
   $('#restart').onclick=reset;
   modes.forEach(b=>b.onclick=()=>{
-    const mode=b.dataset.mode;
-    if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])return;
-    activate(mode);
+    if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])drawer(false);
+    else activate(b.dataset.mode);
   });
-  all('[data-practice]').forEach(b=>b.onclick=()=>{activate('unit',Number(b.dataset.practice));focusCard();});
-  all('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true;}));
+  all('[data-practice]').forEach(b=>b.onclick=()=>{
+    activate('unit',Number(b.dataset.practice));
+    $('#outline').open=false;
+    focusCard();
+  });
+  function followLink(){
+    const hash=location.hash;
+    if(hash==='#outline'||/^#topic-\d+$/.test(hash)||hash==='#sources'){
+      const target=document.getElementById(hash.slice(1));
+      if(!target)return;
+      if(hash!=='#sources')$('#outline').open=true;
+      target.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+  }
+  all('a[href="#outline"]').forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    $('#outline').open=true;
+    $('#outline').scrollIntoView({block:'start'});
+  });
+  addEventListener('hashchange',followLink);
   const params=new URLSearchParams(location.search);
   const sel=Number(params.get('unit'));
   const m=params.get('mode');
   const resume=desk.read(lastKey,null);
-  let initial=validUnit(sel)?sel:1;
-  let selected=m==='quick'?'quick':m==='review'?'planned':m==='weak'?'review':validUnit(sel)?'unit':'all';
+  const today=desk.today()?.part;
   refreshRatings();
-  if(!m && !sel && resume && ['all','unit','quick','planned','review'].includes(resume.mode)
-     && validUnit(resume.unit) && valid(desk.read(saveKey(resume.mode,resume.unit),null),resume.mode,resume.unit)){
-    initial=resume.unit;
-    selected=resume.mode;
+  // No launcher and no full-deck commitment. A direct link always wins.
+  let initial=validUnit(sel)?sel:1;
+  let selected=m==='quick'?'quick':m==='review'?'planned':m==='weak'?'review':m==='all'?'all':'unit';
+  if(!m && !validUnit(sel)){
+    if(today==='quick'){
+      selected='quick';
+    }else if(resume && ['all','unit','quick','planned','review'].includes(resume.mode)
+      && validUnit(resume.unit) && valid(desk.read(saveKey(resume.mode,resume.unit),null),resume.mode,resume.unit)){
+      initial=resume.unit;
+      selected=resume.mode;
+    }else if(today==='review'){
+      selected='planned';
+    }else{
+      const untouched=cards.find(c=>!marks[c.id]);
+      initial=validUnit(today)?today:untouched?.unit || weak()[0]?.unit || 1;
+    }
   }
   currentUnit=initial;
-  const current=$('#topic-'+initial);
-  sections.forEach(t=>t.open=t===current);
   begin(selected,initial);
-  if(m)requestAnimationFrame(focusCard);
-  else if (validUnit(sel) && initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
-  sections.forEach((node,i)=>node.addEventListener('toggle',()=>{
-    if(!node.open || currentUnit===i+1)return;
-    currentUnit=i+1;
-    if(round.mode==='unit')activate('unit',currentUnit);
-    else $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
-  }));
+  followLink();
   function sync(){
     refreshRatings();
     stats();
@@ -334,6 +342,7 @@
   addEventListener('storage',sync);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
   addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('#filter-drawer').hidden){drawer(false);$('#filter-toggle').focus();return;}
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden)return;
     if(e.key==='ArrowRight'&&!$('#next').disabled)move(1);
     else if(e.key==='ArrowLeft'&&!$('#prev').disabled)move(-1);

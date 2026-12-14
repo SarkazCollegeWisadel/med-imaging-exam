@@ -2217,16 +2217,22 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
     <div class="desk-topbar-center">
       <nav class="desk-segment" aria-label="学科内切换">
-          <a href="final.html">期末轻量</a>
-        <a href="index.html">总览</a>
-        <span aria-current="page">刷题</span>
-        <a href="terms.html">名词案例</a>
-      </nav>
+          <a href="./index.html">总览</a>
+          <a href="./final.html">自测卡</a>
+          <span aria-current="page">刷题</span>
+        </nav>
     </div>
     <div class="desk-topbar-right">
       <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
       <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="刷题偏好与更多">⋯</button>
       <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <nav class="desk-popover-group desk-section-menu" aria-label="本学科其他页面">
+          <span class="desk-popover-label">本学科其他页面</span>
+          <div class="desk-popover-actions">
+            <a href="./terms.html">名词与案例</a>
+            <a href="./guide.html">详细考纲对照</a>
+          </div>
+        </nav>
         <div class="desk-popover-group">
           <span class="desk-popover-label">刷题模式</span>
           <div class="desk-segment" role="group" aria-label="刷题模式" style="width:100%;justify-content:space-between">

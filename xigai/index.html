@@ -4,152 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>习概 · 期末轻量复习</title>
+<title>习概 · 自测卡</title>
 <!-- december:style -->
 <style id="december-css">
-.dec-agenda {
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  border:1px solid var(--desk-line);border-radius:var(--radius-md);
-  padding:13px 18px;margin:0 0 14px;background:var(--desk-paper);
-  box-shadow:var(--desk-shadow-xs);color:var(--desk-ink);
+/* Keep the shared flow card first, with all reference material folded below it. */
+*{box-sizing:border-box}
+body{margin:0}
+html{scroll-padding-top:76px}
+.light{width:min(728px,calc(100% - 44px));margin:clamp(24px,6vh,70px) auto 56px}
+.light [hidden]{display:none!important}
+.light :is(a,button){font:inherit;cursor:pointer;color:var(--desk-accent-ink);text-underline-offset:4px}
+.light button{padding:0;border:0;background:none;line-height:1.45}
+.light a:hover,.light .text:hover{text-decoration:underline}
+.light .practice:focus{outline:none}
+.light .flow-meta-bar{padding:0 3px;margin:0 0 14px}
+.light .flow-counter{font-size:15px;font-weight:560}
+.light button.flow-filter-chip{
+  font-size:13px;min-height:36px;color:var(--desk-ink-secondary);background:var(--desk-paper);
+  border:1px solid var(--desk-line);padding:5px 14px;
 }
-.light .dec-agenda { margin:18px 0 0 }
-.dec-agenda[hidden], .dec-agenda [hidden] { display:none!important }
-.dec-agenda .dec-copy { min-width:0;display:flex;align-items:center;gap:14px;line-height:1.5 }
-.dec-agenda #dec-label { flex:none;color:var(--desk-accent-ink);font-size:13px;font-weight:620;font-variant-numeric:tabular-nums }
-.dec-agenda #dec-title { font-size:15px;font-weight:550;overflow-wrap:anywhere }
-.dec-agenda .dec-actions { flex:none;display:flex;align-items:center;gap:14px }
-.dec-agenda a { font-weight:580;font-size:14px;text-decoration:none }
-.dec-agenda #dec-more { color:var(--desk-accent-ink);font-size:13px }
-.dec-agenda #dec-go {
-  display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.3;
-  padding:6px 16px;border-radius:var(--radius-pill);background:var(--desk-accent-soft);color:var(--desk-accent-ink);
-  transition:background 160ms,color 160ms
+.light .flow-filter-chip[aria-expanded=true]{background:var(--desk-accent-soft);color:var(--desk-accent-ink)}
+.light .flow-card{padding:clamp(22px,4vw,36px)}
+.light .flow-stem{font-family:var(--desk-sans);font-size:clamp(20px,2.3vw,24px);font-weight:560;line-height:1.65;letter-spacing:.01em;margin:0 0 14px}
+.light #note-panel,.light #compare{font-size:14px;color:var(--desk-muted)}
+.light #note-panel summary,.light #compare summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;list-style:none;min-height:38px}
+.light :is(#note-panel,#compare) summary::-webkit-details-marker{display:none}
+.light :is(#note-panel,#compare) summary:before{content:"＋";font-size:15px}
+.light :is(#note-panel,#compare)[open] summary:before{content:"−"}
+.light #draft{display:block;resize:vertical;width:100%;font:inherit;font-size:16px;color:var(--desk-ink);line-height:1.6;background:var(--desk-bg);border:1px solid var(--desk-line-strong);border-radius:var(--radius-sm);padding:10px 12px;margin-top:6px}
+.light #reveal-area,.light .ops{display:flex;align-items:center;gap:12px;margin-top:24px}
+.light .ops{justify-content:space-between;flex-wrap:wrap}
+.light button.primary,.light button.retry{
+  padding:12px 24px;border-radius:var(--radius-sm);min-height:48px;font-size:15px;font-weight:550;
+  color:var(--desk-paper);background:var(--desk-ink);transition:transform .18s var(--desk-spring-press)
 }
-.dec-agenda #dec-go:hover { background:var(--desk-accent-ink);color:var(--desk-paper);text-decoration:none }
-.hub-main .dec-agenda .dec-copy { display:block }
-.hub-main .dec-agenda #dec-title { display:block;margin-top:3px }
-@media(max-width:850px) {
-  .light .dec-agenda{margin-top:12px}
-  .dec-agenda { padding:12px 13px;gap:10px }
-  .dec-agenda .dec-copy{display:block}
-  .dec-agenda #dec-title{display:block;margin-top:2px;font-size:14px}
-  .dec-agenda #dec-go{padding:7px 12px;font-size:13px}
-  .dec-agenda #dec-label{font-size:12px}
+.light button.primary:active,.light button.retry:active{transform:scale(.975)}
+.light #reveal{min-width:152px}
+.light button.retry{color:var(--desk-accent-ink);background:var(--desk-accent-soft)}
+.light .flow-explain{padding:18px 20px;margin-top:16px}
+.light .flow-explain-title{font-weight:620;font-size:17px}
+.light .flow-explain p{font-size:15px;line-height:1.75}
+.light #compare{margin-top:12px}
+.light .original{color:var(--desk-ink-secondary);font-size:15px}
+.light .original p{margin:8px 0}
+.light .links,.light .modes{display:flex;gap:8px 15px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:14px}
+.light .actions,.light .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;padding:0 4px;color:var(--desk-muted);font-size:13px}
+.light .actions{display:grid;grid-template-columns:1fr auto 1fr;margin-top:5px}
+.light .actions #prev{justify-self:start}
+.light .actions #next{justify-self:end}
+.light .actions button:disabled{visibility:hidden}
+.light .text{min-height:40px;color:var(--desk-ink-secondary);font-size:14px}
+.light .meta:has(> [hidden]+[hidden]){display:none}
+.light #undo{color:var(--desk-accent-ink);margin-left:auto}
+.light #storage-alert{font-size:13px;color:var(--desk-muted)}
+.light #filter-drawer{margin:0 0 18px;padding:0 3px;font-size:13px;color:var(--desk-muted)}
+.light .modes{gap:6px}
+.light .modes button{background:var(--desk-surface-subtle);color:var(--desk-ink-secondary);padding:8px 14px;border-radius:var(--radius-pill)}
+.light .modes button[aria-pressed=true]{background:var(--desk-accent-soft);color:var(--desk-accent-ink)}
+.light #storage,.light #selection{font-size:13px;margin:4px 0}
+.light #round h2{margin:0;font-size:22px;font-weight:570}
+.light #round p{color:var(--desk-muted);font-size:14px;margin:8px 0}
+.light #round #again-btn{color:var(--desk-accent-ink);background:var(--desk-accent-soft);padding-inline:16px}
+.light #outline{margin-top:26px}
+.light .desk-fold{font-size:15px}
+.light .desk-fold-body{color:var(--desk-ink-secondary)}
+.light .topic{margin:0;border:0;border-top:1px solid var(--desk-line);border-radius:0}
+.light .topic>summary{padding:10px 0;justify-content:flex-start}
+.light .topic>summary::after{margin-left:auto;content:"＋"}
+.light .topic[open]>summary::after{content:"−"}
+.light .topic .desk-fold-body{padding:0;border:0}
+.light .topic p{margin:8px 0}
+.light .topic .clue{font-weight:600;color:var(--desk-ink)}
+.light .line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.light .num,.light .unit-state,.light .source,.my-exam{font-size:13px;color:var(--desk-muted)}
+.light [data-practice]{padding:10px 0;font-weight:550}
+.light .unit-state{color:var(--ok)}
+@media(max-width:800px){html{scroll-padding-top:118px}}
+@media(max-width:550px){
+  .light{width:calc(100% - 32px);margin-top:24px}
+  .light .flow-card{padding:21px 19px}
+  .light #reveal{width:100%}
+  .light .ops{gap:8px}
+  .light button.retry,.light button.primary{padding:12px 13px;font-size:14px}
+  .light .flow-explain{padding:13px 14px}
+  .light .desk-fold>.desk-fold-body{padding-inline:16px}
+  .light .topic>.desk-fold-body{padding-inline:0}
+  .light .topic>summary{font-size:14px;gap:6px}
 }
-@media(max-width:580px){
-  .hub-main .dec-agenda .dec-actions{flex-direction:column-reverse;gap:6px}
-}
-@media print{.dec-agenda{display:none!important}}
-*{box-sizing:border-box}body{margin:0}html{scroll-padding-top:86px}body.study-page{--desk-topbar-max:1148px}
-.light{width:min(1100px,calc(100% - 64px));margin-inline:auto;padding:0 0 44px}
-.light [hidden]{display:none!important}.light :is(p,h1,h2,h3,ul){margin:0}
-.light a{color:var(--desk-accent-ink);text-underline-offset:4px}.light a:hover{text-decoration:underline}
-.light button,.light select,.light input{font:inherit;color:inherit;cursor:pointer}.light button{background:none;border:0;padding:0;line-height:1.35}
-.light .hero{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:17px 0 26px;border-bottom:1px solid var(--desk-line-strong)}
-.light .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--desk-accent-ink);font-weight:700;display:flex;align-items:center;gap:10px}
-.light .eyebrow:before{content:"";height:2px;width:26px;background:var(--desk-accent)}
-.light h1{font-size:clamp(33px,4vw,48px);font-weight:650;line-height:1.28;letter-spacing:.015em;margin:8px 0}
-.light .sub{font-size:15px;color:var(--desk-ink-secondary)}
-.light .exam{padding:5px 8px 4px 24px;border-left:1px solid var(--desk-line-strong);flex:none;line-height:1.55}
-.light .exam strong{font:600 28px/1.3 var(--desk-display);letter-spacing:.025em}.light .exam small{font-size:13px;margin-left:12px}
-.light .exam .clock{display:block;color:var(--desk-ink-secondary);font-size:15px;font-variant-numeric:tabular-nums}
-.light .exam>a{font-size:13px;display:inline-block;margin-top:5px;text-decoration:none}
-.light .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(26px,4vw,56px);align-items:start;padding-top:25px}
-.light .sectionhead,.light .line,.light .ops,.light .actions,.light .score{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.light h2{font-size:22px;font-weight:620;line-height:1.35}.light .caption,.light .source,.light .eyeline{font-size:13px;color:var(--desk-muted);line-height:1.65}
-.light .lead{font-size:15px;color:var(--desk-ink-secondary);margin:12px 0 16px}
-.light .topics{border-top:1px solid var(--desk-line)}
-.light details.topic{background:none;margin:0;border:0;border-radius:0;border-bottom:1px solid var(--desk-line);padding:0}
-.light .topic>summary{padding:12px 0;justify-content:flex-start;min-height:57px;font-size:16px;gap:12px;line-height:1.48}
-.light .topic>summary:hover{color:var(--desk-accent-ink)}.light .topic>summary:after{content:"＋";margin-left:auto;font-size:17px;font-weight:400}
-.light .topic[open]>summary:after{content:"−"}.light .topic[open]>summary{color:var(--desk-accent-ink)}
-.light .num{font-family:Georgia,serif;color:var(--desk-accent-ink);font-size:17px;font-variant-numeric:tabular-nums;font-weight:400}
-.light .topic .desk-fold-body{border:none;padding:0 4px 18px 32px;color:var(--desk-ink-secondary);font-size:14.5px;line-height:1.8}
-.light .topic p{margin-bottom:7px}.light .topic .clue{color:var(--desk-ink);font-weight:630}
-.light .topic .line{flex-wrap:wrap;margin-top:11px}.light .topic .source{font-size:12px;flex:1 1 172px}.light .line button,.light .text{font-size:13px;color:var(--desk-accent-ink);font-weight:600}
-.light .line button{padding:7px 0}.light .line button:hover,.light button.text:hover{text-decoration:underline}
-.light .practice{position:sticky;top:87px;min-width:0}
-.light .score{font-size:13px;color:var(--desk-muted);font-variant-numeric:tabular-nums}.light .meter{overflow:hidden;display:flex;gap:3px;margin:13px 0 15px}
-.light .meter i{flex:1;height:5px;border-radius:10px;background:var(--desk-line)}.light .meter i.yes{background:var(--ok)}.light .meter i.again{background:var(--desk-accent)}
-.light .modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.light .modes button{border-radius:24px;color:var(--desk-ink-secondary);background:var(--desk-surface-subtle);font-size:13px;padding:9px 13px;min-height:36px}
-.light .modes button[aria-pressed=true]{color:var(--desk-accent-ink);background:var(--desk-accent-soft);box-shadow:inset 0 0 0 1px var(--desk-accent-ring);font-weight:620}
-.light .sheet{border:1px solid var(--desk-line);background:var(--desk-paper);border-radius:var(--radius-lg);padding:clamp(18px,2.5vw,28px);box-shadow:var(--desk-shadow)}
-.light .eyeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.light .eyeline .pos{font-variant-numeric:tabular-nums;margin-left:auto}
-.light .eyeline .sect{color:var(--desk-accent-ink);font-weight:610}
-.light .stemline{font-size:clamp(19px,2vw,23px);line-height:1.55;font-weight:600;margin:18px 0 14px;min-height:3.1em;overflow-wrap:anywhere}
-.light .back{margin:15px 0 17px;padding:15px 0 0;border-top:1px dashed var(--desk-line-strong);font-size:15px}
-.light .back strong{display:block;color:var(--desk-accent-ink);font-size:17px;line-height:1.65;margin-bottom:7px}
-.light .back p{color:var(--desk-ink-secondary)}.light .back small{display:block;margin-top:10px}
-.light .ops{margin-top:24px}.light .btn,.light .ops button{border:1px solid var(--desk-line-strong);padding:12px 14px;border-radius:var(--radius-sm);font-weight:560;font-size:15px;min-height:46px;min-width:0;flex:1}
-.light .ops button.primary,.light .primary{background:var(--desk-ink);border-color:var(--desk-ink);color:var(--desk-paper)}
-.light .ops button.retry{color:var(--desk-accent-ink);background:var(--desk-accent-soft);border-color:var(--desk-accent-ring)}
-.light .ops button:hover,.light .btn:hover,.light .modes button:hover{transform:translateY(-1px);box-shadow:var(--desk-shadow)}
-.light .actions{margin-top:14px;font-size:13px;color:var(--desk-muted);gap:4px}
-.light .actions button{padding:8px 3px;font-size:14px}.light .actions button:disabled{opacity:.42;cursor:default}
-.light .actions .flag{font-size:12px}.light .action-note{font-size:12px;margin-top:12px;color:var(--desk-muted)}
-.light .origin{margin-top:22px}.light .origin .desk-fold-body{font-size:14px}.light .origin p{margin:10px 0}.light .links{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:13px;margin:13px 0}
-.light .evidence{border-left:2px solid var(--desk-accent);padding:0 0 0 13px;font-size:13px;color:var(--desk-muted);margin-top:21px}
-.light .studyref{display:inline-block;margin:13px 13px 0 0;font-size:14px}
-.light .quicknav{display:none}.light .bottom{margin-top:26px;border-top:1px solid var(--desk-line);padding:15px 0;display:flex;gap:12px 22px;flex-wrap:wrap;font-size:14px}
-.light table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}
-.light th,.light td{padding:14px 13px;vertical-align:middle;border-bottom:1px solid var(--desk-line)}.light th{font-size:13px;color:var(--desk-muted);font-weight:520}
-.light .daynum{font-variant-numeric:tabular-nums;font-weight:600}.light .weekday{font-size:13px;font-weight:450;margin-left:8px;color:var(--desk-muted)}
-.light .task{display:flex;gap:10px;align-items:baseline}.light .task+.task{margin-top:5px}.light .task a{text-decoration:none;color:var(--desk-ink)}.light .task a:hover{text-decoration:underline}
-.light .task b{color:var(--desk-accent-ink);min-width:65px;display:inline-block;font-size:13px;font-weight:600}.light .mins{font-size:13px;color:var(--desk-muted);white-space:nowrap}
-.light .examday{background:var(--desk-accent-soft)}.light .examtag{display:inline-block;color:var(--desk-accent-ink);font-weight:620;font-size:14px;margin:0 0 4px}
-.light input[type=checkbox]{appearance:auto;flex:none;align-self:flex-start;width:17px;height:17px;accent-color:var(--ok);margin:4px 0 2px}
-.light .task:has(input:checked) a{text-decoration:line-through;opacity:.62}
-.light .today{box-shadow:inset 3px 0 var(--desk-accent)}.light .today .daynum{color:var(--desk-accent-ink)}
-.light .schedule-note{margin:16px 0 0;font-size:14px;color:var(--desk-muted)}
-@media(max-width:850px){.light{width:min(680px,calc(100% - 42px))}.light .columns{grid-template-columns:1fr;gap:25px;padding-top:17px}.light .practice{position:static}
-.light .quicknav{display:flex;gap:15px;font-size:14px;align-items:center;margin-top:14px;justify-content:flex-start;flex-wrap:wrap}
-.light .quicknav a{text-decoration:none}.light .quicknav a:first-child{background:var(--desk-ink);color:var(--desk-paper);padding:8px 16px;border-radius:24px}
-.light .hero{padding:4px 0 16px;gap:18px}.light h1{font-size:34px}.light .exam{padding:4px 0 4px 16px}.light .exam strong{font-size:24px}.light .exam small{margin-left:8px}
-.light .topic .desk-fold-body{padding-left:0}.light .topic>summary{font-size:15px;min-height:52px}.light .topic>summary:after{font-size:16px}
-html{scroll-padding-top:120px}}
-@media(max-width:590px){.light{width:calc(100% - 32px)}.light .sub{font-size:14px}.light .hero{display:block}.light .exam{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;padding:0;border:0;gap:4px 14px}.light .exam strong{font-size:20px}.light .exam .clock{font-size:14px}.light .exam>a{margin:0 0 0 auto}
-.light .eyebrow{font-size:11px}.light .modes{gap:5px}.light .modes button{padding:9px 11px}.light h2{font-size:20px}.light .lead{font-size:14px;margin:8px 0 12px}.light .topic>summary{gap:8px}
-.light table,.light tbody,.light td,.light tr{display:block}.light thead{display:none}.light tr{padding:14px 8px;border-bottom:1px solid var(--desk-line);display:grid;grid-template-columns:1fr auto;gap:8px}.light td{padding:0;border:0}.light td:nth-child(2){grid-row:2;grid-column:1/-1}.light .task{gap:8px;font-size:14px}.light .task b{min-width:auto;margin-right:8px}.light .task+.task{margin-top:10px}.light .task a{flex:1}.light .task input{width:19px;height:19px;margin-top:2px}.light .examtag{margin-bottom:9px}.light .stemline{min-height:auto}.light .caption{font-size:12px}.light .ops button{font-size:14px;padding-inline:9px}}
-@media(max-width:380px){.light .modes button{padding:9px 8px;font-size:12px}.light .eyeline{gap:6px;font-size:12px}.light .exam>a{margin-left:0}}
-@media(max-height:760px){.light .practice{position:static}}
-@media print{html{font-size:12px}body.study-page{background:white;color:#222}body.study-page .desk-topbar,.light .bottom,.light .btn,.light .exam>a,.light .quicknav,.light .practice,.light .action-note{display:none!important}.light{width:100%;padding:0!important;margin:0!important}.light .hero{padding:0 0 8px}.light .hero h1{font-size:25px}.light .hero .sub{font-size:12px}.light table{font-size:12px}.light th,.light td{padding:6px 8px}.light .task+.task{margin-top:1px}.light .task b,.light .mins,.light .weekday,.light .examtag,.light .schedule-note{font-size:11px}.light .task input{height:11px;width:11px}.light .columns{display:block}.light tr{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 portrait;margin:12mm}}
-
-.light .source-note{font-size:12.5px;line-height:1.6;color:var(--desk-muted);margin:-5px 0 15px}.light .source-note a{white-space:nowrap;margin-left:9px;text-decoration:none}.light .source-note a:hover{text-decoration:underline}.light .back .links:empty{display:none}.light #jumps a{padding:4px 0}
-@media print{body.study-page{background:white!important}html{color-scheme:light!important}.light .hero .eyebrow{margin-top:6px}.light .hero h1{margin-top:8px}.light .task input{margin:4px 0 1px}.light th,.light td{padding-block:6.8px}}
-
-/* Keep the session cues visible without adding a second toolbar. */
-.light .topic .unit-state {font-size:12px;font-weight:480;color:var(--desk-muted);margin-left:auto;white-space:nowrap}
-.light .topic .unit-state[data-mark=yes]{color:var(--ok)}
-.light .topic .unit-state[data-mark=again]{color:var(--desk-accent-ink)}
-.light .topic:has(.unit-state)>summary:after{margin-left:0}
-.light .signal {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;color:var(--desk-accent-ink);font-size:13px}
-.light .signal button{font-size:13px;text-decoration:underline;text-underline-offset:4px}
-.light #selection{padding:0 2px 10px;color:var(--desk-muted);font-size:13px}
-.light #practice:focus{outline:none}
-.light #note-panel{margin:0 0 12px}
-.light #note-panel summary{color:var(--desk-accent-ink);font-size:14px;cursor:pointer;padding:5px 0;display:inline-flex;align-items:center;gap:6px;list-style:none}
-.light #note-panel summary::before{content:'＋'}
-.light #note-panel[open] summary::before{content:'−'}
-.light #note-panel summary::-webkit-details-marker{display:none}
-.light #draft{
-  display:block;resize:vertical;width:100%;font:inherit;font-size:16px;color:var(--desk-ink);line-height:1.6;
-  background:var(--desk-bg);border:1px solid var(--desk-line-strong);border-radius:var(--radius-sm);padding:10px 12px;margin-top:6px;
-}
-.light #draft::placeholder{color:var(--desk-muted);font-size:14px}
-.light #after-task{display:block;text-decoration:none;font-size:14px;font-weight:570;margin-top:16px;line-height:1.7}
-.light #after-task:hover{text-decoration:underline}
-.light #undo{font-size:13px;color:var(--desk-accent-ink);padding:10px 4px 6px}
-.light .actions button{min-height:40px}
-.light #calendar{margin-top:8px}
-.light tr.complete .daynum{color:var(--ok)}
-.light tr.complete .daynum::after{content:' ✓';font-size:12px}
-.light tr.today .weekday::after{content:' · 今天';color:var(--desk-accent-ink)}
-#dec-go,#outline,#practice,.light .topic {scroll-margin-block-start:12px}
-@media(max-width:850px){.light .topic>summary{gap:8px}.light .topic>summary .unit-state{font-size:11px}.light #note-panel summary{padding:8px 0}}
-@media(max-width:370px){.light h2{font-size:19px}.light .modes{gap:5px}.light .line button{padding-block:10px}}
-@media print{.light #calendar{margin-top:0}.light .weekday::after,.light .daynum::after{content:none!important}}
+@media(max-width:360px){.light button.primary,.light button.retry{padding-inline:8px}.light .flow-stem{font-size:19px}}
 </style>
 <!-- /december -->
 <style id="study-desk-theme">
@@ -1802,15 +1744,15 @@ body.study-page {
 })();
 </script>
 </head>
-<body class="study-page" data-desk-page="dec26-x" data-desk-kind="guide" data-desk-subject="习概" data-desk-title="期末轻量复习">
+<body class="study-page" data-desk-page="dec26-x" data-desk-kind="recall" data-desk-subject="习概" data-desk-title="自测卡">
 <header class="desk-topbar" role="banner">
   <div class="desk-topbar-inner">
     <div class="desk-topbar-left">
       <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
-      <span class="desk-brand-title">期末轻量复习</span>
+      <span class="desk-brand-title">习概</span>
     </div>
     <div class="desk-topbar-center">
-      <nav class="desk-segment" aria-label="期末三科与日程"><span aria-current="page">习概</span><a data-peer href="../psych/final.html">医学心理学</a><a data-peer href="../premed/final.html">预防医学</a><a data-peer href="../learn/december.html">日程</a></nav>
+      <nav class="desk-segment" aria-label="学科内切换"><span aria-current="page">自测卡</span><a href="#outline">专题大纲</a></nav>
     </div>
     <div class="desk-topbar-right">
       <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
@@ -1824,228 +1766,189 @@ body.study-page {
             <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
           </div>
         </div>
+        <div class="desk-popover-group"><span class="desk-popover-label">习概考试</span><div class="my-exam">12 月 22 日 周二 12:30–14:00</div></div>
       </div>
     </div>
   </div>
 </header>
 <main class="light">
-<div class="hero">
-<div><div class="eyebrow">期末复习　/　2026 年 12 月</div><h1>习概</h1><p class="sub">看到材料，先判断它问的是目标、领域，还是实现路径。</p></div>
-<div class="exam"><div><strong>12.22</strong><small>周二</small></div><span class="clock">12:30–14:00</span><a data-peer href="../learn/december.html">查看日程 →</a></div>
+<section class="practice" id="practice" tabindex="-1" aria-label="自测卡">
+<div class="flow-meta-bar">
+<span id="sect" class="flow-counter"></span>
+<button class="flow-filter-chip" id="filter-toggle" aria-controls="filter-drawer" aria-expanded="false">换一组 <span aria-hidden="true">▾</span></button>
 </div>
-<section id="dec-agenda" class="dec-agenda" aria-label="三科复习安排" hidden>
-  <div class="dec-copy"><span id="dec-label"></span><span id="dec-title"></span></div>
-  <div class="dec-actions"><a id="dec-more" hidden>三科日程</a><a id="dec-go"></a></div>
+<div id="filter-drawer" hidden>
+<div class="modes" role="group" aria-label="练习范围">
+<button id="unitmode" data-mode="unit">这一节</button><button data-mode="review" id="review-label">回看</button><button data-mode="quick">考前四张</button><button data-mode="all">全套</button>
+</div>
+<p id="selection" hidden></p><div class="meta"><span id="known"></span><button id="restart" class="text">这组从头看</button></div>
+<p id="storage">只在当前浏览器保存进度。看完一节的两张卡，日程会自动勾选。考前四张只在考试当天勾选。</p>
+</div>
+<div class="flow-card" id="sheet">
+<div id="question">
+<div aria-live="polite" aria-atomic="true"><h1 id="stem" class="flow-stem"></h1></div>
+<details id="note-panel"><summary>写下想法</summary>
+<textarea id="draft" rows="2" autocomplete="off" spellcheck="false" aria-label="本卡思路" placeholder="我觉得……因为……（换卡时清空）"></textarea></details>
+<div id="reveal-area"><button class="primary" id="reveal" aria-controls="back" aria-expanded="false">看思路</button></div>
+<div id="back" hidden><div class="flow-explain" aria-live="polite"><strong id="answer" class="flow-explain-title"></strong><p id="why"></p></div>
+<details id="compare"><summary id="compare-label">完整自测与出处</summary><div class="original"><div id="full-card"><p id="full-q"></p><strong id="full-a"></strong><p id="full-why"></p></div>
+<small id="cite"></small><div id="jumps" class="links"></div></div></details></div>
+<div id="rate" class="ops" hidden><button class="retry" id="retry">留着再看</button><button class="primary" id="yes">明白了 →</button></div>
+</div>
+<div id="round" hidden><h2 id="end-heading"></h2><p id="end-note"></p><div class="ops"><button id="reset-round" class="text">再看一遍</button><button id="again-btn" class="primary"></button></div></div>
+</div>
+<div class="actions"><button id="prev" class="text">← 上一张</button><span id="pos"></span><button id="next" class="text">换一张 →</button></div>
+<div class="meta"><span id="resume-msg" hidden>已接续上次</span><button id="undo" class="text" hidden>撤销上次自评</button></div>
+<div id="storage-alert" role="status" hidden></div>
 </section>
-<div class="quicknav"><a href="#practice">自测 14 张 ↓</a><a href="#outline">复习大纲</a><a href="#sources">看出处</a></div>
-<div class="columns"><div id="outline">
-<div class="sectionhead"><h2>大纲与重点</h2><span class="caption">7 节 · 每节 2 张卡</span></div>
-<p class="lead">先分清两组布局和两步走，再用一段材料把发展、民生与制度保障串起来。</p>
-<p class="source-note">OCS 作业快照 0 份 · 依学习通专题重点自编<a href="#sources" class="src-link">11 月 17 日记录 ↘</a></p>
-<div class="topics"><details class="desk-fold topic" id="topic-1" open>
+<details class="desk-fold" id="outline">
+<summary>大纲与重点</summary>
+<div class="desk-fold-body"><p>先分清两组布局和两步走，再用一段材料把发展、民生与制度保障串起来。</p><div class="topics"><details class="desk-fold topic" id="topic-1">
 <summary><span class="num">01</span><span>新时代与理论体系</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">先理清时代课题，再区分理论、方略和成就。</p><p>国内看中华民族伟大复兴战略全局，国际看世界百年未有之大变局。两者交织，要求立足中国实际回答新时代怎样坚持和发展中国特色社会主义。社会主要矛盾的两端是美好生活需要与发展不平衡不充分。</p><p>数字可用三个问题记。理论明确了什么，对应十个明确。实践怎样做，对应十四个坚持。取得什么成果，对应十三个方面成就。六个必须坚持讲方法，分别是人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下。</p>
-<div class="line"><span class="source">专题一、八 · 科学体系与《决议》</span><button data-practice="1">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-2">
+<div class="line"><span class="source">专题一、八 · 科学体系与《决议》</span><button data-practice="1">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-2">
 <summary><span class="num">02</span><span>总任务与两步走</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">总任务回答去哪里，两步走回答何时走到。</p><p>总任务是实现社会主义现代化和中华民族伟大复兴。中国梦的内涵落在国家富强、民族振兴、人民幸福。实现路径可从走中国道路、弘扬中国精神、凝聚中国力量展开。</p><p>中国式现代化有五个中国特色。用人口规模、成果分配、物质与精神、人与自然、国际道路五个角度依次检查。</p>
-<div class="line"><span class="source">专题二 · 中国梦与现代化战略安排</span><button data-practice="2">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-3">
+<div class="line"><span class="source">专题二 · 中国梦与现代化战略安排</span><button data-practice="2">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-3">
 <summary><span class="num">03</span><span>发展阶段、理念和格局</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">阶段判断方位，理念决定取舍，格局说明经济如何循环。</p><p>新发展阶段是全面建设社会主义现代化国家、向第二个百年奋斗目标进军的阶段。新发展理念回答按什么原则发展。新发展格局以国内大循环为主体，国内国际双循环相互促进。</p><p>高质量发展是全面建设社会主义现代化国家的首要任务。材料若强调供给质量，要找产品和服务怎样适配需求，别只报产量。</p>
-<div class="line"><span class="source">专题二、三 · 高质量发展</span><button data-practice="3">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-4">
+<div class="line"><span class="source">专题二、三 · 高质量发展</span><button data-practice="3">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-4">
 <summary><span class="num">04</span><span>五位一体与四个全面</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">同一项改革可以同时回答“建什么”和“靠什么推进”。</p><p>五位一体按建设领域分为经济、政治、文化、社会、生态文明。四个全面按目标与举措组织。全面建设社会主义现代化国家是目标，全面深化改革、全面依法治国、全面从严治党提供动力和保障。</p><p>把旧资料中的“全面建成小康社会”放回原阶段。题目问新征程的战略目标，应写“全面建设社会主义现代化国家”。</p>
-<div class="line"><span class="source">专题三、四 · 总体布局与战略布局</span><button data-practice="4">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-5">
+<div class="line"><span class="source">专题三、四 · 总体布局与战略布局</span><button data-practice="4">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-5">
 <summary><span class="num">05</span><span>安全、统一与对外合作</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">国内从发展与安全的关系切入，国际从共同利益切入。</p><p>总体国家安全观强调统筹发展和安全。国防建设抓党对人民军队的绝对领导。讨论“一国两制”时，一国是实行两制的前提和基础。</p><p>外交题先找共同挑战，再看协商与合作怎样解决。独立自主的和平外交政策是立场，构建人类命运共同体是方向，共建“一带一路”是实践平台。</p>
-<div class="line"><span class="source">专题五、六 · 重要保障与大国外交</span><button data-practice="5">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-6">
+<div class="line"><span class="source">专题五、六 · 重要保障与大国外交</span><button data-practice="5">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-6">
 <summary><span class="num">06</span><span>党的领导与人民立场</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">从“谁来统筹、为了谁、如何纠偏”组织答案。</p><p>中国共产党领导是中国特色社会主义最本质的特征，也是中国特色社会主义制度的最大优势。党的领导体现在总揽全局、协调各方。自我革命指向发现和解决自身问题。</p><p>初心使命可拆成两个对象。为中国人民谋幸福，为中华民族谋复兴。全过程人民民主则要看群众意见如何进入决策、实施与监督。</p>
-<div class="line"><span class="source">专题七、八 · 领导核心与历史经验</span><button data-practice="6">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-7">
+<div class="line"><span class="source">专题七、八 · 领导核心与历史经验</span><button data-practice="6">看这一节 →</button></div></div></details><details class="desk-fold topic" id="topic-7">
 <summary><span class="num">07</span><span>材料题的三句话</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">先用题干事实定位问题，再写原理和落地措施。</p><p>例如县域医疗资源集中在城区。乡镇居民就医不便，反映公共服务供给不均衡。坚持以人民为中心，可通过县乡协作、人员下沉改善基层服务，再看居民能否更方便地获得服务。</p><p>检查每句有没有用到材料。原理回答为什么，措施要有执行主体和动作，成效要能回到题干中的困难。</p>
-<div class="line"><span class="source">专题三、四、七 · 综合运用</span><button data-practice="7">练这两张 →</button></div></div></details></div>
-
-<p class="evidence">11 月 17 日 OCS 作业栏为 0/0。依据同课专题一至七的教学目标、重点页及专题八《决议》目录。专题测验只显示入口，卡片按重点自编。</p>
-<details class="desk-fold origin" id="sources"><summary>资料与出处</summary><div class="desk-fold-body"><p><strong>习近平新时代中国特色社会主义思想概论</strong></p><p>学习通资料区列有 2023 版教材和 16 讲课件。专题一旧讲义保留了“八个明确”，遇到指定历史节点要按题干作答。2021 年《决议》及之后的内容按新表述核对。未核实本班期末题型与分值。</p><div class="links"><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142455">专题一重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142464">专题二重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142465">专题三重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142466">专题四重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142467">专题五重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142468">专题六重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142469">专题七重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142452">专题一 · 旧讲义</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142453">专题二 · 教学目标</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142458">专题四 · 布局的变化</a><a href="https://www.12371.cn/2023/11/28/STUD1701138144512885.shtml">主要内容 · 共产党员网</a><a href="https://www.mct.gov.cn/whzx/szyw/202210/t20221026_936953.htm">党的二十大报告</a><a href="https://he.mof.gov.cn/zt4/dj/xxyd/202307/t20230727_3898829.htm">两个确立与两个维护</a></div></div></details>
-</div><section class="practice" id="practice" tabindex="-1" aria-labelledby="ptest">
-<div class="sectionhead"><h2 id="ptest">自测卡片</h2><span id="known" class="score"></span></div>
-<div class="meter" id="meter" aria-hidden="true"></div>
-<div class="modes" role="group" aria-label="选择练习范围">
-<button data-mode="all">全套</button><button id="unitmode" data-mode="unit">本节</button><button data-mode="review" id="review-label">待回练</button><button data-mode="quick">考前四张</button>
-</div>
-<div id="resume-msg" class="signal" hidden><span>已接续上次练习</span><button id="restart">从头练</button></div>
-<p id="selection" hidden></p>
-<div class="sheet">
-<div aria-live="polite" aria-atomic="true">
-<div id="question"><div class="eyeline"><span id="sect" class="sect"></span><span id="pos" class="pos"></span></div>
-<h3 id="stem" class="stemline"></h3>
-<details id="note-panel"><summary>写下思路</summary>
-<textarea id="draft" rows="2" autocomplete="off" spellcheck="false" aria-label="本卡思路" placeholder="我的判断是……因为……（切换卡片即清空）"></textarea></details>
-<div id="reveal-area"><p id="hint" class="caption"></p><div class="ops"><button class="primary" id="reveal" aria-controls="back">查看答案与思路</button></div></div>
-<div id="back" class="back" hidden><strong id="answer"></strong><p id="why"></p><small id="cite" class="source"></small><div id="jumps" class="links"></div></div>
-<div id="rate" class="ops" hidden><button class="retry" id="retry">还不稳</button><button class="primary" id="yes">已掌握 →</button></div>
-</div>
-<div id="round" hidden><h3 id="end-heading"></h3><p id="end-note" class="lead"></p><div class="ops"><button id="reset-round">再来一轮</button><button id="again-btn" class="primary"></button></div><a id="after-task" hidden></a></div></div>
-<div class="actions"><button id="prev">← 上一张</button><span class="flag" id="flag"></span><button id="next">下一张 →</button></div><button id="undo" hidden>撤销上次自评</button></div>
-<p class="action-note" id="storage">从日程或“练这两张”进入，全部自评后自动勾选。考前四张只在考试当天计入。进度保存在当前浏览器。</p>
-</section></div>
-<footer class="bottom"><a data-peer href="../psych/final.html">医学心理学</a><a data-peer href="../premed/final.html">预防医学</a><a data-peer href="../learn/december.html">15 天日程</a></footer>
+<div class="line"><span class="source">专题三、四、七 · 综合运用</span><button data-practice="7">看这一节 →</button></div></div></details></div></div>
+</details>
+<details class="desk-fold" id="sources"><summary>资料与出处</summary><div class="desk-fold-body">
+<p><strong>习近平新时代中国特色社会主义思想概论</strong></p>
+<p>11 月 17 日 OCS 作业快照为 0 份。按学习通专题重点编写自测。</p>
+<p>11 月 17 日 OCS 作业栏为 0/0。依据同课专题一至七的教学目标、重点页及专题八《决议》目录。专题测验只显示入口，卡片按重点自编。</p><p>学习通资料区列有 2023 版教材和 16 讲课件。专题一旧讲义保留了“八个明确”，遇到指定历史节点要按题干作答。2021 年《决议》及之后的内容按新表述核对。未核实本班期末题型与分值。</p><div class="links"><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142455">专题一重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142464">专题二重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142465">专题三重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142466">专题四重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142467">专题五重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142468">专题六重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142469">专题七重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142452">专题一 · 旧讲义</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142453">专题二 · 教学目标</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142458">专题四 · 布局的变化</a><a href="https://www.12371.cn/2023/11/28/STUD1701138144512885.shtml">主要内容 · 共产党员网</a><a href="https://www.mct.gov.cn/whzx/szyw/202210/t20221026_936953.htm">党的二十大报告</a><a href="https://he.mof.gov.cn/zt4/dj/xxyd/202307/t20230727_3898829.htm">两个确立与两个维护</a></div></div></details>
 </main>
 <script type="application/json" id="deck-data">{"routes":[[["专题一原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142455"]],[["专题一原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142455"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"],["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"],["专题四原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142466"]],[["专题四原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142466"]],[["专题五原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142467"]],[["专题六原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142468"]],[["专题七原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142469"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"],["专题七原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142469"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"],["专题七原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142469"]]],"id":"x","quick":[1,4,7,12],"units":[{"name":"新时代与理论体系","cards":[["半","旧课件写“八个明确”，题目却问十九届六中全会《决议》拓展后的概括。写哪一组数字？","十个明确、十四个坚持、十三个方面成就。","先看时间。十九大提出八个明确，十九届六中全会拓展为十个明确。另两组分别对应基本方略、历史性成就。","专题一教学目标、专题八目录与主要内容"],["半","材料把马克思主义基本原理、乡村治理的现实难题和传统民本思想放在一起。能对应哪两个“结合”？","同中国具体实际相结合，同中华优秀传统文化相结合。","现实难题指向具体实际，民本思想指向优秀传统文化。若问“两个大局”，切换到国内复兴全局与世界变局。","专题一 · 时代背景与理论创新，二十大报告第二部分"]]},{"name":"总任务与两步走","cards":[["桶","2035 年和本世纪中叶分别对应什么目标？两个时间点各说一个动词。","2035 年基本实现社会主义现代化。本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国。","“基本实现”与“建成强国”是判断次序的关键。全面建成小康社会是此前的目标。","专题二 · 表 2-2"],["半","“人口大国要让发展成果惠及每个人，同时守住生态底线。”点出了中国式现代化的哪三项中国特色？还缺哪两项？","已点出人口规模巨大、全体人民共同富裕、人与自然和谐共生。","另外两项是物质文明和精神文明相协调、走和平发展道路。检查主语，题目在问现代化的中国特色。","专题二 · 现代化强国，二十大报告第三部分"]]},{"name":"发展阶段、理念和格局","cards":[["半","技术瓶颈、城乡差距、资源消耗、内外联动、成果分配，分别对应哪项新发展理念？","创新、协调、绿色、开放、共享。","先找要解决的矛盾。区域或城乡发展失衡选协调，回答发展成果由谁享有选共享。","专题二 · 表 2-3，专题三 · 表 3-1"],["半","企业扩大国内市场，同时引进技术、拓展出口。为什么这与“国内大循环为主体”相容？","国内大循环是主体，国内国际双循环相互促进。","国内需求可以带动供给升级，国际合作也能提升国内供给质量。“主体”允许对外开放。题干问的是格局。","专题二 · 第三节"]]},{"name":"五位一体与四个全面","cards":[["半","县里治理河流污染，同时修订地方性法规。按建设领域和按战略举措，各找一个最直接的落点。","领域是生态文明建设，举措是全面依法治国。","河流治理说明建设对象，法规说明治理方式。两套布局回答的问题不同。","专题三 · 表 3-9，专题四 · 表 4-3"],["半","“四个全面”中哪一个统领其余三项？另外三项分别解决什么问题？","全面建设社会主义现代化国家是战略目标。","深化改革破除体制机制障碍，依法治国提供法治保障，从严治党提供政治保障。先说目标，再分别解释作用。","专题四 · 表 4-1 至 4-4"]]},{"name":"安全、统一与对外合作","cards":[["桶","总体国家安全观中的“宗旨、根本、基础”，按顺序各填哪一种安全？","人民安全是宗旨，政治安全是根本，经济安全是基础。","题干若强调人民福祉，先想宗旨。经济发展为安全提供物质条件，对应基础。","专题五 · 表 5-1，二十大报告第十一部分"],["半","不同国家共同应对气候变化，通过共建项目共享绿色技术。怎样把外交目标、合作原则与行动写在一起？","共同应对全球挑战，推动构建人类命运共同体。按共商共建共享原则开展绿色合作。","先点明各方互相依存，再说明协商定规则、合作建项目、共同享成果。涉及具体倡议时才写倡议名称。","专题六 · 重要知识点 2 至 4"]]},{"name":"党的领导与人民立场","cards":[["桶","“两个确立”与“两个维护”的第二项最容易混，分别指向什么？","确立习近平新时代中国特色社会主义思想的指导地位。维护党中央权威和集中统一领导。","第一项也要对齐。确立习近平同志党中央的核心、全党的核心地位，维护习近平总书记党中央的核心、全党的核心地位。","专题七、八与资料区“两个确立”"],["半","街道让居民提议、协商、参与执行、监督结果。若问政治建设，答哪个概念？如果改问协调各方的领导力量呢？","前问是全过程人民民主，后问是中国共产党的领导。","全过程体现在参与贯穿多个环节。遇到“总揽全局、协调各方”要看题目是否已转向领导核心。","专题三 · 表 3-5，专题七 · 表 7-2"]]},{"name":"材料题的三句话","cards":[["半","乡镇看病路程远。题目要求从“发展理念”选两点说明县乡医疗协作的意义，你会如何答？","协调着眼于缩小城乡资源差距，共享着眼于让居民公平获得发展成果。","把两个词写成因果句。县乡协作带动资源下沉，所以供给更均衡。居民就近看病，所以更能共享成果。","专题二、三 · 民生材料自编"],["半","同一材料改问“五位一体中的领域”和“根本立场”。如何两句作答？","改善医疗服务属于社会建设，根本立场是人民立场。","第一句指出就医不便属于民生问题。第二句写县乡协作如何回应群众需要，并用可及性判断成效。","专题三 · 表 3-8，专题七 · 综合练习"]]}]}</script>
 <!-- december:script -->
-<script id="december-plan" type="application/json">{"courses":{"x":{"name":"习概","date":"2026-12-22","start":"12:30","end":"14:00","path":"xigai/index.html"},"p":{"name":"医学心理学","date":"2026-12-25","start":"10:30","end":"12:00","path":"psych/final.html"},"y":{"name":"预防医学","date":"2026-12-29","start":"12:30","end":"14:00","path":"premed/final.html"}},"tasks":[{"date":"2026-12-15","id":"15-0","k":"x","part":1,"minutes":15,"text":"理清理论、方略、成就"},{"date":"2026-12-15","id":"15-1","k":"x","part":2,"minutes":10,"text":"用两步走串起总任务"},{"date":"2026-12-16","id":"16-0","k":"x","part":3,"minutes":15,"text":"区分阶段、理念、格局"},{"date":"2026-12-16","id":"16-1","k":"p","part":1,"minutes":10,"text":"判断感觉、知觉与动机冲突"},{"date":"2026-12-17","id":"17-0","k":"x","part":4,"minutes":15,"text":"同一材料分辨两套布局"},{"date":"2026-12-17","id":"17-1","k":"y","part":1,"minutes":10,"text":"按时间线填三级预防别名"},{"date":"2026-12-18","id":"18-0","k":"x","part":5,"minutes":15,"text":"分清安全与外交的关键词"},{"date":"2026-12-18","id":"18-1","k":"p","part":2,"minutes":10,"text":"同一症状换两种干预方法"},{"date":"2026-12-19","id":"19-0","k":"x","part":6,"minutes":15,"text":"区分确立、维护与人民立场"},{"date":"2026-12-19","id":"19-1","k":"y","part":2,"minutes":10,"text":"对照营养参考值与蛋白质互补"},{"date":"2026-12-20","id":"20-0","k":"x","part":7,"minutes":15,"text":"用县乡医疗写三句材料题"},{"date":"2026-12-20","id":"20-1","k":"p","part":3,"minutes":10,"text":"判信效度，选对测验工具"},{"date":"2026-12-21","id":"21-0","k":"x","part":"review","minutes":20,"text":"回练标记卡，口述两步走与两套布局"},{"date":"2026-12-22","id":"22-0","k":"x","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-23","id":"23-0","k":"p","part":4,"minutes":15,"text":"从事件推到评价、应对、反应"},{"date":"2026-12-23","id":"23-1","k":"p","part":5,"minutes":10,"text":"辨别医患模式和患者角色"},{"date":"2026-12-24","id":"24-0","k":"p","part":6,"minutes":10,"text":"用复诊案例串起医学模式"},{"date":"2026-12-24","id":"24-1","k":"p","part":"review","minutes":15,"text":"回练干预、测量和沟通易混点"},{"date":"2026-12-25","id":"25-0","k":"p","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-26","id":"26-0","k":"y","part":3,"minutes":15,"text":"食物与症状配对，回看原作业"},{"date":"2026-12-26","id":"26-1","k":"y","part":4,"minutes":10,"text":"用水源案例推环境暴露"},{"date":"2026-12-27","id":"27-0","k":"y","part":5,"minutes":15,"text":"比较罹患率，分清食物中毒分类"},{"date":"2026-12-27","id":"27-1","k":"y","part":6,"minutes":10,"text":"职业防护和戒烟咨询各过一遍"},{"date":"2026-12-28","id":"28-0","k":"y","part":"review","minutes":20,"text":"回练标记卡，再对照作业填空和环卫"},{"date":"2026-12-29","id":"29-0","k":"y","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
+<script id="december-plan" type="application/json">{"courses":{"x":{"name":"习概","date":"2026-12-22","start":"12:30","end":"14:00","path":"xigai/index.html"}},"tasks":[{"date":"2026-12-15","id":"15-0","k":"x","part":1,"minutes":15,"text":"理清理论、方略、成就"},{"date":"2026-12-15","id":"15-1","k":"x","part":2,"minutes":10,"text":"用两步走串起总任务"},{"date":"2026-12-16","id":"16-0","k":"x","part":3,"minutes":15,"text":"区分阶段、理念、格局"},{"date":"2026-12-17","id":"17-0","k":"x","part":4,"minutes":15,"text":"同一材料分辨两套布局"},{"date":"2026-12-18","id":"18-0","k":"x","part":5,"minutes":15,"text":"分清安全与外交的关键词"},{"date":"2026-12-19","id":"19-0","k":"x","part":6,"minutes":15,"text":"区分确立、维护与人民立场"},{"date":"2026-12-20","id":"20-0","k":"x","part":7,"minutes":15,"text":"用县乡医疗写三句材料题"},{"date":"2026-12-21","id":"21-0","k":"x","part":"review","minutes":20,"text":"回练标记卡，口述两步走与两套布局"},{"date":"2026-12-22","id":"22-0","k":"x","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
 <script id="december-agenda">
-// Inlined only on the hub and the four December pages. No study data leaves this browser.
+// A course receives only its own dates and tasks. The full schedule lives in learn/.
 const DecemberDesk = (() => {
   'use strict';
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
-  const {courses, tasks} = JSON.parse($('#december-plan').textContent);
+  const {courses,tasks} = JSON.parse($('#december-plan').textContent);
   const prefix = 'study-desk:dec26:';
   const calendar = $('#calendar');
-  const hub = document.body.dataset.deskPage === 'learn';
-  const id = $('#deck-data') ? JSON.parse($('#deck-data').textContent).id : null;
   const memory = new Map();
-  const storageNote = $('#storage');
-  const group = $('#dec-agenda');
-  const mobileNotes = new URLSearchParams(location.hash.slice(1));
   const room = {};
-  let unavailable = false;
-  let position = null;
-  function read(key, fallback) {
-    if (memory.has(key)) return memory.get(key) ?? fallback;
-    try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback; }
-    catch { return fallback; }
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  function read(key,fallback){
+    if(memory.has(key))return memory.get(key) ?? fallback;
+    try{return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback;}
+    catch{return fallback;}
   }
-  function write(key, value) {
-    try {
-      if (value == null) localStorage.removeItem(prefix+key);
+  function write(key,value){
+    try{
+      if(value==null)localStorage.removeItem(prefix+key);
       else localStorage.setItem(prefix+key,JSON.stringify(value));
       memory.delete(key);
-    } catch {
-      unavailable = true;
-      memory.set(key, value);
-      if (storageNote) storageNote.textContent = '浏览器未允许保存。进度只在当前页面有效。';
+    }catch{
+      memory.set(key,value);
+      const note=$('#storage-alert') || $('#storage');
+      note.textContent='浏览器未允许保存。进度只在当前页面有效。';
+      note.hidden=false;
     }
   }
-  function done(t) { return !!t && read('task:'+t.id,false) === true; }
-  function taskFor(k,part) { return tasks.find(t => t.k === k && t.part === part); }
-  function setDone(task,value) {
-    if (!task) return;
+  function done(t){return !!t && read('task:'+t.id,false)===true;}
+  function taskFor(k,part){return tasks.find(t=>t.k===k && t.part===part);}
+  function setDone(task,value){
+    if(!task)return;
     write('task:'+task.id,value);
-    refresh();
+    if(calendar)refresh();
   }
-  // Use UTC+8 also when a phone has a different local time zone.
-  function clock(time=Date.now()) {
-    const iso = new Date(time+8*3600000).toISOString();
-    return {date:iso.slice(0,10), time:iso.slice(11,16)};
+  function clock(time=Date.now()){
+    const iso=new Date(time+8*3600000).toISOString();
+    return {date:iso.slice(0,10),time:iso.slice(11,16)};
   }
-  function code(t) { return typeof t.part === 'number' ? 'unit='+t.part : 'mode='+t.part; }
-  function link(t) {
-    const dest = new URL('../'+(t?courses[t.k].path+'?'+code(t):'learn/december.html'),location.href);
-    dest.hash = new URLSearchParams(room).toString();
-    return dest.href;
+  function today(now=clock()){
+    return tasks.find(t=>t.date===now.date && !done(t) &&
+      (t.part!=='quick'||now.time<courses[t.k].start));
   }
-  function active(k,now) {
-    const c = courses[k];
-    return now.date < c.date || (now.date === c.date && now.time < c.start);
+  function link(t){
+    const code=(typeof t.part==='number'?'unit=':'mode=')+t.part;
+    const u=new URL('../'+courses[t.k].path+'?'+code,location.href);
+    const key=t.k==='p'?'room':t.k==='y'?'seat':null;
+    if(key && room[key])u.hash=key+'='+room[key];
+    return u.href;
   }
-  // Late tasks stay accessible in the schedule. Don't stack them onto a new day's plan.
-  function choose(scope=id,now=clock()) {
-    const relevant = tasks.filter(t => !scope || t.k===scope);
-    const exam = Object.entries(courses).find(([k,c]) => (!scope || scope===k) && now.date===c.date);
-    if (exam) {
-      const [k,c] = exam;
-      if (now.time>=c.start) {
-        return {title:c.name+(now.time<c.end?' · 考试中':' · 已考完'),detail:now.time<c.end?c.start+'–'+c.end:'今天的复习到这里，休息一下。'};
-      }
-      const task = taskFor(k,'quick');
-      if (!done(task)) return {title:'考前 · '+c.start+' 开考',task};
-      return {title:c.name+' · 考前复习完成',detail:'今天 '+c.start+'–'+c.end+' 考试'};
+  for(const key of ['room','seat']){
+    const slots=all('[data-private="'+key+'"]');
+    if(!slots.length)continue;
+    let value=fragment.get(key);
+    try{
+      if(/^\d{1,8}$/.test(value))sessionStorage.setItem(prefix+key,value);
+      else value=sessionStorage.getItem(prefix+key);
+    }catch{}
+    if(/^\d{1,8}$/.test(value)){
+      room[key]=value;
+      slots.forEach(el=>el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value);
     }
-    const today = relevant.filter(t=>t.date===now.date);
-    const task = today.find(t=>!done(t));
-    if (task) return {title:'今天 · '+(today.indexOf(task)+1)+' / '+today.length,task};
-    const next = relevant.find(t=>t.date>now.date && !done(t));
-    if (today.length) {
-      const more=next?'下一次在 '+next.date.slice(5).replace('-',' 月 ')+' 日复习'+courses[next.k].name+'。':'可以收工了。';
-      return {title:'今天已完成',detail:more};
-    }
-    if (next) return {title:next.date.slice(5).replace('-',' 月 ')+' 日'+(now.date<tasks[0].date?' · 预习':''),task:next};
-    return {title:scope?courses[scope].name+' · 复习收尾':'三科复习收尾',
-      detail:now.date>tasks.at(-1).date?'本轮日程已结束，仍可自由查阅。':'没有新的计划，已学内容可以随时回看。'};
   }
-  function refresh() {
+  if(location.protocol==='file:')$('#storage').textContent='本地打开时，进度可能无法跨页同步。可手动勾选日程。';
+
+  function refresh(){
     const now=clock();
-    if (calendar) {
-      const boxes=all('[data-task]');
-      for (const b of boxes) b.checked = read('task:'+b.dataset.task,false) === true;
-      $('#progress').textContent = boxes.filter(b=>b.checked).length+' / '+boxes.length+' 项';
-      for (const row of all('[data-date]')) {
-        row.classList.toggle('today',row.dataset.date===now.date);
-        row.classList.toggle('complete',[...row.querySelectorAll('[data-task]')].every(b=>b.checked));
-      }
+    const boxes=all('[data-task]');
+    for(const b of boxes)b.checked=read('task:'+b.dataset.task,false)===true;
+    $('#progress').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length+' 项';
+    for(const row of all('[data-date]')){
+      row.classList.toggle('today',row.dataset.date===now.date);
+      row.classList.toggle('complete',[...row.querySelectorAll('[data-task]')].every(b=>b.checked));
     }
-    if (hub && (now.date<'2026-12-14' || now.date>tasks.at(-1).date)) {
-      group.hidden=true;
-      return;
+    const exam=Object.values(courses).find(c=>c.date===now.date);
+    const preview=now.date<tasks[0].date;
+    const t=preview?tasks.find(t=>!done(t)):today(now);
+    const go=$('#dec-go'), label=$('#dec-label'), title=$('#dec-title');
+    go.hidden=!t;
+    if(t){
+      const c=courses[t.k];
+      const when=preview?'12 月 '+t.date.slice(8)+' 日':'今天';
+      label.textContent=when+' · '+c.name+(exam?'　'+exam.start+' 开考':'');
+      title.textContent=t.text;
+      go.href=link(t);
+      go.textContent='打开'+c.name+' →';
+    }else if(exam){
+      label.textContent=exam.name+'　'+exam.start+'–'+exam.end;
+      title.textContent=now.time<exam.start?'考前复习已完成':now.time<exam.end?'考试中':'考试已结束';
+    }else{
+      label.textContent='复习日程';
+      title.textContent=now.date>tasks.at(-1).date?'本轮复习已结束':'今天先到这里。';
     }
-    const {title,detail,task} = choose(id,now);
-    const c=task && courses[task.k];
-    const continuing = position && active(id,now) && position.index>0 &&
-      (!task || task.date!==now.date || task.part===position.part);
-    const copy = continuing ? position.label+' · 第 '+(position.index+1)+' 张' :
-        task ? (id?'':c.name+' · ')+task.text : detail;
-    $('#dec-label').textContent=continuing?'接着上次':title+(task?'　'+task.minutes+' 分钟':'');
-    $('#dec-title').textContent=copy;
-    const action=$('#dec-go');
-    const same = task && position && task.part===position.part;
-    action.hidden=!continuing && !task && !!calendar;
-    action.textContent=continuing?'继续自测 →':same?'练习 ↓':task?(task.date===now.date?'开始 →':'提前看 →'):'查看日程 →';
-    action.href=continuing||same ? '#practice' : link(task);
-    const more=$('#dec-more');
-    more.hidden=!hub || !task;
-    more.href=link(null);
-    group.hidden=false;
   }
-  if (!hub) {
-    for (const key of ['room','seat']) {
-      let value=mobileNotes.get(key);
-      try {
-        if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(prefix+key,value);
-        else value=sessionStorage.getItem(prefix+key);
-      } catch {}
-      if (/^\d{1,8}$/.test(value)) {
-        room[key]=value;
-        all('[data-private="'+key+'"]').forEach(el=>{
-          el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value;
-        });
-      }
-    }
-    for (const el of all('a[data-peer]')) {
-      if (!Object.keys(room).length) break;
-      const u=new URL(el.href);
-      u.hash=new URLSearchParams(room);
-      el.href=u.href;
-    }
-    if (location.protocol==='file:' && storageNote) storageNote.textContent='本地文件可能无法跨页同步。日程可手动勾选。';
-  }
-  if (calendar) {
-    for (const box of all('[data-task]')) {
-      box.onchange=()=>setDone(tasks.find(t=>t.id===box.dataset.task),box.checked);
+  if(calendar){
+    for(const box of all('[data-task]')){
+      const task=tasks.find(t=>t.id===box.dataset.task);
+      box.onchange=()=>setDone(task,box.checked);
+      box.nextElementSibling.href=link(task);
     }
     $('#print').onclick=()=>window.print();
+    let wasOpen;
+    addEventListener('beforeprint',()=>{wasOpen=$('#all-days').open;$('#all-days').open=true;});
+    addEventListener('afterprint',()=>{$('#all-days').open=wasOpen;});
+    addEventListener('pageshow',refresh);
+    addEventListener('storage',e=>{if(!e.key || e.key.startsWith(prefix))refresh();});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+    setInterval(()=>{if(!document.hidden)refresh();},60000);
+    refresh();
   }
-  addEventListener('pageshow',refresh);
-  addEventListener('storage',event=>{if(!event.key || event.key.startsWith(prefix))refresh();});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-  setInterval(()=>{if(!document.hidden)refresh();},60000);
-  refresh();
-  return {read,write,clock,taskFor,setDone,done,choose,refresh,link,courses,
-          showCard(info){position=info;refresh();},
-          saved:()=>!unavailable && location.protocol!=='file:'};
+  return {read,write,clock,taskFor,setDone,done,today,courses};
 })();
 </script>
+<script id="short-prompts" type="application/json">[["课件写“八个明确”，后来为什么变成了“十个明确”？","两种说法对应不同时间。","十九大提出“八个明确”，十九届六中全会《决议》拓展为“十个明确”。看题目问的是哪一次概括。"],["用马克思主义基本原理分析乡村治理的现实难题，体现了哪个“结合”？","同中国具体实际相结合。","乡村治理是现实问题。如果材料强调传统民本思想，就要想到中华优秀传统文化。"],["2035 年的目标，关键词是“基本实现”还是“建成强国”？","基本实现社会主义现代化。","到本世纪中叶才是建成社会主义现代化强国。两步走的区别就在这两个动词里。"],["一项政策要让发展成果惠及每个人，体现了中国式现代化的哪项特色？","全体人民共同富裕。","抓住“每个人”。这句话强调发展成果由谁享有。"],["新发展理念里，缩小城乡差距对应哪个词？","协调。","城乡差距指向发展不平衡。换成“让每个人享有成果”，重点就移到了共享。"],null,["县里治理河流污染，放在“五位一体”里属于哪一项？","生态文明建设。","先看治理的对象。若问修订地方性法规靠什么推进，就转到全面依法治国。"],["“四个全面”里，哪一项回答“最终要建成什么”？","全面建设社会主义现代化国家。","这是战略目标。深化改革、依法治国、从严治党分别为实现目标提供条件。"],["总体国家安全观把什么放在“宗旨”的位置？","人民安全。","想一想安全为了谁。政治安全对应根本，经济安全对应基础。"],["多国一起定规则、建绿色项目、分享技术成果，体现了什么合作原则？","共商共建共享。","共同定规则是共商，合作做项目是共建，一起享有成果是共享。"],["“维护党中央权威和集中统一领导”属于“两个确立”还是“两个维护”？","两个维护。","看动词指向的对象。“两个确立”的第二项讲的是指导思想的地位。"],["居民从提议、协商一直参与到执行和监督，体现了什么民主？","全过程人民民主。","参与贯穿决策前后多个环节。“全过程”就体现在这里。"],["县医院把资源送到乡镇。缩小城乡医疗差距，体现了哪项发展理念？","协调发展。","资源下沉让城乡供给更均衡。若强调居民在家门口享受便利，可以再谈共享。"],["改善乡镇就医条件，在“五位一体”里归到哪个领域？","社会建设。","就医不便是民生问题。若追问为了谁，再从人民立场展开。"]]</script>
 <script id="december-review">
 (() => {
   'use strict';
@@ -2053,6 +1956,7 @@ const DecemberDesk = (() => {
   const $ = selector=>document.querySelector(selector);
   const all = selector=>[...document.querySelectorAll(selector)];
   const deck=JSON.parse($('#deck-data').textContent);
+  const prompts=JSON.parse($('#short-prompts').textContent);
   const id=deck.id;
   const exam=desk.courses[id];
   const day=86400000;
@@ -2136,107 +2040,93 @@ const DecemberDesk = (() => {
   }
   function stats(){
     const n=cards.filter(c=>marks[c.id]==='yes').length;
-    $('#known').textContent='已掌握 '+n+' / '+cards.length;
-    $('#review-label').textContent=round.mode==='planned'?'查漏 '+round.ids.length+' 张':'待回练 '+weak().length;
-    $('#meter').replaceChildren(...cards.map(c=>{
-      const el=document.createElement('i');
-      el.className=marks[c.id]||'';
-      return el;
-    }));
-    for (const [i,sec] of sections.entries()) {
+    $('#known').textContent='有把握 '+n+' / '+cards.length;
+    $('#review-label').textContent='回看'+(weak().length?' '+weak().length:'');
+    for(const [i,sec] of sections.entries()){
       const part=cards.filter(c=>c.unit===i+1);
-      const ok=part.filter(c=>marks[c.id]==='yes').length;
       const flag=part.some(c=>marks[c.id]==='again');
       const s=sec.querySelector('.unit-state');
-      s.textContent=flag?'待回练':ok===2?'已掌握':ok?'1 / 2':'';
-      s.dataset.mark=flag?'again':ok===2?'yes':'';
-    }
-    if (round && card(round.ids[round.index])) {
-      const n=round.ids[round.index];
-      $('#flag').textContent=marks[n]==='again'?'待回练':due(n,desk.clock().date)?'到期复习':marks[n]==='yes'?'已掌握':'未自评';
+      s.textContent=flag?'可回看':part.every(c=>marks[c.id]==='yes')?'✓':'';
     }
   }
-  function end() {
-    const {ids,rated}=round;
-    const missing=pending(), count=weak().length;
-    const studied=ids.filter(n=>rated[n]).length;
-    const passed=ids.filter(n=>rated[n]==='yes').length;
-    const label=$('#end-heading'), detail=$('#end-note'), action=$('#again-btn');
-    const next=$('#after-task');
-    next.hidden=true;
+  function end(){
+    const {ids}=round;
+    const missing=pending();
+    const heading=$('#end-heading'),detail=$('#end-note'),action=$('#again-btn');
     $('#reset-round').hidden=!ids.length;
     action.hidden=false;
-    if (!ids.length) {
-      label.textContent='暂时没有待回练卡';
-      detail.textContent='标记“还不稳”的卡会出现在这里。';
-      action.textContent='抽四张查漏';
-      action.onclick=()=>activate('quick',currentUnit,true);
-      return;
-    }
-    if(missing.length){
-      label.textContent='还有 '+missing.length+' 张没自评';
-      detail.textContent='本轮已自评 '+studied+' / '+ids.length+' 张。跳过的卡不计完成。';
-      action.textContent='补答 '+missing.length+' 张';
+    detail.textContent='';
+    if(!ids.length){
+      heading.textContent='还没有留着回看的卡';
+      detail.textContent='看到想再想想的题，可以点“留着再看”。';
+      action.textContent='回到这一节';
+      action.onclick=()=>activate('unit');
+    }else if(missing.length){
+      heading.textContent='先看到这里。';
+      detail.textContent='略过的卡留在原处，下次可以接着看。';
+      action.textContent='看刚才略过的卡';
       action.onclick=()=>{round.index=ids.indexOf(missing[0]);round.catchUp=true;persist();paint();focusCard();};
-      return;
-    }
-    label.textContent='本轮完成 · '+studied+' 张';
-    const synced=task() && desk.done(task()) && desk.saved();
-    detail.textContent='已掌握 '+passed+' 张，待巩固 '+(studied-passed)+' 张。'+(synced?'已勾选对应日程。':'');
-    if(count){
-      action.textContent='回练 '+count+' 张';
-      action.onclick=()=>activate('review',currentUnit,true);
     }else{
-      action.textContent='返回日程';
-      action.onclick=()=>location.href=desk.link(null);
-    }
-    if(synced){
-      const recommendation=desk.choose(null);
-      if(recommendation.task?.date===desk.clock().date){
-        next.textContent='下一项 · '+desk.courses[recommendation.task.k].name+'　'+recommendation.task.text+' →';
-        next.href=desk.link(recommendation.task);
-        next.hidden=false;
-      }
+      heading.textContent=round.mode==='unit'?'这一节看完了。':'这一组看完了。';
+      const kept=ids.some(n=>marks[n]==='again');
+      if(kept)detail.textContent='留着再看的卡，放在“换一组”里的“回看”了。';
+      if(round.mode==='unit' && validUnit(currentUnit+1)){
+        action.textContent='看看下一节 →';
+        action.onclick=()=>activate('unit',currentUnit+1);
+      }else if(kept && round.mode!=='quick'){
+        action.textContent='回看刚才的卡';
+        action.onclick=()=>activate('review',currentUnit,true);
+      }else action.hidden=true;
     }
   }
   function paint(){
     stats();
     const {ids,index,mode}=round;
     const c=card(ids[index]);
-    desk.showCard(c?{part:task()?.part,label:label(),index}:null);
     revealed=false;
     $('#draft').value='';
     $('#note-panel').open=false;
-    $('#back').hidden=true;
-    $('#rate').hidden=true;
-    $('#reveal-area').hidden=!c;
-    $('#question').hidden=!c;
+    $('#compare').open=false;
+    $('#back').hidden=$('#rate').hidden=true;
+    $('#reveal').setAttribute('aria-expanded','false');
+    $('#reveal-area').hidden=$('#question').hidden=!c;
     $('#round').hidden=!!c;
     $('#prev').disabled=index===0;
     $('#next').disabled=!c;
-    $('#next').textContent=index===ids.length-1?'本轮小结 →':'下一张 →';
+    $('#next').textContent=index===ids.length-1?'先到这里':'换一张 →';
     $('#undo').hidden=!undo;
-    $('#undo').textContent=undo?'撤销上次自评':'';
-    const selection=$('#selection');
-    selection.hidden=!c || !['quick','planned','review'].includes(mode);
-    if(!selection.hidden)selection.textContent=mode==='review'?'只练标记过“还不稳”的卡。':
-      (mode==='quick'?'选 4 张':'最多 6 张')+' · 先练不稳和到期的卡，再补重点。';
-    if(!c){$('#flag').textContent='';end();return;}
-    $('#pos').textContent=num(index+1)+' / '+num(ids.length);
-    $('#sect').textContent=num(c.unit)+'  '+c.name;
-    $('#stem').textContent=c.q;
-    $('#answer').textContent=c.a;
-    $('#why').textContent=c.why;
+    $('#selection').hidden=!['quick','planned','review'].includes(mode);
+    $('#selection').textContent=mode==='review'?'回看自己留下的卡。':'先看留过标记和到期的卡，再补重点。';
+    $('#pos').textContent=c?(index+1)+' / '+ids.length:'';
+    $('#sect').textContent=c?c.name:label();
+    if(!c){end();return;}
+    // A single cue comes first. Original cards and source pointers stay intact.
+    const short=prompts[c.id-1];
+    const [question,answer,why]=short || [c.q,c.a,c.why];
+    $('#stem').textContent=question;
+    $('#answer').textContent=answer;
+    $('#why').textContent=why;
+    $('#compare-label').textContent=short?'完整自测与出处':'查看出处';
+    $('#full-card').hidden=!short;
+    $('#full-q').textContent=c.q;
+    $('#full-a').textContent=c.a;
+    $('#full-why').textContent=c.why;
     $('#cite').textContent=c.src;
+    $('#yes').textContent=pending().some(n=>n!==c.id)?'明白了，下一张 →':'明白了';
     $('#jumps').replaceChildren(...deck.routes[c.id-1].map(([title,url])=>{
       const a=document.createElement('a');
       a.textContent=title+' ↗';a.href=url;
       a.target='_blank';a.rel='noopener noreferrer';
       return a;
     }));
-    $('#hint').textContent=c.tag==='桶'?'先说准关键词，再核对。':'先给结论，再说一条判断依据。';
   }
+  function drawer(open){
+    $('#filter-drawer').hidden=!open;
+    $('#filter-toggle').setAttribute('aria-expanded',String(open));
+  }
+  $('#filter-toggle').onclick=()=>drawer($('#filter-drawer').hidden);
   function begin(mode,unit=currentUnit,fresh=false){
+    drawer(false);
     refreshRatings();
     clearLabel();
     undo=null;
@@ -2259,7 +2149,7 @@ const DecemberDesk = (() => {
       }
     }
     if(mode==='unit')currentUnit=unit;
-    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(mode==='planned'?'review':mode))));
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
     paint();
   }
@@ -2288,15 +2178,16 @@ const DecemberDesk = (() => {
     round.index=Math.max(0,Math.min(max,round.index+step));
     persist();
     paint();
-    if($('#practice').getBoundingClientRect().top<0)focusCard();
+    if($('#practice').getBoundingClientRect().top<60)focusCard();
   }
   function reveal(){
     if(!round.ids[round.index])return;
     revealed=true;
+    $('#reveal').setAttribute('aria-expanded','true');
     $('#back').hidden=false;
     $('#rate').hidden=false;
     $('#reveal-area').hidden=true;
-    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#rate').scrollIntoView({block:'nearest'});
+    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#back').scrollIntoView({block:'start'});
   }
   function grade(value){
     const n=round.ids[round.index];
@@ -2341,40 +2232,60 @@ const DecemberDesk = (() => {
   $('#retry').onclick=()=>grade('again');
   $('#prev').onclick=()=>move(-1);
   $('#next').onclick=()=>move(1);
-  const reset=()=>{begin(round.mode,round.unit,true);desk.refresh();};
+  const reset=()=>begin(round.mode,round.unit,true);
   $('#reset-round').onclick=reset;
   $('#restart').onclick=reset;
   modes.forEach(b=>b.onclick=()=>{
-    const mode=b.dataset.mode;
-    if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])return;
-    activate(mode);
+    if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])drawer(false);
+    else activate(b.dataset.mode);
   });
-  all('[data-practice]').forEach(b=>b.onclick=()=>{activate('unit',Number(b.dataset.practice));focusCard();});
-  all('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true;}));
+  all('[data-practice]').forEach(b=>b.onclick=()=>{
+    activate('unit',Number(b.dataset.practice));
+    $('#outline').open=false;
+    focusCard();
+  });
+  function followLink(){
+    const hash=location.hash;
+    if(hash==='#outline'||/^#topic-\d+$/.test(hash)||hash==='#sources'){
+      const target=document.getElementById(hash.slice(1));
+      if(!target)return;
+      if(hash!=='#sources')$('#outline').open=true;
+      target.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+  }
+  all('a[href="#outline"]').forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    $('#outline').open=true;
+    $('#outline').scrollIntoView({block:'start'});
+  });
+  addEventListener('hashchange',followLink);
   const params=new URLSearchParams(location.search);
   const sel=Number(params.get('unit'));
   const m=params.get('mode');
   const resume=desk.read(lastKey,null);
-  let initial=validUnit(sel)?sel:1;
-  let selected=m==='quick'?'quick':m==='review'?'planned':m==='weak'?'review':validUnit(sel)?'unit':'all';
+  const today=desk.today()?.part;
   refreshRatings();
-  if(!m && !sel && resume && ['all','unit','quick','planned','review'].includes(resume.mode)
-     && validUnit(resume.unit) && valid(desk.read(saveKey(resume.mode,resume.unit),null),resume.mode,resume.unit)){
-    initial=resume.unit;
-    selected=resume.mode;
+  // No launcher and no full-deck commitment. A direct link always wins.
+  let initial=validUnit(sel)?sel:1;
+  let selected=m==='quick'?'quick':m==='review'?'planned':m==='weak'?'review':m==='all'?'all':'unit';
+  if(!m && !validUnit(sel)){
+    if(today==='quick'){
+      selected='quick';
+    }else if(resume && ['all','unit','quick','planned','review'].includes(resume.mode)
+      && validUnit(resume.unit) && valid(desk.read(saveKey(resume.mode,resume.unit),null),resume.mode,resume.unit)){
+      initial=resume.unit;
+      selected=resume.mode;
+    }else if(today==='review'){
+      selected='planned';
+    }else{
+      const untouched=cards.find(c=>!marks[c.id]);
+      initial=validUnit(today)?today:untouched?.unit || weak()[0]?.unit || 1;
+    }
   }
   currentUnit=initial;
-  const current=$('#topic-'+initial);
-  sections.forEach(t=>t.open=t===current);
   begin(selected,initial);
-  if(m)requestAnimationFrame(focusCard);
-  else if (validUnit(sel) && initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
-  sections.forEach((node,i)=>node.addEventListener('toggle',()=>{
-    if(!node.open || currentUnit===i+1)return;
-    currentUnit=i+1;
-    if(round.mode==='unit')activate('unit',currentUnit);
-    else $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
-  }));
+  followLink();
   function sync(){
     refreshRatings();
     stats();
@@ -2383,6 +2294,7 @@ const DecemberDesk = (() => {
   addEventListener('storage',sync);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
   addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('#filter-drawer').hidden){drawer(false);$('#filter-toggle').focus();return;}
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden)return;
     if(e.key==='ArrowRight'&&!$('#next').disabled)move(1);
     else if(e.key==='ArrowLeft'&&!$('#prev').disabled)move(-1);

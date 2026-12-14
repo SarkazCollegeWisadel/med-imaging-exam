@@ -8,6 +8,16 @@
   ],
   "subject_navigation": [
     {
+      "subject": "医学心理学",
+      "primary": [["总览", "psych/index.html"], ["自测卡", "psych/final.html"], ["刷题", "psych/practice.html"]],
+      "secondary": [["名词与案例", "psych/terms.html"], ["详细考纲对照", "psych/guide.html"]]
+    },
+    {
+      "subject": "预防医学",
+      "primary": [["学习指南", "premed/index.html"], ["自测卡", "premed/final.html"], ["题目抽查", "premed/quiz.html"]],
+      "secondary": [["环境相关疾病自测", "premed/environment.html"]]
+    },
+    {
       "subject": "口腔组织病理学",
       "primary": [["总览", "oral-finals/index.html"], ["实验灯箱", "oral-finals/labs.html"], ["70片核验", "patho/index.html"], ["刷题", "oral-finals/practice.html"]],
       "secondary": [["课件原图归档（64卡·118图）", "patho/lab-review.html"], ["复习计划", "oral-finals/plan.html"], ["资料来源与出处", "oral-finals/materials.html"]],
@@ -29,36 +39,36 @@
       "path": "xigai/index.html",
       "pageId": "dec26-x",
       "subject": "习概",
-      "title": "习概 · 期末轻量复习",
-      "archetype": "guide",
-      "kind": "guide",
+      "title": "习概 · 自测卡",
+      "archetype": "atlas-recall",
+      "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["习概", null], ["医学心理学", "../psych/final.html"], ["预防医学", "../premed/final.html"], ["日程", "../learn/december.html"]],
+      "segmentedPeers": [["自测卡", null], ["专题大纲", "#outline"]],
       "v3_migrated": true
     },
     {
       "path": "psych/final.html",
       "pageId": "dec26-p",
       "subject": "医学心理学",
-      "title": "医学心理学 · 期末轻量复习",
-      "archetype": "guide",
-      "kind": "guide",
+      "title": "医学心理学 · 自测卡",
+      "archetype": "atlas-recall",
+      "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["习概", "../xigai/index.html"], ["医学心理学", null], ["预防医学", "../premed/final.html"], ["日程", "../learn/december.html"]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", null], ["刷题", "./practice.html"]],
       "v3_migrated": true
     },
     {
       "path": "premed/final.html",
       "pageId": "dec26-y",
       "subject": "预防医学",
-      "title": "预防医学 · 期末轻量复习",
-      "archetype": "guide",
-      "kind": "guide",
+      "title": "预防医学 · 自测卡",
+      "archetype": "atlas-recall",
+      "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["习概", "../xigai/index.html"], ["医学心理学", "../psych/final.html"], ["预防医学", null], ["日程", "../learn/december.html"]],
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", null], ["题目抽查", "./quiz.html"]],
       "v3_migrated": true
     },
     {
@@ -70,7 +80,7 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["习概", "../xigai/index.html"], ["医学心理学", "../psych/final.html"], ["预防医学", "../premed/final.html"], ["日程", null]],
+      "segmentedPeers": [],
       "v3_migrated": true
     },
     {
@@ -273,7 +283,7 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["期末轻量", "final.html"], ["总览", null], ["刷题", "practice.html"], ["名词案例", "terms.html"]],
+      "segmentedPeers": [["总览", null], ["自测卡", "./final.html"], ["刷题", "./practice.html"]],
       "v3_migrated": true
     },
     {
@@ -285,7 +295,7 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["期末轻量", "final.html"], ["总览", "index.html"], ["刷题", null], ["名词案例", "terms.html"]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["刷题", null]],
       "v3_migrated": true
     },
     {
@@ -297,7 +307,7 @@
       "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["期末轻量", "final.html"], ["总览", "index.html"], ["刷题", "practice.html"], ["名词案例", null]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["刷题", "./practice.html"]],
       "v3_migrated": true
     },
     {
@@ -309,6 +319,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "其他专项与本机工具",
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["刷题", "./practice.html"]],
       "v3_migrated": true
     },
     {
@@ -468,7 +479,7 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["期末轻量", "final.html"], ["学习指南", null], ["题目抽查", "quiz.html"]],
+      "segmentedPeers": [["学习指南", null], ["自测卡", "./final.html"], ["题目抽查", "./quiz.html"]],
       "v3_migrated": true
     },
     {
@@ -480,7 +491,7 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["期末轻量", "final.html"], ["学习指南", "index.html"], ["题目抽查", null]],
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "./final.html"], ["题目抽查", null]],
       "v3_migrated": true
     },
     {
@@ -492,6 +503,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "其他专项与本机工具",
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "./final.html"], ["题目抽查", "./quiz.html"]],
       "v3_migrated": true
     }
   ],

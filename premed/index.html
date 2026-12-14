@@ -1708,15 +1708,21 @@ body.study-page {
     </div>
     <div class="desk-topbar-center">
       <nav class="desk-segment" aria-label="学科内切换">
-          <a href="final.html">期末轻量</a>
-        <span aria-current="page">学习指南</span>
-        <a href="quiz.html">题目抽查</a>
-      </nav>
+          <span aria-current="page">学习指南</span>
+          <a href="./final.html">自测卡</a>
+          <a href="./quiz.html">题目抽查</a>
+        </nav>
     </div>
     <div class="desk-topbar-right">
       <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
       <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
       <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <nav class="desk-popover-group desk-section-menu" aria-label="本学科其他页面">
+          <span class="desk-popover-label">本学科其他页面</span>
+          <div class="desk-popover-actions">
+            <a href="./environment.html">环境相关疾病自测</a>
+          </div>
+        </nav>
         <div class="desk-popover-group">
           <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
           <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">

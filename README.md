@@ -1,8 +1,19 @@
 # 晞汐的学习台
 
-[学习总入口](https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/)汇集八门课的复习和刷题。各科范围与待补内容见[审阅记录](design/帮学入口与审阅.md)。
+[学习总入口](https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/)按学科收纳复习资料和练习。各科范围与待补内容见[审阅记录](design/帮学入口与审阅.md)。
 
-## 八科学习入口
+## 设计起点
+
+**降低迈出第一步的门槛。** 如果我现在只想想一道题，打开这门课就应该能开始。每多一个要先做的决定，就多了一次退出的机会。
+
+- **一次只学一科。** 顶栏只放本科的入口。跨科日程单独放在总入口的「近期安排」，学完一节就停在这里。
+- **先让人想起来一点。** 自测首屏给出一个具体问题。例如「刚进诊室时消毒水味很重，待久了却不明显了。为什么？」心里想一句就能看思路。无需先选模式、填答案或读完整计划。
+- **答案留在眼前。** 先解释判断依据，再由学习者决定要不要看完整对照题、翻出处、留着回看或继续下一张。大纲、整套题量、进度和考试信息按需展开。
+- **让进度在背后帮忙。** 记住上次的位置，复习时优先挑出想再看的题。首屏不给出欠了几道、还剩几科的提醒。
+
+验收时用手机直接打开一门课。第一屏能否看清问题，点一次能否看到解释，合上页面时能否放心停下？具体交互见[认知负荷与渐进展开规范](design/CODEX_MIGRATION_SPEC.md#L10)。
+
+## 分科学习入口
 
 | 科目 | 仓库目录 | 在线学习 |
 |---|---|---|
@@ -11,9 +22,12 @@
 | 临床流行病学 | [epi/](epi/) | [12 月 4 日串讲与四格表](https://sarkazcollegewisadel.github.io/med-imaging-exam/epi/) · [236 道原卷题](https://sarkazcollegewisadel.github.io/med-imaging-exam/epi/quiz.html) |
 | 口腔组织病理学 | [oral-finals/](oral-finals/)、[patho/](patho/)、[odontogenic/](odontogenic/) | [打开期末学习台](https://sarkazcollegewisadel.github.io/med-imaging-exam/oral-finals/) · [切片图谱](https://sarkazcollegewisadel.github.io/med-imaging-exam/patho/) |
 | 诊断学 | [diagnostics-finals/](diagnostics-finals/) | [打开诊断学](https://sarkazcollegewisadel.github.io/med-imaging-exam/diagnostics-finals/) |
-| 医学心理学 | [psych/](psych/) | [打开医学心理学](https://sarkazcollegewisadel.github.io/med-imaging-exam/psych/) |
-| 预防医学 | [premed/](premed/) | [打开预防医学](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/) |
+| 习概 | [xigai/](xigai/) | [自测卡与专题大纲](https://sarkazcollegewisadel.github.io/med-imaging-exam/xigai/) |
+| 医学心理学 | [psych/](psych/) | [自测卡](https://sarkazcollegewisadel.github.io/med-imaging-exam/psych/final.html) · [总览](https://sarkazcollegewisadel.github.io/med-imaging-exam/psych/) |
+| 预防医学 | [premed/](premed/) | [自测卡](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/final.html) · [学习指南](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/) |
 | 口腔材料学 | [dental-materials/](dental-materials/) | [打开口腔材料学](https://sarkazcollegewisadel.github.io/med-imaging-exam/dental-materials/) |
+
+[12 月 15–29 日复习日程](https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/december.html)可单独查看。直接打开单科也能开始练习。
 
 [跨设备学习记录](design/跨设备学习记录.md)说明如何复制给 DSH，以及把 iPad、安卓和电脑上的学习记录导入本机 Study Desk。
 
