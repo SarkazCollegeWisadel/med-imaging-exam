@@ -1,0 +1,1990 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>习概 · 期末轻量复习</title>
+<style>
+*{box-sizing:border-box}body{margin:0}html{scroll-padding-top:86px}body.study-page{--desk-topbar-max:1148px}
+.light{width:min(1100px,calc(100% - 64px));margin-inline:auto;padding:0 0 44px}
+.light [hidden]{display:none!important}.light :is(p,h1,h2,h3,ul){margin:0}
+.light a{color:var(--desk-accent-ink);text-underline-offset:4px}.light a:hover{text-decoration:underline}
+.light button,.light select,.light input{font:inherit;color:inherit;cursor:pointer}.light button{background:none;border:0;padding:0;line-height:1.35}
+.light .hero{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:17px 0 26px;border-bottom:1px solid var(--desk-line-strong)}
+.light .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--desk-accent-ink);font-weight:700;display:flex;align-items:center;gap:10px}
+.light .eyebrow:before{content:"";height:2px;width:26px;background:var(--desk-accent)}
+.light h1{font-size:clamp(33px,4vw,48px);font-weight:650;line-height:1.28;letter-spacing:.015em;margin:8px 0}
+.light .sub{font-size:15px;color:var(--desk-ink-secondary)}
+.light .exam{padding:5px 8px 4px 24px;border-left:1px solid var(--desk-line-strong);flex:none;line-height:1.55}
+.light .exam strong{font:600 28px/1.3 var(--desk-display);letter-spacing:.025em}.light .exam small{font-size:13px;margin-left:12px}
+.light .exam .clock{display:block;color:var(--desk-ink-secondary);font-size:15px;font-variant-numeric:tabular-nums}
+.light .exam>a{font-size:13px;display:inline-block;margin-top:5px;text-decoration:none}
+.light .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(26px,4vw,56px);align-items:start;padding-top:25px}
+.light .sectionhead,.light .line,.light .ops,.light .actions,.light .score{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.light h2{font-size:22px;font-weight:620;line-height:1.35}.light .caption,.light .source,.light .eyeline{font-size:13px;color:var(--desk-muted);line-height:1.65}
+.light .lead{font-size:15px;color:var(--desk-ink-secondary);margin:12px 0 16px}
+.light .topics{border-top:1px solid var(--desk-line)}
+.light details.topic{background:none;margin:0;border:0;border-radius:0;border-bottom:1px solid var(--desk-line);padding:0}
+.light .topic>summary{padding:12px 0;justify-content:flex-start;min-height:57px;font-size:16px;gap:12px;line-height:1.48}
+.light .topic>summary:hover{color:var(--desk-accent-ink)}.light .topic>summary:after{content:"＋";margin-left:auto;font-size:17px;font-weight:400}
+.light .topic[open]>summary:after{content:"−"}.light .topic[open]>summary{color:var(--desk-accent-ink)}
+.light .num{font-family:Georgia,serif;color:var(--desk-accent-ink);font-size:17px;font-variant-numeric:tabular-nums;font-weight:400}
+.light .topic .desk-fold-body{border:none;padding:0 4px 18px 32px;color:var(--desk-ink-secondary);font-size:14.5px;line-height:1.8}
+.light .topic p{margin-bottom:7px}.light .topic .clue{color:var(--desk-ink);font-weight:630}
+.light .topic .line{flex-wrap:wrap;margin-top:11px}.light .topic .source{font-size:12px;flex:1 1 172px}.light .line button,.light .text{font-size:13px;color:var(--desk-accent-ink);font-weight:600}
+.light .line button{padding:7px 0}.light .line button:hover,.light button.text:hover{text-decoration:underline}
+.light .practice{position:sticky;top:87px;min-width:0}
+.light .score{font-size:13px;color:var(--desk-muted);font-variant-numeric:tabular-nums}.light .meter{overflow:hidden;display:flex;gap:3px;margin:13px 0 15px}
+.light .meter i{flex:1;height:5px;border-radius:10px;background:var(--desk-line)}.light .meter i.yes{background:var(--ok)}.light .meter i.again{background:var(--desk-accent)}
+.light .modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.light .modes button{border-radius:24px;color:var(--desk-ink-secondary);background:var(--desk-surface-subtle);font-size:13px;padding:9px 13px;min-height:36px}
+.light .modes button[aria-pressed=true]{color:var(--desk-accent-ink);background:var(--desk-accent-soft);box-shadow:inset 0 0 0 1px var(--desk-accent-ring);font-weight:620}
+.light .sheet{border:1px solid var(--desk-line);background:var(--desk-paper);border-radius:var(--radius-lg);padding:clamp(18px,2.5vw,28px);box-shadow:var(--desk-shadow)}
+.light .eyeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.light .eyeline .pos{font-variant-numeric:tabular-nums;margin-left:auto}
+.light .eyeline .sect{color:var(--desk-accent-ink);font-weight:610}
+.light .stemline{font-size:clamp(19px,2vw,23px);line-height:1.55;font-weight:600;margin:18px 0 14px;min-height:3.1em;overflow-wrap:anywhere}
+.light .back{margin:15px 0 17px;padding:15px 0 0;border-top:1px dashed var(--desk-line-strong);font-size:15px}
+.light .back strong{display:block;color:var(--desk-accent-ink);font-size:17px;line-height:1.65;margin-bottom:7px}
+.light .back p{color:var(--desk-ink-secondary)}.light .back small{display:block;margin-top:10px}
+.light .ops{margin-top:24px}.light .btn,.light .ops button{border:1px solid var(--desk-line-strong);padding:12px 14px;border-radius:var(--radius-sm);font-weight:560;font-size:15px;min-height:46px;min-width:0;flex:1}
+.light .ops button.primary,.light .primary{background:var(--desk-ink);border-color:var(--desk-ink);color:var(--desk-paper)}
+.light .ops button.retry{color:var(--desk-accent-ink);background:var(--desk-accent-soft);border-color:var(--desk-accent-ring)}
+.light .ops button:hover,.light .btn:hover,.light .modes button:hover{transform:translateY(-1px);box-shadow:var(--desk-shadow)}
+.light .actions{margin-top:14px;font-size:13px;color:var(--desk-muted);gap:4px}
+.light .actions button{padding:8px 3px;font-size:14px}.light .actions button:disabled{opacity:.42;cursor:default}
+.light .actions .flag{font-size:12px}.light .action-note{font-size:12px;margin-top:12px;color:var(--desk-muted)}
+.light .origin{margin-top:22px}.light .origin .desk-fold-body{font-size:14px}.light .origin p{margin:10px 0}.light .links{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:13px;margin:13px 0}
+.light .evidence{border-left:2px solid var(--desk-accent);padding:0 0 0 13px;font-size:13px;color:var(--desk-muted);margin-top:21px}
+.light .studyref{display:inline-block;margin:13px 13px 0 0;font-size:14px}
+.light .quicknav{display:none}.light .bottom{margin-top:26px;border-top:1px solid var(--desk-line);padding:15px 0;display:flex;gap:12px 22px;flex-wrap:wrap;font-size:14px}
+.light table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}
+.light th,.light td{padding:14px 13px;vertical-align:middle;border-bottom:1px solid var(--desk-line)}.light th{font-size:13px;color:var(--desk-muted);font-weight:520}
+.light .daynum{font-variant-numeric:tabular-nums;font-weight:600}.light .weekday{font-size:13px;font-weight:450;margin-left:8px;color:var(--desk-muted)}
+.light .task{display:flex;gap:10px;align-items:baseline}.light .task+.task{margin-top:5px}.light .task a{text-decoration:none;color:var(--desk-ink)}.light .task a:hover{text-decoration:underline}
+.light .task b{color:var(--desk-accent-ink);min-width:65px;display:inline-block;font-size:13px;font-weight:600}.light .mins{font-size:13px;color:var(--desk-muted);white-space:nowrap}
+.light .examday{background:var(--desk-accent-soft)}.light .examtag{display:inline-block;color:var(--desk-accent-ink);font-weight:620;font-size:14px;margin:0 0 4px}
+.light input[type=checkbox]{appearance:auto;flex:none;align-self:flex-start;width:17px;height:17px;accent-color:var(--ok);margin:4px 0 2px}
+.light .task:has(input:checked) a{text-decoration:line-through;opacity:.62}
+.light .today{box-shadow:inset 3px 0 var(--desk-accent)}.light .today .daynum{color:var(--desk-accent-ink)}
+.light .schedule-note{margin:16px 0 0;font-size:14px;color:var(--desk-muted)}
+@media(max-width:850px){.light{width:min(680px,calc(100% - 42px))}.light .columns{grid-template-columns:1fr;gap:25px;padding-top:17px}.light .practice{position:static}
+.light .quicknav{display:flex;gap:15px;font-size:14px;align-items:center;margin-top:14px;justify-content:flex-start;flex-wrap:wrap}
+.light .quicknav a{text-decoration:none}.light .quicknav a:first-child{background:var(--desk-ink);color:var(--desk-paper);padding:8px 16px;border-radius:24px}
+.light .hero{padding:4px 0 16px;gap:18px}.light h1{font-size:34px}.light .exam{padding:4px 0 4px 16px}.light .exam strong{font-size:24px}.light .exam small{margin-left:8px}
+.light .topic .desk-fold-body{padding-left:0}.light .topic>summary{font-size:15px;min-height:52px}.light .topic>summary:after{font-size:16px}
+html{scroll-padding-top:120px}}
+@media(max-width:590px){.light{width:calc(100% - 32px)}.light .sub{font-size:14px}.light .hero{display:block}.light .exam{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;padding:0;border:0;gap:4px 14px}.light .exam strong{font-size:20px}.light .exam .clock{font-size:14px}.light .exam>a{margin:0 0 0 auto}
+.light .eyebrow{font-size:11px}.light .modes{gap:5px}.light .modes button{padding:9px 11px}.light h2{font-size:20px}.light .lead{font-size:14px;margin:8px 0 12px}.light .topic>summary{gap:8px}
+.light table,.light tbody,.light td,.light tr{display:block}.light thead{display:none}.light tr{padding:14px 8px;border-bottom:1px solid var(--desk-line);display:grid;grid-template-columns:1fr auto;gap:8px}.light td{padding:0;border:0}.light td:nth-child(2){grid-row:2;grid-column:1/-1}.light .task{gap:8px;font-size:14px}.light .task b{min-width:auto;margin-right:8px}.light .task+.task{margin-top:10px}.light .task a{flex:1}.light .task input{width:19px;height:19px;margin-top:2px}.light .examtag{margin-bottom:9px}.light .stemline{min-height:auto}.light .caption{font-size:12px}.light .ops button{font-size:14px;padding-inline:9px}}
+@media(max-width:380px){.light .modes button{padding:9px 8px;font-size:12px}.light .eyeline{gap:6px;font-size:12px}.light .exam>a{margin-left:0}}
+@media(max-height:760px){.light .practice{position:static}}
+@media print{html{font-size:12px}body.study-page{background:white;color:#222}body.study-page .desk-topbar,.light .bottom,.light .btn,.light .exam>a,.light .quicknav,.light .practice,.light .action-note{display:none!important}.light{width:100%;padding:0!important;margin:0!important}.light .hero{padding:0 0 8px}.light .hero h1{font-size:25px}.light .hero .sub{font-size:12px}.light table{font-size:12px}.light th,.light td{padding:6px 8px}.light .task+.task{margin-top:1px}.light .task b,.light .mins,.light .weekday,.light .examtag,.light .schedule-note{font-size:11px}.light .task input{height:11px;width:11px}.light .columns{display:block}.light tr{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 portrait;margin:12mm}}
+
+.light .source-note{font-size:12.5px;line-height:1.6;color:var(--desk-muted);margin:-5px 0 15px}.light .source-note a{white-space:nowrap;margin-left:9px;text-decoration:none}.light .source-note a:hover{text-decoration:underline}.light .back .links:empty{display:none}.light #jumps a{padding:4px 0}
+@media print{body.study-page{background:white!important}html{color-scheme:light!important}.light .hero .eyebrow{margin-top:6px}.light .hero h1{margin-top:8px}.light .task input{margin:4px 0 1px}.light th,.light td{padding-block:6.8px}}
+
+</style>
+<style id="study-desk-theme">
+/* ==========================================================================
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
+   Canonical source: med-imaging-exam/design/study-desk.css
+   Inlined into standalone offline study desks via design/apply-study-desk.py
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
+
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
+
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
+
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
+  --desk-song: var(--desk-display);
+  --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
+  --text-lg: 1.32rem;
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
+
+  /* 3. Spacing, Radii & Soft Warm Elevation */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --paper: var(--desk-paper);
+  --muted: var(--desk-muted);
+  --olive: var(--desk-accent);
+  --tint: var(--desk-fold);
+  --song: var(--desk-display);
+}
+
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
+
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
+.pleats, .fold { display: none !important; }
+
+/* Base Canvas & Typography */
+body.study-page {
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.study-page :is(h1, h2, h3, h4) {
+  color: var(--desk-ink);
+  font-family: var(--desk-display);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.study-page :is(.stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="epi-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--desk-accent-ring);
+}
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 14px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 20px 2px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
+}
+
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+:root { scroll-padding-top: 64px; }
+
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
+}
+
+.desk-back:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.975); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.975); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+  font-weight: 600;
+}
+
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 32px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
+  overflow: hidden;
+}
+
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
+}
+
+.flow-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: var(--desk-card-padding);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--desk-shadow);
+}
+
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
+  color: transparent;
+  border-radius: 5px;
+  user-select: none;
+}
+
+/* Smooth Spring Answer Unfold Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  :root { scroll-padding-top: 108px; }
+  .desk-topbar-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 10px 7px;
+  }
+  .desk-topbar-left { grid-column: 1; grid-row: 1; gap: 5px; }
+  .desk-back { flex: none; padding-inline: 5px 7px; }
+  .desk-brand-title { display: block; font-size: .95rem; white-space: normal; }
+  .desk-topbar-right { position: static; grid-column: 2; grid-row: 1; gap: 2px; }
+  .desk-topbar-center { grid-column: 1 / -1; grid-row: 2; }
+  .desk-topbar-center:empty { display: none; }
+  .desk-segment { display: flex; width: 100%; }
+  .desk-segment > :is(a, button, span) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .desk-popover { right: 10px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
+
+.desk-section-menu .desk-popover-actions { display: grid; }
+.desk-section-menu [aria-current="page"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
+@media (max-width: 540px) {
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disclosures = new WeakMap();
+  const disclosureRoots = new WeakSet();
+
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function setDetailsOpen(details, open, { animate = true } = {}) {
+    const prior = disclosures.get(details);
+    if ((prior?.open ?? details.open) === open && (animate || !prior)) return;
+    const start = details.getBoundingClientRect().height;
+    if (prior) {
+      prior.animation.cancel();
+      prior.restore();
+      disclosures.delete(details);
+    }
+    details.open = open;
+    if (!animate || reducedMotion.matches || !details.animate || !start) return;
+    const end = details.getBoundingClientRect().height;
+    if (!end || Math.abs(start - end) < 1) return;
+
+    const style = details.style;
+    const { boxSizing, height, overflow } = style;
+    const restore = () => {
+      style.boxSizing = boxSizing;
+      style.height = height;
+      style.overflow = overflow;
+    };
+    details.open = true;
+    style.boxSizing = 'border-box';
+    style.height = `${start}px`;
+    style.overflow = 'hidden';
+    const animation = details.animate({ height: [`${start}px`, `${end}px`] }, {
+      duration: open ? 290 : 210,
+      easing: open ? 'cubic-bezier(0.22, 1.08, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+    });
+    disclosures.set(details, { animation, open, restore });
+    animation.onfinish = () => {
+      if (disclosures.get(details)?.animation !== animation) return;
+      details.open = open;
+      restore();
+      disclosures.delete(details);
+    };
+  }
+
+  function wireSmoothDetails(root = document) {
+    if (disclosureRoots.has(root)) return;
+    disclosureRoots.add(root);
+    root.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const summary = event.target.closest?.('summary');
+      const details = summary?.parentElement;
+      if (!details?.matches('details') || summary !== details.querySelector(':scope > summary')
+        || event.target.closest('a, button, input, label, select, textarea, [contenteditable]')
+        || !details.animate) return;
+      if (reducedMotion.matches && !disclosures.has(details)) return;
+      event.preventDefault();
+      setDetailsOpen(details, !(disclosures.get(details)?.open ?? details.open), { animate: !reducedMotion.matches });
+    });
+  }
+
+  function revealLinkedSection(hash) {
+    if (!hash) return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details.desk-fold') && !(disclosures.get(parent)?.open ?? parent.open)) {
+        setDetailsOpen(parent, true, { animate: false });
+        changed = true;
+      }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+
+  function initShell() {
+    applyTheme(savedTheme());
+    wireSmoothDetails();
+    revealLinkedSection(location.hash);
+    window.addEventListener('hashchange', () => revealLinkedSection(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href*="#"]');
+      if (link?.pathname === location.pathname && link.origin === location.origin
+        && link.search === location.search) revealLinkedSection(link.hash);
+    });
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    wireSmoothDetails,
+    setDetailsOpen,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+</head>
+<body class="study-page" data-desk-page="dec26-x" data-desk-kind="guide" data-desk-subject="习概" data-desk-title="期末轻量复习">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">期末轻量复习</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="期末三科与日程"><span aria-current="page">习概</span><a data-peer href="../psych/final.html">医学心理学</a><a data-peer href="../premed/final.html">预防医学</a><a data-peer href="../learn/december.html">日程</a></nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
+      <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
+          <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随</button>
+            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="light">
+<div class="hero">
+<div><div class="eyebrow">期末复习　/　2026 年 12 月</div><h1>习概</h1><p class="sub">看到材料，先判断它问的是目标、领域，还是实现路径。</p></div>
+<div class="exam"><div><strong>12.22</strong><small>周二</small></div><span class="clock">12:30–14:00</span><a data-peer href="../learn/december.html">查看日程 →</a></div>
+</div>
+<div class="quicknav"><a href="#practice">自测 14 张 ↓</a><a href="#outline">复习大纲</a><a href="#sources">看出处</a></div>
+<div class="columns"><div id="outline">
+<div class="sectionhead"><h2>大纲与重点</h2><span class="caption">7 节 · 每节 2 张卡</span></div>
+<p class="lead">先分清两组布局和两步走，再用一段材料把发展、民生与制度保障串起来。</p>
+<p class="source-note">OCS 作业快照 0 份 · 依学习通专题重点自编<a href="#sources" class="src-link">11 月 17 日记录 ↘</a></p>
+<div class="topics"><details class="desk-fold topic" id="topic-1" open>
+<summary><span class="num">01</span><span>新时代与理论体系</span></summary>
+<div class="desk-fold-body"><p class="clue">先理清时代课题，再区分理论、方略和成就。</p><p>国内看中华民族伟大复兴战略全局，国际看世界百年未有之大变局。两者交织，要求立足中国实际回答新时代怎样坚持和发展中国特色社会主义。社会主要矛盾的两端是美好生活需要与发展不平衡不充分。</p><p>数字可用三个问题记。理论明确了什么，对应十个明确。实践怎样做，对应十四个坚持。取得什么成果，对应十三个方面成就。六个必须坚持讲方法，分别是人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下。</p>
+<div class="line"><span class="source">专题一、八 · 科学体系与《决议》</span><button data-practice="1">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-2">
+<summary><span class="num">02</span><span>总任务与两步走</span></summary>
+<div class="desk-fold-body"><p class="clue">总任务回答去哪里，两步走回答何时走到。</p><p>总任务是实现社会主义现代化和中华民族伟大复兴。中国梦的内涵落在国家富强、民族振兴、人民幸福。实现路径可从走中国道路、弘扬中国精神、凝聚中国力量展开。</p><p>中国式现代化有五个中国特色。用人口规模、成果分配、物质与精神、人与自然、国际道路五个角度依次检查。</p>
+<div class="line"><span class="source">专题二 · 中国梦与现代化战略安排</span><button data-practice="2">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-3">
+<summary><span class="num">03</span><span>发展阶段、理念和格局</span></summary>
+<div class="desk-fold-body"><p class="clue">阶段判断方位，理念决定取舍，格局说明经济如何循环。</p><p>新发展阶段是全面建设社会主义现代化国家、向第二个百年奋斗目标进军的阶段。新发展理念回答按什么原则发展。新发展格局以国内大循环为主体，国内国际双循环相互促进。</p><p>高质量发展是全面建设社会主义现代化国家的首要任务。材料若强调供给质量，要找产品和服务怎样适配需求，别只报产量。</p>
+<div class="line"><span class="source">专题二、三 · 高质量发展</span><button data-practice="3">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-4">
+<summary><span class="num">04</span><span>五位一体与四个全面</span></summary>
+<div class="desk-fold-body"><p class="clue">同一项改革可以同时回答“建什么”和“靠什么推进”。</p><p>五位一体按建设领域分为经济、政治、文化、社会、生态文明。四个全面按目标与举措组织。全面建设社会主义现代化国家是目标，全面深化改革、全面依法治国、全面从严治党提供动力和保障。</p><p>把旧资料中的“全面建成小康社会”放回原阶段。题目问新征程的战略目标，应写“全面建设社会主义现代化国家”。</p>
+<div class="line"><span class="source">专题三、四 · 总体布局与战略布局</span><button data-practice="4">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-5">
+<summary><span class="num">05</span><span>安全、统一与对外合作</span></summary>
+<div class="desk-fold-body"><p class="clue">国内从发展与安全的关系切入，国际从共同利益切入。</p><p>总体国家安全观强调统筹发展和安全。国防建设抓党对人民军队的绝对领导。讨论“一国两制”时，一国是实行两制的前提和基础。</p><p>外交题先找共同挑战，再看协商与合作怎样解决。独立自主的和平外交政策是立场，构建人类命运共同体是方向，共建“一带一路”是实践平台。</p>
+<div class="line"><span class="source">专题五、六 · 重要保障与大国外交</span><button data-practice="5">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-6">
+<summary><span class="num">06</span><span>党的领导与人民立场</span></summary>
+<div class="desk-fold-body"><p class="clue">从“谁来统筹、为了谁、如何纠偏”组织答案。</p><p>中国共产党领导是中国特色社会主义最本质的特征，也是中国特色社会主义制度的最大优势。党的领导体现在总揽全局、协调各方。自我革命指向发现和解决自身问题。</p><p>初心使命可拆成两个对象。为中国人民谋幸福，为中华民族谋复兴。全过程人民民主则要看群众意见如何进入决策、实施与监督。</p>
+<div class="line"><span class="source">专题七、八 · 领导核心与历史经验</span><button data-practice="6">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-7">
+<summary><span class="num">07</span><span>材料题的三句话</span></summary>
+<div class="desk-fold-body"><p class="clue">先用题干事实定位问题，再写原理和落地措施。</p><p>例如县域医疗资源集中在城区。乡镇居民就医不便，反映公共服务供给不均衡。坚持以人民为中心，可通过县乡协作、人员下沉改善基层服务，再看居民能否更方便地获得服务。</p><p>检查每句有没有用到材料。原理回答为什么，措施要有执行主体和动作，成效要能回到题干中的困难。</p>
+<div class="line"><span class="source">专题三、四、七 · 综合运用</span><button data-practice="7">练这两张 →</button></div></div></details></div>
+
+<p class="evidence">11 月 17 日 OCS 作业栏为 0/0。依据同课专题一至七的教学目标、重点页及专题八《决议》目录。专题测验只显示入口，卡片按重点自编。</p>
+<details class="desk-fold origin" id="sources"><summary>资料与出处</summary><div class="desk-fold-body"><p><strong>习近平新时代中国特色社会主义思想概论</strong></p><p>学习通资料区列有 2023 版教材和 16 讲课件。专题一旧讲义保留了“八个明确”，遇到指定历史节点要按题干作答。2021 年《决议》及之后的内容按新表述核对。未核实本班期末题型与分值。</p><div class="links"><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142455">专题一重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142464">专题二重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142465">专题三重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142466">专题四重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142467">专题五重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142468">专题六重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142469">专题七重点</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142452">专题一 · 旧讲义</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142453">专题二 · 教学目标</a><a href="https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&amp;knowledgeId=798142458">专题四 · 布局的变化</a><a href="https://www.12371.cn/2023/11/28/STUD1701138144512885.shtml">主要内容 · 共产党员网</a><a href="https://www.mct.gov.cn/whzx/szyw/202210/t20221026_936953.htm">党的二十大报告</a><a href="https://he.mof.gov.cn/zt4/dj/xxyd/202307/t20230727_3898829.htm">两个确立与两个维护</a></div></div></details>
+</div><section class="practice" id="practice" tabindex="-1" aria-labelledby="ptest">
+<div class="sectionhead"><h2 id="ptest">自测卡片</h2><span id="known" class="score"></span></div>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div class="modes" role="group" aria-label="选择练习范围">
+<button data-mode="all">全套</button><button id="unitmode" data-mode="unit">本节</button><button data-mode="review" id="review-label">待回练</button><button data-mode="quick">考前四张</button>
+</div>
+<div class="sheet">
+<div aria-live="polite" aria-atomic="true">
+<div id="question"><div class="eyeline"><span id="sect" class="sect"></span><span id="pos" class="pos"></span></div>
+<h3 id="stem" class="stemline"></h3>
+<div id="reveal-area"><p id="hint" class="caption"></p><div class="ops"><button class="primary" id="reveal" aria-controls="back">查看答案与思路</button></div></div>
+<div id="back" class="back" hidden><strong id="answer"></strong><p id="why"></p><small id="cite" class="source"></small><div id="jumps" class="links"></div></div>
+<div id="rate" class="ops" hidden><button class="retry" id="retry">还不稳</button><button class="primary" id="yes">已掌握 →</button></div>
+</div>
+<div id="round" hidden><h3 id="end-heading"></h3><p id="end-note" class="lead"></p><div class="ops"><button id="reset-round">再来一轮</button><button id="again-btn" class="primary"></button></div></div></div>
+<div class="actions"><button id="prev">← 上一张</button><span class="flag" id="flag"></span><button id="next">下一张 →</button></div></div>
+<p class="action-note" id="storage">点“还不稳”加入回练。进度保存在这台设备的当前浏览器。</p>
+</section></div>
+<footer class="bottom"><a data-peer href="../psych/final.html">医学心理学</a><a data-peer href="../premed/final.html">预防医学</a><a data-peer href="../learn/december.html">15 天日程</a></footer>
+</main>
+<script type="application/json" id="deck-data">{"routes":[[["专题一原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142455"]],[["专题一原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142455"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"],["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"]],[["专题二原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142464"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"],["专题四原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142466"]],[["专题四原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142466"]],[["专题五原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142467"]],[["专题六原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142468"]],[["专题七原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142469"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"],["专题七原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142469"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"]],[["专题三原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142465"],["专题七原页","https://mooc1.chaoxing.com/mooc-ans/nodedetailcontroller/visitnodedetail?courseId=229287479&knowledgeId=798142469"]]],"id":"x","quick":[1,4,7,12],"units":[{"name":"新时代与理论体系","cards":[["半","旧课件写“八个明确”，题目却问十九届六中全会《决议》拓展后的概括。写哪一组数字？","十个明确、十四个坚持、十三个方面成就。","先看时间。十九大提出八个明确，十九届六中全会拓展为十个明确。另两组分别对应基本方略、历史性成就。","专题一教学目标、专题八目录与主要内容"],["半","材料把马克思主义基本原理、乡村治理的现实难题和传统民本思想放在一起。能对应哪两个“结合”？","同中国具体实际相结合，同中华优秀传统文化相结合。","现实难题指向具体实际，民本思想指向优秀传统文化。若问“两个大局”，切换到国内复兴全局与世界变局。","专题一 · 时代背景与理论创新，二十大报告第二部分"]]},{"name":"总任务与两步走","cards":[["桶","2035 年和本世纪中叶分别对应什么目标？两个时间点各说一个动词。","2035 年基本实现社会主义现代化。本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国。","“基本实现”与“建成强国”是判断次序的关键。全面建成小康社会是此前的目标。","专题二 · 表 2-2"],["半","“人口大国要让发展成果惠及每个人，同时守住生态底线。”点出了中国式现代化的哪三项中国特色？还缺哪两项？","已点出人口规模巨大、全体人民共同富裕、人与自然和谐共生。","另外两项是物质文明和精神文明相协调、走和平发展道路。检查主语，题目在问现代化的中国特色。","专题二 · 现代化强国，二十大报告第三部分"]]},{"name":"发展阶段、理念和格局","cards":[["半","技术瓶颈、城乡差距、资源消耗、内外联动、成果分配，分别对应哪项新发展理念？","创新、协调、绿色、开放、共享。","先找要解决的矛盾。区域或城乡发展失衡选协调，回答发展成果由谁享有选共享。","专题二 · 表 2-3，专题三 · 表 3-1"],["半","企业扩大国内市场，同时引进技术、拓展出口。为什么这与“国内大循环为主体”相容？","国内大循环是主体，国内国际双循环相互促进。","国内需求可以带动供给升级，国际合作也能提升国内供给质量。“主体”允许对外开放。题干问的是格局。","专题二 · 第三节"]]},{"name":"五位一体与四个全面","cards":[["半","县里治理河流污染，同时修订地方性法规。按建设领域和按战略举措，各找一个最直接的落点。","领域是生态文明建设，举措是全面依法治国。","河流治理说明建设对象，法规说明治理方式。两套布局回答的问题不同。","专题三 · 表 3-9，专题四 · 表 4-3"],["半","“四个全面”中哪一个统领其余三项？另外三项分别解决什么问题？","全面建设社会主义现代化国家是战略目标。","深化改革破除体制机制障碍，依法治国提供法治保障，从严治党提供政治保障。先说目标，再分别解释作用。","专题四 · 表 4-1 至 4-4"]]},{"name":"安全、统一与对外合作","cards":[["桶","总体国家安全观中的“宗旨、根本、基础”，按顺序各填哪一种安全？","人民安全是宗旨，政治安全是根本，经济安全是基础。","题干若强调人民福祉，先想宗旨。经济发展为安全提供物质条件，对应基础。","专题五 · 表 5-1，二十大报告第十一部分"],["半","不同国家共同应对气候变化，通过共建项目共享绿色技术。怎样把外交目标、合作原则与行动写在一起？","共同应对全球挑战，推动构建人类命运共同体。按共商共建共享原则开展绿色合作。","先点明各方互相依存，再说明协商定规则、合作建项目、共同享成果。涉及具体倡议时才写倡议名称。","专题六 · 重要知识点 2 至 4"]]},{"name":"党的领导与人民立场","cards":[["桶","“两个确立”与“两个维护”的第二项最容易混，分别指向什么？","确立习近平新时代中国特色社会主义思想的指导地位。维护党中央权威和集中统一领导。","第一项也要对齐。确立习近平同志党中央的核心、全党的核心地位，维护习近平总书记党中央的核心、全党的核心地位。","专题七、八与资料区“两个确立”"],["半","街道让居民提议、协商、参与执行、监督结果。若问政治建设，答哪个概念？如果改问协调各方的领导力量呢？","前问是全过程人民民主，后问是中国共产党的领导。","全过程体现在参与贯穿多个环节。遇到“总揽全局、协调各方”要看题目是否已转向领导核心。","专题三 · 表 3-5，专题七 · 表 7-2"]]},{"name":"材料题的三句话","cards":[["半","乡镇看病路程远。题目要求从“发展理念”选两点说明县乡医疗协作的意义，你会如何答？","协调着眼于缩小城乡资源差距，共享着眼于让居民公平获得发展成果。","把两个词写成因果句。县乡协作带动资源下沉，所以供给更均衡。居民就近看病，所以更能共享成果。","专题二、三 · 民生材料自编"],["半","同一材料改问“五位一体中的领域”和“根本立场”。如何两句作答？","改善医疗服务属于社会建设，根本立场是人民立场。","第一句指出就医不便属于民生问题。第二句写县乡协作如何回应群众需要，并用可及性判断成效。","专题三 · 表 3-8，专题七 · 综合练习"]]}]}</script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const root='study-desk:dec26:';
+  function read(k, fallback) {
+    try { return JSON.parse(localStorage.getItem(root+k)) ?? fallback; } catch { return fallback; }
+  }
+  function save(k,v) {
+    try { localStorage.setItem(root+k,JSON.stringify(v)); }
+    catch { $('#storage').textContent='当前浏览器不允许保存，记录仅本次打开有效。'; }
+  }
+  const privateData = new URLSearchParams(location.hash.slice(1));
+  for (const key of ['room','seat']) {
+    let value=privateData.get(key);
+    try {
+      if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(root+key,value);
+      else value=sessionStorage.getItem(root+key);
+    } catch {}
+    if (/^\d{1,8}$/.test(value)) {
+      $$('[data-private="'+key+'"]').forEach(el=>el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value);
+      $$('a[data-peer]').forEach(el=>{
+        const u=new URL(el.href);
+        const hash=new URLSearchParams(u.hash.slice(1));
+        hash.set(key,value);
+        u.hash=hash;
+        el.href=u.href;
+      });
+    }
+  }
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',year:'numeric'}).format(new Date());
+  if ($('#calendar')){
+    const tasks=$$('[data-task]'), progress=()=>$('#progress').textContent=tasks.filter(x=>x.checked).length+' / '+tasks.length+' 项';
+    for(const box of tasks){
+      const k='task:'+box.dataset.task;
+      box.checked=!!read(k,false);
+      box.onchange=()=>{save(k,box.checked);progress()};
+    }
+    progress();
+    $('[data-date="'+today+'"]')?.classList.add('today');
+    $('#print').onclick=()=>window.print();
+    return;
+  }
+  const d=JSON.parse($('#deck-data').textContent), key='cards:'+d.id;
+  const cards=d.units.flatMap((u,i)=>u.cards.map((c,j)=>({id:i*2+j+1,unit:i+1,name:u.name,tag:c[0],q:c[1],a:c[2],why:c[3],src:c[4]})));
+  let marks=read(key,{}), mode, queue, index, unit=1, revealed=false;
+  const again=()=>cards.filter(c=>marks[c.id]==='again');
+  const modes=$$('[data-mode]');
+  const num=n=>String(n).padStart(2,'0');
+  function stats(){
+    const n=cards.filter(c=>marks[c.id]==='yes').length;
+    $('#known').textContent='已掌握 '+n+' / '+cards.length;
+    $('#review-label').textContent='待回练 '+again().length;
+    $('#meter').replaceChildren(...cards.map(c=>{
+      const el=document.createElement('i');
+      el.className=marks[c.id]||'';
+      return el;
+    }));
+  }
+  function paint(){
+    stats();
+    const c=queue[index];
+    revealed=false;
+    $('#back').hidden=true;
+    $('#rate').hidden=true;
+    $('#reveal-area').hidden=!c;
+    $('#question').hidden=!c;
+    $('#round').hidden=!!c;
+    $('#prev').disabled=index===0;
+    $('#next').disabled=!c;
+    $('#next').textContent=index===queue.length-1?'结束本轮 →':'下一张 →';
+    $('#flag').textContent='';
+    if(!c) {
+      const n=again().length;
+      $('#end-heading').textContent=queue.length?'本轮结束':'暂时没有待回练卡';
+      $('#end-note').textContent=queue.length?'本轮掌握 '+queue.filter(t=>marks[t.id]==='yes').length+' / '+queue.length+' 张。'+(n?'全套还有 '+n+' 张需要再想想。':'可以合上卡片，试着复述这一节。'):'点“还不稳”即可加入回练。也可以直接抽四张。';
+      $('#again-btn').textContent=n?'只练待回练':'考前四张';
+      $('#again-btn').onclick=()=>start(n?'review':'quick');
+      $('#reset-round').hidden=!queue.length;
+      return;
+    }
+    $('#pos').textContent=num(index+1)+' / '+num(queue.length);
+    $('#sect').textContent=num(c.unit)+'  '+c.name;
+    $('#stem').textContent=c.q;
+    $('#answer').textContent=c.a;
+    $('#why').textContent=c.why;
+    $('#cite').textContent=c.src;
+    $('#jumps').replaceChildren(...d.routes[c.id-1].map(([title,url])=>{
+      const a=document.createElement('a');
+      a.textContent=title+' ↗';a.href=url;
+      a.target='_blank';a.rel='noopener noreferrer';
+      return a;
+    }));
+    $('#flag').textContent=marks[c.id]==='yes'?'已掌握':marks[c.id]==='again'?'待回练':'未自评';
+    $('#hint').textContent=c.tag==='桶'?'先说准关键词，再核对。':'先给结论，再说一条判断依据。';
+  }
+  function start(m, u=unit) {
+    unit=u; mode=m;
+    queue=mode==='review'?again():mode==='quick'?d.quick.map(id=>cards[id-1]):mode==='unit'?cards.filter(c=>c.unit===unit):cards.slice();
+    index=0;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+    $('#unitmode').textContent='第 '+num(unit)+' 节';
+    paint();
+  }
+  function focusCard(){
+    $('#practice').scrollIntoView({block:'start',behavior:'instant'});
+    $('#practice').focus({preventScroll:true});
+  }
+  function move(step) {
+    index=Math.max(0,Math.min(queue.length,index+step));
+    paint();
+    if($('#practice').getBoundingClientRect().top<0)focusCard();
+  }
+  function reveal() {
+    if(!queue[index])return;
+    revealed=true;
+    $('#back').hidden=false;
+    $('#rate').hidden=false;
+    $('#reveal-area').hidden=true;
+    if ($('#rate').getBoundingClientRect().bottom>innerHeight) $('#rate').scrollIntoView({block:'nearest'});
+  }
+  function grade(value) {
+    if(!revealed||!queue[index])return;
+    marks[queue[index].id]=value;
+    save(key,marks);
+    move(1);
+  }
+  $('#reveal').onclick=reveal;
+  $('#yes').onclick=()=>grade('yes');
+  $('#retry').onclick=()=>grade('again');
+  $('#prev').onclick=()=>move(-1);
+  $('#next').onclick=()=>move(1);
+  $('#reset-round').onclick=()=>start(mode);
+  modes.forEach(b=>b.onclick=()=>start(b.dataset.mode));
+  $$('[data-practice]').forEach(b=>b.onclick=()=>{start('unit',Number(b.dataset.practice));focusCard()});
+  const preset=new URLSearchParams(location.search);
+  const sel=Number(preset.get('unit'));
+  const initial=Number.isInteger(sel)&&sel>0&&sel<=d.units.length?sel:1;
+  const m=preset.get('mode');
+  $$('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true}));
+  const selected=m==='quick'?'quick':m==='review'?(again().length?'review':'all'):sel?'unit':'all';
+  start(selected,initial);
+  if(m==='review'&&!again().length)$('#storage').textContent='没有标记待回练的卡，已打开全套。';
+  const current=$('#topic-'+initial);
+  if(sel||m) {
+    $$('.topic').forEach(t=>t.open=(t===current&&!!sel));
+    if (m)requestAnimationFrame(focusCard);
+    else if (initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
+  }
+  $$('.topic').forEach((node,i)=>node.addEventListener('toggle',()=>{
+    if(!node.open)return;
+    unit=i+1;
+    if(mode==='unit')start('unit',unit);
+    else $('#unitmode').textContent='第 '+num(unit)+' 节';
+  }));
+  addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('button,summary,a,input,select,textarea')||!$('#page-popover').hidden)return;
+    if(e.key==='ArrowRight')move(1);
+    else if(e.key==='ArrowLeft')move(-1);
+    else if(e.key===' '&&!revealed&&queue[index])reveal();
+    else if(e.key==='1'&&revealed)grade('again');
+    else if(e.key==='2'&&revealed)grade('yes');
+    else return;
+    e.preventDefault();
+  });
+})();
+
+</script>
+</body>
+</html>

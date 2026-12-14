@@ -11,6 +11,10 @@ from pathlib import Path
 DESIGN = Path(__file__).resolve().parent
 ROOT = DESIGN.parent
 PAGES = {
+    "xigai/index.html": "dec26-x",
+    "psych/final.html": "dec26-p",
+    "premed/final.html": "dec26-y",
+    "learn/december.html": "dec26-plan",
     "premed/environment.html": "premed-environment",
     "index.html": "imaging-desk",
     "guide.html": "imaging-guide",

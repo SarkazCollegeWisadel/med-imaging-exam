@@ -1,0 +1,1987 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>预防医学 · 期末轻量复习</title>
+<style>
+*{box-sizing:border-box}body{margin:0}html{scroll-padding-top:86px}body.study-page{--desk-topbar-max:1148px}
+.light{width:min(1100px,calc(100% - 64px));margin-inline:auto;padding:0 0 44px}
+.light [hidden]{display:none!important}.light :is(p,h1,h2,h3,ul){margin:0}
+.light a{color:var(--desk-accent-ink);text-underline-offset:4px}.light a:hover{text-decoration:underline}
+.light button,.light select,.light input{font:inherit;color:inherit;cursor:pointer}.light button{background:none;border:0;padding:0;line-height:1.35}
+.light .hero{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:17px 0 26px;border-bottom:1px solid var(--desk-line-strong)}
+.light .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--desk-accent-ink);font-weight:700;display:flex;align-items:center;gap:10px}
+.light .eyebrow:before{content:"";height:2px;width:26px;background:var(--desk-accent)}
+.light h1{font-size:clamp(33px,4vw,48px);font-weight:650;line-height:1.28;letter-spacing:.015em;margin:8px 0}
+.light .sub{font-size:15px;color:var(--desk-ink-secondary)}
+.light .exam{padding:5px 8px 4px 24px;border-left:1px solid var(--desk-line-strong);flex:none;line-height:1.55}
+.light .exam strong{font:600 28px/1.3 var(--desk-display);letter-spacing:.025em}.light .exam small{font-size:13px;margin-left:12px}
+.light .exam .clock{display:block;color:var(--desk-ink-secondary);font-size:15px;font-variant-numeric:tabular-nums}
+.light .exam>a{font-size:13px;display:inline-block;margin-top:5px;text-decoration:none}
+.light .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(26px,4vw,56px);align-items:start;padding-top:25px}
+.light .sectionhead,.light .line,.light .ops,.light .actions,.light .score{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.light h2{font-size:22px;font-weight:620;line-height:1.35}.light .caption,.light .source,.light .eyeline{font-size:13px;color:var(--desk-muted);line-height:1.65}
+.light .lead{font-size:15px;color:var(--desk-ink-secondary);margin:12px 0 16px}
+.light .topics{border-top:1px solid var(--desk-line)}
+.light details.topic{background:none;margin:0;border:0;border-radius:0;border-bottom:1px solid var(--desk-line);padding:0}
+.light .topic>summary{padding:12px 0;justify-content:flex-start;min-height:57px;font-size:16px;gap:12px;line-height:1.48}
+.light .topic>summary:hover{color:var(--desk-accent-ink)}.light .topic>summary:after{content:"＋";margin-left:auto;font-size:17px;font-weight:400}
+.light .topic[open]>summary:after{content:"−"}.light .topic[open]>summary{color:var(--desk-accent-ink)}
+.light .num{font-family:Georgia,serif;color:var(--desk-accent-ink);font-size:17px;font-variant-numeric:tabular-nums;font-weight:400}
+.light .topic .desk-fold-body{border:none;padding:0 4px 18px 32px;color:var(--desk-ink-secondary);font-size:14.5px;line-height:1.8}
+.light .topic p{margin-bottom:7px}.light .topic .clue{color:var(--desk-ink);font-weight:630}
+.light .topic .line{flex-wrap:wrap;margin-top:11px}.light .topic .source{font-size:12px;flex:1 1 172px}.light .line button,.light .text{font-size:13px;color:var(--desk-accent-ink);font-weight:600}
+.light .line button{padding:7px 0}.light .line button:hover,.light button.text:hover{text-decoration:underline}
+.light .practice{position:sticky;top:87px;min-width:0}
+.light .score{font-size:13px;color:var(--desk-muted);font-variant-numeric:tabular-nums}.light .meter{overflow:hidden;display:flex;gap:3px;margin:13px 0 15px}
+.light .meter i{flex:1;height:5px;border-radius:10px;background:var(--desk-line)}.light .meter i.yes{background:var(--ok)}.light .meter i.again{background:var(--desk-accent)}
+.light .modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.light .modes button{border-radius:24px;color:var(--desk-ink-secondary);background:var(--desk-surface-subtle);font-size:13px;padding:9px 13px;min-height:36px}
+.light .modes button[aria-pressed=true]{color:var(--desk-accent-ink);background:var(--desk-accent-soft);box-shadow:inset 0 0 0 1px var(--desk-accent-ring);font-weight:620}
+.light .sheet{border:1px solid var(--desk-line);background:var(--desk-paper);border-radius:var(--radius-lg);padding:clamp(18px,2.5vw,28px);box-shadow:var(--desk-shadow)}
+.light .eyeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.light .eyeline .pos{font-variant-numeric:tabular-nums;margin-left:auto}
+.light .eyeline .sect{color:var(--desk-accent-ink);font-weight:610}
+.light .stemline{font-size:clamp(19px,2vw,23px);line-height:1.55;font-weight:600;margin:18px 0 14px;min-height:3.1em;overflow-wrap:anywhere}
+.light .back{margin:15px 0 17px;padding:15px 0 0;border-top:1px dashed var(--desk-line-strong);font-size:15px}
+.light .back strong{display:block;color:var(--desk-accent-ink);font-size:17px;line-height:1.65;margin-bottom:7px}
+.light .back p{color:var(--desk-ink-secondary)}.light .back small{display:block;margin-top:10px}
+.light .ops{margin-top:24px}.light .btn,.light .ops button{border:1px solid var(--desk-line-strong);padding:12px 14px;border-radius:var(--radius-sm);font-weight:560;font-size:15px;min-height:46px;min-width:0;flex:1}
+.light .ops button.primary,.light .primary{background:var(--desk-ink);border-color:var(--desk-ink);color:var(--desk-paper)}
+.light .ops button.retry{color:var(--desk-accent-ink);background:var(--desk-accent-soft);border-color:var(--desk-accent-ring)}
+.light .ops button:hover,.light .btn:hover,.light .modes button:hover{transform:translateY(-1px);box-shadow:var(--desk-shadow)}
+.light .actions{margin-top:14px;font-size:13px;color:var(--desk-muted);gap:4px}
+.light .actions button{padding:8px 3px;font-size:14px}.light .actions button:disabled{opacity:.42;cursor:default}
+.light .actions .flag{font-size:12px}.light .action-note{font-size:12px;margin-top:12px;color:var(--desk-muted)}
+.light .origin{margin-top:22px}.light .origin .desk-fold-body{font-size:14px}.light .origin p{margin:10px 0}.light .links{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:13px;margin:13px 0}
+.light .evidence{border-left:2px solid var(--desk-accent);padding:0 0 0 13px;font-size:13px;color:var(--desk-muted);margin-top:21px}
+.light .studyref{display:inline-block;margin:13px 13px 0 0;font-size:14px}
+.light .quicknav{display:none}.light .bottom{margin-top:26px;border-top:1px solid var(--desk-line);padding:15px 0;display:flex;gap:12px 22px;flex-wrap:wrap;font-size:14px}
+.light table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}
+.light th,.light td{padding:14px 13px;vertical-align:middle;border-bottom:1px solid var(--desk-line)}.light th{font-size:13px;color:var(--desk-muted);font-weight:520}
+.light .daynum{font-variant-numeric:tabular-nums;font-weight:600}.light .weekday{font-size:13px;font-weight:450;margin-left:8px;color:var(--desk-muted)}
+.light .task{display:flex;gap:10px;align-items:baseline}.light .task+.task{margin-top:5px}.light .task a{text-decoration:none;color:var(--desk-ink)}.light .task a:hover{text-decoration:underline}
+.light .task b{color:var(--desk-accent-ink);min-width:65px;display:inline-block;font-size:13px;font-weight:600}.light .mins{font-size:13px;color:var(--desk-muted);white-space:nowrap}
+.light .examday{background:var(--desk-accent-soft)}.light .examtag{display:inline-block;color:var(--desk-accent-ink);font-weight:620;font-size:14px;margin:0 0 4px}
+.light input[type=checkbox]{appearance:auto;flex:none;align-self:flex-start;width:17px;height:17px;accent-color:var(--ok);margin:4px 0 2px}
+.light .task:has(input:checked) a{text-decoration:line-through;opacity:.62}
+.light .today{box-shadow:inset 3px 0 var(--desk-accent)}.light .today .daynum{color:var(--desk-accent-ink)}
+.light .schedule-note{margin:16px 0 0;font-size:14px;color:var(--desk-muted)}
+@media(max-width:850px){.light{width:min(680px,calc(100% - 42px))}.light .columns{grid-template-columns:1fr;gap:25px;padding-top:17px}.light .practice{position:static}
+.light .quicknav{display:flex;gap:15px;font-size:14px;align-items:center;margin-top:14px;justify-content:flex-start;flex-wrap:wrap}
+.light .quicknav a{text-decoration:none}.light .quicknav a:first-child{background:var(--desk-ink);color:var(--desk-paper);padding:8px 16px;border-radius:24px}
+.light .hero{padding:4px 0 16px;gap:18px}.light h1{font-size:34px}.light .exam{padding:4px 0 4px 16px}.light .exam strong{font-size:24px}.light .exam small{margin-left:8px}
+.light .topic .desk-fold-body{padding-left:0}.light .topic>summary{font-size:15px;min-height:52px}.light .topic>summary:after{font-size:16px}
+html{scroll-padding-top:120px}}
+@media(max-width:590px){.light{width:calc(100% - 32px)}.light .sub{font-size:14px}.light .hero{display:block}.light .exam{margin-top:12px;display:flex;flex-wrap:wrap;align-items:baseline;padding:0;border:0;gap:4px 14px}.light .exam strong{font-size:20px}.light .exam .clock{font-size:14px}.light .exam>a{margin:0 0 0 auto}
+.light .eyebrow{font-size:11px}.light .modes{gap:5px}.light .modes button{padding:9px 11px}.light h2{font-size:20px}.light .lead{font-size:14px;margin:8px 0 12px}.light .topic>summary{gap:8px}
+.light table,.light tbody,.light td,.light tr{display:block}.light thead{display:none}.light tr{padding:14px 8px;border-bottom:1px solid var(--desk-line);display:grid;grid-template-columns:1fr auto;gap:8px}.light td{padding:0;border:0}.light td:nth-child(2){grid-row:2;grid-column:1/-1}.light .task{gap:8px;font-size:14px}.light .task b{min-width:auto;margin-right:8px}.light .task+.task{margin-top:10px}.light .task a{flex:1}.light .task input{width:19px;height:19px;margin-top:2px}.light .examtag{margin-bottom:9px}.light .stemline{min-height:auto}.light .caption{font-size:12px}.light .ops button{font-size:14px;padding-inline:9px}}
+@media(max-width:380px){.light .modes button{padding:9px 8px;font-size:12px}.light .eyeline{gap:6px;font-size:12px}.light .exam>a{margin-left:0}}
+@media(max-height:760px){.light .practice{position:static}}
+@media print{html{font-size:12px}body.study-page{background:white;color:#222}body.study-page .desk-topbar,.light .bottom,.light .btn,.light .exam>a,.light .quicknav,.light .practice,.light .action-note{display:none!important}.light{width:100%;padding:0!important;margin:0!important}.light .hero{padding:0 0 8px}.light .hero h1{font-size:25px}.light .hero .sub{font-size:12px}.light table{font-size:12px}.light th,.light td{padding:6px 8px}.light .task+.task{margin-top:1px}.light .task b,.light .mins,.light .weekday,.light .examtag,.light .schedule-note{font-size:11px}.light .task input{height:11px;width:11px}.light .columns{display:block}.light tr{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 portrait;margin:12mm}}
+
+.light .source-note{font-size:12.5px;line-height:1.6;color:var(--desk-muted);margin:-5px 0 15px}.light .source-note a{white-space:nowrap;margin-left:9px;text-decoration:none}.light .source-note a:hover{text-decoration:underline}.light .back .links:empty{display:none}.light #jumps a{padding:4px 0}
+@media print{body.study-page{background:white!important}html{color-scheme:light!important}.light .hero .eyebrow{margin-top:6px}.light .hero h1{margin-top:8px}.light .task input{margin:4px 0 1px}.light th,.light td{padding-block:6.8px}}
+
+</style>
+<style id="study-desk-theme">
+/* ==========================================================================
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
+   Canonical source: med-imaging-exam/design/study-desk.css
+   Inlined into standalone offline study desks via design/apply-study-desk.py
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
+
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
+
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
+
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
+  --desk-song: var(--desk-display);
+  --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
+  --text-lg: 1.32rem;
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
+
+  /* 3. Spacing, Radii & Soft Warm Elevation */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --paper: var(--desk-paper);
+  --muted: var(--desk-muted);
+  --olive: var(--desk-accent);
+  --tint: var(--desk-fold);
+  --song: var(--desk-display);
+}
+
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
+
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
+.pleats, .fold { display: none !important; }
+
+/* Base Canvas & Typography */
+body.study-page {
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.study-page :is(h1, h2, h3, h4) {
+  color: var(--desk-ink);
+  font-family: var(--desk-display);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.study-page :is(.stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="epi-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--desk-accent-ring);
+}
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 14px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 20px 2px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
+}
+
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+:root { scroll-padding-top: 64px; }
+
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
+}
+
+.desk-back:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.975); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.975); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+  font-weight: 600;
+}
+
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 32px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
+  overflow: hidden;
+}
+
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
+}
+
+.flow-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: var(--desk-card-padding);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--desk-shadow);
+}
+
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
+  color: transparent;
+  border-radius: 5px;
+  user-select: none;
+}
+
+/* Smooth Spring Answer Unfold Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  :root { scroll-padding-top: 108px; }
+  .desk-topbar-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 10px 7px;
+  }
+  .desk-topbar-left { grid-column: 1; grid-row: 1; gap: 5px; }
+  .desk-back { flex: none; padding-inline: 5px 7px; }
+  .desk-brand-title { display: block; font-size: .95rem; white-space: normal; }
+  .desk-topbar-right { position: static; grid-column: 2; grid-row: 1; gap: 2px; }
+  .desk-topbar-center { grid-column: 1 / -1; grid-row: 2; }
+  .desk-topbar-center:empty { display: none; }
+  .desk-segment { display: flex; width: 100%; }
+  .desk-segment > :is(a, button, span) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .desk-popover { right: 10px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
+
+.desk-section-menu .desk-popover-actions { display: grid; }
+.desk-section-menu [aria-current="page"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
+@media (max-width: 540px) {
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disclosures = new WeakMap();
+  const disclosureRoots = new WeakSet();
+
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function setDetailsOpen(details, open, { animate = true } = {}) {
+    const prior = disclosures.get(details);
+    if ((prior?.open ?? details.open) === open && (animate || !prior)) return;
+    const start = details.getBoundingClientRect().height;
+    if (prior) {
+      prior.animation.cancel();
+      prior.restore();
+      disclosures.delete(details);
+    }
+    details.open = open;
+    if (!animate || reducedMotion.matches || !details.animate || !start) return;
+    const end = details.getBoundingClientRect().height;
+    if (!end || Math.abs(start - end) < 1) return;
+
+    const style = details.style;
+    const { boxSizing, height, overflow } = style;
+    const restore = () => {
+      style.boxSizing = boxSizing;
+      style.height = height;
+      style.overflow = overflow;
+    };
+    details.open = true;
+    style.boxSizing = 'border-box';
+    style.height = `${start}px`;
+    style.overflow = 'hidden';
+    const animation = details.animate({ height: [`${start}px`, `${end}px`] }, {
+      duration: open ? 290 : 210,
+      easing: open ? 'cubic-bezier(0.22, 1.08, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+    });
+    disclosures.set(details, { animation, open, restore });
+    animation.onfinish = () => {
+      if (disclosures.get(details)?.animation !== animation) return;
+      details.open = open;
+      restore();
+      disclosures.delete(details);
+    };
+  }
+
+  function wireSmoothDetails(root = document) {
+    if (disclosureRoots.has(root)) return;
+    disclosureRoots.add(root);
+    root.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const summary = event.target.closest?.('summary');
+      const details = summary?.parentElement;
+      if (!details?.matches('details') || summary !== details.querySelector(':scope > summary')
+        || event.target.closest('a, button, input, label, select, textarea, [contenteditable]')
+        || !details.animate) return;
+      if (reducedMotion.matches && !disclosures.has(details)) return;
+      event.preventDefault();
+      setDetailsOpen(details, !(disclosures.get(details)?.open ?? details.open), { animate: !reducedMotion.matches });
+    });
+  }
+
+  function revealLinkedSection(hash) {
+    if (!hash) return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details.desk-fold') && !(disclosures.get(parent)?.open ?? parent.open)) {
+        setDetailsOpen(parent, true, { animate: false });
+        changed = true;
+      }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+
+  function initShell() {
+    applyTheme(savedTheme());
+    wireSmoothDetails();
+    revealLinkedSection(location.hash);
+    window.addEventListener('hashchange', () => revealLinkedSection(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href*="#"]');
+      if (link?.pathname === location.pathname && link.origin === location.origin
+        && link.search === location.search) revealLinkedSection(link.hash);
+    });
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    wireSmoothDetails,
+    setDetailsOpen,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+</head>
+<body class="study-page" data-desk-page="dec26-y" data-desk-kind="guide" data-desk-subject="预防医学" data-desk-title="期末轻量复习">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">期末轻量复习</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="期末三科与日程"><a data-peer href="../xigai/index.html">习概</a><a data-peer href="../psych/final.html">医学心理学</a><span aria-current="page">预防医学</span><a data-peer href="../learn/december.html">日程</a></nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="page-popover" aria-label="更多设置">⋯</button>
+      <div class="desk-popover" id="page-popover" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <span class="desk-popover-label">屏幕外观（iPad / OLED）</span>
+          <div class="desk-segment" role="group" aria-label="外观模式" style="width:100%;justify-content:space-between">
+            <button type="button" data-desk-theme-choice="system" aria-pressed="true" style="flex:1">跟随</button>
+            <button type="button" data-desk-theme-choice="light" aria-pressed="false" style="flex:1">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark" aria-pressed="false" style="flex:1">暖炭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="light">
+<div class="hero">
+<div><div class="eyebrow">期末复习　/　2026 年 12 月</div><h1>预防医学</h1><p class="sub">先找暴露和疾病阶段，再从题干挑出能区分选项的线索。</p></div>
+<div class="exam"><div><strong>12.29</strong><small>周二<span data-private="seat"></span></small></div><span class="clock">12:30–14:00</span><a data-peer href="../learn/december.html">查看日程 →</a></div>
+</div>
+<div class="quicknav"><a href="#practice">自测 12 张 ↓</a><a href="#outline">复习大纲</a><a href="#sources">看出处</a></div>
+<div class="columns"><div id="outline">
+<div class="sectionhead"><h2>大纲与重点</h2><span class="caption">6 节 · 每节 2 张卡</span></div>
+<p class="lead">按主考点重分 77 道作业，食品安全与食物中毒 36 题、营养 33 题、绪论与预防 8 题。另两份作业标题都点到环卫。</p>
+<p class="source-note">OCS 作业 1 份有题干 · 2 份仅见标题<a href="#sources" class="src-link">11 月 17 日记录 ↘</a></p>
+<div class="topics"><details class="desk-fold topic" id="topic-1" open>
+<summary><span class="num">01</span><span>三级预防的时间线</span></summary>
+<div class="desk-fold-body"><p class="clue">把措施放到发病前、早期发现、确诊后减损三个位置。</p><p>控制病因或危险因素，属于一级。对尚无明显症状者早发现、早诊断、早治疗，属于二级。已经患病时防止并发症、失能并促进康复，属于三级。先判断措施的目的。</p><p>填空要对上旧卷用词。预防医学的对象包括个体和确定的群体。第一级叫病因预防，第二级叫临床前预防，第三级叫临床预防。若题干强调筛查，重点识别早发现。</p>
+<div class="line"><span class="source">作业第 16、24、38、45、46、69、70、76 题</span><button data-practice="1">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-2">
+<summary><span class="num">02</span><span>营养评价与蛋白质互补</span></summary>
+<div class="desk-fold-body"><p class="clue">先判断题目问人群需要、个人参考、摄入上限，还是食物质量。</p><p>EAR 是平均需要量，大致满足同组半数个体。RNI 是推荐摄入量，覆盖同组绝大多数健康个体。资料不足以制定 EAR 和 RNI 时可用 AI，即适宜摄入量。UL 是可耐受最高摄入量。</p><p>评价蛋白质看含量、消化吸收和利用。利用率受必需氨基酸比例限制，谷豆搭配可以互补。多选时从食物搭配、营养平衡、加工方式、卫生安全分别检查。</p>
+<div class="line"><span class="source">作业第 30、35、41、51、59、64 题</span><button data-practice="2">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-3">
+<summary><span class="num">03</span><span>食物中毒的鉴别线索</span></summary>
+<div class="desk-fold-body"><p class="clue">把食品、主要表现和机制连起来。单一食物名称常常不够。</p><p>海产品后群体腹痛腹泻，题库常指向副溶血性弧菌。鱼类后很快潮红、头痛，先想到组胺。自制发酵食品后出现复视、吞咽困难、肌无力，题目更指向肉毒毒素。</p><p>亚硝酸盐能使血红蛋白中的二价铁氧化为三价铁，形成高铁血红蛋白，影响携氧。区分食物中毒题和普通胃肠炎题时，要回头找共同暴露。</p>
+<div class="line"><span class="source">作业第 5、7、9、20、26、29、40、50、56 题</span><button data-practice="3">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-4">
+<summary><span class="num">04</span><span>环境卫生与暴露途径</span></summary>
+<div class="desk-fold-body"><p class="clue">由污染源追到接触途径，再比较不同人群的暴露。</p><p>举例分析村庄饮水问题。先问水中哪种成分异常，再问哪些人长期饮用、持续多久。按水源和居住时间分组比较，比单看某村总人数更有解释力。</p><p>大纲同时列出碘缺乏和地方性氟中毒。区分必需元素摄入不足与长期过量暴露。评价风险还要看剂量、时间、易感性，不能从检出某物质直接推出发病。</p>
+<div class="line"><span class="source">第四章作业、营养＋环卫期中标题｜大纲第 6–7 页</span><button data-practice="4">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-5">
+<summary><span class="num">05</span><span>共同暴露与事件调查</span></summary>
+<div class="desk-fold-body"><p class="clue">从同餐发病到锁定可疑菜品，关键是找到可比的分母。</p><p>同一时间段内多人出现相似表现，先确定病例范围，列出时间、地点、人群和共同进食史。逐项比较吃过与没吃过某道菜的人群罹患率，再结合潜伏期、食品与检验资料判断。</p><p>病因分类和发病机制是两种问法。前者常分细菌性、真菌及其毒素、动物性、植物性、化学性。题干若限定细菌性，再分感染型、毒素型、混合型。</p>
+<div class="line"><span class="source">作业第 8、25、34、37、63、73、75 题｜第十四章</span><button data-practice="5">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-6">
+<summary><span class="num">06</span><span>职业防护与行为干预</span></summary>
+<div class="desk-fold-body"><p class="clue">先找危险因素在哪个环节能被改变。</p><p>作业场所粉尘可从源头减尘、过程密闭和通风、个人防护等环节干预。职业健康检查用于早期发现损害，康复用于减少失能。把各措施放回三级预防。</p><p>戒烟咨询的 5A 顺序为询问、建议、评估意愿、帮助、安排随访。大纲末尾另列身体活动、医院安全、卫生系统与医保，时间够再核对课堂要求。</p>
+<div class="line"><span class="source">学习通第五、七、十五章｜大纲第 5、7–9 页</span><button data-practice="6">练这两张 →</button></div></div></details></div>
+<a class="studyref" href="quiz.html">OCS 作业原题 · 77 题 ↗</a><a class="studyref" href="index.html">章节与学时 ↗</a>
+<p class="evidence">OCS《第一章、第六章作业》共 77 题，57 单选、10 多选、10 填空。另有第四章作业和营养＋环卫期中测试的标题，尚未核到这两份题干。</p>
+<details class="desk-fold origin" id="sources"><summary>资料与出处</summary><div class="desk-fold-body"><p><strong>预防医学</strong></p><p>作业记录按 11 月 17 日快照。课件章号与教材章号不同，以下以学习通为准。理论和实验大纲封面标注临床医学，作为范围参考。没有把题量折算为期末分值。卡片按考点改编，旧卷填空以原题库为准。</p><div class="links"><a href="quiz.html">OCS 作业原题 · 77 题</a><a href="index.html">章节与学时</a><a href="environment.html">环境卫生补练</a><a href="https://ods.od.nih.gov/HealthInformation/nutrientrecommendations/">营养参考值 · NIH</a><a href="https://www.cdc.gov/foodborne-outbreaks/php/confirming-cause/index.html">食源性暴发线索 · CDC</a><a href="https://www.cdc.gov/foodborne-outbreaks/outbreak-basics/investigation-steps.html">暴发调查 · CDC</a></div></div></details>
+</div><section class="practice" id="practice" tabindex="-1" aria-labelledby="ptest">
+<div class="sectionhead"><h2 id="ptest">自测卡片</h2><span id="known" class="score"></span></div>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div class="modes" role="group" aria-label="选择练习范围">
+<button data-mode="all">全套</button><button id="unitmode" data-mode="unit">本节</button><button data-mode="review" id="review-label">待回练</button><button data-mode="quick">考前四张</button>
+</div>
+<div class="sheet">
+<div aria-live="polite" aria-atomic="true">
+<div id="question"><div class="eyeline"><span id="sect" class="sect"></span><span id="pos" class="pos"></span></div>
+<h3 id="stem" class="stemline"></h3>
+<div id="reveal-area"><p id="hint" class="caption"></p><div class="ops"><button class="primary" id="reveal" aria-controls="back">查看答案与思路</button></div></div>
+<div id="back" class="back" hidden><strong id="answer"></strong><p id="why"></p><small id="cite" class="source"></small><div id="jumps" class="links"></div></div>
+<div id="rate" class="ops" hidden><button class="retry" id="retry">还不稳</button><button class="primary" id="yes">已掌握 →</button></div>
+</div>
+<div id="round" hidden><h3 id="end-heading"></h3><p id="end-note" class="lead"></p><div class="ops"><button id="reset-round">再来一轮</button><button id="again-btn" class="primary"></button></div></div></div>
+<div class="actions"><button id="prev">← 上一张</button><span class="flag" id="flag"></span><button id="next">下一张 →</button></div></div>
+<p class="action-note" id="storage">点“还不稳”加入回练。进度保存在这台设备的当前浏览器。</p>
+</section></div>
+<footer class="bottom"><a data-peer href="../xigai/index.html">习概</a><a data-peer href="../psych/final.html">医学心理学</a><a data-peer href="../learn/december.html">15 天日程</a></footer>
+</main>
+<script type="application/json" id="deck-data">{"routes":[[["作业第 46 题","quiz.html#q-46"],["作业第 45 题","quiz.html#q-45"]],[["作业第 69 题","quiz.html#q-69"],["作业第 70 题","quiz.html#q-70"],["作业第 76 题","quiz.html#q-76"]],[["作业第 35 题","quiz.html#q-35"],["作业第 51 题","quiz.html#q-51"]],[["作业第 41 题","quiz.html#q-41"],["作业第 59 题","quiz.html#q-59"]],[["作业第 40 题","quiz.html#q-40"],["作业第 20 题","quiz.html#q-20"],["作业第 29 题","quiz.html#q-29"]],[["作业第 50 题","quiz.html#q-50"]],[],[],[["作业第 34 题","quiz.html#q-34"],["作业第 37 题","quiz.html#q-37"]],[["作业第 73 题","quiz.html#q-73"],["作业第 75 题","quiz.html#q-75"]],[["作业第 76 题","quiz.html#q-76"]],[]],"id":"y","quick":[1,3,5,7],"units":[{"name":"三级预防的时间线","cards":[["半","在社区控烟、为无症状人群做血糖筛查、对确诊患者开展防残康复，分别对应哪一级？","依次为一级、二级、三级预防。","第一项减少危险暴露，第二项提前发现异常，第三项降低已有疾病的后果。看干预发生的阶段和目的。","作业第 45、46、69、70、76 题"],["桶","题干写“处于临床前期”和“已经出现疾病，防止失能”。按作业填空分别补哪两个别名？","二级填临床前预防，三级填临床预防。","先后次序差一个“前”字。再补上第一级的病因预防，就能从自然史直接检索三个名称。","作业第 69、70、76 题"]]},{"name":"营养评价与蛋白质互补","cards":[["半","把 UL 当作每天努力达到的推荐值，错在哪里？如果只有证据估计适宜摄入量，该认哪个缩写？","UL 表示摄入上限。适宜摄入量对应 AI。","日常推荐水平看 RNI，上限提示过量风险。作业第 51 题的排除项是生理需要量 PR。","作业第 35、51 题，理论大纲第 5 页"],["半","两份膳食蛋白质总量相近，为什么谷类搭配豆类可能更有利于蛋白质利用？","必需氨基酸组成可以互补，减轻限制性氨基酸不足的影响。","把合成蛋白质想成按比例组装。单独增加已经充足的原料，也补不上短缺的那一种。","作业第 30、41、59 题"]]},{"name":"食物中毒的鉴别线索","cards":[["半","都是餐后不适，甲吃鱼后很快潮红、头痛，乙吃自制豆酱后复视、肌无力。分别优先联想到什么？","甲联想到组胺，乙联想到肉毒毒素。","甲的线索是潮红一类表现，乙的线索是神经肌肉受累。若换成海鲜聚餐后多人腹痛腹泻，再考虑副溶血性弧菌。","作业第 9、20、26、29、40、56 题"],["半","题干给出高铁血红蛋白增加和缺氧，最有区分度的食品相关因素是什么？","亚硝酸盐。","血红蛋白中的铁被氧化，携氧受到影响。看到“高铁”先想铁的价态变化。","作业第 50 题"]]},{"name":"环境卫生与暴露途径","cards":[["半","两个村儿童的牙釉质改变分布不同。怀疑饮水型地方性氟中毒，应先比较什么？","比较饮用水氟水平及牙齿发育期间实际饮用史。","从水源到摄入再到发育时段，逐层核实暴露。仅凭牙面改变或一次测水，无法确认因果。","环卫作业仅见标题，按大纲 6.3 改编"],["半","同一种污染物在河水中检出，居民健康风险就一定相同吗？说出两个还需比较的条件。","未必。可比较实际接触途径、剂量、持续时间和易感性。","例如使用不同水源的住户可能暴露不同。先辨认危害，再评估接触，最后解释风险。","大纲 6.2、6.4 与环境污染事件案例"]]},{"name":"共同暴露与事件调查","cards":[["半","吃过某菜的 40 人中 12 人发病，没吃过的 60 人中 3 人发病。两组罹患率和比值是多少？","30% 和 5%，前者为后者的 6 倍。","先各用本组总人数作分母。差异提示值得追查该菜，还要检查共同食用的其他菜品等因素。数字为自编。","作业第 34、37 题，实验大纲食物中毒案例"],["桶","“细菌性、动物性、植物性”和“感染型、毒素型、混合型”能否放进同一组填空？","不能。前一组按病因举例，后一组在细菌性食物中毒内部按机制分。","先圈题干限定词。题目只问三种机制，就在细菌性这一类中往下分。","作业第 63、73、75 题"]]},{"name":"职业防护与行为干预","cards":[["半","湿式作业减少粉尘、对接触人员做早期检查、对已患病者开展康复，分别在干预哪一段？","控制暴露、早期发现、减少失能，依次是一、二、三级。","职业卫生沿用同一条自然史。工程控制改变工作环境，健康检查主要识别已出现的早期异常。","理论大纲第 7 页，作业第 69、70、76 题迁移"],["桶","戒烟 5A 中，给出明确建议后，下一步和最后一步各是什么？","下一步评估戒烟意愿，最后安排随访。","询问 Ask、建议 Advise、评估 Assess、帮助 Assist、随访 Arrange。意愿会影响随后提供什么帮助。","理论大纲第 5 页 · 行为干预与控烟"]]}]}</script>
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const root='study-desk:dec26:';
+  function read(k, fallback) {
+    try { return JSON.parse(localStorage.getItem(root+k)) ?? fallback; } catch { return fallback; }
+  }
+  function save(k,v) {
+    try { localStorage.setItem(root+k,JSON.stringify(v)); }
+    catch { $('#storage').textContent='当前浏览器不允许保存，记录仅本次打开有效。'; }
+  }
+  const privateData = new URLSearchParams(location.hash.slice(1));
+  for (const key of ['room','seat']) {
+    let value=privateData.get(key);
+    try {
+      if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(root+key,value);
+      else value=sessionStorage.getItem(root+key);
+    } catch {}
+    if (/^\d{1,8}$/.test(value)) {
+      $$('[data-private="'+key+'"]').forEach(el=>el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value);
+      $$('a[data-peer]').forEach(el=>{
+        const u=new URL(el.href);
+        const hash=new URLSearchParams(u.hash.slice(1));
+        hash.set(key,value);
+        u.hash=hash;
+        el.href=u.href;
+      });
+    }
+  }
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',year:'numeric'}).format(new Date());
+  if ($('#calendar')){
+    const tasks=$$('[data-task]'), progress=()=>$('#progress').textContent=tasks.filter(x=>x.checked).length+' / '+tasks.length+' 项';
+    for(const box of tasks){
+      const k='task:'+box.dataset.task;
+      box.checked=!!read(k,false);
+      box.onchange=()=>{save(k,box.checked);progress()};
+    }
+    progress();
+    $('[data-date="'+today+'"]')?.classList.add('today');
+    $('#print').onclick=()=>window.print();
+    return;
+  }
+  const d=JSON.parse($('#deck-data').textContent), key='cards:'+d.id;
+  const cards=d.units.flatMap((u,i)=>u.cards.map((c,j)=>({id:i*2+j+1,unit:i+1,name:u.name,tag:c[0],q:c[1],a:c[2],why:c[3],src:c[4]})));
+  let marks=read(key,{}), mode, queue, index, unit=1, revealed=false;
+  const again=()=>cards.filter(c=>marks[c.id]==='again');
+  const modes=$$('[data-mode]');
+  const num=n=>String(n).padStart(2,'0');
+  function stats(){
+    const n=cards.filter(c=>marks[c.id]==='yes').length;
+    $('#known').textContent='已掌握 '+n+' / '+cards.length;
+    $('#review-label').textContent='待回练 '+again().length;
+    $('#meter').replaceChildren(...cards.map(c=>{
+      const el=document.createElement('i');
+      el.className=marks[c.id]||'';
+      return el;
+    }));
+  }
+  function paint(){
+    stats();
+    const c=queue[index];
+    revealed=false;
+    $('#back').hidden=true;
+    $('#rate').hidden=true;
+    $('#reveal-area').hidden=!c;
+    $('#question').hidden=!c;
+    $('#round').hidden=!!c;
+    $('#prev').disabled=index===0;
+    $('#next').disabled=!c;
+    $('#next').textContent=index===queue.length-1?'结束本轮 →':'下一张 →';
+    $('#flag').textContent='';
+    if(!c) {
+      const n=again().length;
+      $('#end-heading').textContent=queue.length?'本轮结束':'暂时没有待回练卡';
+      $('#end-note').textContent=queue.length?'本轮掌握 '+queue.filter(t=>marks[t.id]==='yes').length+' / '+queue.length+' 张。'+(n?'全套还有 '+n+' 张需要再想想。':'可以合上卡片，试着复述这一节。'):'点“还不稳”即可加入回练。也可以直接抽四张。';
+      $('#again-btn').textContent=n?'只练待回练':'考前四张';
+      $('#again-btn').onclick=()=>start(n?'review':'quick');
+      $('#reset-round').hidden=!queue.length;
+      return;
+    }
+    $('#pos').textContent=num(index+1)+' / '+num(queue.length);
+    $('#sect').textContent=num(c.unit)+'  '+c.name;
+    $('#stem').textContent=c.q;
+    $('#answer').textContent=c.a;
+    $('#why').textContent=c.why;
+    $('#cite').textContent=c.src;
+    $('#jumps').replaceChildren(...d.routes[c.id-1].map(([title,url])=>{
+      const a=document.createElement('a');
+      a.textContent=title+' ↗';a.href=url;
+      a.target='_blank';a.rel='noopener noreferrer';
+      return a;
+    }));
+    $('#flag').textContent=marks[c.id]==='yes'?'已掌握':marks[c.id]==='again'?'待回练':'未自评';
+    $('#hint').textContent=c.tag==='桶'?'先说准关键词，再核对。':'先给结论，再说一条判断依据。';
+  }
+  function start(m, u=unit) {
+    unit=u; mode=m;
+    queue=mode==='review'?again():mode==='quick'?d.quick.map(id=>cards[id-1]):mode==='unit'?cards.filter(c=>c.unit===unit):cards.slice();
+    index=0;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+    $('#unitmode').textContent='第 '+num(unit)+' 节';
+    paint();
+  }
+  function focusCard(){
+    $('#practice').scrollIntoView({block:'start',behavior:'instant'});
+    $('#practice').focus({preventScroll:true});
+  }
+  function move(step) {
+    index=Math.max(0,Math.min(queue.length,index+step));
+    paint();
+    if($('#practice').getBoundingClientRect().top<0)focusCard();
+  }
+  function reveal() {
+    if(!queue[index])return;
+    revealed=true;
+    $('#back').hidden=false;
+    $('#rate').hidden=false;
+    $('#reveal-area').hidden=true;
+    if ($('#rate').getBoundingClientRect().bottom>innerHeight) $('#rate').scrollIntoView({block:'nearest'});
+  }
+  function grade(value) {
+    if(!revealed||!queue[index])return;
+    marks[queue[index].id]=value;
+    save(key,marks);
+    move(1);
+  }
+  $('#reveal').onclick=reveal;
+  $('#yes').onclick=()=>grade('yes');
+  $('#retry').onclick=()=>grade('again');
+  $('#prev').onclick=()=>move(-1);
+  $('#next').onclick=()=>move(1);
+  $('#reset-round').onclick=()=>start(mode);
+  modes.forEach(b=>b.onclick=()=>start(b.dataset.mode));
+  $$('[data-practice]').forEach(b=>b.onclick=()=>{start('unit',Number(b.dataset.practice));focusCard()});
+  const preset=new URLSearchParams(location.search);
+  const sel=Number(preset.get('unit'));
+  const initial=Number.isInteger(sel)&&sel>0&&sel<=d.units.length?sel:1;
+  const m=preset.get('mode');
+  $$('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true}));
+  const selected=m==='quick'?'quick':m==='review'?(again().length?'review':'all'):sel?'unit':'all';
+  start(selected,initial);
+  if(m==='review'&&!again().length)$('#storage').textContent='没有标记待回练的卡，已打开全套。';
+  const current=$('#topic-'+initial);
+  if(sel||m) {
+    $$('.topic').forEach(t=>t.open=(t===current&&!!sel));
+    if (m)requestAnimationFrame(focusCard);
+    else if (initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
+  }
+  $$('.topic').forEach((node,i)=>node.addEventListener('toggle',()=>{
+    if(!node.open)return;
+    unit=i+1;
+    if(mode==='unit')start('unit',unit);
+    else $('#unitmode').textContent='第 '+num(unit)+' 节';
+  }));
+  addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('button,summary,a,input,select,textarea')||!$('#page-popover').hidden)return;
+    if(e.key==='ArrowRight')move(1);
+    else if(e.key==='ArrowLeft')move(-1);
+    else if(e.key===' '&&!revealed&&queue[index])reveal();
+    else if(e.key==='1'&&revealed)grade('again');
+    else if(e.key==='2'&&revealed)grade('yes');
+    else return;
+    e.preventDefault();
+  });
+})();
+
+</script>
+</body>
+</html>
