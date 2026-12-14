@@ -11,12 +11,13 @@
 *{box-sizing:border-box}
 body{margin:0}
 html{scroll-padding-top:76px}
-.light{width:min(728px,calc(100% - 44px));margin:clamp(24px,6vh,70px) auto 56px}
+.light{width:min(728px,calc(100% - 44px));margin:clamp(24px,6vh,70px) auto 56px;overflow-anchor:none}
 .light [hidden]{display:none!important}
 .light :is(a,button){font:inherit;cursor:pointer;color:var(--desk-accent-ink);text-underline-offset:4px}
 .light button{padding:0;border:0;background:none;line-height:1.45}
 .light a:hover,.light .text:hover{text-decoration:underline}
 .light .practice:focus{outline:none}
+.light [role=tabpanel]:focus-visible{outline:2px solid var(--desk-accent-ring);outline-offset:5px;border-radius:var(--radius-md)}
 .light .flow-meta-bar{padding:0 3px;margin:0 0 14px}
 .light .flow-counter{font-size:15px;font-weight:560}
 .light button.flow-filter-chip{
@@ -65,7 +66,13 @@ html{scroll-padding-top:76px}
 .light #round h2{margin:0;font-size:22px;font-weight:570}
 .light #round p{color:var(--desk-muted);font-size:14px;margin:8px 0}
 .light #round #again-btn{color:var(--desk-accent-ink);background:var(--desk-accent-soft);padding-inline:16px}
-.light #outline{margin-top:26px}
+.light details#outline{margin-top:26px}
+.light .syllabus .desk-fold-body{font-size:15px}
+.light .syllabus>.flow-stem{font-size:21px;margin-bottom:8px}
+.light .syllabus>.desk-fold-body>p{margin:0 0 20px}
+.light .syllabus .topics{background:var(--desk-paper);border:1px solid var(--desk-line);border-radius:var(--radius-md);padding:0 18px}
+.light .syllabus .topic:first-child{border-top:none}
+.light .syllabus .topic>.desk-fold-body{padding-inline:0}
 .light .desk-fold{font-size:15px}
 .light .desk-fold-body{color:var(--desk-ink-secondary)}
 .light .topic{margin:0;border:0;border-top:1px solid var(--desk-line);border-radius:0}
@@ -92,6 +99,37 @@ html{scroll-padding-top:76px}
   .light .topic>summary{font-size:14px;gap:6px}
 }
 @media(max-width:360px){.light button.primary,.light button.retry{padding-inline:8px}.light .flow-stem{font-size:19px}}
+
+/* The capsule follows selection. It never covers a link or owns focus. */
+#subject-tabs{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;width:210px;max-width:100%;touch-action:manipulation
+}
+#subject-tabs::before{
+  content:"";position:absolute;pointer-events:none;inset:3px auto 3px 3px;width:calc(50% - 3px);
+  background:var(--desk-paper);border-radius:var(--radius-pill);box-shadow:var(--desk-shadow-xs)
+}
+#subject-tabs.on-outline::before{transform:translateX(100%)}
+#subject-tabs [role=tab]{position:relative;min-height:34px;line-height:1.3}
+#subject-tabs [aria-selected=true]{color:var(--desk-ink);font-weight:620}
+@media(max-width:680px){
+  #subject-tabs{width:100%}
+  #subject-tabs [role=tab]{min-height:36px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #subject-tabs::before{transition:transform 245ms cubic-bezier(.22,1.07,.36,1)}
+  #subject-tabs [role=tab]:active,.light .text:active,.light [data-practice]:active{transform:scale(.975)}
+  .light :is(.text,[data-practice]){transition:transform .18s var(--desk-spring-press)}
+  .light #filter-toggle span{transition:transform .19s var(--desk-ease-out)}
+  .light #filter-toggle[aria-expanded=true] span{transform:rotate(180deg)}
+  .light #sheet,.light .flow-explain{animation:recall-arrive .19s var(--desk-ease-out) both}
+  @keyframes recall-arrive{from{opacity:.74;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  .light *,.light *::before,.light *::after,#subject-tabs *,#subject-tabs::before{
+    animation:none!important;transition:none!important
+  }
+}
 </style>
 <!-- /december -->
 <style id="study-desk-theme">
@@ -1752,7 +1790,10 @@ body.study-page {
       <span class="desk-brand-title">习概</span>
     </div>
     <div class="desk-topbar-center">
-      <nav class="desk-segment" aria-label="学科内切换"><span aria-current="page">自测卡</span><a href="#outline">专题大纲</a></nav>
+      <nav class="desk-segment" role="tablist" aria-label="习概" id="subject-tabs">
+        <a id="practice-tab" role="tab" aria-selected="true" aria-controls="practice" href="#practice">自测卡</a>
+        <a id="outline-tab" role="tab" aria-selected="false" aria-controls="outline" href="#outline" tabindex="-1">专题大纲</a>
+      </nav>
     </div>
     <div class="desk-topbar-right">
       <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换日间或 OLED 夜间模式">☾</button>
@@ -1772,7 +1813,7 @@ body.study-page {
   </div>
 </header>
 <main class="light">
-<section class="practice" id="practice" tabindex="-1" aria-label="自测卡">
+<section class="practice" id="practice" role="tabpanel" tabindex="0" aria-labelledby="practice-tab">
 <div class="flow-meta-bar">
 <span id="sect" class="flow-counter"></span>
 <button class="flow-filter-chip" id="filter-toggle" aria-controls="filter-drawer" aria-expanded="false">换一组 <span aria-hidden="true">▾</span></button>
@@ -1801,8 +1842,8 @@ body.study-page {
 <div class="meta"><span id="resume-msg" hidden>已接续上次</span><button id="undo" class="text" hidden>撤销上次自评</button></div>
 <div id="storage-alert" role="status" hidden></div>
 </section>
-<details class="desk-fold" id="outline">
-<summary>大纲与重点</summary>
+<section class="syllabus" id="outline" role="tabpanel" tabindex="0" aria-labelledby="outline-tab" hidden>
+<h1 class="flow-stem">专题大纲</h1>
 <div class="desk-fold-body"><p>先分清两组布局和两步走，再用一段材料把发展、民生与制度保障串起来。</p><div class="topics"><details class="desk-fold topic" id="topic-1">
 <summary><span class="num">01</span><span>新时代与理论体系</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">先理清时代课题，再区分理论、方略和成就。</p><p>国内看中华民族伟大复兴战略全局，国际看世界百年未有之大变局。两者交织，要求立足中国实际回答新时代怎样坚持和发展中国特色社会主义。社会主要矛盾的两端是美好生活需要与发展不平衡不充分。</p><p>数字可用三个问题记。理论明确了什么，对应十个明确。实践怎样做，对应十四个坚持。取得什么成果，对应十三个方面成就。六个必须坚持讲方法，分别是人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下。</p>
@@ -1825,7 +1866,7 @@ body.study-page {
 <summary><span class="num">07</span><span>材料题的三句话</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">先用题干事实定位问题，再写原理和落地措施。</p><p>例如县域医疗资源集中在城区。乡镇居民就医不便，反映公共服务供给不均衡。坚持以人民为中心，可通过县乡协作、人员下沉改善基层服务，再看居民能否更方便地获得服务。</p><p>检查每句有没有用到材料。原理回答为什么，措施要有执行主体和动作，成效要能回到题干中的困难。</p>
 <div class="line"><span class="source">专题三、四、七 · 综合运用</span><button data-practice="7">看这一节 →</button></div></div></details></div></div>
-</details>
+</section>
 <details class="desk-fold" id="sources"><summary>资料与出处</summary><div class="desk-fold-body">
 <p><strong>习近平新时代中国特色社会主义思想概论</strong></p>
 <p>11 月 17 日 OCS 作业快照为 0 份。按学习通专题重点编写自测。</p>
@@ -1973,6 +2014,37 @@ const DecemberDesk = (() => {
   const validUnit=u=>Number.isInteger(u) && u>0 && u<=deck.units.length;
   const modes=all('[data-mode]');
   const sections=all('.topic');
+  const tabs=all('#subject-tabs [role="tab"]');
+  const practice=$('#practice'), outline=$('#outline');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const effects=new Map();
+  // Paint the new state first. A cancelled animation never owns any UI state.
+  function enter(node,x=0,y=0){
+    effects.get(node)?.cancel();
+    effects.delete(node);
+    if(reduce.matches || !node.animate || !node.getClientRects().length)return;
+    const animation=node.animate([
+      {opacity:.77,transform:'translate('+x+'px,'+y+'px)'},
+      {opacity:1,transform:'none'}
+    ],{duration:185,easing:'cubic-bezier(.2,.78,.25,1)'});
+    effects.set(node,animation);
+    animation.onfinish=animation.oncancel=()=>{
+      if(effects.get(node)===animation)effects.delete(node);
+    };
+  }
+  function stopMotion(){
+    for(const animation of effects.values())animation.cancel();
+    effects.clear();
+  }
+  reduce.addEventListener?.('change',stopMotion);
+  addEventListener('pagehide',stopMotion);
+  // Stop a pending shared disclosure animation before resetting a card. Otherwise
+  // its finish callback can reopen a textarea or explanation on the next card.
+  function settle(node,open){
+    if(!node.matches('details'))return;
+    if(window.StudyDeskShell?.setDetailsOpen)window.StudyDeskShell.setDetailsOpen(node,open,{animate:false});
+    else node.open=open;
+  }
   let marks={}, history={}, round, currentUnit=1, revealed=false, undo;
   function refreshRatings(){
     marks=desk.read(marksKey,{});
@@ -2085,8 +2157,8 @@ const DecemberDesk = (() => {
     const c=card(ids[index]);
     revealed=false;
     $('#draft').value='';
-    $('#note-panel').open=false;
-    $('#compare').open=false;
+    settle($('#note-panel'),false);
+    settle($('#compare'),false);
     $('#back').hidden=$('#rate').hidden=true;
     $('#reveal').setAttribute('aria-expanded','false');
     $('#reveal-area').hidden=$('#question').hidden=!c;
@@ -2100,6 +2172,8 @@ const DecemberDesk = (() => {
     $('#pos').textContent=c?(index+1)+' / '+ids.length:'';
     $('#sect').textContent=c?c.name:label();
     if(!c){end();return;}
+    currentUnit=c.unit;
+    $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
     // A single cue comes first. Original cards and source pointers stay intact.
     const short=prompts[c.id-1];
     const [question,answer,why]=short || [c.q,c.a,c.why];
@@ -2123,6 +2197,7 @@ const DecemberDesk = (() => {
   function drawer(open){
     $('#filter-drawer').hidden=!open;
     $('#filter-toggle').setAttribute('aria-expanded',String(open));
+    if(open)enter($('#filter-drawer'),0,-4);
   }
   $('#filter-toggle').onclick=()=>drawer($('#filter-drawer').hidden);
   function begin(mode,unit=currentUnit,fresh=false){
@@ -2151,22 +2226,43 @@ const DecemberDesk = (() => {
     if(mode==='unit')currentUnit=unit;
     modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
+    // A bare course URL can open today's lesson or resume a previous group.
+    // Keep only its identity in history, never answers, notes or personal details.
+    const h=window.history;
+    const route=h.state?.deskRound;
+    if(route?.mode!==mode || route.unit!==selected || route.course!==id){
+      try{h.replaceState({...h.state,deskRound:{course:id,mode,unit:selected}},'');}catch{}
+    }
     paint();
   }
-  // Update the deep link when a learner changes sections inside a dated task.
-  // Keep room/seat fragments intact. Some file:// browsers restrict replaceState.
+  function rememberURL(){
+    try{
+      const visit=window.StudyDeskShell?.getLastVisit?.();
+      if(visit?.pageId===document.body.dataset.deskPage){
+        localStorage.setItem('study-desk:last-visit:v3',JSON.stringify({...visit,href:location.href}));
+      }
+    }catch{}
+  }
+  function address(url,push=false){
+    if(location.href===url.href)return;
+    try{
+      const h=window.history;
+      if(push)h.pushState(h.state,'',url);
+      else h.replaceState(h.state,'',url);
+      rememberURL();
+    }catch{} // Some standalone file viewers limit history updates.
+  }
+  function sectionHash(hash){
+    return /^#(?:outline|practice|topic-\d+|sources)$/.test(hash);
+  }
   function activate(mode,unit=currentUnit,fresh=false){
     const url=new URL(location.href);
     const code={planned:'review',review:'weak'}[mode]||mode;
     url.search=mode==='unit'?'unit='+unit:'mode='+code;
-    try{
-      window.history.replaceState(window.history.state,'',url);
-      const visit=window.StudyDeskShell?.getLastVisit?.();
-      if(visit?.pageId===document.body.dataset.deskPage){
-        localStorage.setItem('study-desk:last-visit:v3',JSON.stringify({...visit,href:url.href}));
-      }
-    }catch{}
+    if(sectionHash(url.hash))url.hash='';
+    address(url);
     begin(mode,unit,fresh);
+    enter($('#sheet'),0,5);
   }
   function focusCard(){
     $('#practice').scrollIntoView({block:'start'});
@@ -2178,7 +2274,8 @@ const DecemberDesk = (() => {
     round.index=Math.max(0,Math.min(max,round.index+step));
     persist();
     paint();
-    if($('#practice').getBoundingClientRect().top<60)focusCard();
+    enter($('#sheet'),step*7,0);
+    if(practice.getBoundingClientRect().top<$('.desk-topbar').getBoundingClientRect().bottom)focusCard();
   }
   function reveal(){
     if(!round.ids[round.index])return;
@@ -2187,7 +2284,11 @@ const DecemberDesk = (() => {
     $('#back').hidden=false;
     $('#rate').hidden=false;
     $('#reveal-area').hidden=true;
-    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#back').scrollIntoView({block:'start'});
+    if($('#rate').getBoundingClientRect().bottom>innerHeight){
+      const top=$('#back').getBoundingClientRect().top-$('.desk-topbar').getBoundingClientRect().bottom-12;
+      const needed=$('#rate').getBoundingClientRect().bottom-innerHeight+16;
+      window.scrollBy(0,Math.max(0,Math.min(top,needed)));
+    }
   }
   function grade(value){
     const n=round.ids[round.index];
@@ -2239,27 +2340,87 @@ const DecemberDesk = (() => {
     if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])drawer(false);
     else activate(b.dataset.mode);
   });
+  // Only the local two-panel subject is a tablist. The other subjects use
+  // ordinary same-course page links and a working anchor to the current card.
+  function displayPanel(showOutline,animate=true){
+    if(!tabs.length)return;
+    const changed=practice.hidden!==showOutline;
+    if(changed)stopMotion();
+    practice.hidden=showOutline;
+    outline.hidden=!showOutline;
+    for(const tab of tabs){
+      const active=tab.getAttribute('aria-controls')===(showOutline?'outline':'practice');
+      tab.tabIndex=active?0:-1;
+      tab.setAttribute('aria-selected',String(active));
+    }
+    $('#subject-tabs').classList.toggle('on-outline',showOutline);
+    if(changed && animate)enter(showOutline?outline:practice,showOutline?6:-6);
+  }
+  function navigate(showOutline){
+    const url=new URL(location.href);
+    if(showOutline)url.hash='outline';
+    else if(sectionHash(url.hash))url.hash='practice';
+    const changed=tabs.length && practice.hidden!==showOutline;
+    address(url,changed);
+    displayPanel(showOutline);
+    if(!showOutline)settle(outline,false);
+    settle($('#sources'),false);
+    window.scrollTo(0,0);
+  }
+  for(const el of all('nav.desk-segment a[href="#practice"],#outline-tab')){
+    el.addEventListener('click',event=>{
+      if(event.button!==0 || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey)return;
+      event.preventDefault();
+      navigate(el.id==='outline-tab');
+      if(!tabs.length)practice.focus({preventScroll:true});
+    });
+  }
+  tabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    const target={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,
+      Home:0,End:tabs.length-1,' ':index}[event.key];
+    if(!Number.isInteger(target))return;
+    event.preventDefault();
+    event.stopPropagation();
+    tabs[target].focus({preventScroll:true});
+    navigate(target===1);
+  }));
   all('[data-practice]').forEach(b=>b.onclick=()=>{
-    activate('unit',Number(b.dataset.practice));
-    $('#outline').open=false;
+    const unit=Number(b.dataset.practice);
+    const same=round.mode==='unit' && round.unit===unit && round.ids[round.index];
+    if(same){
+      const url=new URL(location.href);
+      if(sectionHash(url.hash))url.hash='';
+      url.search='unit='+unit;
+      address(url);
+    }else activate('unit',unit);
+    displayPanel(false);
+    settle(outline,false);
     focusCard();
   });
-  function followLink(){
+  function followLink(event){
     const hash=location.hash;
-    if(hash==='#outline'||/^#topic-\d+$/.test(hash)||hash==='#sources'){
-      const target=document.getElementById(hash.slice(1));
-      if(!target)return;
-      if(hash!=='#sources')$('#outline').open=true;
-      target.open=true;
-      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
-    }
+    const target=sectionHash(hash) && document.getElementById(hash.slice(1));
+    const topic=target && target.matches('.topic');
+    displayPanel(Boolean(topic || hash==='#outline'),!!event);
+    if(topic || hash==='#outline')settle(outline,true);
+    if(target)settle(target,true);
+    if(topic || hash==='#sources' || (!tabs.length && hash==='#outline')){
+      target.scrollIntoView({block:'start'});
+    }else if(event)window.scrollTo(0,0);
+    if(event)rememberURL();
   }
-  all('a[href="#outline"]').forEach(a=>a.onclick=e=>{
-    e.preventDefault();
-    $('#outline').open=true;
-    $('#outline').scrollIntoView({block:'start'});
-  });
   addEventListener('hashchange',followLink);
+  addEventListener('popstate',event=>{
+    const route=event.state?.deskRound;
+    if(route?.course===id && validUnit(route.unit)
+       && ['unit','all','quick','planned','review'].includes(route.mode)
+       && (route.mode!==round.mode || route.unit!==round.unit)){
+      begin(route.mode,route.unit);
+    }
+    // Back can change the query without changing the hash.
+    followLink(event);
+  });
   const params=new URLSearchParams(location.search);
   const sel=Number(params.get('unit'));
   const m=params.get('mode');
@@ -2294,8 +2455,9 @@ const DecemberDesk = (() => {
   addEventListener('storage',sync);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
   addEventListener('keydown',e=>{
+    if(e.defaultPrevented || practice.hidden || e.isComposing || e.target.closest('header, #outline, #sources'))return;
     if(e.key==='Escape'&&!$('#filter-drawer').hidden){drawer(false);$('#filter-toggle').focus();return;}
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden)return;
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden||!$('#filter-drawer').hidden)return;
     if(e.key==='ArrowRight'&&!$('#next').disabled)move(1);
     else if(e.key==='ArrowLeft'&&!$('#prev').disabled)move(-1);
     else if(e.key===' '&&!e.target.closest('button')&&!revealed&&round.ids[round.index])reveal();

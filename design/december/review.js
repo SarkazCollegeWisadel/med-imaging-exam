@@ -21,6 +21,37 @@
   const validUnit=u=>Number.isInteger(u) && u>0 && u<=deck.units.length;
   const modes=all('[data-mode]');
   const sections=all('.topic');
+  const tabs=all('#subject-tabs [role="tab"]');
+  const practice=$('#practice'), outline=$('#outline');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const effects=new Map();
+  // Paint the new state first. A cancelled animation never owns any UI state.
+  function enter(node,x=0,y=0){
+    effects.get(node)?.cancel();
+    effects.delete(node);
+    if(reduce.matches || !node.animate || !node.getClientRects().length)return;
+    const animation=node.animate([
+      {opacity:.77,transform:'translate('+x+'px,'+y+'px)'},
+      {opacity:1,transform:'none'}
+    ],{duration:185,easing:'cubic-bezier(.2,.78,.25,1)'});
+    effects.set(node,animation);
+    animation.onfinish=animation.oncancel=()=>{
+      if(effects.get(node)===animation)effects.delete(node);
+    };
+  }
+  function stopMotion(){
+    for(const animation of effects.values())animation.cancel();
+    effects.clear();
+  }
+  reduce.addEventListener?.('change',stopMotion);
+  addEventListener('pagehide',stopMotion);
+  // Stop a pending shared disclosure animation before resetting a card. Otherwise
+  // its finish callback can reopen a textarea or explanation on the next card.
+  function settle(node,open){
+    if(!node.matches('details'))return;
+    if(window.StudyDeskShell?.setDetailsOpen)window.StudyDeskShell.setDetailsOpen(node,open,{animate:false});
+    else node.open=open;
+  }
   let marks={}, history={}, round, currentUnit=1, revealed=false, undo;
   function refreshRatings(){
     marks=desk.read(marksKey,{});
@@ -133,8 +164,8 @@
     const c=card(ids[index]);
     revealed=false;
     $('#draft').value='';
-    $('#note-panel').open=false;
-    $('#compare').open=false;
+    settle($('#note-panel'),false);
+    settle($('#compare'),false);
     $('#back').hidden=$('#rate').hidden=true;
     $('#reveal').setAttribute('aria-expanded','false');
     $('#reveal-area').hidden=$('#question').hidden=!c;
@@ -148,6 +179,8 @@
     $('#pos').textContent=c?(index+1)+' / '+ids.length:'';
     $('#sect').textContent=c?c.name:label();
     if(!c){end();return;}
+    currentUnit=c.unit;
+    $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
     // A single cue comes first. Original cards and source pointers stay intact.
     const short=prompts[c.id-1];
     const [question,answer,why]=short || [c.q,c.a,c.why];
@@ -171,6 +204,7 @@
   function drawer(open){
     $('#filter-drawer').hidden=!open;
     $('#filter-toggle').setAttribute('aria-expanded',String(open));
+    if(open)enter($('#filter-drawer'),0,-4);
   }
   $('#filter-toggle').onclick=()=>drawer($('#filter-drawer').hidden);
   function begin(mode,unit=currentUnit,fresh=false){
@@ -199,22 +233,43 @@
     if(mode==='unit')currentUnit=unit;
     modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
+    // A bare course URL can open today's lesson or resume a previous group.
+    // Keep only its identity in history, never answers, notes or personal details.
+    const h=window.history;
+    const route=h.state?.deskRound;
+    if(route?.mode!==mode || route.unit!==selected || route.course!==id){
+      try{h.replaceState({...h.state,deskRound:{course:id,mode,unit:selected}},'');}catch{}
+    }
     paint();
   }
-  // Update the deep link when a learner changes sections inside a dated task.
-  // Keep room/seat fragments intact. Some file:// browsers restrict replaceState.
+  function rememberURL(){
+    try{
+      const visit=window.StudyDeskShell?.getLastVisit?.();
+      if(visit?.pageId===document.body.dataset.deskPage){
+        localStorage.setItem('study-desk:last-visit:v3',JSON.stringify({...visit,href:location.href}));
+      }
+    }catch{}
+  }
+  function address(url,push=false){
+    if(location.href===url.href)return;
+    try{
+      const h=window.history;
+      if(push)h.pushState(h.state,'',url);
+      else h.replaceState(h.state,'',url);
+      rememberURL();
+    }catch{} // Some standalone file viewers limit history updates.
+  }
+  function sectionHash(hash){
+    return /^#(?:outline|practice|topic-\d+|sources)$/.test(hash);
+  }
   function activate(mode,unit=currentUnit,fresh=false){
     const url=new URL(location.href);
     const code={planned:'review',review:'weak'}[mode]||mode;
     url.search=mode==='unit'?'unit='+unit:'mode='+code;
-    try{
-      window.history.replaceState(window.history.state,'',url);
-      const visit=window.StudyDeskShell?.getLastVisit?.();
-      if(visit?.pageId===document.body.dataset.deskPage){
-        localStorage.setItem('study-desk:last-visit:v3',JSON.stringify({...visit,href:url.href}));
-      }
-    }catch{}
+    if(sectionHash(url.hash))url.hash='';
+    address(url);
     begin(mode,unit,fresh);
+    enter($('#sheet'),0,5);
   }
   function focusCard(){
     $('#practice').scrollIntoView({block:'start'});
@@ -226,7 +281,8 @@
     round.index=Math.max(0,Math.min(max,round.index+step));
     persist();
     paint();
-    if($('#practice').getBoundingClientRect().top<60)focusCard();
+    enter($('#sheet'),step*7,0);
+    if(practice.getBoundingClientRect().top<$('.desk-topbar').getBoundingClientRect().bottom)focusCard();
   }
   function reveal(){
     if(!round.ids[round.index])return;
@@ -235,7 +291,11 @@
     $('#back').hidden=false;
     $('#rate').hidden=false;
     $('#reveal-area').hidden=true;
-    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#back').scrollIntoView({block:'start'});
+    if($('#rate').getBoundingClientRect().bottom>innerHeight){
+      const top=$('#back').getBoundingClientRect().top-$('.desk-topbar').getBoundingClientRect().bottom-12;
+      const needed=$('#rate').getBoundingClientRect().bottom-innerHeight+16;
+      window.scrollBy(0,Math.max(0,Math.min(top,needed)));
+    }
   }
   function grade(value){
     const n=round.ids[round.index];
@@ -287,27 +347,87 @@
     if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])drawer(false);
     else activate(b.dataset.mode);
   });
+  // Only the local two-panel subject is a tablist. The other subjects use
+  // ordinary same-course page links and a working anchor to the current card.
+  function displayPanel(showOutline,animate=true){
+    if(!tabs.length)return;
+    const changed=practice.hidden!==showOutline;
+    if(changed)stopMotion();
+    practice.hidden=showOutline;
+    outline.hidden=!showOutline;
+    for(const tab of tabs){
+      const active=tab.getAttribute('aria-controls')===(showOutline?'outline':'practice');
+      tab.tabIndex=active?0:-1;
+      tab.setAttribute('aria-selected',String(active));
+    }
+    $('#subject-tabs').classList.toggle('on-outline',showOutline);
+    if(changed && animate)enter(showOutline?outline:practice,showOutline?6:-6);
+  }
+  function navigate(showOutline){
+    const url=new URL(location.href);
+    if(showOutline)url.hash='outline';
+    else if(sectionHash(url.hash))url.hash='practice';
+    const changed=tabs.length && practice.hidden!==showOutline;
+    address(url,changed);
+    displayPanel(showOutline);
+    if(!showOutline)settle(outline,false);
+    settle($('#sources'),false);
+    window.scrollTo(0,0);
+  }
+  for(const el of all('nav.desk-segment a[href="#practice"],#outline-tab')){
+    el.addEventListener('click',event=>{
+      if(event.button!==0 || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey)return;
+      event.preventDefault();
+      navigate(el.id==='outline-tab');
+      if(!tabs.length)practice.focus({preventScroll:true});
+    });
+  }
+  tabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    const target={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,
+      Home:0,End:tabs.length-1,' ':index}[event.key];
+    if(!Number.isInteger(target))return;
+    event.preventDefault();
+    event.stopPropagation();
+    tabs[target].focus({preventScroll:true});
+    navigate(target===1);
+  }));
   all('[data-practice]').forEach(b=>b.onclick=()=>{
-    activate('unit',Number(b.dataset.practice));
-    $('#outline').open=false;
+    const unit=Number(b.dataset.practice);
+    const same=round.mode==='unit' && round.unit===unit && round.ids[round.index];
+    if(same){
+      const url=new URL(location.href);
+      if(sectionHash(url.hash))url.hash='';
+      url.search='unit='+unit;
+      address(url);
+    }else activate('unit',unit);
+    displayPanel(false);
+    settle(outline,false);
     focusCard();
   });
-  function followLink(){
+  function followLink(event){
     const hash=location.hash;
-    if(hash==='#outline'||/^#topic-\d+$/.test(hash)||hash==='#sources'){
-      const target=document.getElementById(hash.slice(1));
-      if(!target)return;
-      if(hash!=='#sources')$('#outline').open=true;
-      target.open=true;
-      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
-    }
+    const target=sectionHash(hash) && document.getElementById(hash.slice(1));
+    const topic=target && target.matches('.topic');
+    displayPanel(Boolean(topic || hash==='#outline'),!!event);
+    if(topic || hash==='#outline')settle(outline,true);
+    if(target)settle(target,true);
+    if(topic || hash==='#sources' || (!tabs.length && hash==='#outline')){
+      target.scrollIntoView({block:'start'});
+    }else if(event)window.scrollTo(0,0);
+    if(event)rememberURL();
   }
-  all('a[href="#outline"]').forEach(a=>a.onclick=e=>{
-    e.preventDefault();
-    $('#outline').open=true;
-    $('#outline').scrollIntoView({block:'start'});
-  });
   addEventListener('hashchange',followLink);
+  addEventListener('popstate',event=>{
+    const route=event.state?.deskRound;
+    if(route?.course===id && validUnit(route.unit)
+       && ['unit','all','quick','planned','review'].includes(route.mode)
+       && (route.mode!==round.mode || route.unit!==round.unit)){
+      begin(route.mode,route.unit);
+    }
+    // Back can change the query without changing the hash.
+    followLink(event);
+  });
   const params=new URLSearchParams(location.search);
   const sel=Number(params.get('unit'));
   const m=params.get('mode');
@@ -342,8 +462,9 @@
   addEventListener('storage',sync);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
   addEventListener('keydown',e=>{
+    if(e.defaultPrevented || practice.hidden || e.isComposing || e.target.closest('header, #outline, #sources'))return;
     if(e.key==='Escape'&&!$('#filter-drawer').hidden){drawer(false);$('#filter-toggle').focus();return;}
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden)return;
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden||!$('#filter-drawer').hidden)return;
     if(e.key==='ArrowRight'&&!$('#next').disabled)move(1);
     else if(e.key==='ArrowLeft'&&!$('#prev').disabled)move(-1);
     else if(e.key===' '&&!e.target.closest('button')&&!revealed&&round.ids[round.index])reveal();

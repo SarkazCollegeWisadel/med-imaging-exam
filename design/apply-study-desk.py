@@ -66,6 +66,8 @@ RESUME_ROUTES = re.compile(r'(<script type="application/json" id="desk-resume-ro
 
 def site_nav_item(page, label, destination):
     if page == destination:
+        if page in {"psych/final.html", "premed/final.html"}:
+            return f'<a aria-current="page" href="#practice">{escape(label)}</a>'
         return f'<span aria-current="page">{escape(label)}</span>'
     href = posixpath.relpath(destination, posixpath.dirname(page) or ".")
     if not href.startswith("../"):
@@ -190,6 +192,12 @@ def verify_v3_contract(pages, *, candidates=False):
             nav = SEGMENT.search(text)
             if not nav or re.search(r'href="(?:\.\./|/|https?:)', nav[0]):
                 errors.append(f"{name}: the subject switcher must stay inside this course")
+            if not nav or 'href="#practice"' not in nav[0]:
+                errors.append(f"{name}: self-test must be a working link back to the current card")
+            if name == "xigai/index.html" and nav:
+                if (nav[0].count('role="tab"') != 2 or text.count('role="tabpanel"') != 2
+                        or 'href="#outline"' not in nav[0] or 'role="tablist"' not in nav[0]):
+                    errors.append(f"{name}: both subject tabs must have an operable panel")
             if 'id="dec-agenda"' in text or 'id="after-task"' in text:
                 errors.append(f"{name}: keep the cross-course agenda on the schedule page")
             if not 0 < text.find('id="stem"') < text.find('id="outline"'):

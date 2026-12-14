@@ -44,7 +44,7 @@
       "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["自测卡", null], ["专题大纲", "#outline"]],
+      "segmentedPeers": [["自测卡", "#practice"], ["专题大纲", "#outline"]],
       "v3_migrated": true
     },
     {
@@ -56,7 +56,7 @@
       "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "./index.html"], ["自测卡", null], ["刷题", "./practice.html"]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "#practice"], ["刷题", "./practice.html"]],
       "v3_migrated": true
     },
     {
@@ -68,7 +68,7 @@
       "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", null], ["题目抽查", "./quiz.html"]],
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "#practice"], ["题目抽查", "./quiz.html"]],
       "v3_migrated": true
     },
     {
