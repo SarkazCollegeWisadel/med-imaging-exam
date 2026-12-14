@@ -5,7 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>三科日程 · 期末轻量复习</title>
-<style>
+<!-- december:style -->
+<style id="december-css">
+.dec-agenda {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border:1px solid var(--desk-line);border-radius:var(--radius-md);
+  padding:13px 18px;margin:0 0 14px;background:var(--desk-paper);
+  box-shadow:var(--desk-shadow-xs);color:var(--desk-ink);
+}
+.light .dec-agenda { margin:18px 0 0 }
+.dec-agenda[hidden], .dec-agenda [hidden] { display:none!important }
+.dec-agenda .dec-copy { min-width:0;display:flex;align-items:center;gap:14px;line-height:1.5 }
+.dec-agenda #dec-label { flex:none;color:var(--desk-accent-ink);font-size:13px;font-weight:620;font-variant-numeric:tabular-nums }
+.dec-agenda #dec-title { font-size:15px;font-weight:550;overflow-wrap:anywhere }
+.dec-agenda .dec-actions { flex:none;display:flex;align-items:center;gap:14px }
+.dec-agenda a { font-weight:580;font-size:14px;text-decoration:none }
+.dec-agenda #dec-more { color:var(--desk-accent-ink);font-size:13px }
+.dec-agenda #dec-go {
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.3;
+  padding:6px 16px;border-radius:var(--radius-pill);background:var(--desk-accent-soft);color:var(--desk-accent-ink);
+  transition:background 160ms,color 160ms
+}
+.dec-agenda #dec-go:hover { background:var(--desk-accent-ink);color:var(--desk-paper);text-decoration:none }
+.hub-main .dec-agenda .dec-copy { display:block }
+.hub-main .dec-agenda #dec-title { display:block;margin-top:3px }
+@media(max-width:850px) {
+  .light .dec-agenda{margin-top:12px}
+  .dec-agenda { padding:12px 13px;gap:10px }
+  .dec-agenda .dec-copy{display:block}
+  .dec-agenda #dec-title{display:block;margin-top:2px;font-size:14px}
+  .dec-agenda #dec-go{padding:7px 12px;font-size:13px}
+  .dec-agenda #dec-label{font-size:12px}
+}
+@media(max-width:580px){
+  .hub-main .dec-agenda .dec-actions{flex-direction:column-reverse;gap:6px}
+}
+@media print{.dec-agenda{display:none!important}}
 *{box-sizing:border-box}body{margin:0}html{scroll-padding-top:86px}body.study-page{--desk-topbar-max:1148px}
 .light{width:min(1100px,calc(100% - 64px));margin-inline:auto;padding:0 0 44px}
 .light [hidden]{display:none!important}.light :is(p,h1,h2,h3,ul){margin:0}
@@ -84,7 +119,39 @@ html{scroll-padding-top:120px}}
 .light .source-note{font-size:12.5px;line-height:1.6;color:var(--desk-muted);margin:-5px 0 15px}.light .source-note a{white-space:nowrap;margin-left:9px;text-decoration:none}.light .source-note a:hover{text-decoration:underline}.light .back .links:empty{display:none}.light #jumps a{padding:4px 0}
 @media print{body.study-page{background:white!important}html{color-scheme:light!important}.light .hero .eyebrow{margin-top:6px}.light .hero h1{margin-top:8px}.light .task input{margin:4px 0 1px}.light th,.light td{padding-block:6.8px}}
 
+/* Keep the session cues visible without adding a second toolbar. */
+.light .topic .unit-state {font-size:12px;font-weight:480;color:var(--desk-muted);margin-left:auto;white-space:nowrap}
+.light .topic .unit-state[data-mark=yes]{color:var(--ok)}
+.light .topic .unit-state[data-mark=again]{color:var(--desk-accent-ink)}
+.light .topic:has(.unit-state)>summary:after{margin-left:0}
+.light .signal {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;color:var(--desk-accent-ink);font-size:13px}
+.light .signal button{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.light #selection{padding:0 2px 10px;color:var(--desk-muted);font-size:13px}
+.light #practice:focus{outline:none}
+.light #note-panel{margin:0 0 12px}
+.light #note-panel summary{color:var(--desk-accent-ink);font-size:14px;cursor:pointer;padding:5px 0;display:inline-flex;align-items:center;gap:6px;list-style:none}
+.light #note-panel summary::before{content:'＋'}
+.light #note-panel[open] summary::before{content:'−'}
+.light #note-panel summary::-webkit-details-marker{display:none}
+.light #draft{
+  display:block;resize:vertical;width:100%;font:inherit;font-size:16px;color:var(--desk-ink);line-height:1.6;
+  background:var(--desk-bg);border:1px solid var(--desk-line-strong);border-radius:var(--radius-sm);padding:10px 12px;margin-top:6px;
+}
+.light #draft::placeholder{color:var(--desk-muted);font-size:14px}
+.light #after-task{display:block;text-decoration:none;font-size:14px;font-weight:570;margin-top:16px;line-height:1.7}
+.light #after-task:hover{text-decoration:underline}
+.light #undo{font-size:13px;color:var(--desk-accent-ink);padding:10px 4px 6px}
+.light .actions button{min-height:40px}
+.light #calendar{margin-top:8px}
+.light tr.complete .daynum{color:var(--ok)}
+.light tr.complete .daynum::after{content:' ✓';font-size:12px}
+.light tr.today .weekday::after{content:' · 今天';color:var(--desk-accent-ink)}
+#dec-go,#outline,#practice,.light .topic {scroll-margin-block-start:12px}
+@media(max-width:850px){.light .topic>summary{gap:8px}.light .topic>summary .unit-state{font-size:11px}.light #note-panel summary{padding:8px 0}}
+@media(max-width:370px){.light h2{font-size:19px}.light .modes{gap:5px}.light .line button{padding-block:10px}}
+@media print{.light #calendar{margin-top:0}.light .weekday::after,.light .daynum::after{content:none!important}}
 </style>
+<!-- /december -->
 <style id="study-desk-theme">
 /* ==========================================================================
    Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
@@ -1764,180 +1831,170 @@ body.study-page {
 <main class="light">
 <div class="hero"><div><div class="eyebrow">2026 年 12 月　/　15 日至 29 日</div><h1>三科期末日程</h1><p class="sub">点任务打开对应小节。每天 8–25 分钟，考试时间另计。</p></div>
 <div class="exam"><div class="caption">复习进度</div><strong id="progress"></strong><div><button class="text" id="print">打印日程 ↗</button></div></div></div>
+<section id="dec-agenda" class="dec-agenda" aria-label="三科复习安排" hidden>
+  <div class="dec-copy"><span id="dec-label"></span><span id="dec-title"></span></div>
+  <div class="dec-actions"><a id="dec-more" hidden>三科日程</a><a id="dec-go"></a></div>
+</section>
 <table id="calendar" aria-label="12 月 15 日至 29 日期末复习日程"><colgroup><col style="width:17%"><col><col style="width:14%"></colgroup>
 <thead><tr><th>日期</th><th>考试与复习任务</th><th>复习用时</th></tr></thead><tbody><tr class="" data-date="2026-12-15"><td><span class="daynum">12.15</span><span class="weekday">周二</span></td><td><div class="task"><input type="checkbox" data-task="15-0" aria-label="12 月 15 日完成习概理清理论、方略、成就"><a data-peer href="../xigai/index.html?unit=1"><b>习概</b>理清理论、方略、成就</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="15-1" aria-label="12 月 15 日完成习概用两步走串起总任务"><a data-peer href="../xigai/index.html?unit=2"><b>习概</b>用两步走串起总任务</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-16"><td><span class="daynum">12.16</span><span class="weekday">周三</span></td><td><div class="task"><input type="checkbox" data-task="16-0" aria-label="12 月 16 日完成习概区分阶段、理念、格局"><a data-peer href="../xigai/index.html?unit=3"><b>习概</b>区分阶段、理念、格局</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="16-1" aria-label="12 月 16 日完成医学心理学判断感觉、知觉与动机冲突"><a data-peer href="../psych/final.html?unit=1"><b>医学心理学</b>判断感觉、知觉与动机冲突</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-17"><td><span class="daynum">12.17</span><span class="weekday">周四</span></td><td><div class="task"><input type="checkbox" data-task="17-0" aria-label="12 月 17 日完成习概同一材料分辨两套布局"><a data-peer href="../xigai/index.html?unit=4"><b>习概</b>同一材料分辨两套布局</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="17-1" aria-label="12 月 17 日完成预防医学按时间线填三级预防别名"><a data-peer href="../premed/final.html?unit=1"><b>预防医学</b>按时间线填三级预防别名</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-18"><td><span class="daynum">12.18</span><span class="weekday">周五</span></td><td><div class="task"><input type="checkbox" data-task="18-0" aria-label="12 月 18 日完成习概分清安全与外交的关键词"><a data-peer href="../xigai/index.html?unit=5"><b>习概</b>分清安全与外交的关键词</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="18-1" aria-label="12 月 18 日完成医学心理学同一症状换两种干预方法"><a data-peer href="../psych/final.html?unit=2"><b>医学心理学</b>同一症状换两种干预方法</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-19"><td><span class="daynum">12.19</span><span class="weekday">周六</span></td><td><div class="task"><input type="checkbox" data-task="19-0" aria-label="12 月 19 日完成习概区分确立、维护与人民立场"><a data-peer href="../xigai/index.html?unit=6"><b>习概</b>区分确立、维护与人民立场</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="19-1" aria-label="12 月 19 日完成预防医学对照营养参考值与蛋白质互补"><a data-peer href="../premed/final.html?unit=2"><b>预防医学</b>对照营养参考值与蛋白质互补</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-20"><td><span class="daynum">12.20</span><span class="weekday">周日</span></td><td><div class="task"><input type="checkbox" data-task="20-0" aria-label="12 月 20 日完成习概用县乡医疗写三句材料题"><a data-peer href="../xigai/index.html?unit=7"><b>习概</b>用县乡医疗写三句材料题</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="20-1" aria-label="12 月 20 日完成医学心理学判信效度，选对测验工具"><a data-peer href="../psych/final.html?unit=3"><b>医学心理学</b>判信效度，选对测验工具</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-21"><td><span class="daynum">12.21</span><span class="weekday">周一</span></td><td><div class="task"><input type="checkbox" data-task="21-0" aria-label="12 月 21 日完成习概回练标记卡，口述两步走与两套布局"><a data-peer href="../xigai/index.html?mode=review"><b>习概</b>回练标记卡，口述两步走与两套布局</a><span class="mins">20 分</span></div></td><td class="mins">20 分钟</td></tr><tr class="examday" data-date="2026-12-22"><td><span class="daynum">12.22</span><span class="weekday">周二</span></td><td><div class="examtag">习概考试　12:30–14:00</div><div class="task"><input type="checkbox" data-task="22-0" aria-label="12 月 22 日完成习概考前只看四张易混卡"><a data-peer href="../xigai/index.html?mode=quick"><b>习概</b>考前只看四张易混卡</a><span class="mins">8 分</span></div></td><td class="mins">8 分钟</td></tr><tr class="" data-date="2026-12-23"><td><span class="daynum">12.23</span><span class="weekday">周三</span></td><td><div class="task"><input type="checkbox" data-task="23-0" aria-label="12 月 23 日完成医学心理学从事件推到评价、应对、反应"><a data-peer href="../psych/final.html?unit=4"><b>医学心理学</b>从事件推到评价、应对、反应</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="23-1" aria-label="12 月 23 日完成医学心理学辨别医患模式和患者角色"><a data-peer href="../psych/final.html?unit=5"><b>医学心理学</b>辨别医患模式和患者角色</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-24"><td><span class="daynum">12.24</span><span class="weekday">周四</span></td><td><div class="task"><input type="checkbox" data-task="24-0" aria-label="12 月 24 日完成医学心理学用复诊案例串起医学模式"><a data-peer href="../psych/final.html?unit=6"><b>医学心理学</b>用复诊案例串起医学模式</a><span class="mins">10 分</span></div><div class="task"><input type="checkbox" data-task="24-1" aria-label="12 月 24 日完成医学心理学回练干预、测量和沟通易混点"><a data-peer href="../psych/final.html?mode=review"><b>医学心理学</b>回练干预、测量和沟通易混点</a><span class="mins">15 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="examday" data-date="2026-12-25"><td><span class="daynum">12.25</span><span class="weekday">周五</span></td><td><div class="examtag">医学心理学考试　10:30–12:00<span data-private="room"></span></div><div class="task"><input type="checkbox" data-task="25-0" aria-label="12 月 25 日完成医学心理学考前只看四张易混卡"><a data-peer href="../psych/final.html?mode=quick"><b>医学心理学</b>考前只看四张易混卡</a><span class="mins">8 分</span></div></td><td class="mins">8 分钟</td></tr><tr class="" data-date="2026-12-26"><td><span class="daynum">12.26</span><span class="weekday">周六</span></td><td><div class="task"><input type="checkbox" data-task="26-0" aria-label="12 月 26 日完成预防医学食物与症状配对，回看原作业"><a data-peer href="../premed/final.html?unit=3"><b>预防医学</b>食物与症状配对，回看原作业</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="26-1" aria-label="12 月 26 日完成预防医学用水源案例推环境暴露"><a data-peer href="../premed/final.html?unit=4"><b>预防医学</b>用水源案例推环境暴露</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-27"><td><span class="daynum">12.27</span><span class="weekday">周日</span></td><td><div class="task"><input type="checkbox" data-task="27-0" aria-label="12 月 27 日完成预防医学比较罹患率，分清食物中毒分类"><a data-peer href="../premed/final.html?unit=5"><b>预防医学</b>比较罹患率，分清食物中毒分类</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="27-1" aria-label="12 月 27 日完成预防医学职业防护和戒烟咨询各过一遍"><a data-peer href="../premed/final.html?unit=6"><b>预防医学</b>职业防护和戒烟咨询各过一遍</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-28"><td><span class="daynum">12.28</span><span class="weekday">周一</span></td><td><div class="task"><input type="checkbox" data-task="28-0" aria-label="12 月 28 日完成预防医学回练标记卡，再对照作业填空和环卫"><a data-peer href="../premed/final.html?mode=review"><b>预防医学</b>回练标记卡，再对照作业填空和环卫</a><span class="mins">20 分</span></div></td><td class="mins">20 分钟</td></tr><tr class="examday" data-date="2026-12-29"><td><span class="daynum">12.29</span><span class="weekday">周二</span></td><td><div class="examtag">预防医学考试　12:30–14:00<span data-private="seat"></span></div><div class="task"><input type="checkbox" data-task="29-0" aria-label="12 月 29 日完成预防医学考前只看四张易混卡"><a data-peer href="../premed/final.html?mode=quick"><b>预防医学</b>考前只看四张易混卡</a><span class="mins">8 分</span></div></td><td class="mins">8 分钟</td></tr></tbody></table>
-<p class="schedule-note">考前只做四张卡。12 月 29 日考完收尾，12 月 30 日至 1 月 1 日留空。</p><p class="action-note" id="storage">勾选记录保存在本浏览器。考试时段按北京时间显示。</p>
+<p class="schedule-note">考前只做四张卡。12 月 29 日考完收尾，12 月 30 日至 1 月 1 日留空。</p><p class="action-note" id="storage">按小节完成自测后自动勾选，也可手动调整。进度保存在当前浏览器，考试按北京时间显示。</p>
 <footer class="bottom"><a data-peer href="../xigai/index.html">习概</a><a data-peer href="../psych/final.html">医学心理学</a><a data-peer href="../premed/final.html">预防医学</a></footer>
 </main>
 
-<script>
-(() => {
+<!-- december:script -->
+<script id="december-plan" type="application/json">{"courses":{"x":{"name":"习概","date":"2026-12-22","start":"12:30","end":"14:00","path":"xigai/index.html"},"p":{"name":"医学心理学","date":"2026-12-25","start":"10:30","end":"12:00","path":"psych/final.html"},"y":{"name":"预防医学","date":"2026-12-29","start":"12:30","end":"14:00","path":"premed/final.html"}},"tasks":[{"date":"2026-12-15","id":"15-0","k":"x","part":1,"minutes":15,"text":"理清理论、方略、成就"},{"date":"2026-12-15","id":"15-1","k":"x","part":2,"minutes":10,"text":"用两步走串起总任务"},{"date":"2026-12-16","id":"16-0","k":"x","part":3,"minutes":15,"text":"区分阶段、理念、格局"},{"date":"2026-12-16","id":"16-1","k":"p","part":1,"minutes":10,"text":"判断感觉、知觉与动机冲突"},{"date":"2026-12-17","id":"17-0","k":"x","part":4,"minutes":15,"text":"同一材料分辨两套布局"},{"date":"2026-12-17","id":"17-1","k":"y","part":1,"minutes":10,"text":"按时间线填三级预防别名"},{"date":"2026-12-18","id":"18-0","k":"x","part":5,"minutes":15,"text":"分清安全与外交的关键词"},{"date":"2026-12-18","id":"18-1","k":"p","part":2,"minutes":10,"text":"同一症状换两种干预方法"},{"date":"2026-12-19","id":"19-0","k":"x","part":6,"minutes":15,"text":"区分确立、维护与人民立场"},{"date":"2026-12-19","id":"19-1","k":"y","part":2,"minutes":10,"text":"对照营养参考值与蛋白质互补"},{"date":"2026-12-20","id":"20-0","k":"x","part":7,"minutes":15,"text":"用县乡医疗写三句材料题"},{"date":"2026-12-20","id":"20-1","k":"p","part":3,"minutes":10,"text":"判信效度，选对测验工具"},{"date":"2026-12-21","id":"21-0","k":"x","part":"review","minutes":20,"text":"回练标记卡，口述两步走与两套布局"},{"date":"2026-12-22","id":"22-0","k":"x","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-23","id":"23-0","k":"p","part":4,"minutes":15,"text":"从事件推到评价、应对、反应"},{"date":"2026-12-23","id":"23-1","k":"p","part":5,"minutes":10,"text":"辨别医患模式和患者角色"},{"date":"2026-12-24","id":"24-0","k":"p","part":6,"minutes":10,"text":"用复诊案例串起医学模式"},{"date":"2026-12-24","id":"24-1","k":"p","part":"review","minutes":15,"text":"回练干预、测量和沟通易混点"},{"date":"2026-12-25","id":"25-0","k":"p","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-26","id":"26-0","k":"y","part":3,"minutes":15,"text":"食物与症状配对，回看原作业"},{"date":"2026-12-26","id":"26-1","k":"y","part":4,"minutes":10,"text":"用水源案例推环境暴露"},{"date":"2026-12-27","id":"27-0","k":"y","part":5,"minutes":15,"text":"比较罹患率，分清食物中毒分类"},{"date":"2026-12-27","id":"27-1","k":"y","part":6,"minutes":10,"text":"职业防护和戒烟咨询各过一遍"},{"date":"2026-12-28","id":"28-0","k":"y","part":"review","minutes":20,"text":"回练标记卡，再对照作业填空和环卫"},{"date":"2026-12-29","id":"29-0","k":"y","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
+<script id="december-agenda">
+// Inlined only on the hub and the four December pages. No study data leaves this browser.
+const DecemberDesk = (() => {
   'use strict';
-  const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
-  const root='study-desk:dec26:';
-  function read(k, fallback) {
-    try { return JSON.parse(localStorage.getItem(root+k)) ?? fallback; } catch { return fallback; }
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const {courses, tasks} = JSON.parse($('#december-plan').textContent);
+  const prefix = 'study-desk:dec26:';
+  const calendar = $('#calendar');
+  const hub = document.body.dataset.deskPage === 'learn';
+  const id = $('#deck-data') ? JSON.parse($('#deck-data').textContent).id : null;
+  const memory = new Map();
+  const storageNote = $('#storage');
+  const group = $('#dec-agenda');
+  const mobileNotes = new URLSearchParams(location.hash.slice(1));
+  const room = {};
+  let unavailable = false;
+  let position = null;
+  function read(key, fallback) {
+    if (memory.has(key)) return memory.get(key) ?? fallback;
+    try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback; }
+    catch { return fallback; }
   }
-  function save(k,v) {
-    try { localStorage.setItem(root+k,JSON.stringify(v)); }
-    catch { $('#storage').textContent='当前浏览器不允许保存，记录仅本次打开有效。'; }
-  }
-  const privateData = new URLSearchParams(location.hash.slice(1));
-  for (const key of ['room','seat']) {
-    let value=privateData.get(key);
+  function write(key, value) {
     try {
-      if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(root+key,value);
-      else value=sessionStorage.getItem(root+key);
-    } catch {}
-    if (/^\d{1,8}$/.test(value)) {
-      $$('[data-private="'+key+'"]').forEach(el=>el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value);
-      $$('a[data-peer]').forEach(el=>{
-        const u=new URL(el.href);
-        const hash=new URLSearchParams(u.hash.slice(1));
-        hash.set(key,value);
-        u.hash=hash;
-        el.href=u.href;
-      });
+      if (value == null) localStorage.removeItem(prefix+key);
+      else localStorage.setItem(prefix+key,JSON.stringify(value));
+      memory.delete(key);
+    } catch {
+      unavailable = true;
+      memory.set(key, value);
+      if (storageNote) storageNote.textContent = '浏览器未允许保存。进度只在当前页面有效。';
     }
   }
-  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',year:'numeric'}).format(new Date());
-  if ($('#calendar')){
-    const tasks=$$('[data-task]'), progress=()=>$('#progress').textContent=tasks.filter(x=>x.checked).length+' / '+tasks.length+' 项';
-    for(const box of tasks){
-      const k='task:'+box.dataset.task;
-      box.checked=!!read(k,false);
-      box.onchange=()=>{save(k,box.checked);progress()};
+  function done(t) { return !!t && read('task:'+t.id,false) === true; }
+  function taskFor(k,part) { return tasks.find(t => t.k === k && t.part === part); }
+  function setDone(task,value) {
+    if (!task) return;
+    write('task:'+task.id,value);
+    refresh();
+  }
+  // Use UTC+8 also when a phone has a different local time zone.
+  function clock(time=Date.now()) {
+    const iso = new Date(time+8*3600000).toISOString();
+    return {date:iso.slice(0,10), time:iso.slice(11,16)};
+  }
+  function code(t) { return typeof t.part === 'number' ? 'unit='+t.part : 'mode='+t.part; }
+  function link(t) {
+    const dest = new URL('../'+(t?courses[t.k].path+'?'+code(t):'learn/december.html'),location.href);
+    dest.hash = new URLSearchParams(room).toString();
+    return dest.href;
+  }
+  function active(k,now) {
+    const c = courses[k];
+    return now.date < c.date || (now.date === c.date && now.time < c.start);
+  }
+  // Late tasks stay accessible in the schedule. Don't stack them onto a new day's plan.
+  function choose(scope=id,now=clock()) {
+    const relevant = tasks.filter(t => !scope || t.k===scope);
+    const exam = Object.entries(courses).find(([k,c]) => (!scope || scope===k) && now.date===c.date);
+    if (exam) {
+      const [k,c] = exam;
+      if (now.time>=c.start) {
+        return {title:c.name+(now.time<c.end?' · 考试中':' · 已考完'),detail:now.time<c.end?c.start+'–'+c.end:'今天的复习到这里，休息一下。'};
+      }
+      const task = taskFor(k,'quick');
+      if (!done(task)) return {title:'考前 · '+c.start+' 开考',task};
+      return {title:c.name+' · 考前复习完成',detail:'今天 '+c.start+'–'+c.end+' 考试'};
     }
-    progress();
-    $('[data-date="'+today+'"]')?.classList.add('today');
-    $('#print').onclick=()=>window.print();
-    return;
+    const today = relevant.filter(t=>t.date===now.date);
+    const task = today.find(t=>!done(t));
+    if (task) return {title:'今天 · '+(today.indexOf(task)+1)+' / '+today.length,task};
+    const next = relevant.find(t=>t.date>now.date && !done(t));
+    if (today.length) {
+      const more=next?'下一次在 '+next.date.slice(5).replace('-',' 月 ')+' 日复习'+courses[next.k].name+'。':'可以收工了。';
+      return {title:'今天已完成',detail:more};
+    }
+    if (next) return {title:next.date.slice(5).replace('-',' 月 ')+' 日'+(now.date<tasks[0].date?' · 预习':''),task:next};
+    return {title:scope?courses[scope].name+' · 复习收尾':'三科复习收尾',
+      detail:now.date>tasks.at(-1).date?'本轮日程已结束，仍可自由查阅。':'没有新的计划，已学内容可以随时回看。'};
   }
-  const d=JSON.parse($('#deck-data').textContent), key='cards:'+d.id;
-  const cards=d.units.flatMap((u,i)=>u.cards.map((c,j)=>({id:i*2+j+1,unit:i+1,name:u.name,tag:c[0],q:c[1],a:c[2],why:c[3],src:c[4]})));
-  let marks=read(key,{}), mode, queue, index, unit=1, revealed=false;
-  const again=()=>cards.filter(c=>marks[c.id]==='again');
-  const modes=$$('[data-mode]');
-  const num=n=>String(n).padStart(2,'0');
-  function stats(){
-    const n=cards.filter(c=>marks[c.id]==='yes').length;
-    $('#known').textContent='已掌握 '+n+' / '+cards.length;
-    $('#review-label').textContent='待回练 '+again().length;
-    $('#meter').replaceChildren(...cards.map(c=>{
-      const el=document.createElement('i');
-      el.className=marks[c.id]||'';
-      return el;
-    }));
-  }
-  function paint(){
-    stats();
-    const c=queue[index];
-    revealed=false;
-    $('#back').hidden=true;
-    $('#rate').hidden=true;
-    $('#reveal-area').hidden=!c;
-    $('#question').hidden=!c;
-    $('#round').hidden=!!c;
-    $('#prev').disabled=index===0;
-    $('#next').disabled=!c;
-    $('#next').textContent=index===queue.length-1?'结束本轮 →':'下一张 →';
-    $('#flag').textContent='';
-    if(!c) {
-      const n=again().length;
-      $('#end-heading').textContent=queue.length?'本轮结束':'暂时没有待回练卡';
-      $('#end-note').textContent=queue.length?'本轮掌握 '+queue.filter(t=>marks[t.id]==='yes').length+' / '+queue.length+' 张。'+(n?'全套还有 '+n+' 张需要再想想。':'可以合上卡片，试着复述这一节。'):'点“还不稳”即可加入回练。也可以直接抽四张。';
-      $('#again-btn').textContent=n?'只练待回练':'考前四张';
-      $('#again-btn').onclick=()=>start(n?'review':'quick');
-      $('#reset-round').hidden=!queue.length;
+  function refresh() {
+    const now=clock();
+    if (calendar) {
+      const boxes=all('[data-task]');
+      for (const b of boxes) b.checked = read('task:'+b.dataset.task,false) === true;
+      $('#progress').textContent = boxes.filter(b=>b.checked).length+' / '+boxes.length+' 项';
+      for (const row of all('[data-date]')) {
+        row.classList.toggle('today',row.dataset.date===now.date);
+        row.classList.toggle('complete',[...row.querySelectorAll('[data-task]')].every(b=>b.checked));
+      }
+    }
+    if (hub && (now.date<'2026-12-14' || now.date>tasks.at(-1).date)) {
+      group.hidden=true;
       return;
     }
-    $('#pos').textContent=num(index+1)+' / '+num(queue.length);
-    $('#sect').textContent=num(c.unit)+'  '+c.name;
-    $('#stem').textContent=c.q;
-    $('#answer').textContent=c.a;
-    $('#why').textContent=c.why;
-    $('#cite').textContent=c.src;
-    $('#jumps').replaceChildren(...d.routes[c.id-1].map(([title,url])=>{
-      const a=document.createElement('a');
-      a.textContent=title+' ↗';a.href=url;
-      a.target='_blank';a.rel='noopener noreferrer';
-      return a;
-    }));
-    $('#flag').textContent=marks[c.id]==='yes'?'已掌握':marks[c.id]==='again'?'待回练':'未自评';
-    $('#hint').textContent=c.tag==='桶'?'先说准关键词，再核对。':'先给结论，再说一条判断依据。';
+    const {title,detail,task} = choose(id,now);
+    const c=task && courses[task.k];
+    const continuing = position && active(id,now) && position.index>0 &&
+      (!task || task.date!==now.date || task.part===position.part);
+    const copy = continuing ? position.label+' · 第 '+(position.index+1)+' 张' :
+        task ? (id?'':c.name+' · ')+task.text : detail;
+    $('#dec-label').textContent=continuing?'接着上次':title+(task?'　'+task.minutes+' 分钟':'');
+    $('#dec-title').textContent=copy;
+    const action=$('#dec-go');
+    const same = task && position && task.part===position.part;
+    action.hidden=!continuing && !task && !!calendar;
+    action.textContent=continuing?'继续自测 →':same?'练习 ↓':task?(task.date===now.date?'开始 →':'提前看 →'):'查看日程 →';
+    action.href=continuing||same ? '#practice' : link(task);
+    const more=$('#dec-more');
+    more.hidden=!hub || !task;
+    more.href=link(null);
+    group.hidden=false;
   }
-  function start(m, u=unit) {
-    unit=u; mode=m;
-    queue=mode==='review'?again():mode==='quick'?d.quick.map(id=>cards[id-1]):mode==='unit'?cards.filter(c=>c.unit===unit):cards.slice();
-    index=0;
-    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-    $('#unitmode').textContent='第 '+num(unit)+' 节';
-    paint();
+  if (!hub) {
+    for (const key of ['room','seat']) {
+      let value=mobileNotes.get(key);
+      try {
+        if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(prefix+key,value);
+        else value=sessionStorage.getItem(prefix+key);
+      } catch {}
+      if (/^\d{1,8}$/.test(value)) {
+        room[key]=value;
+        all('[data-private="'+key+'"]').forEach(el=>{
+          el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value;
+        });
+      }
+    }
+    for (const el of all('a[data-peer]')) {
+      if (!Object.keys(room).length) break;
+      const u=new URL(el.href);
+      u.hash=new URLSearchParams(room);
+      el.href=u.href;
+    }
+    if (location.protocol==='file:' && storageNote) storageNote.textContent='本地文件可能无法跨页同步。日程可手动勾选。';
   }
-  function focusCard(){
-    $('#practice').scrollIntoView({block:'start',behavior:'instant'});
-    $('#practice').focus({preventScroll:true});
+  if (calendar) {
+    for (const box of all('[data-task]')) {
+      box.onchange=()=>setDone(tasks.find(t=>t.id===box.dataset.task),box.checked);
+    }
+    $('#print').onclick=()=>window.print();
   }
-  function move(step) {
-    index=Math.max(0,Math.min(queue.length,index+step));
-    paint();
-    if($('#practice').getBoundingClientRect().top<0)focusCard();
-  }
-  function reveal() {
-    if(!queue[index])return;
-    revealed=true;
-    $('#back').hidden=false;
-    $('#rate').hidden=false;
-    $('#reveal-area').hidden=true;
-    if ($('#rate').getBoundingClientRect().bottom>innerHeight) $('#rate').scrollIntoView({block:'nearest'});
-  }
-  function grade(value) {
-    if(!revealed||!queue[index])return;
-    marks[queue[index].id]=value;
-    save(key,marks);
-    move(1);
-  }
-  $('#reveal').onclick=reveal;
-  $('#yes').onclick=()=>grade('yes');
-  $('#retry').onclick=()=>grade('again');
-  $('#prev').onclick=()=>move(-1);
-  $('#next').onclick=()=>move(1);
-  $('#reset-round').onclick=()=>start(mode);
-  modes.forEach(b=>b.onclick=()=>start(b.dataset.mode));
-  $$('[data-practice]').forEach(b=>b.onclick=()=>{start('unit',Number(b.dataset.practice));focusCard()});
-  const preset=new URLSearchParams(location.search);
-  const sel=Number(preset.get('unit'));
-  const initial=Number.isInteger(sel)&&sel>0&&sel<=d.units.length?sel:1;
-  const m=preset.get('mode');
-  $$('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true}));
-  const selected=m==='quick'?'quick':m==='review'?(again().length?'review':'all'):sel?'unit':'all';
-  start(selected,initial);
-  if(m==='review'&&!again().length)$('#storage').textContent='没有标记待回练的卡，已打开全套。';
-  const current=$('#topic-'+initial);
-  if(sel||m) {
-    $$('.topic').forEach(t=>t.open=(t===current&&!!sel));
-    if (m)requestAnimationFrame(focusCard);
-    else if (initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
-  }
-  $$('.topic').forEach((node,i)=>node.addEventListener('toggle',()=>{
-    if(!node.open)return;
-    unit=i+1;
-    if(mode==='unit')start('unit',unit);
-    else $('#unitmode').textContent='第 '+num(unit)+' 节';
-  }));
-  addEventListener('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('button,summary,a,input,select,textarea')||!$('#page-popover').hidden)return;
-    if(e.key==='ArrowRight')move(1);
-    else if(e.key==='ArrowLeft')move(-1);
-    else if(e.key===' '&&!revealed&&queue[index])reveal();
-    else if(e.key==='1'&&revealed)grade('again');
-    else if(e.key==='2'&&revealed)grade('yes');
-    else return;
-    e.preventDefault();
-  });
+  addEventListener('pageshow',refresh);
+  addEventListener('storage',event=>{if(!event.key || event.key.startsWith(prefix))refresh();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  setInterval(()=>{if(!document.hidden)refresh();},60000);
+  refresh();
+  return {read,write,clock,taskFor,setDone,done,choose,refresh,link,courses,
+          showCard(info){position=info;refresh();},
+          saved:()=>!unavailable && location.protocol!=='file:'};
 })();
-
 </script>
+<!-- /december -->
 </body>
 </html>

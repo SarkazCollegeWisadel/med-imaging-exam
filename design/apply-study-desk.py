@@ -111,6 +111,42 @@ def mark_body(match, page_id):
     return "<body" + attrs + ">"
 
 
+# Only opted-in pages receive the agenda. Copy the shared code inline so the four
+# lightweight pages also work after file:// export, without a server or network.
+DECEMBER_SLOT = re.compile(r"<!-- december:(style|script) -->.*?<!-- /december -->", re.S)
+
+
+def apply_december(source, page_id):
+    if page_id not in {"learn", "dec26-x", "dec26-p", "dec26-y", "dec26-plan"}:
+        return source
+    folder = DESIGN / "december"
+
+    def read(name):
+        return (folder / name).read_text(encoding="utf-8").strip()
+
+    def embed(match):
+        kind = match[1]
+        if kind == "style":
+            css = read("agenda.css")
+            if page_id != "learn":
+                css += "\n" + read("pages.css")
+            body = f'<style id="december-css">\n{css}\n</style>'
+        else:
+            plan = json.dumps(json.loads(read("plan.json")), ensure_ascii=False, separators=(",", ":"))
+            if "</" in plan:
+                raise ValueError("Unexpected markup in December data")
+            parts = [f'<script id="december-plan" type="application/json">{plan}</script>',
+                     '<script id="december-agenda">\n' + read("agenda.js") + '\n</script>']
+            if page_id not in {"learn", "dec26-plan"}:
+                parts.append('<script id="december-review">\n' + read("review.js") + '\n</script>')
+            body = "\n".join(parts)
+        return f"<!-- december:{kind} -->\n{body}\n<!-- /december -->"
+
+    if DECEMBER_SLOT.findall(source) != ["style", "script"]:
+        raise ValueError(f"{page_id}: missing December inline slots")
+    return DECEMBER_SLOT.sub(embed, source)
+
+
 def apply_theme(source, page_id, theme, shell, flows):
     source = STYLE_BLOCK.sub("", source, count=1)
     source = SHELL_BLOCK.sub("", source, count=1)
@@ -197,6 +233,7 @@ def main():
         newline = "\r\n" if "\r\n" in source else "\n"
         updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, flows)
         updated = apply_navigation(updated, name, navigation)
+        updated = apply_december(updated, PAGES[name])
         after = updated.replace("\n", newline).encode("utf-8")
         if before != after:
             stale.append(name)

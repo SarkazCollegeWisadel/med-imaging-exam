@@ -5,7 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>医学心理学 · 期末轻量复习</title>
-<style>
+<!-- december:style -->
+<style id="december-css">
+.dec-agenda {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border:1px solid var(--desk-line);border-radius:var(--radius-md);
+  padding:13px 18px;margin:0 0 14px;background:var(--desk-paper);
+  box-shadow:var(--desk-shadow-xs);color:var(--desk-ink);
+}
+.light .dec-agenda { margin:18px 0 0 }
+.dec-agenda[hidden], .dec-agenda [hidden] { display:none!important }
+.dec-agenda .dec-copy { min-width:0;display:flex;align-items:center;gap:14px;line-height:1.5 }
+.dec-agenda #dec-label { flex:none;color:var(--desk-accent-ink);font-size:13px;font-weight:620;font-variant-numeric:tabular-nums }
+.dec-agenda #dec-title { font-size:15px;font-weight:550;overflow-wrap:anywhere }
+.dec-agenda .dec-actions { flex:none;display:flex;align-items:center;gap:14px }
+.dec-agenda a { font-weight:580;font-size:14px;text-decoration:none }
+.dec-agenda #dec-more { color:var(--desk-accent-ink);font-size:13px }
+.dec-agenda #dec-go {
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.3;
+  padding:6px 16px;border-radius:var(--radius-pill);background:var(--desk-accent-soft);color:var(--desk-accent-ink);
+  transition:background 160ms,color 160ms
+}
+.dec-agenda #dec-go:hover { background:var(--desk-accent-ink);color:var(--desk-paper);text-decoration:none }
+.hub-main .dec-agenda .dec-copy { display:block }
+.hub-main .dec-agenda #dec-title { display:block;margin-top:3px }
+@media(max-width:850px) {
+  .light .dec-agenda{margin-top:12px}
+  .dec-agenda { padding:12px 13px;gap:10px }
+  .dec-agenda .dec-copy{display:block}
+  .dec-agenda #dec-title{display:block;margin-top:2px;font-size:14px}
+  .dec-agenda #dec-go{padding:7px 12px;font-size:13px}
+  .dec-agenda #dec-label{font-size:12px}
+}
+@media(max-width:580px){
+  .hub-main .dec-agenda .dec-actions{flex-direction:column-reverse;gap:6px}
+}
+@media print{.dec-agenda{display:none!important}}
 *{box-sizing:border-box}body{margin:0}html{scroll-padding-top:86px}body.study-page{--desk-topbar-max:1148px}
 .light{width:min(1100px,calc(100% - 64px));margin-inline:auto;padding:0 0 44px}
 .light [hidden]{display:none!important}.light :is(p,h1,h2,h3,ul){margin:0}
@@ -84,7 +119,39 @@ html{scroll-padding-top:120px}}
 .light .source-note{font-size:12.5px;line-height:1.6;color:var(--desk-muted);margin:-5px 0 15px}.light .source-note a{white-space:nowrap;margin-left:9px;text-decoration:none}.light .source-note a:hover{text-decoration:underline}.light .back .links:empty{display:none}.light #jumps a{padding:4px 0}
 @media print{body.study-page{background:white!important}html{color-scheme:light!important}.light .hero .eyebrow{margin-top:6px}.light .hero h1{margin-top:8px}.light .task input{margin:4px 0 1px}.light th,.light td{padding-block:6.8px}}
 
+/* Keep the session cues visible without adding a second toolbar. */
+.light .topic .unit-state {font-size:12px;font-weight:480;color:var(--desk-muted);margin-left:auto;white-space:nowrap}
+.light .topic .unit-state[data-mark=yes]{color:var(--ok)}
+.light .topic .unit-state[data-mark=again]{color:var(--desk-accent-ink)}
+.light .topic:has(.unit-state)>summary:after{margin-left:0}
+.light .signal {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px;color:var(--desk-accent-ink);font-size:13px}
+.light .signal button{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.light #selection{padding:0 2px 10px;color:var(--desk-muted);font-size:13px}
+.light #practice:focus{outline:none}
+.light #note-panel{margin:0 0 12px}
+.light #note-panel summary{color:var(--desk-accent-ink);font-size:14px;cursor:pointer;padding:5px 0;display:inline-flex;align-items:center;gap:6px;list-style:none}
+.light #note-panel summary::before{content:'＋'}
+.light #note-panel[open] summary::before{content:'−'}
+.light #note-panel summary::-webkit-details-marker{display:none}
+.light #draft{
+  display:block;resize:vertical;width:100%;font:inherit;font-size:16px;color:var(--desk-ink);line-height:1.6;
+  background:var(--desk-bg);border:1px solid var(--desk-line-strong);border-radius:var(--radius-sm);padding:10px 12px;margin-top:6px;
+}
+.light #draft::placeholder{color:var(--desk-muted);font-size:14px}
+.light #after-task{display:block;text-decoration:none;font-size:14px;font-weight:570;margin-top:16px;line-height:1.7}
+.light #after-task:hover{text-decoration:underline}
+.light #undo{font-size:13px;color:var(--desk-accent-ink);padding:10px 4px 6px}
+.light .actions button{min-height:40px}
+.light #calendar{margin-top:8px}
+.light tr.complete .daynum{color:var(--ok)}
+.light tr.complete .daynum::after{content:' ✓';font-size:12px}
+.light tr.today .weekday::after{content:' · 今天';color:var(--desk-accent-ink)}
+#dec-go,#outline,#practice,.light .topic {scroll-margin-block-start:12px}
+@media(max-width:850px){.light .topic>summary{gap:8px}.light .topic>summary .unit-state{font-size:11px}.light #note-panel summary{padding:8px 0}}
+@media(max-width:370px){.light h2{font-size:19px}.light .modes{gap:5px}.light .line button{padding-block:10px}}
+@media print{.light #calendar{margin-top:0}.light .weekday::after,.light .daynum::after{content:none!important}}
 </style>
+<!-- /december -->
 <style id="study-desk-theme">
 /* ==========================================================================
    Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
@@ -1766,28 +1833,32 @@ body.study-page {
 <div><div class="eyebrow">期末复习　/　2026 年 12 月</div><h1>医学心理学</h1><p class="sub">同样一件事，改变哪一步，人的反应就会不同？</p></div>
 <div class="exam"><div><strong>12.25</strong><small>周五<span data-private="room"></span></small></div><span class="clock">10:30–12:00</span><a data-peer href="../learn/december.html">查看日程 →</a></div>
 </div>
+<section id="dec-agenda" class="dec-agenda" aria-label="三科复习安排" hidden>
+  <div class="dec-copy"><span id="dec-label"></span><span id="dec-title"></span></div>
+  <div class="dec-actions"><a id="dec-more" hidden>三科日程</a><a id="dec-go"></a></div>
+</section>
 <div class="quicknav"><a href="#practice">自测 12 张 ↓</a><a href="#outline">复习大纲</a><a href="#sources">看出处</a></div>
 <div class="columns"><div id="outline">
 <div class="sectionhead"><h2>大纲与重点</h2><span class="caption">6 节 · 每节 2 张卡</span></div>
 <p class="lead">先抓心理基础、干预与评估。学习通章节练习分别有 32、24、19 题。再用病例串起应激、医患沟通与患者角色。</p>
 <p class="source-note">OCS 作业快照 0 份 · 依学习通章节练习与课件改编<a href="#sources" class="src-link">11 月 17 日记录 ↘</a></p>
 <div class="topics"><details class="desk-fold topic" id="topic-1" open>
-<summary><span class="num">01</span><span>认知、情绪与动机</span></summary>
+<summary><span class="num">01</span><span>认知、情绪与动机</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">题干只要换一个线索，概念就会变。</p><p>用诊室的气味来分。闻到一种气味是感觉，辨认出它属于某类材料是知觉，待久后觉得气味变淡是感觉适应。熟悉的器械放在眼前能认出叫再认，闭眼说出名字靠回忆。</p><p>看情绪的强度和持续时间。微弱持久、影响许多体验的是心境，强烈短暂的是激情。动机冲突先数目标，再看每个目标是吸引还是排斥。</p>
 <div class="line"><span class="source">练习二 · 32 题｜课件第三章</span><button data-practice="1">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-2">
-<summary><span class="num">02</span><span>流派与干预方法</span></summary>
+<summary><span class="num">02</span><span>流派与干预方法</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">看干预改变了什么，别只盯着主诉。</p><p>同样怕看牙，讨论“治疗一定很糟”这一信念，指向认知干预。练习放松并按恐惧等级逐步接触情境，指向系统脱敏。借自由联想探查潜意识，指向精神分析。</p><p>人本主义看重共情、真诚和无条件积极关注。咨询情境还会考保密与中立。公共场合不主动暴露咨询关系，涉及个人抉择时帮助权衡。</p>
 <div class="line"><span class="source">练习六 · 24 题｜课件第二、九章</span><button data-practice="2">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-3">
-<summary><span class="num">03</span><span>心理评估与量表</span></summary>
+<summary><span class="num">03</span><span>心理评估与量表</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">测得稳、测得准、和谁比，是三个问题。</p><p>多次测量一致支持信度。分数能否反映目标特征，要看效度。解释一个分数所处的相对位置，要选合适的常模。标准化要求施测和评分遵循统一程序。</p><p>智力测验看韦氏、瑞文。人格问卷看 EPQ、16PF、MMPI。让受试者解释模糊图形时看投射测验，如洛夏墨迹。选工具前先说测量目的。</p>
 <div class="line"><span class="source">练习五 · 19 题｜课件第八章</span><button data-practice="3">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-4">
-<summary><span class="num">04</span><span>应激与认知评价</span></summary>
+<summary><span class="num">04</span><span>应激与认知评价</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">同样的压力事件，为什么有人先制定计划，有人先心跳加快？</p><p>把过程接回病生的应激反应。生活事件是输入，个体先评价威胁和可用资源，应对方式、社会支持等参与调节，最后可表现为情绪、生理和行为变化。</p><p>例如临时加试是事件，“这下肯定完了”是评价，心悸是生理反应，主动找同伴练习是应对。说到心身疾病，要说明心理社会因素与躯体过程的相互作用。</p>
 <div class="line"><span class="source">练习四 · 10 题｜课件第五章</span><button data-practice="4">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-5">
-<summary><span class="num">05</span><span>医患沟通与患者角色</span></summary>
+<summary><span class="num">05</span><span>医患沟通与患者角色</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">判断谁有能力参与，谁在做决定，再选关系模式。</p><p>教材典型场景中，患者无法参与时偏主动－被动型。患者可以按专业指导配合时偏指导－合作型。长期管理中双方共同制定目标、反馈调整时偏共同参与型。</p><p>沟通要同时看言语和非言语信息。言语传达内容，目光、语气和姿态影响感受。患者角色题要找是否承认患病、是否履行角色、是否过度依赖。</p>
 <div class="line"><span class="source">练习七、八 · 12 与 8 题｜课件第十章</span><button data-practice="5">练这两张 →</button></div></div></details><details class="desk-fold topic" id="topic-6">
-<summary><span class="num">06</span><span>医学模式与发展阶段</span></summary>
+<summary><span class="num">06</span><span>医学模式与发展阶段</span><span class="unit-state"></span></summary>
 <div class="desk-fold-body"><p class="clue">用一个复诊案例同时检查生物、心理、社会三个层面。</p><p>患者因为疼痛、害怕再痛和交通不便而没有复诊。三条线索分别落在生物、心理、社会层面。面对同一种行为，先看材料给了哪些解释。</p><p>发展题结合年龄任务。儿童看安全感和照料关系，青少年看自我意识与同伴，老年人看角色变化和支持。年龄只能提供背景，还要看本人具体困难。</p>
 <div class="line"><span class="source">练习一、三 · 13 与 5 题｜课件第一、四章</span><button data-practice="6">练这两张 →</button></div></div></details></div>
 <a class="studyref" href="practice.html">章节练习与历年题 ↗</a><a class="studyref" href="terms.html">名词与案例 ↗</a>
@@ -1799,85 +1870,340 @@ body.study-page {
 <div class="modes" role="group" aria-label="选择练习范围">
 <button data-mode="all">全套</button><button id="unitmode" data-mode="unit">本节</button><button data-mode="review" id="review-label">待回练</button><button data-mode="quick">考前四张</button>
 </div>
+<div id="resume-msg" class="signal" hidden><span>已接续上次练习</span><button id="restart">从头练</button></div>
+<p id="selection" hidden></p>
 <div class="sheet">
 <div aria-live="polite" aria-atomic="true">
 <div id="question"><div class="eyeline"><span id="sect" class="sect"></span><span id="pos" class="pos"></span></div>
 <h3 id="stem" class="stemline"></h3>
+<details id="note-panel"><summary>写下思路</summary>
+<textarea id="draft" rows="2" autocomplete="off" spellcheck="false" aria-label="本卡思路" placeholder="我的判断是……因为……（切换卡片即清空）"></textarea></details>
 <div id="reveal-area"><p id="hint" class="caption"></p><div class="ops"><button class="primary" id="reveal" aria-controls="back">查看答案与思路</button></div></div>
 <div id="back" class="back" hidden><strong id="answer"></strong><p id="why"></p><small id="cite" class="source"></small><div id="jumps" class="links"></div></div>
 <div id="rate" class="ops" hidden><button class="retry" id="retry">还不稳</button><button class="primary" id="yes">已掌握 →</button></div>
 </div>
-<div id="round" hidden><h3 id="end-heading"></h3><p id="end-note" class="lead"></p><div class="ops"><button id="reset-round">再来一轮</button><button id="again-btn" class="primary"></button></div></div></div>
-<div class="actions"><button id="prev">← 上一张</button><span class="flag" id="flag"></span><button id="next">下一张 →</button></div></div>
-<p class="action-note" id="storage">点“还不稳”加入回练。进度保存在这台设备的当前浏览器。</p>
+<div id="round" hidden><h3 id="end-heading"></h3><p id="end-note" class="lead"></p><div class="ops"><button id="reset-round">再来一轮</button><button id="again-btn" class="primary"></button></div><a id="after-task" hidden></a></div></div>
+<div class="actions"><button id="prev">← 上一张</button><span class="flag" id="flag"></span><button id="next">下一张 →</button></div><button id="undo" hidden>撤销上次自评</button></div>
+<p class="action-note" id="storage">从日程或“练这两张”进入，全部自评后自动勾选。考前四张只在考试当天计入。进度保存在当前浏览器。</p>
 </section></div>
 <footer class="bottom"><a data-peer href="../xigai/index.html">习概</a><a data-peer href="../premed/final.html">预防医学</a><a data-peer href="../learn/december.html">15 天日程</a></footer>
 </main>
 <script type="application/json" id="deck-data">{"routes":[[["练习第 18 题","practice.html#ch1599-A18"],["练习第 6 题","practice.html#ch1599-A6"]],[["练习第 15 题","practice.html#ch1599-A15"]],[["练习第 14 题","practice.html#ch9008-A14"],["练习第 17 题","practice.html#ch9008-A17"]],[["练习第 4 题","practice.html#ch9008-A4"],["练习第 19 题","practice.html#ch9008-A19"]],[["练习第 6 题","practice.html#ch2862-A6"],["练习第 15 题","practice.html#ch2862-A15"]],[["练习第 8 题","practice.html#ch2862-A8"],["练习第 12 题","practice.html#ch2862-A12"]],[],[],[["练习第 4 题","practice.html#ch6660-A4"],["练习第 6 题","practice.html#ch6660-A6"]],[["练习第 6 题","practice.html#ch7952-A6"]],[["练习第 1 题","practice.html#ch1044-A1"]],[["练习第 11 题","practice.html#ch6660-A11"]]],"id":"p","quick":[1,4,7,11],"units":[{"name":"认知、情绪与动机","cards":[["半","闻久了觉得消毒水气味变淡。换到黄灯下，仍觉得白色模型是白色。分别是什么现象？","感觉适应、知觉恒常性。","前者是同一刺激持续作用，感觉强度改变。后者是照明条件变了，对物体颜色的判断仍相对稳定。","章节练习二 · 第 6、18、23 题"],["半","想参加比赛，又怕这次比赛失利。若改成两个都想去的活动撞期，冲突类型怎样变？","前者是趋避冲突，后者是双趋冲突。","同一目标有吸引和排斥两面，属于趋避。两个目标都吸引却只能选一个，属于双趋。两个都不想选又必须选一个，属于双避。","章节练习二 · 第 15 题"]]},{"name":"流派与干预方法","cards":[["半","同样是怕牙钻，甲从听录音到走进诊室，逐级配合放松。乙讨论“一听牙钻就一定很痛”的证据。两种方法差在哪？","甲是系统脱敏，乙是认知干预。","甲的线索是放松、恐惧等级和逐级接触。乙直接检验信念。只有“紧张”这个症状还不能确定流派。","章节练习六 · 第 14、17 题，课件第二章第 93–101 页"],["半","自由联想、无条件积极关注、检验绝对化要求，分别提示哪一派？","精神分析、人本主义、认知学派。","看工作对象。依次在探查潜意识、建立接纳的关系、检验想法。若来访者要你代做人生选择，还要想起中立原则。","章节练习六 · 第 4、15、19 题，课件第二章"]]},{"name":"心理评估与量表","cards":[["半","一张焦虑量表重测结果很稳定，却主要反映阅读水平。哪项有支持，哪项还存疑？","有重测信度的证据，测量焦虑的效度存疑。","同一个偏差能稳定地重复。若问把分数放在同龄人中比较，则需要常模。","章节练习五 · 第 6、15 题，课件第八章第 20–23 页"],["桶","艾森克人格问卷的 E、N、P、L 中，哪项与情绪稳定性相关？看墨迹说联想又是哪类？","N 量表测神经质，与情绪稳定性相关。洛夏墨迹属于投射测验。","E 看内外向，P 指精神质，L 是掩饰倾向。区分按选项自报与解释模糊刺激。","章节练习五 · 第 4、8、12 题"]]},{"name":"应激与认知评价","cards":[["半","两人收到相同考试通知，一人觉得有挑战，另一人觉得无力应付。首先不同的环节是什么？","认知评价。","相同事件在两人眼中的意义和可控性不同。进一步看准备资源、应对方式和社会支持，最后才比较反应。","学习通 6.3 应激过程的中介机制，课件第五章第 12 页"],["半","按 Ellis 的 ABC 模型，失利后想到“一次失败就证明我什么都做不好”，继而沮丧。哪一项是 B？","B 是“一次失败就证明我什么都做不好”的信念。","失利是 A，沮丧是 C。把一次结果扩大到全部能力，是过分概括。改变评价可以改变后续反应。","学习通第二版课件 · 第二章第 93–97 页"]]},{"name":"医患沟通与患者角色","cards":[["半","患者能配合完成一次处置，后来又与医生共同制订长期维护方案。两段互动分别更像哪种模式？","指导－合作型，随后是共同参与型。","看参与方式。遵照指导与共同决策是两个层次。昏迷、无法参与是另一端的主动－被动型。","章节练习七 · 第 4、6 题"],["半","病情已允许恢复原有生活，患者仍倾向长期留院、依赖照顾。若从一开始就否认需要扮演患者角色，答案怎样变？","前者是患者角色行为强化，后者是角色行为缺如。","强化是已经进入角色后过度依赖，缺如是未能进入角色。先辨认起点。","章节练习八 · 第 6 题，学习通患者心理资料"]]},{"name":"医学模式与发展阶段","cards":[["桶","把疼痛、恐惧、就医不便放进同一解释框架，会想到谁提出的什么医学模式？","恩格尔提出的生物－心理－社会医学模式。","疼痛属于躯体体验，恐惧是心理因素，可及性受社会环境影响。三者可以共同影响就医行为。","章节练习一 · 第 1 题，课件第一章"],["半","一位老人退休后觉得自己不再被需要。题干在突出哪种变化？医生放慢语速并保持眼神交流，又是哪种沟通？","社会角色变化。语速和眼神属于非言语沟通线索。","退休改变了社会参与方式。判断沟通类型时，把说了什么与怎样表达分开。","章节练习三 · 第 1 题，练习七 · 第 11 题"]]}]}</script>
-<script>
+<!-- december:script -->
+<script id="december-plan" type="application/json">{"courses":{"x":{"name":"习概","date":"2026-12-22","start":"12:30","end":"14:00","path":"xigai/index.html"},"p":{"name":"医学心理学","date":"2026-12-25","start":"10:30","end":"12:00","path":"psych/final.html"},"y":{"name":"预防医学","date":"2026-12-29","start":"12:30","end":"14:00","path":"premed/final.html"}},"tasks":[{"date":"2026-12-15","id":"15-0","k":"x","part":1,"minutes":15,"text":"理清理论、方略、成就"},{"date":"2026-12-15","id":"15-1","k":"x","part":2,"minutes":10,"text":"用两步走串起总任务"},{"date":"2026-12-16","id":"16-0","k":"x","part":3,"minutes":15,"text":"区分阶段、理念、格局"},{"date":"2026-12-16","id":"16-1","k":"p","part":1,"minutes":10,"text":"判断感觉、知觉与动机冲突"},{"date":"2026-12-17","id":"17-0","k":"x","part":4,"minutes":15,"text":"同一材料分辨两套布局"},{"date":"2026-12-17","id":"17-1","k":"y","part":1,"minutes":10,"text":"按时间线填三级预防别名"},{"date":"2026-12-18","id":"18-0","k":"x","part":5,"minutes":15,"text":"分清安全与外交的关键词"},{"date":"2026-12-18","id":"18-1","k":"p","part":2,"minutes":10,"text":"同一症状换两种干预方法"},{"date":"2026-12-19","id":"19-0","k":"x","part":6,"minutes":15,"text":"区分确立、维护与人民立场"},{"date":"2026-12-19","id":"19-1","k":"y","part":2,"minutes":10,"text":"对照营养参考值与蛋白质互补"},{"date":"2026-12-20","id":"20-0","k":"x","part":7,"minutes":15,"text":"用县乡医疗写三句材料题"},{"date":"2026-12-20","id":"20-1","k":"p","part":3,"minutes":10,"text":"判信效度，选对测验工具"},{"date":"2026-12-21","id":"21-0","k":"x","part":"review","minutes":20,"text":"回练标记卡，口述两步走与两套布局"},{"date":"2026-12-22","id":"22-0","k":"x","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-23","id":"23-0","k":"p","part":4,"minutes":15,"text":"从事件推到评价、应对、反应"},{"date":"2026-12-23","id":"23-1","k":"p","part":5,"minutes":10,"text":"辨别医患模式和患者角色"},{"date":"2026-12-24","id":"24-0","k":"p","part":6,"minutes":10,"text":"用复诊案例串起医学模式"},{"date":"2026-12-24","id":"24-1","k":"p","part":"review","minutes":15,"text":"回练干预、测量和沟通易混点"},{"date":"2026-12-25","id":"25-0","k":"p","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-26","id":"26-0","k":"y","part":3,"minutes":15,"text":"食物与症状配对，回看原作业"},{"date":"2026-12-26","id":"26-1","k":"y","part":4,"minutes":10,"text":"用水源案例推环境暴露"},{"date":"2026-12-27","id":"27-0","k":"y","part":5,"minutes":15,"text":"比较罹患率，分清食物中毒分类"},{"date":"2026-12-27","id":"27-1","k":"y","part":6,"minutes":10,"text":"职业防护和戒烟咨询各过一遍"},{"date":"2026-12-28","id":"28-0","k":"y","part":"review","minutes":20,"text":"回练标记卡，再对照作业填空和环卫"},{"date":"2026-12-29","id":"29-0","k":"y","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
+<script id="december-agenda">
+// Inlined only on the hub and the four December pages. No study data leaves this browser.
+const DecemberDesk = (() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const {courses, tasks} = JSON.parse($('#december-plan').textContent);
+  const prefix = 'study-desk:dec26:';
+  const calendar = $('#calendar');
+  const hub = document.body.dataset.deskPage === 'learn';
+  const id = $('#deck-data') ? JSON.parse($('#deck-data').textContent).id : null;
+  const memory = new Map();
+  const storageNote = $('#storage');
+  const group = $('#dec-agenda');
+  const mobileNotes = new URLSearchParams(location.hash.slice(1));
+  const room = {};
+  let unavailable = false;
+  let position = null;
+  function read(key, fallback) {
+    if (memory.has(key)) return memory.get(key) ?? fallback;
+    try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback; }
+    catch { return fallback; }
+  }
+  function write(key, value) {
+    try {
+      if (value == null) localStorage.removeItem(prefix+key);
+      else localStorage.setItem(prefix+key,JSON.stringify(value));
+      memory.delete(key);
+    } catch {
+      unavailable = true;
+      memory.set(key, value);
+      if (storageNote) storageNote.textContent = '浏览器未允许保存。进度只在当前页面有效。';
+    }
+  }
+  function done(t) { return !!t && read('task:'+t.id,false) === true; }
+  function taskFor(k,part) { return tasks.find(t => t.k === k && t.part === part); }
+  function setDone(task,value) {
+    if (!task) return;
+    write('task:'+task.id,value);
+    refresh();
+  }
+  // Use UTC+8 also when a phone has a different local time zone.
+  function clock(time=Date.now()) {
+    const iso = new Date(time+8*3600000).toISOString();
+    return {date:iso.slice(0,10), time:iso.slice(11,16)};
+  }
+  function code(t) { return typeof t.part === 'number' ? 'unit='+t.part : 'mode='+t.part; }
+  function link(t) {
+    const dest = new URL('../'+(t?courses[t.k].path+'?'+code(t):'learn/december.html'),location.href);
+    dest.hash = new URLSearchParams(room).toString();
+    return dest.href;
+  }
+  function active(k,now) {
+    const c = courses[k];
+    return now.date < c.date || (now.date === c.date && now.time < c.start);
+  }
+  // Late tasks stay accessible in the schedule. Don't stack them onto a new day's plan.
+  function choose(scope=id,now=clock()) {
+    const relevant = tasks.filter(t => !scope || t.k===scope);
+    const exam = Object.entries(courses).find(([k,c]) => (!scope || scope===k) && now.date===c.date);
+    if (exam) {
+      const [k,c] = exam;
+      if (now.time>=c.start) {
+        return {title:c.name+(now.time<c.end?' · 考试中':' · 已考完'),detail:now.time<c.end?c.start+'–'+c.end:'今天的复习到这里，休息一下。'};
+      }
+      const task = taskFor(k,'quick');
+      if (!done(task)) return {title:'考前 · '+c.start+' 开考',task};
+      return {title:c.name+' · 考前复习完成',detail:'今天 '+c.start+'–'+c.end+' 考试'};
+    }
+    const today = relevant.filter(t=>t.date===now.date);
+    const task = today.find(t=>!done(t));
+    if (task) return {title:'今天 · '+(today.indexOf(task)+1)+' / '+today.length,task};
+    const next = relevant.find(t=>t.date>now.date && !done(t));
+    if (today.length) {
+      const more=next?'下一次在 '+next.date.slice(5).replace('-',' 月 ')+' 日复习'+courses[next.k].name+'。':'可以收工了。';
+      return {title:'今天已完成',detail:more};
+    }
+    if (next) return {title:next.date.slice(5).replace('-',' 月 ')+' 日'+(now.date<tasks[0].date?' · 预习':''),task:next};
+    return {title:scope?courses[scope].name+' · 复习收尾':'三科复习收尾',
+      detail:now.date>tasks.at(-1).date?'本轮日程已结束，仍可自由查阅。':'没有新的计划，已学内容可以随时回看。'};
+  }
+  function refresh() {
+    const now=clock();
+    if (calendar) {
+      const boxes=all('[data-task]');
+      for (const b of boxes) b.checked = read('task:'+b.dataset.task,false) === true;
+      $('#progress').textContent = boxes.filter(b=>b.checked).length+' / '+boxes.length+' 项';
+      for (const row of all('[data-date]')) {
+        row.classList.toggle('today',row.dataset.date===now.date);
+        row.classList.toggle('complete',[...row.querySelectorAll('[data-task]')].every(b=>b.checked));
+      }
+    }
+    if (hub && (now.date<'2026-12-14' || now.date>tasks.at(-1).date)) {
+      group.hidden=true;
+      return;
+    }
+    const {title,detail,task} = choose(id,now);
+    const c=task && courses[task.k];
+    const continuing = position && active(id,now) && position.index>0 &&
+      (!task || task.date!==now.date || task.part===position.part);
+    const copy = continuing ? position.label+' · 第 '+(position.index+1)+' 张' :
+        task ? (id?'':c.name+' · ')+task.text : detail;
+    $('#dec-label').textContent=continuing?'接着上次':title+(task?'　'+task.minutes+' 分钟':'');
+    $('#dec-title').textContent=copy;
+    const action=$('#dec-go');
+    const same = task && position && task.part===position.part;
+    action.hidden=!continuing && !task && !!calendar;
+    action.textContent=continuing?'继续自测 →':same?'练习 ↓':task?(task.date===now.date?'开始 →':'提前看 →'):'查看日程 →';
+    action.href=continuing||same ? '#practice' : link(task);
+    const more=$('#dec-more');
+    more.hidden=!hub || !task;
+    more.href=link(null);
+    group.hidden=false;
+  }
+  if (!hub) {
+    for (const key of ['room','seat']) {
+      let value=mobileNotes.get(key);
+      try {
+        if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(prefix+key,value);
+        else value=sessionStorage.getItem(prefix+key);
+      } catch {}
+      if (/^\d{1,8}$/.test(value)) {
+        room[key]=value;
+        all('[data-private="'+key+'"]').forEach(el=>{
+          el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value;
+        });
+      }
+    }
+    for (const el of all('a[data-peer]')) {
+      if (!Object.keys(room).length) break;
+      const u=new URL(el.href);
+      u.hash=new URLSearchParams(room);
+      el.href=u.href;
+    }
+    if (location.protocol==='file:' && storageNote) storageNote.textContent='本地文件可能无法跨页同步。日程可手动勾选。';
+  }
+  if (calendar) {
+    for (const box of all('[data-task]')) {
+      box.onchange=()=>setDone(tasks.find(t=>t.id===box.dataset.task),box.checked);
+    }
+    $('#print').onclick=()=>window.print();
+  }
+  addEventListener('pageshow',refresh);
+  addEventListener('storage',event=>{if(!event.key || event.key.startsWith(prefix))refresh();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  setInterval(()=>{if(!document.hidden)refresh();},60000);
+  refresh();
+  return {read,write,clock,taskFor,setDone,done,choose,refresh,link,courses,
+          showCard(info){position=info;refresh();},
+          saved:()=>!unavailable && location.protocol!=='file:'};
+})();
+</script>
+<script id="december-review">
 (() => {
   'use strict';
-  const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
-  const root='study-desk:dec26:';
-  function read(k, fallback) {
-    try { return JSON.parse(localStorage.getItem(root+k)) ?? fallback; } catch { return fallback; }
-  }
-  function save(k,v) {
-    try { localStorage.setItem(root+k,JSON.stringify(v)); }
-    catch { $('#storage').textContent='当前浏览器不允许保存，记录仅本次打开有效。'; }
-  }
-  const privateData = new URLSearchParams(location.hash.slice(1));
-  for (const key of ['room','seat']) {
-    let value=privateData.get(key);
-    try {
-      if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(root+key,value);
-      else value=sessionStorage.getItem(root+key);
-    } catch {}
-    if (/^\d{1,8}$/.test(value)) {
-      $$('[data-private="'+key+'"]').forEach(el=>el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value);
-      $$('a[data-peer]').forEach(el=>{
-        const u=new URL(el.href);
-        const hash=new URLSearchParams(u.hash.slice(1));
-        hash.set(key,value);
-        u.hash=hash;
-        el.href=u.href;
-      });
-    }
-  }
-  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',year:'numeric'}).format(new Date());
-  if ($('#calendar')){
-    const tasks=$$('[data-task]'), progress=()=>$('#progress').textContent=tasks.filter(x=>x.checked).length+' / '+tasks.length+' 项';
-    for(const box of tasks){
-      const k='task:'+box.dataset.task;
-      box.checked=!!read(k,false);
-      box.onchange=()=>{save(k,box.checked);progress()};
-    }
-    progress();
-    $('[data-date="'+today+'"]')?.classList.add('today');
-    $('#print').onclick=()=>window.print();
-    return;
-  }
-  const d=JSON.parse($('#deck-data').textContent), key='cards:'+d.id;
-  const cards=d.units.flatMap((u,i)=>u.cards.map((c,j)=>({id:i*2+j+1,unit:i+1,name:u.name,tag:c[0],q:c[1],a:c[2],why:c[3],src:c[4]})));
-  let marks=read(key,{}), mode, queue, index, unit=1, revealed=false;
-  const again=()=>cards.filter(c=>marks[c.id]==='again');
-  const modes=$$('[data-mode]');
+  const desk=DecemberDesk;
+  const $ = selector=>document.querySelector(selector);
+  const all = selector=>[...document.querySelectorAll(selector)];
+  const deck=JSON.parse($('#deck-data').textContent);
+  const id=deck.id;
+  const exam=desk.courses[id];
+  const day=86400000;
+  const cards=deck.units.flatMap((u,i)=>u.cards.map((c,j)=>({
+    id:i*2+j+1,unit:i+1,name:u.name,tag:c[0],q:c[1],a:c[2],why:c[3],src:c[4]
+  })));
+  const card=n=>cards[n-1];
   const num=n=>String(n).padStart(2,'0');
+  const marksKey='cards:'+id;
+  const historyKey='history:'+id;
+  const lastKey='last:'+id;
+  const stamp=(mode,unit)=>mode==='unit'?'unit'+unit:mode;
+  const saveKey=(mode,unit)=>'round:'+id+':'+stamp(mode,unit);
+  const validUnit=u=>Number.isInteger(u) && u>0 && u<=deck.units.length;
+  const modes=all('[data-mode]');
+  const sections=all('.topic');
+  let marks={}, history={}, round, currentUnit=1, revealed=false, undo;
+  function refreshRatings(){
+    marks=desk.read(marksKey,{});
+    history=desk.read(historyKey,{});
+  }
+  const weak=()=>cards.filter(c=>marks[c.id]==='again');
+  const due=(n,date)=>marks[n]==='yes' && history[n]?.due && history[n].due<=date;
+  // Sort by explicit weak marks, due reviews, then untouched key points.
+  // Within a group favour repeated errors, then the oldest review.
+  function ranked(date) {
+    const rank=c=>marks[c.id]==='again'?0:due(c.id,date)?1:
+      !marks[c.id]?(deck.quick.includes(c.id)?2:3):deck.quick.includes(c.id)?4:5;
+    return cards.slice().sort((a,b)=>{
+      const x=history[a.id], y=history[b.id];
+      return rank(a)-rank(b) ||
+        ((y?.miss||0)-(x?.miss||0)) ||
+        ((x?.at||0)-(y?.at||0)) ||
+        deck.quick.indexOf(a.id)-deck.quick.indexOf(b.id) || a.id-b.id;
+    });
+  }
+  function record(n,value) {
+    const now=Date.now(), date=desk.clock(now).date, prior=history[n]||{};
+    const hits=value==='again'?0:Math.min(3,(prior.hits||0)+Number(prior.date!==date || !prior.hits));
+    const target=desk.clock(now+[0,1,3,6][hits]*day).date;
+    const next=hits && date<exam.date ? (target>exam.date?exam.date:target) : null;
+    marks[n]=value;
+    history[n]={at:now,date,hits,miss:(prior.miss||0)+Number(!hits),due:next};
+    desk.write(historyKey,history);
+    desk.write(marksKey,marks);
+  }
+  function task(){
+    const part={unit:round.unit,planned:'review',quick:'quick'}[round.mode];
+    return part && desk.taskFor(id,part);
+  }
+  function label(){
+    return {all:'全套',review:'待回练',quick:'考前四张',planned:'回练查漏',unit:'第 '+num(round.unit)+' 节'}[round.mode];
+  }
+  function pending(){
+    return round.ids.filter(n=>!round.rated[n]);
+  }
+  function valid(saved,mode,unit){
+    if (!saved || saved.mode!==mode || saved.unit!==unit || !Array.isArray(saved.ids)
+         || !Number.isInteger(saved.index) || saved.index<0 || saved.index>=saved.ids.length
+         || !saved.rated || typeof saved.rated!=='object') return false;
+    if (mode==='quick'||mode==='planned'||mode==='review') {
+      if(saved.date!==desk.clock().date)return false;
+    }
+    if(mode==='review' && saved.ids.some(n=>!saved.rated[n] && marks[n]!=='again'))return false;
+    return saved.ids.every(n=>Number.isInteger(n) && card(n) && (mode!=='unit'||unit===card(n).unit));
+  }
+  function persist() {
+    const {mode,unit,index,ids}=round;
+    const key=saveKey(mode,unit);
+    if(index>=ids.length && !pending().length) {
+      desk.write(key,null);
+      if(desk.read(lastKey,{})?.stamp===stamp(mode,unit))desk.write(lastKey,null);
+    } else if(ids.length) {
+      const copy={...round,index:index<ids.length?index:ids.indexOf(pending()[0])};
+      desk.write(key,copy);
+      desk.write(lastKey,{mode,unit,stamp:stamp(mode,unit)});
+    }
+  }
+  function clearLabel(){
+    $('#resume-msg').hidden=true;
+  }
   function stats(){
     const n=cards.filter(c=>marks[c.id]==='yes').length;
     $('#known').textContent='已掌握 '+n+' / '+cards.length;
-    $('#review-label').textContent='待回练 '+again().length;
+    $('#review-label').textContent=round.mode==='planned'?'查漏 '+round.ids.length+' 张':'待回练 '+weak().length;
     $('#meter').replaceChildren(...cards.map(c=>{
       const el=document.createElement('i');
       el.className=marks[c.id]||'';
       return el;
     }));
+    for (const [i,sec] of sections.entries()) {
+      const part=cards.filter(c=>c.unit===i+1);
+      const ok=part.filter(c=>marks[c.id]==='yes').length;
+      const flag=part.some(c=>marks[c.id]==='again');
+      const s=sec.querySelector('.unit-state');
+      s.textContent=flag?'待回练':ok===2?'已掌握':ok?'1 / 2':'';
+      s.dataset.mark=flag?'again':ok===2?'yes':'';
+    }
+    if (round && card(round.ids[round.index])) {
+      const n=round.ids[round.index];
+      $('#flag').textContent=marks[n]==='again'?'待回练':due(n,desk.clock().date)?'到期复习':marks[n]==='yes'?'已掌握':'未自评';
+    }
+  }
+  function end() {
+    const {ids,rated}=round;
+    const missing=pending(), count=weak().length;
+    const studied=ids.filter(n=>rated[n]).length;
+    const passed=ids.filter(n=>rated[n]==='yes').length;
+    const label=$('#end-heading'), detail=$('#end-note'), action=$('#again-btn');
+    const next=$('#after-task');
+    next.hidden=true;
+    $('#reset-round').hidden=!ids.length;
+    action.hidden=false;
+    if (!ids.length) {
+      label.textContent='暂时没有待回练卡';
+      detail.textContent='标记“还不稳”的卡会出现在这里。';
+      action.textContent='抽四张查漏';
+      action.onclick=()=>activate('quick',currentUnit,true);
+      return;
+    }
+    if(missing.length){
+      label.textContent='还有 '+missing.length+' 张没自评';
+      detail.textContent='本轮已自评 '+studied+' / '+ids.length+' 张。跳过的卡不计完成。';
+      action.textContent='补答 '+missing.length+' 张';
+      action.onclick=()=>{round.index=ids.indexOf(missing[0]);round.catchUp=true;persist();paint();focusCard();};
+      return;
+    }
+    label.textContent='本轮完成 · '+studied+' 张';
+    const synced=task() && desk.done(task()) && desk.saved();
+    detail.textContent='已掌握 '+passed+' 张，待巩固 '+(studied-passed)+' 张。'+(synced?'已勾选对应日程。':'');
+    if(count){
+      action.textContent='回练 '+count+' 张';
+      action.onclick=()=>activate('review',currentUnit,true);
+    }else{
+      action.textContent='返回日程';
+      action.onclick=()=>location.href=desk.link(null);
+    }
+    if(synced){
+      const recommendation=desk.choose(null);
+      if(recommendation.task?.date===desk.clock().date){
+        next.textContent='下一项 · '+desk.courses[recommendation.task.k].name+'　'+recommendation.task.text+' →';
+        next.href=desk.link(recommendation.task);
+        next.hidden=false;
+      }
+    }
   }
   function paint(){
     stats();
-    const c=queue[index];
+    const {ids,index,mode}=round;
+    const c=card(ids[index]);
+    desk.showCard(c?{part:task()?.part,label:label(),index}:null);
     revealed=false;
+    $('#draft').value='';
+    $('#note-panel').open=false;
     $('#back').hidden=true;
     $('#rate').hidden=true;
     $('#reveal-area').hidden=!c;
@@ -1885,103 +2211,186 @@ body.study-page {
     $('#round').hidden=!!c;
     $('#prev').disabled=index===0;
     $('#next').disabled=!c;
-    $('#next').textContent=index===queue.length-1?'结束本轮 →':'下一张 →';
-    $('#flag').textContent='';
-    if(!c) {
-      const n=again().length;
-      $('#end-heading').textContent=queue.length?'本轮结束':'暂时没有待回练卡';
-      $('#end-note').textContent=queue.length?'本轮掌握 '+queue.filter(t=>marks[t.id]==='yes').length+' / '+queue.length+' 张。'+(n?'全套还有 '+n+' 张需要再想想。':'可以合上卡片，试着复述这一节。'):'点“还不稳”即可加入回练。也可以直接抽四张。';
-      $('#again-btn').textContent=n?'只练待回练':'考前四张';
-      $('#again-btn').onclick=()=>start(n?'review':'quick');
-      $('#reset-round').hidden=!queue.length;
-      return;
-    }
-    $('#pos').textContent=num(index+1)+' / '+num(queue.length);
+    $('#next').textContent=index===ids.length-1?'本轮小结 →':'下一张 →';
+    $('#undo').hidden=!undo;
+    $('#undo').textContent=undo?'撤销上次自评':'';
+    const selection=$('#selection');
+    selection.hidden=!c || !['quick','planned','review'].includes(mode);
+    if(!selection.hidden)selection.textContent=mode==='review'?'只练标记过“还不稳”的卡。':
+      (mode==='quick'?'选 4 张':'最多 6 张')+' · 先练不稳和到期的卡，再补重点。';
+    if(!c){$('#flag').textContent='';end();return;}
+    $('#pos').textContent=num(index+1)+' / '+num(ids.length);
     $('#sect').textContent=num(c.unit)+'  '+c.name;
     $('#stem').textContent=c.q;
     $('#answer').textContent=c.a;
     $('#why').textContent=c.why;
     $('#cite').textContent=c.src;
-    $('#jumps').replaceChildren(...d.routes[c.id-1].map(([title,url])=>{
+    $('#jumps').replaceChildren(...deck.routes[c.id-1].map(([title,url])=>{
       const a=document.createElement('a');
       a.textContent=title+' ↗';a.href=url;
       a.target='_blank';a.rel='noopener noreferrer';
       return a;
     }));
-    $('#flag').textContent=marks[c.id]==='yes'?'已掌握':marks[c.id]==='again'?'待回练':'未自评';
     $('#hint').textContent=c.tag==='桶'?'先说准关键词，再核对。':'先给结论，再说一条判断依据。';
   }
-  function start(m, u=unit) {
-    unit=u; mode=m;
-    queue=mode==='review'?again():mode==='quick'?d.quick.map(id=>cards[id-1]):mode==='unit'?cards.filter(c=>c.unit===unit):cards.slice();
-    index=0;
-    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-    $('#unitmode').textContent='第 '+num(unit)+' 节';
+  function begin(mode,unit=currentUnit,fresh=false){
+    refreshRatings();
+    clearLabel();
+    undo=null;
+    const date=desk.clock().date;
+    const selected=mode==='unit'?unit:1;
+    const key=saveKey(mode,selected);
+    const saved=desk.read(key,null);
+    if(!fresh && valid(saved,mode,selected)) {
+      round=saved;
+      $('#resume-msg').hidden=false;
+    } else {
+      const sequence=mode==='quick'?ranked(date).slice(0,4):
+        mode==='planned'?ranked(date).slice(0,Math.min(6,Math.max(4,weak().length))):
+        mode==='review'?ranked(date).filter(c=>marks[c.id]==='again'):
+        mode==='unit'?cards.filter(c=>c.unit===selected):cards;
+      round={mode,unit:selected,date,ids:sequence.map(c=>c.id),index:0,rated:{}};
+      if(fresh) {
+        desk.write(key,null);
+        if(desk.read(lastKey,{})?.stamp===stamp(mode,selected))desk.write(lastKey,null);
+      }
+    }
+    if(mode==='unit')currentUnit=unit;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(mode==='planned'?'review':mode))));
+    $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
     paint();
   }
+  // Update the deep link when a learner changes sections inside a dated task.
+  // Keep room/seat fragments intact. Some file:// browsers restrict replaceState.
+  function activate(mode,unit=currentUnit,fresh=false){
+    const url=new URL(location.href);
+    const code={planned:'review',review:'weak'}[mode]||mode;
+    url.search=mode==='unit'?'unit='+unit:'mode='+code;
+    try{
+      window.history.replaceState(window.history.state,'',url);
+      const visit=window.StudyDeskShell?.getLastVisit?.();
+      if(visit?.pageId===document.body.dataset.deskPage){
+        localStorage.setItem('study-desk:last-visit:v3',JSON.stringify({...visit,href:url.href}));
+      }
+    }catch{}
+    begin(mode,unit,fresh);
+  }
   function focusCard(){
-    $('#practice').scrollIntoView({block:'start',behavior:'instant'});
+    $('#practice').scrollIntoView({block:'start'});
     $('#practice').focus({preventScroll:true});
   }
   function move(step) {
-    index=Math.max(0,Math.min(queue.length,index+step));
+    clearLabel();
+    const max=round.ids.length;
+    round.index=Math.max(0,Math.min(max,round.index+step));
+    persist();
     paint();
     if($('#practice').getBoundingClientRect().top<0)focusCard();
   }
-  function reveal() {
-    if(!queue[index])return;
+  function reveal(){
+    if(!round.ids[round.index])return;
     revealed=true;
     $('#back').hidden=false;
     $('#rate').hidden=false;
     $('#reveal-area').hidden=true;
-    if ($('#rate').getBoundingClientRect().bottom>innerHeight) $('#rate').scrollIntoView({block:'nearest'});
+    if($('#rate').getBoundingClientRect().bottom>innerHeight)$('#rate').scrollIntoView({block:'nearest'});
   }
-  function grade(value) {
-    if(!revealed||!queue[index])return;
-    marks[queue[index].id]=value;
-    save(key,marks);
+  function grade(value){
+    const n=round.ids[round.index];
+    if(!revealed || !n)return;
+    refreshRatings();
+    const t=task();
+    undo={n,index:round.index,old:marks[n],prior:history[n],rated:round.rated[n],changed:false};
+    record(n,value);
+    undo.at=history[n].at;
+    round.rated[n]=value;
+    if(!pending().length){
+      if(t && !desk.done(t) && (round.mode!=='quick'||t.date===desk.clock().date)){
+        desk.setDone(t,true);
+        undo.changed=true;
+      }
+      round.index=round.ids.length-1;
+    }else if(round.catchUp){
+      round.index=round.ids.indexOf(pending()[0])-1;
+    }
     move(1);
   }
+  function undoGrade(){
+    if(!undo)return;
+    refreshRatings();
+    const {n,index,old,prior,rated,changed,at}=undo;
+    undo=null;
+    if(history[n]?.at!==at){paint();return;}
+    if(old)marks[n]=old;else delete marks[n];
+    if(prior)history[n]=prior;else delete history[n];
+    if(rated)round.rated[n]=rated;else delete round.rated[n];
+    if(changed)desk.setDone(task(),false);
+    desk.write(marksKey,marks);
+    desk.write(historyKey,history);
+    round.index=index;
+    persist();
+    paint();
+    reveal();
+  }
+  $('#undo').onclick=undoGrade;
   $('#reveal').onclick=reveal;
   $('#yes').onclick=()=>grade('yes');
   $('#retry').onclick=()=>grade('again');
   $('#prev').onclick=()=>move(-1);
   $('#next').onclick=()=>move(1);
-  $('#reset-round').onclick=()=>start(mode);
-  modes.forEach(b=>b.onclick=()=>start(b.dataset.mode));
-  $$('[data-practice]').forEach(b=>b.onclick=()=>{start('unit',Number(b.dataset.practice));focusCard()});
-  const preset=new URLSearchParams(location.search);
-  const sel=Number(preset.get('unit'));
-  const initial=Number.isInteger(sel)&&sel>0&&sel<=d.units.length?sel:1;
-  const m=preset.get('mode');
-  $$('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true}));
-  const selected=m==='quick'?'quick':m==='review'?(again().length?'review':'all'):sel?'unit':'all';
-  start(selected,initial);
-  if(m==='review'&&!again().length)$('#storage').textContent='没有标记待回练的卡，已打开全套。';
-  const current=$('#topic-'+initial);
-  if(sel||m) {
-    $$('.topic').forEach(t=>t.open=(t===current&&!!sel));
-    if (m)requestAnimationFrame(focusCard);
-    else if (initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
+  const reset=()=>{begin(round.mode,round.unit,true);desk.refresh();};
+  $('#reset-round').onclick=reset;
+  $('#restart').onclick=reset;
+  modes.forEach(b=>b.onclick=()=>{
+    const mode=b.dataset.mode;
+    if(b.getAttribute('aria-pressed')==='true' && round.ids[round.index])return;
+    activate(mode);
+  });
+  all('[data-practice]').forEach(b=>b.onclick=()=>{activate('unit',Number(b.dataset.practice));focusCard();});
+  all('.src-link,[href="#sources"]').forEach(a=>a.addEventListener('click',()=>{$('#sources').open=true;}));
+  const params=new URLSearchParams(location.search);
+  const sel=Number(params.get('unit'));
+  const m=params.get('mode');
+  const resume=desk.read(lastKey,null);
+  let initial=validUnit(sel)?sel:1;
+  let selected=m==='quick'?'quick':m==='review'?'planned':m==='weak'?'review':validUnit(sel)?'unit':'all';
+  refreshRatings();
+  if(!m && !sel && resume && ['all','unit','quick','planned','review'].includes(resume.mode)
+     && validUnit(resume.unit) && valid(desk.read(saveKey(resume.mode,resume.unit),null),resume.mode,resume.unit)){
+    initial=resume.unit;
+    selected=resume.mode;
   }
-  $$('.topic').forEach((node,i)=>node.addEventListener('toggle',()=>{
-    if(!node.open)return;
-    unit=i+1;
-    if(mode==='unit')start('unit',unit);
-    else $('#unitmode').textContent='第 '+num(unit)+' 节';
+  currentUnit=initial;
+  const current=$('#topic-'+initial);
+  sections.forEach(t=>t.open=t===current);
+  begin(selected,initial);
+  if(m)requestAnimationFrame(focusCard);
+  else if (validUnit(sel) && initial>1)requestAnimationFrame(()=>current.scrollIntoView({block:'start'}));
+  sections.forEach((node,i)=>node.addEventListener('toggle',()=>{
+    if(!node.open || currentUnit===i+1)return;
+    currentUnit=i+1;
+    if(round.mode==='unit')activate('unit',currentUnit);
+    else $('#unitmode').textContent='第 '+num(currentUnit)+' 节';
   }));
+  function sync(){
+    refreshRatings();
+    stats();
+  }
+  addEventListener('pageshow',sync);
+  addEventListener('storage',sync);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
   addEventListener('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('button,summary,a,input,select,textarea')||!$('#page-popover').hidden)return;
-    if(e.key==='ArrowRight')move(1);
-    else if(e.key==='ArrowLeft')move(-1);
-    else if(e.key===' '&&!revealed&&queue[index])reveal();
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.target.closest('summary,a,input,select,textarea,[contenteditable]')||!$('#page-popover').hidden)return;
+    if(e.key==='ArrowRight'&&!$('#next').disabled)move(1);
+    else if(e.key==='ArrowLeft'&&!$('#prev').disabled)move(-1);
+    else if(e.key===' '&&!e.target.closest('button')&&!revealed&&round.ids[round.index])reveal();
     else if(e.key==='1'&&revealed)grade('again');
     else if(e.key==='2'&&revealed)grade('yes');
     else return;
     e.preventDefault();
   });
 })();
-
 </script>
+<!-- /december -->
 </body>
 </html>

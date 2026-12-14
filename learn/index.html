@@ -372,6 +372,44 @@ a.exam-title:active { transform: scale(0.975); }
 </style>
 <link rel="stylesheet" href="../learn/transfer.css">
 <script defer src="../learn/transfer.js"></script>
+<!-- december:style -->
+<style id="december-css">
+.dec-agenda {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border:1px solid var(--desk-line);border-radius:var(--radius-md);
+  padding:13px 18px;margin:0 0 14px;background:var(--desk-paper);
+  box-shadow:var(--desk-shadow-xs);color:var(--desk-ink);
+}
+.light .dec-agenda { margin:18px 0 0 }
+.dec-agenda[hidden], .dec-agenda [hidden] { display:none!important }
+.dec-agenda .dec-copy { min-width:0;display:flex;align-items:center;gap:14px;line-height:1.5 }
+.dec-agenda #dec-label { flex:none;color:var(--desk-accent-ink);font-size:13px;font-weight:620;font-variant-numeric:tabular-nums }
+.dec-agenda #dec-title { font-size:15px;font-weight:550;overflow-wrap:anywhere }
+.dec-agenda .dec-actions { flex:none;display:flex;align-items:center;gap:14px }
+.dec-agenda a { font-weight:580;font-size:14px;text-decoration:none }
+.dec-agenda #dec-more { color:var(--desk-accent-ink);font-size:13px }
+.dec-agenda #dec-go {
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.3;
+  padding:6px 16px;border-radius:var(--radius-pill);background:var(--desk-accent-soft);color:var(--desk-accent-ink);
+  transition:background 160ms,color 160ms
+}
+.dec-agenda #dec-go:hover { background:var(--desk-accent-ink);color:var(--desk-paper);text-decoration:none }
+.hub-main .dec-agenda .dec-copy { display:block }
+.hub-main .dec-agenda #dec-title { display:block;margin-top:3px }
+@media(max-width:850px) {
+  .light .dec-agenda{margin-top:12px}
+  .dec-agenda { padding:12px 13px;gap:10px }
+  .dec-agenda .dec-copy{display:block}
+  .dec-agenda #dec-title{display:block;margin-top:2px;font-size:14px}
+  .dec-agenda #dec-go{padding:7px 12px;font-size:13px}
+  .dec-agenda #dec-label{font-size:12px}
+}
+@media(max-width:580px){
+  .hub-main .dec-agenda .dec-actions{flex-direction:column-reverse;gap:6px}
+}
+@media print{.dec-agenda{display:none!important}}
+</style>
+<!-- /december -->
 <style id="study-desk-theme">
 /* ==========================================================================
    Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
@@ -2187,6 +2225,10 @@ body.study-page {
         <a class="resume-cta" id="resume-link" href="../oral-finals/labs.html">今晚开刷 →</a>
       </section>
 
+<section id="dec-agenda" class="dec-agenda" aria-label="三科复习安排" hidden>
+  <div class="dec-copy"><span id="dec-label"></span><span id="dec-title"></span></div>
+  <div class="dec-actions"><a id="dec-more" hidden>三科日程</a><a id="dec-go"></a></div>
+</section>
       <div class="search-row" id="searchbar" hidden>
         <label><span class="visually-hidden">搜索科目或题库</span><input type="search" id="search" placeholder="搜科目、考点或题库…"></label>
         <button type="button" id="clear" hidden>清除</button>
@@ -2522,5 +2564,160 @@ body.study-page {
   filter();
 })();
 </script>
+<!-- december:script -->
+<script id="december-plan" type="application/json">{"courses":{"x":{"name":"习概","date":"2026-12-22","start":"12:30","end":"14:00","path":"xigai/index.html"},"p":{"name":"医学心理学","date":"2026-12-25","start":"10:30","end":"12:00","path":"psych/final.html"},"y":{"name":"预防医学","date":"2026-12-29","start":"12:30","end":"14:00","path":"premed/final.html"}},"tasks":[{"date":"2026-12-15","id":"15-0","k":"x","part":1,"minutes":15,"text":"理清理论、方略、成就"},{"date":"2026-12-15","id":"15-1","k":"x","part":2,"minutes":10,"text":"用两步走串起总任务"},{"date":"2026-12-16","id":"16-0","k":"x","part":3,"minutes":15,"text":"区分阶段、理念、格局"},{"date":"2026-12-16","id":"16-1","k":"p","part":1,"minutes":10,"text":"判断感觉、知觉与动机冲突"},{"date":"2026-12-17","id":"17-0","k":"x","part":4,"minutes":15,"text":"同一材料分辨两套布局"},{"date":"2026-12-17","id":"17-1","k":"y","part":1,"minutes":10,"text":"按时间线填三级预防别名"},{"date":"2026-12-18","id":"18-0","k":"x","part":5,"minutes":15,"text":"分清安全与外交的关键词"},{"date":"2026-12-18","id":"18-1","k":"p","part":2,"minutes":10,"text":"同一症状换两种干预方法"},{"date":"2026-12-19","id":"19-0","k":"x","part":6,"minutes":15,"text":"区分确立、维护与人民立场"},{"date":"2026-12-19","id":"19-1","k":"y","part":2,"minutes":10,"text":"对照营养参考值与蛋白质互补"},{"date":"2026-12-20","id":"20-0","k":"x","part":7,"minutes":15,"text":"用县乡医疗写三句材料题"},{"date":"2026-12-20","id":"20-1","k":"p","part":3,"minutes":10,"text":"判信效度，选对测验工具"},{"date":"2026-12-21","id":"21-0","k":"x","part":"review","minutes":20,"text":"回练标记卡，口述两步走与两套布局"},{"date":"2026-12-22","id":"22-0","k":"x","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-23","id":"23-0","k":"p","part":4,"minutes":15,"text":"从事件推到评价、应对、反应"},{"date":"2026-12-23","id":"23-1","k":"p","part":5,"minutes":10,"text":"辨别医患模式和患者角色"},{"date":"2026-12-24","id":"24-0","k":"p","part":6,"minutes":10,"text":"用复诊案例串起医学模式"},{"date":"2026-12-24","id":"24-1","k":"p","part":"review","minutes":15,"text":"回练干预、测量和沟通易混点"},{"date":"2026-12-25","id":"25-0","k":"p","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-26","id":"26-0","k":"y","part":3,"minutes":15,"text":"食物与症状配对，回看原作业"},{"date":"2026-12-26","id":"26-1","k":"y","part":4,"minutes":10,"text":"用水源案例推环境暴露"},{"date":"2026-12-27","id":"27-0","k":"y","part":5,"minutes":15,"text":"比较罹患率，分清食物中毒分类"},{"date":"2026-12-27","id":"27-1","k":"y","part":6,"minutes":10,"text":"职业防护和戒烟咨询各过一遍"},{"date":"2026-12-28","id":"28-0","k":"y","part":"review","minutes":20,"text":"回练标记卡，再对照作业填空和环卫"},{"date":"2026-12-29","id":"29-0","k":"y","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
+<script id="december-agenda">
+// Inlined only on the hub and the four December pages. No study data leaves this browser.
+const DecemberDesk = (() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const {courses, tasks} = JSON.parse($('#december-plan').textContent);
+  const prefix = 'study-desk:dec26:';
+  const calendar = $('#calendar');
+  const hub = document.body.dataset.deskPage === 'learn';
+  const id = $('#deck-data') ? JSON.parse($('#deck-data').textContent).id : null;
+  const memory = new Map();
+  const storageNote = $('#storage');
+  const group = $('#dec-agenda');
+  const mobileNotes = new URLSearchParams(location.hash.slice(1));
+  const room = {};
+  let unavailable = false;
+  let position = null;
+  function read(key, fallback) {
+    if (memory.has(key)) return memory.get(key) ?? fallback;
+    try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback; }
+    catch { return fallback; }
+  }
+  function write(key, value) {
+    try {
+      if (value == null) localStorage.removeItem(prefix+key);
+      else localStorage.setItem(prefix+key,JSON.stringify(value));
+      memory.delete(key);
+    } catch {
+      unavailable = true;
+      memory.set(key, value);
+      if (storageNote) storageNote.textContent = '浏览器未允许保存。进度只在当前页面有效。';
+    }
+  }
+  function done(t) { return !!t && read('task:'+t.id,false) === true; }
+  function taskFor(k,part) { return tasks.find(t => t.k === k && t.part === part); }
+  function setDone(task,value) {
+    if (!task) return;
+    write('task:'+task.id,value);
+    refresh();
+  }
+  // Use UTC+8 also when a phone has a different local time zone.
+  function clock(time=Date.now()) {
+    const iso = new Date(time+8*3600000).toISOString();
+    return {date:iso.slice(0,10), time:iso.slice(11,16)};
+  }
+  function code(t) { return typeof t.part === 'number' ? 'unit='+t.part : 'mode='+t.part; }
+  function link(t) {
+    const dest = new URL('../'+(t?courses[t.k].path+'?'+code(t):'learn/december.html'),location.href);
+    dest.hash = new URLSearchParams(room).toString();
+    return dest.href;
+  }
+  function active(k,now) {
+    const c = courses[k];
+    return now.date < c.date || (now.date === c.date && now.time < c.start);
+  }
+  // Late tasks stay accessible in the schedule. Don't stack them onto a new day's plan.
+  function choose(scope=id,now=clock()) {
+    const relevant = tasks.filter(t => !scope || t.k===scope);
+    const exam = Object.entries(courses).find(([k,c]) => (!scope || scope===k) && now.date===c.date);
+    if (exam) {
+      const [k,c] = exam;
+      if (now.time>=c.start) {
+        return {title:c.name+(now.time<c.end?' · 考试中':' · 已考完'),detail:now.time<c.end?c.start+'–'+c.end:'今天的复习到这里，休息一下。'};
+      }
+      const task = taskFor(k,'quick');
+      if (!done(task)) return {title:'考前 · '+c.start+' 开考',task};
+      return {title:c.name+' · 考前复习完成',detail:'今天 '+c.start+'–'+c.end+' 考试'};
+    }
+    const today = relevant.filter(t=>t.date===now.date);
+    const task = today.find(t=>!done(t));
+    if (task) return {title:'今天 · '+(today.indexOf(task)+1)+' / '+today.length,task};
+    const next = relevant.find(t=>t.date>now.date && !done(t));
+    if (today.length) {
+      const more=next?'下一次在 '+next.date.slice(5).replace('-',' 月 ')+' 日复习'+courses[next.k].name+'。':'可以收工了。';
+      return {title:'今天已完成',detail:more};
+    }
+    if (next) return {title:next.date.slice(5).replace('-',' 月 ')+' 日'+(now.date<tasks[0].date?' · 预习':''),task:next};
+    return {title:scope?courses[scope].name+' · 复习收尾':'三科复习收尾',
+      detail:now.date>tasks.at(-1).date?'本轮日程已结束，仍可自由查阅。':'没有新的计划，已学内容可以随时回看。'};
+  }
+  function refresh() {
+    const now=clock();
+    if (calendar) {
+      const boxes=all('[data-task]');
+      for (const b of boxes) b.checked = read('task:'+b.dataset.task,false) === true;
+      $('#progress').textContent = boxes.filter(b=>b.checked).length+' / '+boxes.length+' 项';
+      for (const row of all('[data-date]')) {
+        row.classList.toggle('today',row.dataset.date===now.date);
+        row.classList.toggle('complete',[...row.querySelectorAll('[data-task]')].every(b=>b.checked));
+      }
+    }
+    if (hub && (now.date<'2026-12-14' || now.date>tasks.at(-1).date)) {
+      group.hidden=true;
+      return;
+    }
+    const {title,detail,task} = choose(id,now);
+    const c=task && courses[task.k];
+    const continuing = position && active(id,now) && position.index>0 &&
+      (!task || task.date!==now.date || task.part===position.part);
+    const copy = continuing ? position.label+' · 第 '+(position.index+1)+' 张' :
+        task ? (id?'':c.name+' · ')+task.text : detail;
+    $('#dec-label').textContent=continuing?'接着上次':title+(task?'　'+task.minutes+' 分钟':'');
+    $('#dec-title').textContent=copy;
+    const action=$('#dec-go');
+    const same = task && position && task.part===position.part;
+    action.hidden=!continuing && !task && !!calendar;
+    action.textContent=continuing?'继续自测 →':same?'练习 ↓':task?(task.date===now.date?'开始 →':'提前看 →'):'查看日程 →';
+    action.href=continuing||same ? '#practice' : link(task);
+    const more=$('#dec-more');
+    more.hidden=!hub || !task;
+    more.href=link(null);
+    group.hidden=false;
+  }
+  if (!hub) {
+    for (const key of ['room','seat']) {
+      let value=mobileNotes.get(key);
+      try {
+        if (/^\d{1,8}$/.test(value)) sessionStorage.setItem(prefix+key,value);
+        else value=sessionStorage.getItem(prefix+key);
+      } catch {}
+      if (/^\d{1,8}$/.test(value)) {
+        room[key]=value;
+        all('[data-private="'+key+'"]').forEach(el=>{
+          el.textContent=' · '+(key==='room'?'考场 ':'座位 ')+value;
+        });
+      }
+    }
+    for (const el of all('a[data-peer]')) {
+      if (!Object.keys(room).length) break;
+      const u=new URL(el.href);
+      u.hash=new URLSearchParams(room);
+      el.href=u.href;
+    }
+    if (location.protocol==='file:' && storageNote) storageNote.textContent='本地文件可能无法跨页同步。日程可手动勾选。';
+  }
+  if (calendar) {
+    for (const box of all('[data-task]')) {
+      box.onchange=()=>setDone(tasks.find(t=>t.id===box.dataset.task),box.checked);
+    }
+    $('#print').onclick=()=>window.print();
+  }
+  addEventListener('pageshow',refresh);
+  addEventListener('storage',event=>{if(!event.key || event.key.startsWith(prefix))refresh();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  setInterval(()=>{if(!document.hidden)refresh();},60000);
+  refresh();
+  return {read,write,clock,taskFor,setDone,done,choose,refresh,link,courses,
+          showCard(info){position=info;refresh();},
+          saved:()=>!unavailable && location.protocol!=='file:'};
+})();
+</script>
+<!-- /december -->
 </body>
 </html>
