@@ -36,6 +36,18 @@
   ],
   "med_imaging_exam": [
     {
+      "path": "xigai/quiz.html",
+      "pageId": "xigai-quiz",
+      "subject": "习概",
+      "title": "习概 · 原题练习",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["单选", "#single"], ["多选", "#multi"], ["填空", "#fill"], ["论述", "#essay"]],
+      "v3_migrated": true
+    },
+    {
       "path": "xigai/index.html",
       "pageId": "dec26-x",
       "subject": "习概",

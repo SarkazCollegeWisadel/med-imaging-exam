@@ -1,0 +1,2524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="习概期中测试与课后作业原题。单选 72 题、多选 10 题，另附 10 个标注填空和 2 道论述复习题。">
+<title>习概 · 原题练习</title>
+<link rel="icon" href="data:,">
+<style id="xigai-style">
+* {box-sizing:border-box}
+html {scroll-padding-bottom:108px}
+body {margin:0;overflow-wrap:anywhere}
+body [hidden] {display:none!important}
+body,button,input,textarea {font-family:var(--desk-sans)}
+button,input,textarea {font-size:inherit;color:inherit}
+button,summary {cursor:pointer}
+button {border:none;background:transparent;padding:0}
+button,a,summary {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled {cursor:default}
+button:not(:disabled):active {transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible {outline:3px solid var(--desk-accent);outline-offset:3px}
+svg {width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1:focus,#feedback:focus {outline:none}
+.plain {display:inline-flex;align-items:center;justify-content:center;min-height:42px;color:var(--desk-accent-ink);font-size:14px;font-weight:540;gap:5px;text-underline-offset:4px}
+.plain:hover {text-decoration:underline}
+#preferences .pref {display:flex;align-items:center;gap:7px;line-height:1.6;min-height:44px;font-size:14px;cursor:pointer}
+#auto {width:17px;height:17px;accent-color:var(--desk-accent)}
+#preferences .desk-segment {width:100%}
+#preferences .desk-segment button {flex:1}
+#preferences .plain {display:flex;width:100%;justify-content:flex-start}
+small {display:block;font-size:13px;line-height:1.7;color:var(--desk-muted)}
+#modes {width:min(356px,100%);display:grid;grid-template-columns:repeat(4,1fr);position:relative;isolation:isolate;gap:0}
+#modes a {min-width:71px;min-height:34px;letter-spacing:.04em;font-size:14px;position:relative;background:none;box-shadow:none}
+#modes::before {content:"";position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)/4);z-index:-1;border-radius:var(--radius-pill);background:var(--desk-paper);box-shadow:var(--desk-shadow-xs);transform:translateX(calc(var(--page,0)*100%))}
+@media (prefers-reduced-motion:no-preference){
+  #modes[data-ready]::before {transition:transform .22s cubic-bezier(.2,.86,.3,1)}
+  #paper button,#picker button,#dock button {transition:background .135s,border-color .135s,color .135s,transform .09s}
+}
+body.study-page #quiz {width:min(728px,calc(100% - 40px));margin:clamp(25px,5vh,58px) auto 0;padding:0 0 calc(110px + env(safe-area-inset-bottom));overflow-anchor:none}
+#quiz .flow-meta-bar {margin:0 2px 14px;gap:6px}
+.position,.byline {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.position {min-width:0;flex:1;gap:5px 12px;font-size:15px}
+#source {font-weight:600;color:var(--desk-ink-secondary)}
+#position {color:var(--desk-muted);font-size:14px;font-weight:500}
+#pick {min-height:38px;font-size:14px;gap:7px}
+#pick svg {width:15px;height:15px}
+#warning {margin:0 0 12px;padding:8px 13px;background:var(--warnbg);color:var(--warn);border-radius:var(--radius-sm);font-size:14px}
+#quiz .flow-card {padding:clamp(20px,3.7vw,34px);animation:none}
+#paper .flow-card-top {margin:-7px 0 12px;gap:5px;flex-wrap:nowrap}
+.byline {font-size:13px;gap:10px;color:var(--desk-muted)}
+#kind {border-radius:6px;padding:3px 9px;line-height:1.6;font-weight:610;background:var(--desk-accent-soft);color:var(--desk-accent-ink)}
+#number {font-variant-numeric:tabular-nums}
+#star {padding:0 4px 0 7px;color:var(--desk-muted);flex:none}
+#star svg {width:16px;height:19px}
+#star[aria-pressed=true] {color:var(--desk-accent-ink)}
+#star[aria-pressed=true] svg {fill:var(--desk-accent);stroke:var(--desk-accent)}
+#stem {font-size:clamp(20px,2.1vw,24px);line-height:1.62;letter-spacing:.012em;font-weight:600;margin-bottom:24px;white-space:pre-wrap}
+#stem .gap {display:inline-block;vertical-align:baseline;margin-inline:.18em;border-bottom:2px solid var(--desk-accent);min-width:3.8em;color:var(--desk-accent-ink);text-align:center}
+#choices {gap:11px}
+#choices .flow-opt {align-items:center;font-size:17px;line-height:1.55;min-height:60px;border-color:var(--desk-line-strong);padding:13px 17px;position:relative}
+#choices .flow-opt:hover:not(:disabled) {border-color:var(--desk-accent)}
+#choices .flow-opt-key {width:30px;height:30px;font-size:15px;font-weight:600;align-self:flex-start;margin-top:0}
+#choices[data-type=single] .flow-opt-key {border-radius:50%}
+#choices .flow-opt.is-picked {border-color:var(--desk-accent);background:var(--desk-accent-soft)}
+#choices .flow-opt.is-correct {border-color:var(--ok-line);background:var(--okbg)}
+#choices .flow-opt.is-miss {border-color:var(--bad-line);background:var(--badbg)}
+#choices .flow-opt:disabled {opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+#choices .flow-opt:not(:disabled):active {transform:translateY(1px)}
+#choices .opt-text {flex:1;min-width:0}
+#choices .tag:empty {display:none}
+#choices .flow-opt {scroll-margin-block:8px}
+#choices .flow-opt-key {position:relative}
+#choices .is-picked:not(:disabled) .flow-opt-key:after {content:"✓";position:absolute;right:-5px;bottom:-4px;width:14px;height:14px;border:1px solid var(--desk-paper);border-radius:50%;background:var(--desk-accent-ink);color:var(--desk-paper);font:700 11px/14px var(--desk-sans)}
+#choices .tag {font-size:14px;line-height:1.5;white-space:nowrap;color:var(--desk-accent-ink);font-weight:650}
+#choices .is-correct .tag {color:var(--ok)}
+#choices .is-picked .flow-opt-key {color:var(--desk-paper);background:var(--desk-accent-ink)}
+#choices .is-correct .flow-opt-key {background:var(--ok);color:var(--okbg)}
+#choices .is-miss .flow-opt-key {background:var(--bad);color:var(--badbg)}
+#feedback {font-size:16px;line-height:1.7;margin-top:18px;padding:14px 17px;animation:none}
+#feedback b {font-weight:650}
+#feedback p, #origin p, #reading p {margin:6px 0}
+#feedback p:first-child {margin-top:0}
+#feedback p:last-child {margin-bottom:0}
+#feedback.is-ok b {color:var(--ok)}
+#feedback.is-miss b {color:var(--bad)}
+#feedback.is-note b {color:var(--warn)}
+#feedback .essay-bit {margin:16px 0 0}
+#feedback .essay-bit b {color:var(--desk-accent-ink)}
+#feedback .essay-bit p {margin:4px 0 0}
+#under,.picker-actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#under {margin:4px 2px -8px}
+#evidence {margin-inline-start:auto;color:var(--desk-ink-secondary)}
+#origin {font-size:14px;color:var(--desk-ink-secondary);margin-top:10px;line-height:1.7;border-top:1px solid var(--desk-line);padding-top:10px}
+#quiz a,#reading a {color:var(--desk-accent-ink);text-underline-offset:4px;display:inline-block;padding:6px 0;margin-right:16px}
+#input-row {display:flex;gap:10px}
+#entry,#draft {min-width:0;flex:1;border:1px solid var(--desk-line-strong);border-radius:var(--radius-sm);background:var(--desk-bg);font-size:17px;line-height:1.6;padding:12px 14px;color:var(--desk-ink)}
+#draft {display:block;width:100%;resize:vertical;font-size:16px}
+#check-fill,#end-actions button {border-radius:var(--radius-sm);padding:10px 20px;background:var(--desk-ink);color:var(--desk-paper);min-height:46px}
+#check-fill:disabled {background:var(--desk-fold);color:var(--desk-muted)}
+#sheet {margin:10px 0 -8px;min-height:44px}
+#hint {background:var(--desk-accent-soft);border-radius:var(--radius-sm);padding:8px 18px;min-height:44px}
+#notes {margin-top:14px}
+#notes summary {font-size:14px;color:var(--desk-muted);padding-block:10px}
+#cue {font-size:16px;color:var(--desk-ink-secondary);line-height:1.7;margin:14px 0}
+#end h1 {font-size:22px;margin:0 0 10px}
+#end-note {font-size:15px;color:var(--desk-ink-secondary);margin:0 0 22px}
+#end-actions {display:flex;gap:10px;flex-wrap:wrap}
+#end-actions button:not(:first-child) {background:var(--desk-fold);color:var(--desk-ink)}
+#dock {width:min(728px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;bottom:max(14px,env(safe-area-inset-bottom));padding:8px 9px}
+#dock button {min-height:46px;padding-inline:12px;font-size:15px}
+#dock #answer {border-color:transparent;background:transparent}
+#dock #answer:hover {color:var(--desk-accent-ink);background:var(--desk-fold)}
+#dock #next {background:var(--desk-accent-ink);border-color:var(--desk-accent-ink);color:var(--desk-paper)}
+#dock #next:hover {filter:brightness(1.1)}
+#dock span {font:500 20px/1 var(--desk-sans)}
+#dock #prev:disabled {opacity:.5}
+html:has(dialog[open]) {overflow:hidden}
+dialog.modal {color:var(--desk-ink);background:var(--desk-paper);width:min(550px,calc(100% - 24px));max-height:min(83vh,810px);max-height:min(83dvh,810px);padding:0;border-radius:var(--radius-lg);border:1px solid var(--desk-line);box-shadow:var(--desk-shadow-float)}
+dialog.modal[open] {display:flex;flex-direction:column}
+dialog.modal::backdrop {background:rgba(29,25,20,.42)}
+.modal-head {display:flex;justify-content:space-between;align-items:center;flex:none;border-bottom:1px solid var(--desk-line);padding:8px 14px 8px 22px}
+.modal h2 {font-size:18px;margin:0;font-weight:600}
+.modal .close {width:42px;height:42px;font-size:26px;line-height:1;color:var(--desk-muted)}
+.modal .scroll {overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 22px}
+#reading {line-height:1.78;font-size:16px}
+#reading h3 {font-size:16px;margin:15px 0 3px}
+#reading h3:first-child {margin:0}
+#reading ol {padding-inline-start:1.65em;margin:0}
+#reading li {padding-left:4px;margin-bottom:14px}
+#reading li::marker {color:var(--desk-muted);font-size:14px;font-variant-numeric:tabular-nums}
+#reading strong {display:inline-block;max-width:100%;color:var(--desk-accent-ink);text-decoration:underline;text-underline-offset:4px}
+#versions,#ranges {display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}
+#versions button,#ranges button {font-size:14px;min-height:40px;padding:6px 13px;border-radius:var(--radius-pill);background:var(--desk-fold);color:var(--desk-ink-secondary)}
+#versions [aria-pressed=true],#ranges [aria-pressed=true] {color:var(--desk-accent-ink);background:var(--desk-accent-soft);box-shadow:inset 0 0 0 1px var(--desk-accent)}
+#versions button {flex:1;border-radius:var(--radius-sm)}
+#grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(43px,1fr));gap:7px}
+#grid button {position:relative;min-height:43px;border-radius:var(--radius-sm);background:var(--desk-paper);border:1px solid var(--desk-line);font-size:15px;font-variant-numeric:tabular-nums}
+#grid [data-result=right] {color:var(--ok);background:var(--okbg);border-color:var(--ok-line)}
+#grid [data-result=wrong] {color:var(--bad);background:var(--badbg);border-color:var(--bad-line)}
+#grid [data-result=seen],#grid [data-result=help] {color:var(--desk-ink-secondary);background:var(--desk-fold)}
+#grid [data-star=true]::after {content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--desk-accent)}
+#grid [aria-current=true] {outline:2px solid var(--desk-accent-ink);outline-offset:0}
+#grid.essay {grid-template-columns:1fr}
+#grid.essay button {text-align:left;padding:10px 16px;line-height:1.5}
+#legend {font-size:13px;color:var(--desk-muted);margin:15px 0 6px;line-height:1.7}
+#range-note {padding-top:8px;border-top:1px solid var(--desk-line)}
+@media(max-width:680px){
+  #modes {width:100%}
+  #modes a {min-width:0;min-height:36px}
+  body.study-page #quiz {width:calc(100% - 28px);margin-top:16px}
+  #quiz .flow-card {padding:19px 18px 21px;border-radius:var(--radius-lg)}
+  #quiz .flow-meta-bar {margin-bottom:10px}
+  .position {font-size:14px;gap:1px 9px}
+  #position,#pick {font-size:13px}
+  #paper .flow-card-top {margin-bottom:9px}
+  #stem {font-size:19px;margin-bottom:18px;line-height:1.6}
+  #choices {gap:9px}
+  #choices .flow-opt {padding:11px 12px;gap:10px;font-size:16px;min-height:52px;border-radius:12px}
+  #choices .flow-opt-key {width:26px;height:26px;font-size:14px}
+  #feedback {font-size:15px;padding:12px 13px;margin-top:14px}
+  #dock {width:calc(100% - 20px);padding:6px 7px;gap:4px;bottom:max(10px,env(safe-area-inset-bottom))}
+  #dock button {font-size:14px;padding:0 5px;gap:4px}
+  .modal .scroll {padding:14px 16px 18px}
+  .modal-head {padding:6px 8px 6px 16px}
+  #versions button,#ranges button {padding:6px 11px}
+}
+@media(max-width:350px){
+  #quiz .flow-card {padding:17px 14px}
+  #dock button {font-size:13px}
+  #dock span {display:none}
+  #stem {font-size:18px}
+  #choices .flow-opt {padding-inline:10px}
+  #range-note {font-size:12px}
+}
+@media(max-height:780px) and (max-width:450px){
+  body.study-page #quiz {margin-top:10px}
+  #quiz .flow-meta-bar {margin-bottom:7px}
+  #quiz .flow-card {padding:15px 15px 18px}
+  #paper .flow-card-top {margin-bottom:5px}
+  #stem {margin-bottom:14px}
+  #choices {gap:8px}
+  #choices .flow-opt {padding:10px 11px;line-height:1.5}
+}
+@media(max-height:530px){
+  body .desk-topbar {position:relative}
+  #dock {position:sticky;bottom:4px;margin:0 auto;left:auto;transform:none}
+  body.study-page #quiz {padding-bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){#quiz *,#modes::before,#dock * {transition:none!important;animation:none!important}}
+</style>
+<style id="study-desk-theme">
+/* ==========================================================================
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
+   Canonical source: med-imaging-exam/design/study-desk.css
+   Inlined into standalone offline study desks via design/apply-study-desk.py
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
+
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
+
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
+
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
+  --desk-song: var(--desk-display);
+  --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
+  --text-lg: 1.32rem;
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
+
+  /* 3. Spacing, Radii & Soft Warm Elevation */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --paper: var(--desk-paper);
+  --muted: var(--desk-muted);
+  --olive: var(--desk-accent);
+  --tint: var(--desk-fold);
+  --song: var(--desk-display);
+}
+
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
+
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
+.pleats, .fold { display: none !important; }
+
+/* Base Canvas & Typography */
+body.study-page {
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.study-page :is(h1, h2, h3, h4) {
+  color: var(--desk-ink);
+  font-family: var(--desk-display);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.study-page :is(.stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="epi-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--desk-accent-ring);
+}
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 14px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 20px 2px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
+}
+
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+:root { scroll-padding-top: 64px; }
+
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
+}
+
+.desk-back:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.975); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.975); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+  font-weight: 600;
+}
+
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 32px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
+  overflow: hidden;
+}
+
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
+}
+
+.flow-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: var(--desk-card-padding);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--desk-shadow);
+}
+
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
+  color: transparent;
+  border-radius: 5px;
+  user-select: none;
+}
+
+/* Smooth Spring Answer Unfold Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  :root { scroll-padding-top: 108px; }
+  .desk-topbar-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 10px 7px;
+  }
+  .desk-topbar-left { grid-column: 1; grid-row: 1; gap: 5px; }
+  .desk-back { flex: none; padding-inline: 5px 7px; }
+  .desk-brand-title { display: block; font-size: .95rem; white-space: normal; }
+  .desk-topbar-right { position: static; grid-column: 2; grid-row: 1; gap: 2px; }
+  .desk-topbar-center { grid-column: 1 / -1; grid-row: 2; }
+  .desk-topbar-center:empty { display: none; }
+  .desk-segment { display: flex; width: 100%; }
+  .desk-segment > :is(a, button, span) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .desk-popover { right: 10px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
+
+.desk-section-menu .desk-popover-actions { display: grid; }
+.desk-section-menu [aria-current="page"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
+@media (max-width: 540px) {
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disclosures = new WeakMap();
+  const disclosureRoots = new WeakSet();
+
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function setDetailsOpen(details, open, { animate = true } = {}) {
+    const prior = disclosures.get(details);
+    if ((prior?.open ?? details.open) === open && (animate || !prior)) return;
+    const start = details.getBoundingClientRect().height;
+    if (prior) {
+      prior.animation.cancel();
+      prior.restore();
+      disclosures.delete(details);
+    }
+    details.open = open;
+    if (!animate || reducedMotion.matches || !details.animate || !start) return;
+    const end = details.getBoundingClientRect().height;
+    if (!end || Math.abs(start - end) < 1) return;
+
+    const style = details.style;
+    const { boxSizing, height, overflow } = style;
+    const restore = () => {
+      style.boxSizing = boxSizing;
+      style.height = height;
+      style.overflow = overflow;
+    };
+    details.open = true;
+    style.boxSizing = 'border-box';
+    style.height = `${start}px`;
+    style.overflow = 'hidden';
+    const animation = details.animate({ height: [`${start}px`, `${end}px`] }, {
+      duration: open ? 290 : 210,
+      easing: open ? 'cubic-bezier(0.22, 1.08, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+    });
+    disclosures.set(details, { animation, open, restore });
+    animation.onfinish = () => {
+      if (disclosures.get(details)?.animation !== animation) return;
+      details.open = open;
+      restore();
+      disclosures.delete(details);
+    };
+  }
+
+  function wireSmoothDetails(root = document) {
+    if (disclosureRoots.has(root)) return;
+    disclosureRoots.add(root);
+    root.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const summary = event.target.closest?.('summary');
+      const details = summary?.parentElement;
+      if (!details?.matches('details') || summary !== details.querySelector(':scope > summary')
+        || event.target.closest('a, button, input, label, select, textarea, [contenteditable]')
+        || !details.animate) return;
+      if (reducedMotion.matches && !disclosures.has(details)) return;
+      event.preventDefault();
+      setDetailsOpen(details, !(disclosures.get(details)?.open ?? details.open), { animate: !reducedMotion.matches });
+    });
+  }
+
+  function revealLinkedSection(hash) {
+    if (!hash) return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details.desk-fold') && !(disclosures.get(parent)?.open ?? parent.open)) {
+        setDetailsOpen(parent, true, { animate: false });
+        changed = true;
+      }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+
+  function initShell() {
+    applyTheme(savedTheme());
+    wireSmoothDetails();
+    revealLinkedSection(location.hash);
+    window.addEventListener('hashchange', () => revealLinkedSection(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href*="#"]');
+      if (link?.pathname === location.pathname && link.origin === location.origin
+        && link.search === location.search) revealLinkedSection(link.hash);
+    });
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    wireSmoothDetails,
+    setDetailsOpen,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+</head>
+<body class="study-page" data-desk-page="xigai-quiz" data-desk-subject="习概" data-desk-title="原题练习" data-desk-kind="quiz">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">习概</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="题型" id="modes">
+        <a href="#single" aria-current="page">单选</a>
+        <a href="#multi">多选</a>
+        <a href="#fill">填空</a>
+        <a href="#essay">论述</a>
+      </nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换外观">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="preferences" aria-label="更多设置">⋯</button>
+      <div class="desk-popover" id="preferences" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <div class="desk-segment" role="group" aria-label="外观">
+            <button type="button" data-desk-theme-choice="system">跟随</button>
+            <button type="button" data-desk-theme-choice="light">暖纸</button>
+            <button type="button" data-desk-theme-choice="dark">暖炭</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <label class="pref"><input type="checkbox" data-flow-auto-advance id="auto">答对选择题后自动下一题</label>
+          <button class="plain" id="about">题目和答案从哪来</button>
+          <a href="./index.html#practice" class="plain">原自测卡与专题大纲</a>
+        </div>
+        <small>进度只留在当前浏览器。键盘可用 A–E 选项、左右键翻题、回车核对。</small>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="quiz" id="quiz">
+  <div class="flow-meta-bar">
+    <div class="position"><span id="source"></span><span class="flow-counter" id="position"></span></div>
+    <button class="flow-filter-chip" id="pick" aria-haspopup="dialog" aria-controls="picker"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h4v4h-4z"/></svg>答题卡</button>
+  </div>
+  <div id="warning" role="status" hidden>浏览器无法保存进度，仍可在本页练习。</div>
+  <section class="flow-card" id="paper" aria-labelledby="stem">
+    <div class="flow-card-top">
+      <div class="byline"><span id="kind"></span><span id="number"></span></div>
+      <button id="star" class="plain" aria-pressed="false" aria-label="标记此题"><svg viewBox="0 0 18 21" aria-hidden="true"><path d="M4 2h10a1 1 0 0 1 1 1v15l-6-4.2L3 18V3a1 1 0 0 1 1-1Z"/></svg><span>标记</span></button>
+    </div>
+    <h1 class="flow-stem" id="stem" tabindex="-1" aria-live="polite"></h1>
+    <div class="flow-options" id="choices" role="group" aria-labelledby="stem"></div>
+    <div id="blank" hidden>
+      <form id="input-row">
+        <input id="entry" type="text" aria-label="填写空缺内容" placeholder="填入答案" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit" id="check-fill">核对</button>
+      </form>
+      <button class="plain" id="sheet" aria-haspopup="dialog">查看 10 空完整句</button>
+    </div>
+    <div id="essay-area" hidden>
+      <button id="hint" class="plain" aria-expanded="false" aria-controls="cue">看框架</button>
+      <p id="cue" hidden></p>
+      <details id="notes"><summary>写下要点</summary><textarea id="draft" rows="4" spellcheck="false" autocomplete="off" aria-label="论述草稿" placeholder="切题会保留，刷新或关闭后清空"></textarea></details>
+    </div>
+    <div id="feedback" class="flow-explain" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <div id="under" hidden>
+      <button class="plain" id="retry">再答一次</button>
+      <button class="plain" id="evidence" aria-expanded="false" aria-controls="origin">核对出处</button>
+    </div>
+    <div id="origin" hidden></div>
+  </section>
+  <section id="end" class="flow-card" hidden>
+    <h1 id="end-title" tabindex="-1"></h1>
+    <p id="end-note"></p>
+    <div id="end-actions"></div>
+  </section>
+  <noscript>请在支持 JavaScript 的浏览器中打开本页。</noscript>
+</main>
+<footer class="flow-dock" id="dock">
+  <button class="dock-btn" id="prev" aria-label="上一题"><span aria-hidden="true">‹</span> 上一题</button>
+  <button class="dock-btn" id="answer" aria-controls="feedback" aria-expanded="false">看答案</button>
+  <button class="dock-btn is-primary" id="next">下一题 <span aria-hidden="true">›</span></button>
+</footer>
+<dialog class="modal" id="picker" aria-labelledby="picker-title">
+  <div class="modal-head"><h2 id="picker-title">答题卡</h2><button class="close" aria-label="关闭答题卡">×</button></div>
+  <div class="scroll">
+    <div id="versions" role="group" aria-label="选择作业版本" hidden>
+      <button data-version="multi">课后作业</button><button data-version="other">课后作业-副本</button>
+    </div>
+    <div id="ranges" role="group" aria-label="练习范围"></div>
+    <div id="grid"></div>
+    <p id="legend"></p>
+    <div class="picker-actions">
+      <button id="order" class="plain">乱序练习</button>
+      <button id="restart" class="plain">从头练</button>
+    </div>
+    <small id="range-note"></small>
+  </div>
+</dialog>
+<dialog class="modal" id="read" aria-labelledby="read-title">
+  <div class="modal-head"><h2 id="read-title"></h2><button class="close" aria-label="关闭">×</button></div>
+  <div class="scroll" id="reading"></div>
+</dialog>
+<script id="quiz-data" type="application/json">{"single":[{"no":1,"q":"总体国家安全观是新时代国家安全工作的（ ）。","o":["最高目标","基本遵循","指导思想","最终任务"],"a":"B"},{"no":2,"q":"习近平新时代中国特色社会主义思想明确中国特色社会主义最本质的特征是( )。","o":["人民当家作主","社会主义市场经济","中国共产党领导","全面依法治国"],"a":"C"},{"no":3,"q":"中国共产党的根本宗旨是( )。","o":["解放和发展生产力","立党为公、执政为民","全心全意为人民服务","实现共产主义"],"a":"C"},{"no":4,"q":"新时代我国社会主要矛盾是( )。","o":["人民日益增长的物质文化需要同落后的社会生产之间的矛盾","生产力和生产关系、经济基础和上层建筑之间的矛盾","人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","人口增长与资源环境之间的矛盾"],"a":"C"},{"no":5,"q":"中国特色社会主义法治的价值追求是( )。","o":["公平正义","社会和谐","党的领导","人民利益"],"a":"A"},{"no":6,"q":"( )是根据我国发展阶段、环境、条件变化提出来的，是重塑我国国际合作和竞争新优势的战略抉择。","o":["新发展格局","新发展时期","新发展理念","新发展阶段"],"a":"A"},{"no":7,"q":"( )是实现高质量发展的指导原则。","o":["新发展阶段","供给侧改革","新发展理念","新发展方位"],"a":"C"},{"no":8,"q":"新时代强军目标的最终要求是( )。","o":["发展核武器","建设世界一流军队","增加军费开支","扩大军队规模"],"a":"B"},{"no":9,"q":"中国特色社会主义正成为（ ）发展的旗帜，成为振兴世界社会主义的中流砥柱。","o":["21世纪科学社会主义","20世纪世界社会主义","20世纪科学社会主义","21世纪世界社会主义"],"a":"A"},{"no":10,"q":"全面依法治国的主体和力量源泉是( )。","o":["政府","中国共产党","人民","司法机关"],"a":"C"},{"no":11,"q":"（ ）吸收了 “协和万邦”“天下一家” 的和合智慧。","o":["全面深化改革","坚持以人民为中心","人与自然和谐共生","推进构建人类命运共同体"],"a":"D"},{"no":12,"q":"( )是推进现代化最坚实的根基、最深厚的力量。","o":["文化","中华文明","人民","中国共产党的领导"],"a":"C"},{"no":13,"q":"党在新时代的强军目标中，决定军队建设政治方向的是( )。","o":["能打胜仗","听党指挥","作风优良","军民融合"],"a":"B"},{"no":14,"q":"( )是发展教育的根本尺度。","o":["科技突破","人民满意","实现共同富裕","发展生产力"],"a":"B"},{"no":15,"q":"习近平指出，保护生态环境就是保护( )。","o":["生产力","政治稳定","经济利益","自然资源"],"a":"A"},{"no":16,"q":"我国是工人阶级领导的、以工农联盟为基础的( )的社会主义国家，国家一切权力属于人民。","o":["中国共产党领导","民主专政","人民民主专政","人民当家作主"],"a":"C"},{"no":17,"q":"( )是党领导人民治理国家的基本方式。","o":["以人民为中心","绿色发展","人民当家作主","依法治国"],"a":"D"},{"no":18,"q":"人民军队的鲜明特色和政治优势是( )。","o":["装备先进","历史悠久","规模庞大","作风优良"],"a":"D"},{"no":19,"q":"坚持反对外部势力干涉，这是统一的( )。","o":["外部条件","大政方针","根本动力","战略思想"],"a":"A"},{"no":20,"q":"生态文明建设是关系中华民族永续发展的（ ）。","o":["短期规划","局部措施","根本大计","次要任务"],"a":"C"},{"no":21,"q":"衡量一切工作得失的根本标准是( )。","o":["人民拥护不拥护、赞成不赞成、高兴不高兴、答应不答应","经济是否增长","科技是否进步","社会是否稳定"],"a":"A"},{"no":22,"q":"( )是促进国家友好和世界和平与发展的基础，是实现合作共赢的基本前提。","o":["相互信任","国家强盛","平等相待","人民友好"],"a":"D"},{"no":23,"q":"( )是实现中华民族伟大复兴的根本保证。","o":["中华民族团结","中国人民主体地位","中国共产党","社会和谐"],"a":"C"},{"no":24,"q":"( )是中国发展全过程人民民主的根本保证。","o":["中国特色社会主义制度","人民民主专政","人民当家作主","中国共产党的领导"],"a":"D"},{"no":25,"q":"( )把我国建成富强民主文明和谐美丽的社会主义现代化强国。","o":["从2020年到2045年","从2035年到2050年","从2020年到2035年","从2035年到本世纪中叶"],"a":"D"},{"no":26,"q":"我国国家制度和国家治理体系的“核心密码”是( )。","o":["中国共产党领导","以人民为中心","全面依法治国","共同富裕"],"a":"A"},{"no":27,"q":"一个国家实行什么样的主义，关键要看这个主义（ ）。","o":["能否解决这个国家面临的历史性课题","能否获得利益","有没有实践过","是不是来自本土"],"a":"A"},{"no":28,"q":"走（ ）道路，是对国际社会关注中国走向的回应，更是中国对实现自身发展目标的自信和自觉。","o":["和平发展","绿色发展","融合发展","高速发展"],"a":"A"},{"no":29,"q":"完善香港特别行政区选举制度，需要全面贯彻落实（ ）原则，形成一套符合香港法律地位和实际情况的选举制度。","o":["“一国两制 ”","“爱国者治港”","“港人治港”","“澳人治澳”"],"a":"B"},{"no":30,"q":"被称为“第一生产力”的是( )?","o":["教育","创新","科技","人才"],"a":"C"},{"no":31,"q":"发展中国特色社会主义文化的根本途径是( )。","o":["吸收外来文化","立足中国特色社会主义实践","继承优秀传统文化","推动文化创新"],"a":"B"},{"no":32,"q":"旗帜鲜明讲政治是我们党作为马克思主义政党的（ ）。","o":["首要任务","根本要求","现实基础","根本原则"],"a":"B"},{"no":33,"q":"全面贯彻新时代党解决台湾问题的总体方略中统一的政治基础是( )。","o":["坚持在中华民族伟大复兴进程中推进祖国统一","坚持一个中国原则和“九二共识”","必须坚持党中央对台工作的集中统一领导","坚持两岸关系和平发展、融合发展"],"a":"B"},{"no":34,"q":"习近平生态文明思想的核心理念之一是（ ）。","o":["环境治理应依靠市场机制","环境保护应独立于经济发展","经济发展优先于环境保护","绿水青山就是金山银山"],"a":"D"},{"no":35,"q":"( )是我们攀登世界科技高峰的必由之路。","o":["信息技术","自主创新","守正创新","脱贫攻坚"],"a":"B"},{"no":36,"q":"摆脱贫困一直是困扰全球发展和治理的突出难题，我国提前( )实现联合国2030年可持续发展议程减贫目标。","o":["25年","15年","20年","10年"],"a":"D"},{"no":37,"q":"党的领导激发建设中国式现代化的( )。","o":["战略定力","创新能力","强大动力","发展活力"],"a":"C"},{"no":38,"q":"发挥党的政治建设的统领性作用，必须把握( )、站稳( )、营造良好的( )、提高( )。","o":["政治立场 政治方向 政治能力 政治生态","政治方向 政治立场 政治生态 政治能力","政治方向 政治立场 政治能力 政治生态","政治立场 政治方向 政治生态 政治能力"],"a":"B"},{"no":39,"q":"建设社会主义文化强国、推动社会主义文化繁荣兴盛，关键在于( )。","o":["高质量发展","提高综合国力","贯彻新发展理念","坚定中国特色社会主义文化自信"],"a":"D"},{"no":40,"q":"( )是近代以来中国人民的共同梦想，是中国共产党矢志不渝的奋斗目标。","o":["跨越中等收入陷阱","实现中华民族伟大复兴","科技、教育、人才同步发展","推动中国与世界携手并进"],"a":"B"},{"no":41,"q":"必须坚持教育优先发展，把( )作为教育的根本任务，办好人民满意的教育。","o":["专业技术","社会实践","立德树人","创新拔尖"],"a":"C"},{"no":42,"q":"提出和贯彻新时代党的组织路线，突出（ ）选贤任能，不断增强党组织政治功能和组织功能。","o":["综合素养","政治标准","科学素养","文化素养"],"a":"B"},{"no":43,"q":"我们要永远保持对人民的( )。","o":["感恩之心","赤子之心","关爱之心","敬畏之心"],"a":"B"},{"no":44,"q":"社会建设的根本目的是( )。","o":["促进社会公平正义","增进人民福祉","实现共同富裕","维护社会稳定"],"a":"B"},{"no":45,"q":"新时代国家安全工作的主要目标是（ ）。","o":["经济发展","国家安全","社会稳定","科技进步"],"a":"B"},{"no":46,"q":"( )是解决民生问题的 “总钥匙”。","o":["保障","创新","扶贫","发展"],"a":"D"},{"no":47,"q":"社会保障的基本目标是( )。","o":["推动经济发展","促进社会公平","保障基本生活","提高生活水平"],"a":"C"},{"no":48,"q":"( )正是在中华民族迎来从站起来、富起来到强起来的伟大飞跃，实现中华民族伟大复兴进入不可逆转的历史进程中创立并不断丰富发展的。","o":["邓小平理论","科学发展观","习近平新时代中国特色社会主义思想","毛泽东思想"],"a":"C"},{"no":49,"q":"国家安全体系和能力建设取得突破性进展是在( )时期。","o":["21世纪初","改革开放初期","新中国成立初期","党的十八大以来"],"a":"D"},{"no":50,"q":"经济改革的方向是要让( )在资源配置中发挥决定性作用。","o":["创新","科技","市场","政府"],"a":"C"},{"no":51,"q":"我国经济体制改革的核心问题是( )。","o":["处理好计划和市场的关系","处理好公有制和非公有制的关系","处理好政府和市场的关系","处理好生产和消费的关系"],"a":"C"},{"no":52,"q":"以下哪项不属于习近平强军思想中明确的重点?","o":["优先发展经济","军民融合","科技强军","依法治军"],"a":"A"},{"no":53,"q":"发展是安全的基础，安全是发展的( )。","o":["结果","前提","条件","保障"],"a":"C"},{"no":54,"q":"社会主义核心价值观的国家层面要求是( )。","o":["自由、平等、公正、法治","文明、和谐、公正、法治","爱国、敬业、诚信、友善","富强、民主、文明、和谐"],"a":"D"},{"no":55,"q":"共同富裕是( )。","o":["资本主义的发展目标","空想社会主义的设想","社会主义的本质要求","封建主义的追求"],"a":"C"},{"no":56,"q":"党的领导直接关系中国式现代化的( )。","o":["科技和人才","根本方向、前途命运、最终成败","资源和环境","速度和规模"],"a":"B"},{"no":57,"q":"下列（ ）不属于建设美丽中国的主要任务。","o":["提高资源利用效率","加强生态保护修复","推进绿色发展","增加化石能源消耗"],"a":"D"},{"no":58,"q":"党中央从制定和落实中央八项规定开局破题，牢牢抓住( )，坚持从中央做起、从领导干部抓起，以上率下，展现了我们党管党治党的决心，推动全面从严治党不断深入。","o":["“关键少数”","主要矛盾","“关键多数”","矛盾的主要方面"],"a":"A"},{"no":59,"q":"全面深化改革必须坚持正确的( )。","o":["社会方向","政治方向","文化方向","经济方向"],"a":"B"},{"no":60,"q":"中国共产党作为马克思主义政党，党性和人民性( )。","o":["相互统一","相互对立","有时统一有时对立","没有关系"],"a":"A"},{"no":61,"q":"我国经济已由高速增长阶段转向( )，正处在转变发展方式、优化经济结构、转换增长动力的攻关期。","o":["低速阶段","高水平发展阶段","中高速阶段","高质量发展阶段"],"a":"D"},{"no":62,"q":"坚持马克思主义在意识形态领域指导地位的制度是中国特色社会主义制度体系的一项( )。","o":["基本制度","重要制度","基本政策","根本制度"],"a":"D"},{"no":63,"q":"党的领导是党和国家的( )，是全国各族人民的利益所系、命运所系。","o":["根本所在、命脉所在","核心关键、稳定基石","力量源泉、发展动力","重要保障、坚实基础"],"a":"A"},{"no":64,"q":"党的十八大以来，中国特色社会主义进入新时代，这是我国发展新的( )。","o":["战略格局","历史维度","战略方向","历史方位"],"a":"D"},{"no":65,"q":"( )是世界的基本特征，也是人类进步的源泉。","o":["文明交流互鉴","文明多样性","文明包容共存","物种多样性"],"a":"B"},{"no":66,"q":"（ ）集中概括了中国式现代化五个方面的中国特色，深刻揭示了中国式现代化的科学内涵，这是理论概括，也是实践要求。","o":["党的十九大","党的二十大","党的十七大","党的十八大"],"a":"B"},{"no":67,"q":"( )是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量。","o":["道路自信","文化自信","制度自信","理论自信"],"a":"B"},{"no":68,"q":"中国和欧盟都是世界多极化、经济全球化进程的重要参与者和塑造者，要始终从战略高度和长远角度看待和发展中欧关系，继续推进中欧和平、( )、改革、文明四大伙伴关系建设。","o":["相通","增长","交融","协调"],"a":"B"},{"no":69,"q":"( )是国家强盛之基、安全之要。","o":["共同富裕","人才引进","改革开放","科技自立自强"],"a":"D"},{"no":70,"q":"坚持以行政长官为核心的行政主导体制，需要完善特别行政区司法制度和法律体系，完善同( )和基本法实施相关的制度和机制，夯实依法治港的制度基础。","o":["刑法","中华人民共和国国家安全法","民法","宪法"],"a":"D"},{"no":71,"q":"民生工作的出发点和落脚点是( )。","o":["完善社会保障制度","满足人民群众对美好生活的需要","促进社会公平","提高居民收入水平"],"a":"B"},{"no":72,"q":"中国特色社会主义法治的根本价值取向是( )。","o":["坚持党的领导","促进经济发展","保障人民权益","维护社会稳定"],"a":"C"}],"multi":[{"no":1,"q":"下列( )体现了习近平生态文明思想的核心理念。","o":["改善生态环境就是发展生产力","生态环境保护和经济发展是辩证统一、相辅相成的关系","生态环境保护和经济发展是矛盾对立的关系","绿水青山就是金山银山","保护生态环境就是保护生产力"],"a":"ABDE","base":8},{"no":2,"q":"( )三者相互联系、内在统一，是法治中国建设的三大支柱。","o":["法治政府","法治国家","法治个人","法治社会"],"a":"ABD","base":4},{"no":3,"q":"以下（ ）是大力推动构建新发展格局的举措?","o":["着力加快科技自立自强","着力推动实施扩大内需战略同深化供给侧结构性改革有机结合","着力发展虚拟经济","着力推动产业链供应链优化升级"],"a":"ABD","base":2},{"no":4,"q":"中国特色社会主义政治制度( )。","o":["既把握了长期形成的历史传承，又把握了走过的发展道路","具有鲜明的中国特色、民族特色、时代特色","注重历史和现实、理论和实践、形式和内容有机统一","把握了现实要求、着眼解决现实问题"],"a":"ABCD","base":7},{"no":5,"q":"( )构成我国的基本政治制度。","o":["基层群众自治制度","民族区域自治制度","人民代表大会制度","中国共产党领导的多党合作和政治协商制度"],"a":"ABD","base":3},{"no":6,"q":"改革开放要坚守政治原则和底线，不是改弦易张。这里面最核心的是( )、( )，偏离了这一条，那就南辕北辙了。","o":["坚持和改善人民代表大会制度","建成社会主义现代化国家","坚持和完善中国特色社会主义制度","坚持和改善党的领导"],"a":"CD","base":6},{"no":7,"q":"中国特色社会主义法治体系是由( )和党内法规体系构成的统一体。","o":["法治保障体系","法律规范体系","法治监督体系","法治实施体系"],"a":"ABCD","base":10},{"no":8,"q":"全面地理解和把握新发展理念，( )。","o":["要从问题导向上把握新发展理念，切实解决发展不平衡不充分问题","要从忧患意识上把握新发展理念，下好先手棋，打好主动仗","要从根本宗旨上把握新发展理念，坚持以人民为中心的发展思想","新发展理念是引领我国发展全局深刻变革的科学指引"],"a":"ABCD","base":1,"reference":true},{"no":9,"q":"公有制经济包括( )。","o":["混合所有制经济中的集体成分","国有经济","混合所有制经济中的国有成分","集体经济"],"a":"ABCD","base":9},{"no":10,"q":"下列( )是中国生态文明建设的重要举措。","o":["开展中央生态环境保护督察","优化国土空间开发布局","实施全国重要生态系统保护和修复重大工程","制定修订环境保护法、环境保护税法等法律","推行生活垃圾分类"],"a":"ABCDE","base":5}],"other":[{"no":1,"q":"全面地理解和把握新发展理念，( )。","o":["要从忧患意识上把握新发展理念，下好先手棋，打好主动仗","要从根本宗旨上把握新发展理念，坚持以人民为中心的发展思想","新发展理念是引领我国发展全局深刻变革的科学指引","要从问题导向上把握新发展理念，切实解决发展不平衡不充分问题"],"reference":true,"a":"ABCD"},{"no":2,"q":"以下（ ）是大力推动构建新发展格局的举措?","o":["着力推动实施扩大内需战略同深化供给侧结构性改革有机结合","着力加快科技自立自强","着力推动产业链供应链优化升级","着力发展虚拟经济"],"a":"ABC"},{"no":3,"q":"( )构成我国的基本政治制度。","o":["人民代表大会制度","基层群众自治制度","中国共产党领导的多党合作和政治协商制度","民族区域自治制度"],"a":"BCD"},{"no":4,"q":"( )三者相互联系、内在统一，是法治中国建设的三大支柱。","o":["法治个人","法治政府","法治社会","法治国家"],"a":"BCD"},{"no":5,"q":"下列( )是中国生态文明建设的重要举措。","o":["实施全国重要生态系统保护和修复重大工程","制定修订环境保护法、环境保护税法等法律","开展中央生态环境保护督察","推行生活垃圾分类","优化国土空间开发布局"],"a":"ABCDE"},{"no":6,"q":"改革开放要坚守政治原则和底线，不是改弦易张。这里面最核心的是( )、( )，偏离了这一条，那就南辕北辙了。","o":["坚持和改善党的领导","坚持和完善中国特色社会主义制度","建成社会主义现代化国家","坚持和改善人民代表大会制度"],"a":"AB"},{"no":7,"q":"中国特色社会主义政治制度( )。","o":["注重历史和现实、理论和实践、形式和内容有机统一","具有鲜明的中国特色、民族特色、时代特色","把握了现实要求、着眼解决现实问题","既把握了长期形成的历史传承，又把握了走过的发展道路"],"a":"ABCD"},{"no":8,"q":"下列( )体现了习近平生态文明思想的核心理念。","o":["生态环境保护和经济发展是辩证统一、相辅相成的关系","改善生态环境就是发展生产力","生态环境保护和经济发展是矛盾对立的关系","保护生态环境就是保护生产力","绿水青山就是金山银山"],"a":"ABDE"},{"no":9,"q":"公有制经济包括( )。","o":["集体经济","国有经济","混合所有制经济中的国有成分","混合所有制经济中的集体成分"],"a":"ABCD"},{"no":10,"q":"中国特色社会主义法治体系是由( )和党内法规体系构成的统一体。","o":["法律规范体系","法治监督体系","法治实施体系","法治保障体系"],"a":"ABCD"}],"fill":[{"q":"“六个必须坚持”是指必须坚持人民至上、必须坚持自信自立、必须坚持____、必须坚持问题导向、必须坚持系统观念、必须坚持胸怀天下。","a":"守正创新","source":"按标注换空 · 副本 14 / 作业 16"},{"q":"人民立场是中国共产党的____。","a":"根本政治立场","source":"按标注补全 · 人民立场"},{"q":"群众路线是我们党始终坚持的____。","a":"根本工作方法","source":"按标注换空 · 副本 23 / 作业 19"},{"q":"全面深化改革的总目标是完善和发展____，推进国家治理体系和治理能力现代化。","a":"中国特色社会主义制度","source":"按标注补全 · 全面深化改革"},{"q":"教育、____、人才是全面建设社会主义现代化国家的基础性、战略性支撑。","a":"科技","source":"作业原题 · 副本 25 / 作业 14"},{"q":"脱贫攻坚战的胜利标志着我国完成了消除____的艰巨任务，创造了又一个彪炳史册的人间奇迹。","a":"绝对贫困","source":"作业原题 · 副本 24 / 作业 17"},{"q":"构建统筹各领域安全的新安全格局，要把维护____放在首要位置。","a":"政治安全","source":"按标注补全 · 新安全格局"},{"q":"党的十九大明确指出，党在新时代的强军目标是建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为____。","a":"世界一流军队","source":"按标注补全 · 党的十九大"},{"q":"准确把握“一国”和“两制”的关系，“一国”是“两制”的____。","a":"基础和前提","source":"按标注补全 · 一国两制","accept":["前提和基础"]},{"q":"四大危险是精神懈怠危险、能力不足危险、____、消极腐败危险。","a":"脱离群众危险","source":"作业原题 · 副本 16 / 作业 13"}],"essay":[{"q":"为什么要坚持马克思主义在意识形态领域指导地位的根本制度？","title":"意识形态领域的根本制度","source":"复习题意 · 期中第 62 题考过制度性质","cue":"党掌握意识形态工作领导权，马克思主义在意识形态领域居于指导地位。问“为什么”，按党、国家、人民、文化四层写。","lead":"坚持马克思主义在意识形态领域指导地位的制度，是中国特色社会主义制度体系的一项根本制度。意识形态工作关乎旗帜、道路和国家政治安全。马克思主义是我们立党立国、兴党兴国的根本指导思想。","points":[["对党，为什么能团结统一","中国共产党是马克思主义政党。以共同的理论为指导，才能保持党的性质，把全党的思想和行动统一起来。"],["对国家，为什么能走稳自己的路","把马克思主义基本原理同中国具体实际、同中华优秀传统文化相结合，才能把准中国特色社会主义道路的方向，维护国家长治久安。"],["对人民，为什么能凝聚力量","面对多样的社会思潮，以科学理论解释现实问题，有助于巩固全党全国各族人民团结奋斗的共同思想基础。"],["对文化，为什么能把准方向","文化建设需要明确的价值方向。坚持马克思主义指导，才能发展社会主义先进文化，为民族复兴提供精神力量。"]],"extra":["若问“怎样坚持”","牢牢掌握党对意识形态工作的领导权，落实意识形态工作责任制。用党的创新理论武装全党、教育人民、指导实践，把马克思主义的指导贯穿理论研究、学校思政教育、新闻舆论、文艺创作和网络空间建设。"],"refs":[["《求是》要点问答","https://www.qstheory.cn/zhuanqu/bkjx/2019-12/03/c_1125302459.htm"],["十九届四中全会《决定》","https://www.ndrc.gov.cn/fggz/fgdj/zydj/202004/t20200421_1226234.html"]]},{"q":"为什么说中国式现代化创造了人类文明新形态？","title":"中国式现代化创造了人类文明新形态","source":"复习题意 · 考点 16","cue":"全新模式 → 重大超越 → 全新选择。先说走出了什么路，再说超越在哪里，最后说对谁有意义。","lead":"中国式现代化，深深植根于中华优秀传统文化，体现科学社会主义的先进本质，借鉴吸收一切人类优秀文明成果，代表人类文明进步的发展方向，是一种全新的人类文明形态。","points":[["全新模式","中国式现代化提供了一种全新的现代化模式。人类走向现代化并不是只有一条路，中国式现代化打破了“现代化＝西方化”的迷思，展现了不同于西方现代化模式的新图景。"],["重大超越","中国式现代化是对西方式现代化理论和实践的重大超越。中国式现代化蕴含的独特世界观、价值观、历史观、文明观、民主观、生态观等及其伟大实践，是对世界现代化理论和实践的重大创新。"],["全新选择","中国式现代化为广大发展中国家独立自主迈向现代化、探索现代化道路的多样性提供了全新选择。"]],"refs":[]}]}</script>
+<script id="xigai-script">
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const bank = JSON.parse($('quiz-data').textContent);
+const labels = {single:'单选', multi:'多选', other:'多选', fill:'填空', essay:'论述'};
+const titles = {single:'期中测试', multi:'课后作业', other:'课后作业-副本', fill:'标注填空', essay:'论述复习'};
+const following = {single:'multi', multi:'fill', other:'fill', fill:'essay'};
+const modes = ['single','multi','fill','essay'];
+const tabs = [...$('modes').querySelectorAll('a')];
+const key = 'med-imaging-exam:xigai:originals:1';
+const isVersion = name => Object.hasOwn(bank,name);
+const normalMode = name => name==='other' ? 'multi' : name;
+const rangeLabel = {all:'全部', wrong:'错题', star:'标记'};
+const results = {right:'答对',wrong:'答错',help:'重试后答对',seen:'看过'};
+const letters = 'ABCDE';
+const nodes = new Map();
+const refs = {
+  concept:['新发展理念的指导作用','https://www.ndrc.gov.cn/xwdt/ztzl/NEW_srxxgcjjpjjsx/yjcg/zw/202301/t20230118_1363364.html'],
+  viewpoints:['从三个角度把握新发展理念','https://www.ndrc.gov.cn/fzggw/jgsj/zys/sjdt/202102/t20210206_1267023.html'],
+  six:['“六个必须坚持”','https://www.12371.cn/2023/11/28/STUD1701138144532887.shtml'],
+  people:['《习概》课程大纲 · 第四章','https://www.jseea.cn/webfile/upload/2024/09-09/14-59-1807117844113.pdf#page=12'],
+  nineteen:['党的十九大报告','https://www.mfa.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/xjpzsjstzyjh/202206/t20220606_10698869.html'],
+  twenty:['党的二十大报告','https://www.mfa.gov.cn/ziliao_674904/zt_674979/dnzt_674981/qtzt/twwt/xjpzsjstzyjh/202304/t20230410_11057003.html'],
+  reform:['“十个明确”','https://www.12371.cn/2025/01/10/ARTI1736473568068938.shtml'],
+  safety:['《习概》课程章节 · 新安全格局','https://mks.zhku.edu.cn/info/1017/10571.htm'],
+  systems:['十九届四中全会《决定》','https://www.ndrc.gov.cn/fggz/fgdj/zydj/202004/t20200421_1226234.html'],
+  relation:['“一国”是基础和前提','https://www.mfa.gov.cn/web/wjdt_674879/zwbd_674895/202208/t20220817_10744848.shtml'],
+  poverty:['减贫目标进展报告','https://www.fmprc.gov.cn/web/ziliao_674904/zt_674979/dnzt_674981/qtzt/2030kcxfzyc_686343/zw/202310/P020231018366004072326.pdf#page=10'],
+  danger:['党执政后的最大危险','https://www.12371.cn/2023/11/28/STUD1701138145357167.shtml'],
+  terms:['“基础”和“条件”的原句','https://www.cac.gov.cn/2026-04/15/c_1777993672427472.htm']
+};
+const fillRefs=[['six'],['people'],['people'],['reform'],['twenty'],['poverty'],['safety'],['nineteen'],['relation','systems'],['twenty','danger']];
+const filledKeys=Object.keys(bank);
+const idFor=(name,i)=>normalMode(name)+':' + (bank[name][i].base || i+1);
+const ids=new Set(filledKeys.flatMap(name=>bank[name].map((_,i)=>idFor(name,i))));
+const sequence=name=>bank[name].map((_,i)=>i);
+const norm=text=>text.normalize('NFKC').replace(/[\s，。！？、.！!?,“”‘’""《》]/gu,'');
+function make(tag,text,cls) {
+  const el=document.createElement(tag);
+  if(text!=null)el.textContent=text;
+  if(cls)el.className=cls;
+  return el;
+}
+function link([title,url]) {
+  const a=make('a',title+' ↗');
+  a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
+  return a;
+}
+function button(text,fn) {
+  const b=make('button',text); b.type='button'; b.onclick=fn;
+  return b;
+}
+function fresh(){return {last:'single',version:'multi',auto:false,records:{},runs:{}}}
+function load(){
+  const next=fresh();
+  let old;
+  try{old=JSON.parse(localStorage.getItem(key)||'null')}
+  catch{ $('warning').hidden=false;return next }
+  if(!old||typeof old!=='object')return next;
+  if(isVersion(old.last))next.last=old.last;
+  if(old.version==='other')next.version='other';
+  next.auto=old.auto===true;
+  for(const [id,v] of Object.entries(old.records||{})){
+    if(ids.has(id)&&v&&typeof v==='object'){
+      next.records[id]={status:Object.hasOwn(results,v.status)?v.status:'',star:v.star===true,wrong:v.wrong===true};
+    }
+  }
+  for(const [m,r] of Object.entries(old.runs||{})){
+    if(!isVersion(m)||!r||!Array.isArray(r.order)||!r.order.length||!Object.hasOwn(rangeLabel,r.range))continue;
+    if(!r.order.every(n=>Number.isInteger(n)&&n>=0&&n<bank[m].length)||new Set(r.order).size!==r.order.length)continue;
+    if(r.range==='all'&&r.order.length!==bank[m].length)continue;
+    if(!Number.isInteger(r.pos)||r.pos<0||r.pos>r.order.length)continue;
+    const base=Number.isInteger(r.base)&&r.base>=0&&r.base<=bank[m].length?r.base:0;
+    next.runs[m]={pos:r.pos,order:r.order,range:r.range,shuffle:r.shuffle===true,base};
+  }
+  return next;
+}
+const state=load();
+function persist(){
+  try {
+    localStorage.setItem(key,JSON.stringify(state));
+    $('warning').hidden=true;
+  } catch { $('warning').hidden=false }
+}
+let mode,run,index,q,trial,record,timer,view;
+const stop=()=>{clearTimeout(timer);timer=undefined};
+function resolveMode(){
+  const hash=location.hash.slice(1);
+  return isVersion(hash)?hash:state.last;
+}
+function showPart(which){
+  mode=which;
+  if(normalMode(mode)==='multi')state.version=mode;
+  state.last=mode;
+  run=state.runs[mode]??={order:sequence(mode),pos:0,base:0,range:'all',shuffle:false};
+  tabs.forEach((tab,i)=>{
+    if(normalMode(mode)===modes[i])tab.setAttribute('aria-current','page');
+    else tab.removeAttribute('aria-current');
+  });
+  $('modes').style.setProperty('--page',modes.indexOf(normalMode(mode)));
+  requestAnimationFrame(()=>$('modes').dataset.ready='1');
+}
+function stampRoute(){
+  try {
+    const prev=window.StudyDeskShell?.getLastVisit();
+    if(prev?.pageId==='xigai-quiz' && prev.href!==location.href){
+      localStorage.setItem('study-desk:last-visit:v3',JSON.stringify({...prev,href:location.href}));
+    }
+  } catch {}
+}
+function change(which, fromHistory=false, force=false){
+  stop();
+  if(!force&&mode===which)return;
+  closeModals();
+  if(!fromHistory){
+    try {
+      if(!isVersion(location.hash.slice(1)))history.replaceState(null,'','#'+mode);
+      history.pushState(null,'','#'+which);
+    } catch {location.hash=which}
+  }
+  showPart(which);
+  stampRoute();
+  paint(true);
+}
+function jump(delta){
+  stop();
+  if(delta<0&&run.pos===0||delta>0&&run.pos===run.order.length)return;
+  run.pos+=delta;
+  paint(true,true);
+}
+function activeId(){return idFor(mode,index)}
+function recordAt(m,i){return state.records[idFor(m,i)]||{}}
+function trialAt(m,i){
+  const id=m+':'+i;
+  if(!nodes.has(id))nodes.set(id,{picked:[],input:'',result:'',expose:false,assisted:false,hint:false,origin:false,notes:false});
+  return nodes.get(id);
+}
+function clearTrials(name,order){for(const i of order)nodes.delete(name+':'+i)}
+function labelStar(){
+  $('star').setAttribute('aria-pressed',String(!!record.star));
+  $('star').lastElementChild.textContent=record.star?'已标记':'标记';
+  $('star').setAttribute('aria-label',record.star?'取消标记':'标记此题');
+}
+function directMode(){
+  return mode==='single'||mode==='fill'||mode==='essay'||!!trial.result||!trial.picked.length;
+}
+function updateDock(){
+  const last=run.pos===run.order.length-1;
+  const next=$('next');
+  next.replaceChildren();
+  if(!directMode())next.textContent=q.reference?'看参考':'核对';
+  else if(last)next.textContent='结束本组';
+  else next.append('下一题 ',make('span','›'));
+  next.querySelector('span')?.setAttribute('aria-hidden','true');
+  $('prev').disabled=run.pos===0;
+  $('answer').textContent=trial.expose?'收起答案':mode==='essay'?'看参考作答':q.reference?'参考答案':'看答案';
+  $('answer').setAttribute('aria-expanded',String(trial.expose));
+}
+function paint(top=false,focus=false){
+  stop();
+  const done=run.pos>=run.order.length;
+  index=run.order[run.pos]; q=bank[mode][index];
+  if(run.range==='all')run.base=run.pos;
+  $('source').textContent=titles[mode]+(run.range==='all'?(run.shuffle?' · 乱序':''):' · '+rangeLabel[run.range]);
+  $('position').textContent=done?'已到末题':(run.pos+1)+' / '+run.order.length;
+  $('end').hidden=!done;$('paper').hidden=$('dock').hidden=done;
+  persist();
+  if(done)drawEnd();
+  else{
+    trial=trialAt(mode,index);
+    record=state.records[activeId()]??={};
+    $('kind').textContent=labels[mode]+'题';
+    $('number').textContent=(q.o?'原题 '+q.no:mode==='fill'?'第 '+(index+1)+' 空':'第 '+(index+1)+' 题')+(q.reference?' · 仅供核对':'');
+    labelStar();
+    $('stem').textContent=q.q;
+    $('choices').hidden=!q.o;
+    $('choices').replaceChildren();
+    $('blank').hidden=mode!=='fill';
+    $('essay-area').hidden=mode!=='essay';
+    if(q.o){
+      $('choices').dataset.type=normalMode(mode);
+      q.o.forEach((text,i)=>{
+        const k=letters[i];
+        const b=button('',()=>pick(k));
+        b.className='flow-opt'; b.dataset.letter=k;
+        b.append(make('span',k,'flow-opt-key'),make('span',text,'opt-text'),make('span','','tag'));
+        $('choices').append(b);
+      });
+    }else if(mode==='fill'){
+      const [start,end]=q.q.split('____');
+      const blank=make('span','','gap');
+      blank.setAttribute('aria-label','填空');
+      $('stem').replaceChildren(start,blank,end);
+      $('entry').value=trial.input;
+    }else{
+      $('cue').textContent=q.cue;
+      $('draft').value=trial.input;
+      window.StudyDeskShell.setDetailsOpen($('notes'),trial.notes,{animate:false});
+    }
+    update();
+  }
+  if(top&&scrollY>0)window.scrollTo({top:0,behavior:'instant'});
+  if(focus)$(done?'end-title':'stem').focus({preventScroll:true});
+}
+function update(){
+  const revealed=trial.expose;
+  const locked=!!trial.result;
+  if(q.o){
+    for(const b of $('choices').children){
+      const k=b.dataset.letter;
+      const yes=trial.picked.includes(k);
+      const correct=q.a.includes(k);
+      const firstDiff=trial.result==='wrong'&&trial.diff===k;
+      b.classList.toggle('is-picked',yes);
+      b.classList.toggle('is-correct',!q.reference&&correct&&(revealed||firstDiff||trial.result==='right'||mode==='single'&&trial.result==='wrong'));
+      b.classList.toggle('is-miss',!q.reference&&!correct&&yes&&(revealed||firstDiff));
+      b.disabled=locked;
+      b.setAttribute('aria-pressed',String(yes));
+      b.lastElementChild.textContent=q.reference&&revealed?(correct?'参考':''):firstDiff?(correct?'漏选':'多选'):b.classList.contains('is-correct')?'✓':yes&&revealed?'×':'';
+      if(mode==='single'&&firstDiff)b.lastElementChild.textContent='×';
+    }
+  }else if(mode==='fill'){
+    $('entry').readOnly=locked;
+    $('check-fill').disabled=locked||!norm(trial.input);
+    $('stem').querySelector('.gap').textContent=revealed||trial.result==='right'?q.a:'';
+  }else{
+    $('hint').textContent=trial.hint?'收起框架':'看框架';
+    $('hint').setAttribute('aria-expanded',String(trial.hint));
+    $('cue').hidden=!trial.hint;
+  }
+  $('feedback').hidden=!revealed&&!['wrong','right'].includes(trial.result);
+  $('under').hidden=!locked;
+  $('retry').hidden=mode==='essay';
+  $('origin').hidden=!trial.origin||!locked;
+  $('evidence').textContent=trial.origin?'收起出处':'核对出处';
+  $('evidence').setAttribute('aria-expanded',String(trial.origin));
+  if(!$('origin').hidden)origin();
+  feedback();
+  updateDock();
+}
+function feedback(){
+  const box=$('feedback');
+  box.replaceChildren();
+  box.className='flow-explain';
+  if(box.hidden)return;
+  if(mode==='essay'){
+    box.append(make('p',q.lead));
+    const bits=q.extra?[...q.points,q.extra]:q.points;
+    bits.forEach(([head,body],i)=>{
+      const section=make('div','','essay-bit');
+      section.append(make('b',(i<q.points.length?(i+1)+'. ':'')+head),make('p',body));
+      box.append(section);
+    });
+    return;
+  }
+  if(q.reference){
+    box.classList.add('is-note');
+    box.append(make('b','参考答案　'+q.a),make('p','三个把握角度和“科学指引”都符合。平台未显示标准答案，本题不判分。'));
+    return;
+  }
+  const right=trial.result==='right',wrong=trial.result==='wrong';
+  const answer=q.o?q.a.split('').join('、'):q.a;
+  if(right)box.classList.add('is-ok');
+  if(wrong)box.classList.add('is-miss');
+  if(right)box.append(make('b',(trial.assisted?'这次已改对':'答对了')+'　'+answer));
+  if(wrong){
+    const lead=mode==='single'?'你选了 '+trial.picked[0]+'，正确选项是 '+q.a:
+      mode==='fill'?'核对一下这里':(trial.picked.includes(trial.diff)?'多选了 ':'漏选了 ')+trial.diff;
+    box.append(make('b',lead));
+    if(mode==='fill'&&!trial.expose){
+      const typed=Array.from(norm(trial.input)), expected=Array.from(q.a);
+      let i=0;while(i<typed.length&&typed[i]===expected[i])i++;
+      box.append(make('p',i===expected.length?'“'+q.a+'”后面多写了字。':(i===typed.length?'还差第 ':'第 ')+(i+1)+' 个字，应是“'+expected[i]+'”。'));
+    }
+    if(mode==='single'&&!trial.expose)box.append(make('p',q.o[letters.indexOf(q.a)]));
+  }
+  if(trial.expose||right){
+    if(!right&&!(mode==='single'&&wrong))box.append(make('b',(wrong?'　':'')+'答案　'+answer));
+    if(q.o&&mode==='single')box.append(make('p',q.o[letters.indexOf(q.a)]));
+    if(mode==='fill'&&index===8)box.append(make('p','笔记写“基础和前提”，也接受“前提和基础”。'));
+    if(mode==='fill'&&index===9)box.append(make('p','问“四大危险”带上“危险”二字。问“党执政后的最大危险”，填“脱离群众”。'));
+  }
+}
+function origin(){
+  const target=$('origin');target.replaceChildren();
+  function line(t){target.append(make('p',t))}
+  if(mode==='essay'){
+    line(q.source+'。按复习方向整理，未确认期末原题或评分点。');
+    for(const ref of q.refs)target.append(link(ref));
+  }else if(mode==='fill'){
+    line(q.source);
+    if(index===0)line('原作业挖空“自信自立”，这里按标注挖空“守正创新”。');
+    if(index===2)line('原作业挖空“群众路线”，这里按标注挖空“根本工作方法”。');
+    fillRefs[index].forEach(k=>target.append(link(refs[k])));
+  }else{
+    line('学习通 · 习概 · '+titles[mode]+' · 第 '+q.no+' 题');
+    if(mode==='single'){
+      line('根据期中测试的批阅记录核对。');
+      if(q.no===53)target.append(link(refs.terms));
+    }else{
+      const base=q.base||q.no;
+      const main=bank.multi.find(r=>r.base===base);
+      line('原作业第 '+main.no+' 题与副本第 '+base+' 题相同，选项顺序不同。');
+      if(q.reference){
+        line('按公开资料核对，未获平台标准答案。');
+        target.append(link(refs.concept),link(refs.viewpoints));
+      }else line('依据已批阅副本的给分记录，按选项文字匹配。');
+    }
+  }
+}
+function revealFeedback(scroll){
+  const box=$('feedback');
+  if(!box.hidden){
+    if(scroll){
+      const b=box.getBoundingClientRect();
+      const head=document.querySelector('.desk-topbar').getBoundingClientRect().bottom+12;
+      const bottom=Math.min(innerHeight,$('dock').getBoundingClientRect().top)-12;
+      const dy=Math.min(b.top-head,Math.min(b.bottom,b.top+145)-bottom);
+      if(dy>1)scrollBy({top:dy,behavior:'instant'});
+    }
+    if(document.activeElement===document.body||document.activeElement?.disabled)$('next').focus({preventScroll:true});
+  }
+}
+function saveResult(kind){
+  if(kind==='seen'){
+    if(!record.status)record.status='seen';
+  }else{
+    record.status=kind;
+    if(kind==='wrong')record.wrong=true;
+    if(kind==='right')record.wrong=false;
+  }
+  persist();
+}
+function pick(k){
+  if(!q?.o||trial.result||letters.indexOf(k)<0||letters.indexOf(k)>=q.o.length)return;
+  if(mode==='single'){trial.picked=[k];check();return}
+  if(trial.picked.includes(k))trial.picked=trial.picked.filter(x=>x!==k);
+  else trial.picked.push(k);
+  trial.picked.sort();
+  update();
+}
+function check(){
+  stop();
+  if(!q||trial.result||mode==='essay')return;
+  if(mode==='fill'?!norm(trial.input):!trial.picked.length)return;
+  if(q.reference){reveal();return}
+  const right=mode==='fill'?[q.a,...(q.accept||[])].includes(norm(trial.input)):trial.picked.join('')===q.a;
+  if(!right&&q.o){
+    trial.diff=trial.picked.find(k=>!q.a.includes(k))||[...q.a].find(k=>!trial.picked.includes(k));
+  }
+  trial.result=right?'right':'wrong';
+  if(mode==='fill')$('entry').blur();
+  saveResult(right?(trial.assisted?'help':'right'):'wrong');
+  update();revealFeedback(true);
+  if(right&&q.o&&state.auto&&run.pos+1<run.order.length){
+    const t=trial;
+    timer=setTimeout(()=>{if(t===trial&&!document.hidden&&!document.querySelector('dialog[open]'))jump(1)},1150);
+  }
+}
+function reveal(){
+  if(!q)return;
+  stop();
+  trial.expose=!trial.expose;
+  if(!trial.result){
+    trial.result='seen';
+    saveResult('seen');
+  }
+  if(!trial.expose)trial.origin=false;
+  if(mode==='fill')$('entry').blur();
+  update();
+  if(trial.expose)revealFeedback(true);
+}
+function retry(){
+  if(!q||!trial.result||mode==='essay')return;
+  stop();
+  // Keep a multi-select or typed attempt in place. A new single tap replaces the old choice.
+  Object.assign(trial,{result:'',assisted:true,expose:false,diff:'',origin:false});
+  if(mode==='single')trial.picked=[];
+  update();
+  const input=mode==='fill'?$('entry'):$('choices').firstElementChild;
+  input.focus({preventScroll:true});
+  if(input.getBoundingClientRect().top<document.querySelector('.desk-topbar').getBoundingClientRect().bottom)scrollTo(0,0);
+}
+function next(){
+  if(!q)return;
+  if(!directMode())check();
+  else jump(1);
+}
+function subset(m,range){
+  return sequence(m).filter(i=>range==='all'||recordAt(m,i)[range]);
+}
+function shuffled(order){
+  const out=order.slice();
+  for(let i=out.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [out[i],out[j]]=[out[j],out[i]];
+  }
+  if(out.length>1&&out.every((n,i)=>n===order[i]))out.push(out.shift());
+  return out;
+}
+function start(m,range='all',shuffle=false,at,reset=false){
+  const seq=subset(m,range);
+  if(!seq.length)return;
+  const live=state.runs[m];
+  const same=live?.range===range&&live.shuffle===shuffle&&live.order.length===seq.length&&live.order.every(i=>seq.includes(i));
+  const order=shuffle?(same&&!reset?live.order:shuffled(seq)):seq;
+  let pos=same&&!reset?live.pos:0;
+  if(at!=null)pos=order.indexOf(at);
+  else if(!reset&&range==='all'&&live?.range!=='all'&&live?.base!=null)pos=order.indexOf(live.base);
+  if(reset||!same&&range!=='all')clearTrials(m,order);
+  state.runs[m]={order,pos:Math.max(0,pos),base:live?.base??0,range,shuffle};
+  closeModals();
+  if(m!==mode)change(m);
+  else {showPart(m);paint(true,true)}
+}
+function drawEnd(){
+  const m=mode;
+  const marks=run.order.map(i=>recordAt(m,i));
+  const count=k=>marks.filter(v=>v.status===k).length;
+  const wrong=subset(m,'wrong').length;
+  const star=subset(m,'star').length;
+  $('end-title').textContent='已到这组的最后一题';
+  const counts=[['right','独立答对'],['wrong','答错'],['help','重试答对'],['seen','看过']].filter(([k])=>count(k)).map(([k,t])=>t+' '+count(k));
+  const unanswered=marks.filter(v=>!v.status).length;
+  if(unanswered)counts.push('未答 '+unanswered);
+  $('end-note').textContent=counts.length?'当前记录　'+counts.join(' · '):'这一组没有更多原题了。';
+  const actions=$('end-actions');actions.replaceChildren();
+  if(run.range!=='all')actions.append(button('返回原题',()=>start(m)));
+  if(wrong)actions.append(button('重练错题 '+wrong,()=>start(m,'wrong',false,undefined,true)));
+  if(following[m]){
+    const to=following[m];
+    actions.append(button('去做'+labels[to]+'题',()=>change(to==='multi'?state.version:to)));
+  }
+  if(star)actions.append(button('只看标记 '+star,()=>start(m,'star',false,undefined,true)));
+  actions.append(button('从头练',()=>start(m,'all',false,undefined,true)),button('回到末题',()=>jump(-1)));
+}
+function closeModals(){
+  for(const d of document.querySelectorAll('dialog[open]'))d.close();
+}
+function openDialog(d){
+  stop();
+  if(!$('preferences').hidden)document.querySelector('[data-desk-menu-toggle]').click();
+  d.showModal();
+  d.querySelector('.scroll').scrollTop=0;
+}
+function showRead(title,body){
+  $('read-title').textContent=title;
+  $('reading').replaceChildren(...body);
+  openDialog($('read'));
+}
+function allFill(){
+  const list=make('ol');
+  bank.fill.forEach((r,i)=>{
+    const [before,after]=r.q.split('____'), el=make('li');
+    el.append(before,make('strong',r.a),after);
+    list.append(el);
+    const t=trialAt('fill',i);
+    if(!t.result)t.assisted=true;
+  });
+  showRead('标注填空 · 10 句',[list]);
+}
+function about(){
+  showRead('题目与答案',[
+    make('h3','学习通原题 · 2026 年 12 月 16 日'),
+    make('p','《期中测试》72 道单选。《课后作业》和副本各 10 道多选，题目相同，顺序不同。答题卡里可以切换版本。考试栏当时显示“暂无考试”。'),
+    make('h3','答案核对'),
+    make('p','单选和 9 道多选有批阅记录支持。关于理解新发展理念的多选只给参考，不判分。做题记录只保存在当前浏览器。'),
+    make('h3','填空和论述'),
+    make('p','10 个空按标注整理。3 个原空，2 个换了挖空位置，5 个按关键词补全。两道论述按复习题意整理，未确认期末原卷。')
+  ]);
+}
+function drawPicker(){
+  const m=view.m,range=view.range;
+  $('picker-title').textContent=labels[m]+'题 · 答题卡';
+  $('versions').hidden=normalMode(m)!=='multi';
+  for(const b of $('versions').children)b.setAttribute('aria-pressed',String(m===b.dataset.version));
+  const grid=$('grid');grid.replaceChildren();
+  grid.classList.toggle('essay',m==='essay');
+  const ranges=$('ranges');ranges.replaceChildren();
+  for(const [k,t] of Object.entries(rangeLabel)){
+    if(m==='essay'&&k==='wrong')continue;
+    const n=subset(m,k).length;
+    const b=button(t+' '+n,()=>{
+      if(!subset(m,k).length)return;
+      start(m,k,false,undefined,k!=='all');
+    });
+    b.disabled=!n;
+    b.setAttribute('aria-pressed',String(k===range));
+    ranges.append(b);
+  }
+  const indices=subset(m,range);
+  for(const i of indices){
+    const r=recordAt(m,i);
+    const label=(i+1)+(m==='essay'?'　'+bank[m][i].title:'');
+    const b=button(label,()=>start(m,range,m===mode&&run.shuffle&&range===run.range,i));
+    b.dataset.result=r.status||'';
+    b.dataset.star=String(!!r.star);
+    b.setAttribute('aria-label','第 '+(i+1)+' 题 '+(results[r.status]||'未答')+(r.star?' 已标记':''));
+    if(mode===m&&index===i)b.setAttribute('aria-current','true');
+    grid.append(b);
+  }
+  $('legend').textContent=m==='essay'?'圆点表示已经标记。':'绿底答对，棕底答错，灰底看过或重试。圆点表示已标记。';
+  $('order').hidden=m==='essay'||indices.length<2;
+  $('order').textContent=mode===m&&run.shuffle?'恢复原序':'乱序练习';
+  $('restart').disabled=!indices.length;
+  $('range-note').textContent=normalMode(m)==='multi'?'两份作业是同一组题，选项按各自原卷排列。错题和标记共用。':'点题号跳转。重练保留原来的标记，独立答对后移出错题。';
+}
+function picker(){
+  view={m:mode,range:subset(mode,run.range).length?run.range:'all'};
+  drawPicker();
+  openDialog($('picker'));
+  const now=$('grid').querySelector('[aria-current=true]');
+  now?.scrollIntoView({block:'nearest'});
+}
+function toggleMark(){
+  if(!q)return;
+  stop();record.star=!record.star;persist();labelStar();
+}
+for(const t of tabs)t.addEventListener('click',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
+  e.preventDefault();
+  const dest=t.getAttribute('href').slice(1);
+  change(dest==='multi'?state.version:dest);
+});
+for(const b of $('versions').children)b.onclick=()=>{
+  view.m=b.dataset.version;
+  start(view.m,'all',false,undefined,false);
+};
+for(const b of document.querySelectorAll('dialog .close'))b.onclick=()=>b.closest('dialog').close();
+for(const d of document.querySelectorAll('dialog')){
+  d.addEventListener('click',e=>{
+    if(e.target===d){
+      const b=d.getBoundingClientRect();
+      if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close();
+    }
+  });
+}
+$('order').onclick=()=>start(view.m,view.range,!(view.m===mode&&run.shuffle),undefined,true);
+$('restart').onclick=()=>start(view.m,view.range,false,undefined,true);
+$('pick').onclick=picker;
+$('about').onclick=about;
+$('prev').onclick=()=>jump(-1);
+$('answer').onclick=reveal;
+$('next').onclick=next;
+$('retry').onclick=retry;
+$('star').onclick=toggleMark;
+$('sheet').onclick=allFill;
+$('evidence').onclick=()=>{stop();trial.origin=!trial.origin;update();if(trial.origin)$('origin').scrollIntoView({block:'nearest'})};
+$('auto').checked=state.auto;
+$('auto').onchange=()=>{stop();state.auto=$('auto').checked;persist()};
+$('hint').onclick=()=>{trial.hint=!trial.hint;update()};
+$('draft').oninput=e=>trial.input=e.target.value;
+$('notes').ontoggle=()=>{if(mode==='essay'&&q)trial.notes=$('notes').open};
+$('entry').oninput=e=>{trial.input=e.target.value;$('check-fill').disabled=!norm(trial.input)};
+$('input-row').onsubmit=e=>{e.preventDefault();if(mode==='fill'&&!trial.result)check()};
+window.addEventListener('keydown',e=>{
+  if(e.isComposing||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!$('preferences').hidden||document.querySelector('dialog[open]')||e.target.closest?.('input,textarea,select,[contenteditable=true]'))return;
+  const k=e.key.toUpperCase();
+  if(k==='ARROWLEFT')jump(-1);
+  else if(k==='ARROWRIGHT')jump(1);
+  else if(!q)return;
+  else if(q.o&&/^[A-E]$/.test(k))pick(k);
+  else if(e.target.closest?.('button,a,summary'))return;
+  else if(k===' '&&!trial.result)reveal();
+  else if(k==='ENTER'){
+    if(!trial.result&&(q.o&&!trial.picked.length||mode==='fill'&&!trial.input))return;
+    if(mode==='essay'&&!trial.result)reveal();
+    else if(mode==='fill'&&!trial.result)check();
+    else next();
+  }else return;
+  e.preventDefault();
+});
+window.addEventListener('hashchange',()=>change(resolveMode(),true));
+window.addEventListener('pageshow',stampRoute);
+for(const event of ['pagehide','blur','pointerdown','keydown','visibilitychange'])window.addEventListener(event,stop,true);
+showPart(resolveMode());
+paint();
+})();
+</script>
+</body>
+</html>

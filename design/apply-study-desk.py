@@ -12,6 +12,7 @@ DESIGN = Path(__file__).resolve().parent
 ROOT = DESIGN.parent
 PAGES = {
     "xigai/index.html": "dec26-x",
+    "xigai/quiz.html": "xigai-quiz",
     "psych/final.html": "dec26-p",
     "premed/final.html": "dec26-y",
     "learn/december.html": "dec26-plan",
