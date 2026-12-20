@@ -10,7 +10,9 @@ from pathlib import Path
 
 DESIGN = Path(__file__).resolve().parent
 ROOT = DESIGN.parent
+RAPID = {f"{course}/rapid.html": f"{course}-rapid" for course in ("xigai", "psych", "premed")}
 PAGES = {
+    **RAPID,
     "xigai/index.html": "dec26-x",
     "xigai/quiz.html": "xigai-quiz",
     "psych/final.html": "dec26-p",
@@ -63,6 +65,29 @@ SEGMENT = re.compile(r'(<nav class="desk-segment"[^>]*>).*?(</nav>)', re.S)
 POPOVER = re.compile(r'<div class="desk-popover"[^>]*\bdata-desk-popover\b[^>]*>')
 SECTION_MENU = re.compile(r'\n        <nav class="desk-popover-group desk-section-menu".*?</nav>', re.S)
 RESUME_ROUTES = re.compile(r'(<script type="application/json" id="desk-resume-routes">).*?(</script>)', re.S)
+
+
+def render_rapid(page):
+    """Build only the three non-core quizzes from their reviewed, public-safe banks."""
+    folder = DESIGN / "rapid"
+    bank = json.loads((ROOT / page).with_suffix(".json").read_text(encoding="utf-8"))
+    if page not in RAPID or bank["course"] != posixpath.dirname(page):
+        raise ValueError(f"{page}: incorrect course bank")
+    fields = {
+        "subject": escape(bank["subject"]),
+        "course": escape(bank["course"]),
+        "data": json.dumps(bank, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
+        "script": (folder / "rapid.js").read_text(encoding="utf-8").strip(),
+        "style": (folder / "rapid.css").read_text(encoding="utf-8").strip(),
+        "segments": "",
+    }
+    if bank["course"] == "xigai":
+        fields["segments"] = "\n          " + "\n          ".join([
+            f'<a href="./rapid.html?set={mode}" data-track="{mode}">{label}</a>'
+            for mode, label in (("single", "单选"), ("multi", "多选"), ("fill", "填空"))
+        ] + ['<a href="./quiz.html#essay">论述</a>']) + "\n        "
+    template = (folder / "page.html").read_text(encoding="utf-8")
+    return re.sub(r"{{([a-z]+)}}", lambda m: fields[m[1]], template)
 
 
 def site_nav_item(page, label, destination):
@@ -257,8 +282,8 @@ def main():
             navigation[page] = group
     for name in pages:
         file = ROOT / name
-        before = file.read_bytes()
-        source = before.decode("utf-8")
+        before = file.read_bytes() if file.exists() or name not in RAPID else b""
+        source = render_rapid(name) if name in RAPID else before.decode("utf-8")
         newline = "\r\n" if "\r\n" in source else "\n"
         updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, flows)
         updated = apply_navigation(updated, name, navigation)

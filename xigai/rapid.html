@@ -1,0 +1,2429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>习概 · 原题速刷</title>
+<style id="rapid-style">
+.rapid *, .rapid *::before, .rapid *::after { box-sizing: border-box; }
+.rapid [hidden] { display: none !important; }
+.rapid { margin: 0; padding: 0; }
+.rapid-main { max-width: 796px; margin: 0 auto; padding: 14px 18px max(42px, env(safe-area-inset-bottom)); }
+.rapid :is(#question,#finish,.inside,#picker) { overflow-wrap: anywhere; }
+.rapid .flow-meta-bar { margin: 2px 2px 14px; flex-wrap: nowrap; }
+.rapid .place,.rapid .byline,.rapid .review-strip,.rapid .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+.rapid .place { font-size: .9rem; }
+.rapid .flow-counter { font-size: .85rem; }
+.rapid .flow-card { padding-top: 14px; animation: none; }
+.rapid .flow-card-top { flex-wrap: nowrap; margin-bottom: 10px; }
+.rapid .flow-filter-chip { flex: none; min-height: 40px; font-size: .86rem; }
+.rapid .text-btn { background: none; border: 0; color: var(--desk-ink-secondary); padding: 4px 3px; min-height: 42px; font: inherit; cursor: pointer; }
+.rapid #star { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--desk-muted); font-size: .85rem; }
+.rapid #star[aria-pressed=true] { color: var(--desk-accent-ink); }
+.rapid #star[aria-pressed=true] svg { fill: currentColor; }
+.rapid .byline { color: var(--desk-muted); font-size: .84rem; }
+.rapid #kind { color: var(--desk-accent-ink); background: var(--desk-accent-soft); padding: 3px 9px; border-radius: var(--radius-xs); font-weight: 600; }
+.rapid #passage { background: var(--desk-surface-subtle); border-radius: var(--radius-md); margin: 2px 0 16px; padding: 13px 16px; }
+.rapid #passage p { margin: 0; font-size: .94rem; line-height: 1.78; }
+.rapid #case-title { color: var(--desk-accent-ink); font-weight: 570; margin-bottom: 4px !important; }
+.rapid .flow-stem { text-align: start; scroll-margin-block: 116px 24px; }
+.rapid .flow-opt { font-family: var(--desk-sans); align-items: center; cursor: pointer; }
+.rapid .flow-opt[aria-disabled=true] { cursor: default; }
+.rapid .flow-opt.is-correct::after { content: "✓"; color: var(--ok); margin-left: auto; }
+.rapid .flow-opt.is-miss::after { content: "×"; color: var(--bad); margin-left: auto; }
+.rapid #draft-row { display: block; font-size: .88rem; color: var(--desk-muted); }
+.rapid #draft { display: block; margin-top: 8px; width: 100%; resize: vertical; background: var(--desk-paper); color: var(--desk-ink); padding: 12px; font: 1rem/1.5 var(--desk-sans); border: 1px solid var(--desk-line-strong); border-radius: var(--radius-sm); }
+.rapid #feedback { margin-top: 14px; white-space: pre-line; }
+.rapid #feedback p { margin: .4em 0 0; font-size: .98rem; color: var(--desk-ink); }
+.rapid #feedback :is(#explanation,#reference) { font-size: .88rem; line-height: 1.7; }
+.rapid #feedback #explanation { color: var(--desk-ink-secondary); }
+.rapid #feedback a,.rapid .inside a { color: var(--desk-accent-ink); text-decoration: underline; text-underline-offset: .18em; }
+.rapid .flow-dock {
+  width: auto; position: static; transform: none; gap: 8px; margin-top: 20px; padding: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.rapid .flow-dock .dock-btn { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 8px; }
+.rapid .flow-dock #check { border-color: var(--desk-accent); color: var(--desk-accent-ink); }
+.rapid .flow-dock .dock-btn.is-primary { background: var(--desk-accent-ink); border-color: var(--desk-accent-ink); color: var(--desk-paper); }
+.rapid .review-strip { margin: 7px 2px; color: var(--desk-muted); font-size: .86rem; }
+.rapid .review-strip .text-btn:not(:disabled),.rapid .text-btn:hover:not(:disabled) { color: var(--desk-accent-ink); }
+.rapid .text-btn:disabled { color: var(--desk-muted); cursor: default; }
+.rapid #record { margin-left: auto; font-size: .8rem; }
+.rapid #preferences label { display: flex; align-items: center; gap: 8px; font-size: .9rem; min-height: 42px; cursor: pointer; }
+.rapid #preferences input { width: 18px; height: 18px; accent-color: var(--desk-accent); }
+.rapid #preferences small { font-size: .8rem; color: var(--desk-muted); line-height: 1.55; }
+.rapid .desk-fold { margin: 8px 0; }
+.rapid .desk-fold > summary { padding: 8px 16px; font-size: .9rem; }
+.rapid .desk-fold > summary span { margin-left: auto; text-align: right; font-weight: normal; font-size: .8rem; color: var(--desk-muted); }
+.rapid .inside { padding: 0 16px; font-size: .92rem; color: var(--desk-ink-secondary); line-height: 1.75; }
+.rapid .inside p { margin: .2em 0 .8em; }
+.rapid .actions { gap: 8px; }
+.rapid .actions :is(button,a),.rapid #menu button {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--desk-line);
+  border-radius: var(--radius-sm); background: var(--desk-paper); color: var(--desk-ink-secondary); padding: 7px 12px;
+  font: 540 .9rem/1.45 var(--desk-sans); text-decoration: none; cursor: pointer;
+}
+.rapid :is(.actions,#menu) button:hover { border-color: var(--desk-accent); }
+.rapid :is(.actions,#menu) button:is([aria-pressed=true],[aria-current=true]),.rapid #finish-actions button:first-child { color: var(--desk-accent-ink); background: var(--desk-accent-soft); border-color: var(--desk-accent); }
+.rapid #picker {
+  width: min(570px,calc(100% - 20px)); max-height: min(82dvh,780px); background: var(--desk-paper); color: var(--desk-ink);
+  border: 1px solid var(--desk-line); border-radius: var(--radius-xl); padding: 0; box-shadow: var(--desk-shadow-float);
+  overscroll-behavior: contain;
+}
+.rapid #picker::backdrop { background: color-mix(in srgb, var(--desk-lightbox-bg) 44%, transparent); }
+.rapid:has(#picker[open]) { overflow: hidden; }
+.rapid #picker header { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; background: var(--desk-paper); position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--desk-line); }
+.rapid #picker h2,.rapid #finish-title { font-size: 1.13rem; margin: 0; }
+.rapid #close { color: var(--desk-accent-ink); }
+.rapid #menu-body { padding: 14px 16px 22px; }
+.rapid #tabs button { flex: 1 1 0; padding: 4px; white-space: nowrap; }
+.rapid #menu p { margin: 12px 0; font-size: .88rem; line-height: 1.65; color: var(--desk-muted); }
+.rapid #menu h3 { margin: 18px 0 7px; font-size: 1rem; }
+.rapid #find-question {
+  display: block; margin-top: 16px; background: var(--desk-bg); color: var(--desk-ink);
+  width: 100%; font-size: 1rem; min-height: 46px; border-radius: var(--radius-sm); padding: 8px 12px; border: 1px solid var(--desk-line-strong);
+}
+.rapid #menu .menu-line.hit { flex-direction: column; align-items: start; gap: 2px; }
+.rapid #menu .hit small { color: var(--desk-accent-ink); white-space: normal; }
+.rapid #feedback { scroll-margin-top: 118px; }
+.rapid #picker #tabs { gap: 4px; }
+.rapid #picker #tabs button { font-size: .85rem; }
+.rapid #menu .menu-line { width: 100%; justify-content: space-between; text-align: left; gap: 12px; margin-top: 6px; }
+.rapid #menu small { font-size: .82rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rapid .sheet { display: grid; grid-template-columns: repeat(auto-fill,minmax(48px,1fr)); gap: 6px; }
+.rapid #menu .sheet button { padding: 4px; font-variant-numeric: tabular-nums; flex-direction: column; }
+.rapid #menu .sheet small { font-size: .72rem; }
+.rapid .sheet [data-state="right"] small { color: var(--ok); }
+.rapid .sheet [data-state="wrong"] small { color: var(--bad); }
+@media(max-width:560px) {
+  .rapid-main { padding: 10px 10px 38px; }
+  .rapid .flow-meta-bar { margin-bottom: 10px; }
+  .rapid .flow-card { padding: 8px 14px 16px; border-radius: var(--radius-lg); }
+  .rapid .byline,.rapid .place { column-gap: 8px; font-size: .82rem; }
+  .rapid .flow-card-top { margin-bottom: 8px; }
+  .rapid .flow-stem { margin-bottom: 14px; }
+  .rapid .flow-opt { min-height: 48px; padding: 10px 11px; gap: 10px; }
+  .rapid .flow-options { gap: 8px; }
+  .rapid .flow-dock { gap: 5px; margin-top: 16px; }
+  .rapid .flow-dock .dock-btn { font-size: .87rem; padding: 0 3px; }
+  .rapid .desk-fold > summary { padding: 10px 12px; font-size: .86rem; min-height: 48px; }
+  .rapid .desk-fold > summary span { font-size: .77rem; }
+  .rapid #finish { padding: 18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .rapid *, .rapid *::before, .rapid *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+<style id="study-desk-theme">
+/* ==========================================================================
+   Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
+   Canonical source: med-imaging-exam/design/study-desk.css
+   Inlined into standalone offline study desks via design/apply-study-desk.py
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* 1. Daylight Warm Paper Tokens (Claude Parchment — zero glare on iPad) */
+  --desk-bg: #f5f2eb;
+  --desk-paper: #fcfbf7;
+  --desk-fold: #ece7dc;
+  --desk-surface-subtle: #f0ece2;
+  --desk-surface-elevated: rgba(252, 251, 247, 0.88);
+  --desk-ink: #292522;
+  --desk-ink-secondary: #4b453f;
+  --desk-muted: #766e64;
+  --desk-line: #e2dbd0;
+  --desk-line-strong: #cec4b5;
+
+  /* Warm Terracotta Primary Accent */
+  --desk-accent: #c4623f;
+  --desk-hover: #ad5130;
+  --desk-accent-soft: #f7e8e1;
+  --desk-accent-ink: #8c3d21;
+  --desk-accent-ring: rgba(196, 98, 63, 0.24);
+  --desk-glass: rgba(252, 251, 247, 0.84);
+
+  /* Dedicated Darkroom Surface for X-ray / CT / Pathology Slices */
+  --desk-lightbox-bg: #171513;
+  --desk-lightbox-ink: #e8e2d8;
+  --desk-lightbox-line: #2e2a26;
+
+  /* Gentle, Low-Anxiety Semantic Feedback (No Alarm Red!) */
+  --ok: #387050;
+  --okbg: #e7f2eb;
+  --ok-line: #b4d5c0;
+  --bad: #b05636;
+  --badbg: #f9ebe4;
+  --bad-line: #e4baa7;
+  --warn: #99621f;
+  --warnbg: #faf0dd;
+  --warn-line: #e6c993;
+
+  /* Resource Type Badges */
+  --kind-quiz-bg: #f7e8e1;
+  --kind-quiz-ink: #9c4424;
+  --kind-atlas-bg: #e6f0e9;
+  --kind-atlas-ink: #2f6345;
+  --kind-recall-bg: #f9efdc;
+  --kind-recall-ink: #8a5619;
+  --kind-guide-bg: #ece7dc;
+  --kind-guide-ink: #5c544b;
+
+  /* Three-Color Cognitive Tags (推 / 半 / 桶) */
+  --tag-tui: #36648b;
+  --tag-tui-bg: #e7eff6;
+  --tag-ban: #8f5b1c;
+  --tag-ban-bg: #faf0dc;
+  --tag-tong: #7c4b6e;
+  --tag-tong-bg: #f3eaf0;
+
+  /* 2. Typography Scale (Editorial Warmth + Clinical Clarity) */
+  --desk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI Variable", "Microsoft YaHei", system-ui, sans-serif;
+  --desk-display: "New York", "Iowan Old Style", "Songti SC", "STSong", "Noto Serif SC", Georgia, "PingFang SC", serif;
+  --desk-song: var(--desk-display);
+  --desk-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 0.76rem;
+  --text-sm: 0.86rem;
+  --text-base: 0.98rem;
+  --text-md: 1.08rem;
+  --text-lg: 1.32rem;
+  --text-xl: clamp(1.6rem, 3.4vw, 2.25rem);
+
+  /* 3. Spacing, Radii & Soft Warm Elevation */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 15px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --desk-width: 820px;
+  --desk-card-padding: clamp(20px, 3.2vw, 28px);
+  --desk-shadow-xs: 0 1px 2px rgba(41, 37, 34, 0.04);
+  --desk-shadow: 0 1px 3px rgba(41, 37, 34, 0.04), 0 8px 24px -8px rgba(41, 37, 34, 0.07);
+  --desk-shadow-hover: 0 4px 12px rgba(41, 37, 34, 0.06), 0 14px 28px -10px rgba(196, 98, 63, 0.14);
+  --desk-shadow-float: 0 14px 38px -10px rgba(41, 37, 34, 0.16), 0 2px 8px rgba(41, 37, 34, 0.06);
+
+  /* 4. Apple Tactile Spring & Transition Curves */
+  --desk-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.32, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Legacy Variable Aliases (100% compatibility with existing pages) */
+  --bg: var(--desk-bg);
+  --card: var(--desk-paper);
+  --card2: var(--desk-fold);
+  --ink: var(--desk-ink);
+  --tx: var(--desk-ink);
+  --sub: var(--desk-muted);
+  --dim: var(--desk-muted);
+  --line: var(--desk-line);
+  --hl: var(--desk-accent);
+  --hl2: var(--desk-accent);
+  --acc: var(--desk-accent);
+  --accent: var(--desk-accent);
+  --code: var(--desk-fold);
+  --paper: var(--desk-paper);
+  --muted: var(--desk-muted);
+  --olive: var(--desk-accent);
+  --tint: var(--desk-fold);
+  --song: var(--desk-display);
+}
+
+/* OLED Warm Charcoal Theme (Anti-halation, Anti-smearing, zero pure #000/#fff) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk-bg: #1a1816;
+    --desk-paper: #23201d;
+    --desk-fold: #2c2824;
+    --desk-surface-subtle: #282420;
+    --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+    --desk-ink: #ebe5db;
+    --desk-ink-secondary: #cfc7bb;
+    --desk-muted: #9a9185;
+    --desk-line: #36312b;
+    --desk-line-strong: #4b443d;
+
+    --desk-accent: #d97757;
+    --desk-hover: #e58a6c;
+    --desk-accent-soft: rgba(217, 119, 87, 0.16);
+    --desk-accent-ink: #f3b29b;
+    --desk-accent-ring: rgba(217, 119, 87, 0.3);
+    --desk-glass: rgba(35, 32, 29, 0.86);
+
+    --desk-lightbox-bg: #12100e;
+    --desk-lightbox-ink: #ebe5db;
+    --desk-lightbox-line: #2e2a25;
+
+    --ok: #78b388;
+    --okbg: rgba(107, 163, 122, 0.15);
+    --ok-line: rgba(120, 179, 136, 0.36);
+    --bad: #e08d6d;
+    --badbg: rgba(217, 119, 87, 0.15);
+    --bad-line: rgba(224, 141, 109, 0.36);
+    --warn: #dfa65c;
+    --warnbg: rgba(212, 155, 84, 0.15);
+    --warn-line: rgba(223, 166, 92, 0.35);
+
+    --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+    --kind-quiz-ink: #f2ae95;
+    --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+    --kind-atlas-ink: #97cca4;
+    --kind-recall-bg: rgba(223, 166, 92, 0.16);
+    --kind-recall-ink: #ebc083;
+    --kind-guide-bg: rgba(154, 145, 133, 0.16);
+    --kind-guide-ink: #c7bfb3;
+
+    --tag-tui: #8cb4d9;
+    --tag-tui-bg: rgba(140, 180, 217, 0.15);
+    --tag-ban: #e2ae6a;
+    --tag-ban-bg: rgba(226, 174, 106, 0.15);
+    --tag-tong: #cfa0c1;
+    --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+    --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+    --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+    --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk-bg: #1a1816;
+  --desk-paper: #23201d;
+  --desk-fold: #2c2824;
+  --desk-surface-subtle: #282420;
+  --desk-surface-elevated: rgba(35, 32, 29, 0.9);
+  --desk-ink: #ebe5db;
+  --desk-ink-secondary: #cfc7bb;
+  --desk-muted: #9a9185;
+  --desk-line: #36312b;
+  --desk-line-strong: #4b443d;
+
+  --desk-accent: #d97757;
+  --desk-hover: #e58a6c;
+  --desk-accent-soft: rgba(217, 119, 87, 0.16);
+  --desk-accent-ink: #f3b29b;
+  --desk-accent-ring: rgba(217, 119, 87, 0.3);
+  --desk-glass: rgba(35, 32, 29, 0.86);
+
+  --desk-lightbox-bg: #12100e;
+  --desk-lightbox-ink: #ebe5db;
+  --desk-lightbox-line: #2e2a25;
+
+  --ok: #78b388;
+  --okbg: rgba(107, 163, 122, 0.15);
+  --ok-line: rgba(120, 179, 136, 0.36);
+  --bad: #e08d6d;
+  --badbg: rgba(217, 119, 87, 0.15);
+  --bad-line: rgba(224, 141, 109, 0.36);
+  --warn: #dfa65c;
+  --warnbg: rgba(212, 155, 84, 0.15);
+  --warn-line: rgba(223, 166, 92, 0.35);
+
+  --kind-quiz-bg: rgba(217, 119, 87, 0.18);
+  --kind-quiz-ink: #f2ae95;
+  --kind-atlas-bg: rgba(120, 179, 136, 0.16);
+  --kind-atlas-ink: #97cca4;
+  --kind-recall-bg: rgba(223, 166, 92, 0.16);
+  --kind-recall-ink: #ebc083;
+  --kind-guide-bg: rgba(154, 145, 133, 0.16);
+  --kind-guide-ink: #c7bfb3;
+
+  --tag-tui: #8cb4d9;
+  --tag-tui-bg: rgba(140, 180, 217, 0.15);
+  --tag-ban: #e2ae6a;
+  --tag-ban-bg: rgba(226, 174, 106, 0.15);
+  --tag-tong: #cfa0c1;
+  --tag-tong-bg: rgba(207, 160, 193, 0.15);
+
+  --desk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --desk-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --desk-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.36), 0 14px 32px -12px rgba(217, 119, 87, 0.18);
+  --desk-shadow-float: 0 16px 42px -10px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Smooth Cross-Page View Transitions */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: desk-page-out 0.16s ease-out both; }
+::view-transition-new(root) { animation: desk-page-in 0.32s var(--desk-ease-out) both; }
+@keyframes desk-page-out { to { opacity: 0; transform: translateY(-3px) scale(0.996); } }
+@keyframes desk-page-in { from { opacity: 0; transform: translateY(6px) scale(0.996); } }
+
+/* Hide legacy polygonal pleats/folds cleanly */
+.pleats, .fold { display: none !important; }
+
+/* Base Canvas & Typography */
+body.study-page {
+  background: var(--desk-bg);
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.study-page :is(h1, h2, h3, h4) {
+  color: var(--desk-ink);
+  font-family: var(--desk-display);
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.study-page :is(.stem, .st, .ask, .card header h3, .ans .dx),
+.study-page[data-desk-page="premed-quiz"] .q,
+.study-page[data-desk-page="epi-quiz"] .q,
+.study-page[data-desk-page="odontogenic"] .card > .q {
+  color: var(--desk-ink);
+  font-family: var(--desk-sans);
+  font-weight: 560;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.study-page :is(a, button, input, select, textarea, summary, label.option):focus-visible {
+  outline: 2px solid var(--desk-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--desk-accent-ring);
+}
+.study-page :is(a, button, summary):focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Restrained Progressive Disclosure (.desk-fold) — Collapsed by Default
+   ========================================================================== */
+.desk-fold {
+  margin: 14px 0;
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.desk-fold[open] {
+  border-color: var(--desk-line-strong);
+  padding-bottom: 14px;
+}
+
+.desk-fold > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--desk-ink);
+  font-size: 0.96rem;
+  font-weight: 580;
+  user-select: none;
+}
+
+.desk-fold > summary::-webkit-details-marker { display: none; }
+
+.desk-fold > summary::after {
+  content: "展开 ▾";
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--desk-muted);
+}
+
+.desk-fold[open] > summary::after { content: "收起 ▴"; }
+
+.desk-fold > summary .fold-sub {
+  margin-inline-start: 8px;
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--desk-muted);
+}
+
+.desk-fold > .desk-fold-body {
+  padding: 4px 20px 2px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-fold:not([open]) > .desk-fold-body {
+  display: none;
+}
+
+/* Slim, Quiet Page Title Header (no heavy bordered hero boxes) */
+.study-page .study-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 2px 10px;
+  margin: 8px auto 12px;
+}
+
+.study-page .study-hero h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.study-page .study-hero .sub,
+.study-page .study-hero p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--desk-muted);
+}
+
+/* ==========================================================================
+   App-Style Minimalist Top Bar (.desk-topbar)
+   One calm row: ‹ 总入口 | Subject + Segmented Control | ☀/☾ + ⋯
+   ========================================================================== */
+.desk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  box-shadow: none;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+:root { scroll-padding-top: 64px; }
+
+.desk-topbar-inner {
+  max-width: var(--desk-topbar-max, 1080px);
+  margin: 0 auto;
+  min-height: 52px;
+  padding: 6px clamp(14px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--radius-pill);
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 520;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--desk-ease-out), color 0.2s, transform 0.3s var(--desk-spring-press);
+}
+
+.desk-back:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-back:active { transform: scale(0.975); }
+
+.desk-brand-title {
+  font-family: var(--desk-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--desk-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desk-topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* iOS-like Segmented Control for Intra-Subject Views */
+.desk-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+}
+
+.desk-segment > :is(a, button, span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--desk-muted);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.22s var(--desk-ease-out), color 0.2s, box-shadow 0.22s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-segment > span[aria-current="page"] { cursor: default; }
+
+.desk-segment a:hover,
+.desk-segment button:hover {
+  color: var(--desk-ink);
+}
+
+.desk-segment [aria-current="page"],
+.desk-segment [aria-pressed="true"],
+.desk-segment .is-active {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-weight: 620;
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.desk-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  position: relative;
+}
+
+.desk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.desk-icon-btn:hover {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.desk-icon-btn:active { transform: scale(0.975); }
+
+.desk-icon-btn[aria-expanded="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+}
+
+/* Preferences Popover Menu (⋯) */
+.desk-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  z-index: 60;
+  transform-origin: top right;
+  animation: desk-pop-in 0.22s var(--desk-spring) both;
+}
+
+@keyframes desk-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.desk-popover-group + .desk-popover-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.desk-popover-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--desk-muted);
+  letter-spacing: 0.03em;
+}
+
+.desk-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: var(--text-sm);
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+
+.desk-popover-row small {
+  display: block;
+  color: var(--desk-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Tactile iOS Switch */
+.desk-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.24s var(--desk-ease-out);
+  border: 0;
+  margin: 0;
+}
+
+.desk-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcfbf7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--desk-spring);
+}
+
+.desk-switch:checked {
+  background: var(--desk-accent);
+}
+
+.desk-switch:checked::after {
+  transform: translateX(18px);
+}
+
+.desk-popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desk-popover-actions button,
+.desk-popover-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  color: var(--desk-ink);
+  font-size: 13px;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.desk-popover-actions button:hover,
+.desk-popover-actions a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Action Type & Status Pills (.desk-tag)
+   ========================================================================== */
+.desk-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.desk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--desk-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.desk-tag[data-kind="quiz"] { background: var(--kind-quiz-bg); color: var(--kind-quiz-ink); }
+.desk-tag[data-kind="atlas"] { background: var(--kind-atlas-bg); color: var(--kind-atlas-ink); }
+.desk-tag[data-kind="recall"] { background: var(--kind-recall-bg); color: var(--kind-recall-ink); }
+.desk-tag[data-kind="guide"] { background: var(--kind-guide-bg); color: var(--kind-guide-ink); }
+
+.desk-tag[data-status="verified"] {
+  background: transparent;
+  border: 1px solid var(--ok-line);
+  color: var(--ok);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="exam"] {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+  font-weight: 600;
+}
+
+.desk-tag[data-status="latest"] {
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.desk-tag[data-status="legacy"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  font-weight: 500;
+}
+
+.desk-tag[data-status="done"] {
+  background: var(--okbg);
+  color: var(--ok);
+  border: 1px solid var(--ok-line);
+  font-weight: 560;
+}
+
+.desk-tag[data-status="tbd"] {
+  background: var(--desk-fold);
+  color: var(--desk-muted);
+  border: 1px solid var(--desk-line);
+  font-weight: 520;
+}
+
+/* ==========================================================================
+   Nested Archive Box ("封存的盒子里的小罐子")
+   ========================================================================== */
+.archive-box {
+  margin-top: 32px;
+  border: 1px dashed var(--desk-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--desk-surface-subtle);
+  padding: 4px 16px;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.archive-box[open] {
+  padding-bottom: 16px;
+  background: var(--desk-fold);
+}
+
+.archive-box > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--desk-muted);
+  font-size: var(--text-sm);
+  font-weight: 560;
+  user-select: none;
+}
+
+.archive-box > summary::-webkit-details-marker { display: none; }
+
+.archive-box > summary::after {
+  content: "展开 ▾";
+  font-size: 12px;
+  color: var(--desk-muted);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+}
+
+.archive-box[open] > summary::after { content: "封存 ▴"; }
+
+.archive-jars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.archive-jar {
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-md);
+  background: var(--desk-paper);
+  padding: 2px 12px;
+}
+
+.archive-jar > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  cursor: pointer;
+  color: var(--desk-ink-secondary);
+  font-size: 13.5px;
+  font-weight: 580;
+  user-select: none;
+}
+
+.archive-jar > summary::-webkit-details-marker { display: none; }
+.archive-jar > summary .jar-count {
+  font-size: 12px;
+  color: var(--desk-muted);
+  font-weight: 450;
+}
+
+.archive-jar[open] {
+  padding-bottom: 10px;
+  border-color: var(--desk-line-strong);
+}
+
+/* ==========================================================================
+   Flow Quiz Components (Zero-Friction Sprint & Gentle Grading)
+   ========================================================================== */
+.flow-progress-wrap {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  background: var(--desk-bg);
+  padding: 8px 0 4px;
+}
+
+.flow-progress-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-line);
+  overflow: hidden;
+}
+
+.flow-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent);
+  transition: width 0.42s var(--desk-spring);
+}
+
+.flow-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--desk-muted);
+}
+
+.flow-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.25s var(--desk-spring-press);
+}
+
+.flow-filter-chip:hover {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-filter-chip[aria-expanded="true"] {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+}
+
+.flow-card {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: var(--desk-card-padding);
+  box-shadow: var(--desk-shadow);
+  animation: desk-card-in 0.3s var(--desk-ease-out) both;
+}
+
+@keyframes desk-card-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.flow-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.flow-source-chip {
+  font-size: 12px;
+  color: var(--desk-muted);
+  line-height: 1.4;
+}
+
+.flow-stem {
+  margin: 0 0 18px;
+  font-family: var(--desk-sans);
+  font-size: clamp(1.06rem, 2.2vw, 1.24rem);
+  font-weight: 560;
+  line-height: 1.65;
+  color: var(--desk-ink);
+  text-wrap: pretty;
+}
+
+.flow-options {
+  display: grid;
+  gap: 10px;
+}
+
+.flow-opt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.28s var(--desk-spring-press), border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.flow-opt:hover:not(:disabled) {
+  border-color: var(--desk-line-strong);
+  background: var(--desk-surface-subtle);
+}
+
+.flow-opt:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-opt-key {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 8px;
+  background: var(--desk-fold);
+  color: var(--desk-ink-secondary);
+  font-family: var(--desk-mono);
+  font-size: 12.5px;
+  font-weight: 650;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.flow-opt.is-picked {
+  border-color: var(--desk-accent);
+  background: var(--desk-accent-soft);
+}
+.flow-opt.is-picked .flow-opt-key {
+  background: var(--desk-accent);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-correct {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-correct .flow-opt-key {
+  background: var(--ok);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+  color: var(--desk-ink);
+}
+.flow-opt.is-miss .flow-opt-key {
+  background: var(--bad);
+  color: #fcfbf7;
+}
+
+.flow-opt.is-dimmed {
+  opacity: 0.56;
+}
+
+/* Gentle Post-Answer Feedback Panel */
+.flow-explain {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-surface-subtle);
+  animation: desk-unfold 0.28s var(--desk-ease-out) both;
+}
+
+.flow-explain.is-ok {
+  border-color: var(--ok-line);
+  background: var(--okbg);
+}
+
+.flow-explain.is-miss {
+  border-color: var(--bad-line);
+  background: var(--badbg);
+}
+
+.flow-explain.is-note {
+  border-color: var(--warn-line);
+  background: var(--warnbg);
+}
+
+.flow-explain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flow-explain-title {
+  font-weight: 650;
+  font-size: 0.96rem;
+  color: var(--desk-ink);
+}
+
+.flow-explain p {
+  margin: 5px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--desk-ink-secondary);
+}
+
+.flow-explain .flow-comfort {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--desk-muted);
+}
+
+/* iPad Thumb-Friendly Bottom Floating Action Dock */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 780px);
+  padding: 8px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-surface-elevated);
+  border: 1px solid var(--desk-line-strong);
+  box-shadow: var(--desk-shadow-float);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 35;
+}
+
+.flow-dock-left,
+.flow-dock-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow-dock .dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--desk-line);
+  background: var(--desk-paper);
+  color: var(--desk-ink-secondary);
+  font-size: 14px;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--desk-spring-press), background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.flow-dock .dock-btn:hover:not(:disabled) {
+  background: var(--desk-fold);
+  color: var(--desk-ink);
+}
+
+.flow-dock .dock-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.flow-dock .dock-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flow-dock .dock-btn.is-primary {
+  background: var(--desk-accent);
+  border-color: var(--desk-accent);
+  color: #fcfbf7;
+  padding: 0 22px;
+  font-weight: 620;
+}
+
+.flow-dock .dock-btn.is-primary:hover:not(:disabled) {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #fcfbf7;
+}
+
+.flow-dock .dock-btn.is-soft-warn {
+  background: var(--warnbg);
+  border-color: var(--warn-line);
+  color: var(--warn);
+}
+
+.flow-dock .dock-btn[aria-pressed="true"] {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+}
+
+/* Warm Sprint Summary Card */
+.flow-summary {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  padding: clamp(24px, 4vw, 36px);
+  box-shadow: var(--desk-shadow);
+  text-align: center;
+  animation: desk-card-in 0.34s var(--desk-spring) both;
+}
+
+.flow-summary-ring {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-family: var(--desk-display);
+  font-size: 2rem;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.flow-summary-ring small {
+  font-size: 1rem;
+  font-family: var(--desk-sans);
+  opacity: 0.8;
+}
+
+.flow-summary h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+.flow-summary p {
+  margin: 0 auto 20px;
+  max-width: 46ch;
+  color: var(--desk-muted);
+  font-size: 0.96rem;
+}
+
+.flow-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Legacy / Existing 33-Page Compatibility Layer (Warm Paper & OLED Charcoal)
+   Keeps all unmigrated pages immediately warm, readable & offline-safe
+   ========================================================================== */
+.study-page .study-desk-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--desk-surface-elevated);
+  border-bottom: 1px solid var(--desk-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin: 0;
+  padding: 8px 16px;
+}
+
+.study-page .study-desk-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: var(--desk-width);
+  margin: 0 auto;
+  padding: 0;
+}
+
+.study-page .study-desk-links a,
+.study-page .study-desk-links > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.28s var(--desk-spring-press);
+}
+
+.study-page .study-desk-links a {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink-secondary);
+}
+
+.study-page .study-desk-links a:hover {
+  background: var(--desk-fold);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-ink);
+}
+
+.study-page .study-desk-links > span[aria-current="page"] {
+  background: var(--desk-accent-soft);
+  border: 1px solid var(--desk-accent-ring);
+  color: var(--desk-accent-ink);
+  font-weight: 620;
+}
+
+.study-page > :is(header:not(.desk-topbar), .top:not(button)),
+.study-page[data-desk-page="premed-quiz"] > .bar,
+.study-page[data-desk-page="epi-quiz"] > .bar {
+  position: relative;
+  overflow: hidden;
+  max-width: var(--desk-width);
+  margin: 18px auto 16px;
+  padding: 22px 24px;
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page :is(.card, .qi, .item, .panel:not(.lightbox), .controls, .result, .lede, .subject, .box, .sec, .summary, .paper) {
+  background: var(--desk-paper);
+  border-color: var(--desk-line);
+  color: var(--desk-ink);
+  box-shadow: var(--desk-shadow-xs);
+}
+
+.study-page .panel.lightbox {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+  color: var(--desk-lightbox-ink);
+  box-shadow: var(--desk-shadow);
+}
+
+.study-page[data-desk-flow="source"] > .desk {
+  width: min(var(--desk-width), calc(100% - 28px));
+  margin-inline: auto;
+  padding: 0;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk, .wrap) {
+  margin-block-start: 20px;
+}
+
+.study-page > :is(main:not(.hub-shell), .desk) {
+  padding-block-end: 56px;
+}
+
+.study-page[data-desk-kind="quiz"] > :is(main, .desk) {
+  padding-block-end: 120px;
+}
+
+.flow-stage > .flow-card + .flow-card {
+  margin-block-start: 18px;
+}
+
+.study-page[data-desk-page="imaging-quiz"] main a {
+  color: var(--desk-accent-ink);
+}
+
+.study-page[data-desk-page="imaging-quiz"] .case > img,
+.study-page:is([data-desk-page="imaging-exam"], [data-desk-page="imaging-list"]) :is(.imgs, .pic) img,
+.study-page[data-desk-page="patho-lab-review"] .picbox,
+.study-page[data-desk-page="odontogenic"] img.pic {
+  background: var(--desk-lightbox-bg);
+  border-color: var(--desk-lightbox-line);
+}
+
+.study-page[data-desk-page="imaging-exam"] .imgs.lightbox figcaption {
+  color: var(--desk-lightbox-ink);
+}
+
+.study-page[data-desk-page="dental-materials-quiz"] .question,
+.study-page[data-desk-page="dental-materials-guide"] .question {
+  background: var(--desk-paper);
+  border: 1px solid var(--desk-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--desk-shadow);
+}
+
+/* Masked Quiz Protection */
+.study-page[data-desk-mask="on"] [data-mask],
+.study-page[data-desk-mask="on"] .mask,
+.study-page[data-desk-mask="on"] .blank {
+  background: var(--desk-fold);
+  color: transparent;
+  border-radius: 5px;
+  user-select: none;
+}
+
+/* Smooth Spring Answer Unfold Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .study-page .ans.on,
+  .study-page:not(:has(#revealAll.on)) .ans.show,
+  .study-page:not(.showAll) .card.shown .ans,
+  .study-page[data-desk-page="imaging-quiz"] details[open] > p:first-of-type {
+    animation: desk-unfold 0.26s var(--desk-ease-out) both;
+  }
+  .study-page:has(#showAll.on) .ans.on { animation: none; }
+}
+
+@keyframes desk-unfold {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Responsive Breakpoints (iPad & Mobile) */
+@media (max-width: 760px) {
+  .desk-topbar-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .desk-brand-title { display: none; }
+  .archive-jars { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  :root { scroll-padding-top: 108px; }
+  .desk-topbar-inner {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 5px 10px 7px;
+  }
+  .desk-topbar-left { grid-column: 1; grid-row: 1; gap: 5px; }
+  .desk-back { flex: none; padding-inline: 5px 7px; }
+  .desk-brand-title { display: block; font-size: .95rem; white-space: normal; }
+  .desk-topbar-right { position: static; grid-column: 2; grid-row: 1; gap: 2px; }
+  .desk-topbar-center { grid-column: 1 / -1; grid-row: 2; }
+  .desk-topbar-center:empty { display: none; }
+  .desk-segment { display: flex; width: 100%; }
+  .desk-segment > :is(a, button, span) {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 32px;
+    padding: 3px 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
+  .desk-popover { right: 10px; max-height: calc(100dvh - 120px); overflow-y: auto; }
+}
+
+.desk-section-menu .desk-popover-actions { display: grid; }
+.desk-section-menu [aria-current="page"] {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--desk-accent-soft);
+  color: var(--desk-accent-ink);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
+@media (max-width: 540px) {
+  .flow-dock {
+    width: calc(100% - 16px);
+    padding: 7px 8px;
+  }
+  .flow-dock .dock-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .flow-dock .dock-btn.is-primary {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+<script id="study-desk-shell">
+/* ==========================================================================
+   Study Desk Shell v3 · Theme (Warm Paper / OLED Charcoal), Popover & Resume
+   Zero dependencies · 100% offline-capable
+   ========================================================================== */
+(() => {
+  const THEME_KEY = 'study-desk:theme:v3';
+  const LAST_KEY = 'study-desk:last-visit:v3';
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const disclosures = new WeakMap();
+  const disclosureRoots = new WeakSet();
+
+  function savedTheme() {
+    try {
+      const value = localStorage.getItem(THEME_KEY);
+      if (value === 'light' || value === 'dark' || value === 'system') return value;
+    } catch {}
+    return 'system';
+  }
+
+  function resolvedTheme(mode = savedTheme()) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return darkQuery.matches ? 'dark' : 'light';
+  }
+
+  function updateThemeMeta(resolved) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      document.head.append(meta);
+    }
+    meta.content = resolved === 'dark' ? '#1a1816' : '#f5f2eb';
+  }
+
+  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+  function applyTheme(mode) {
+    const root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.dataset.theme = mode;
+    else delete root.dataset.theme;
+    const resolved = resolvedTheme(mode);
+    updateThemeMeta(resolved);
+
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      const isDark = resolved === 'dark';
+      btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+      btn.setAttribute('aria-label', isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间');
+      btn.title = isDark ? '切换到日间暖纸' : '切换到 OLED 暖炭夜间';
+    }
+    for (const seg of document.querySelectorAll('[data-desk-theme-choice]')) {
+      seg.setAttribute('aria-pressed', String(seg.dataset.deskThemeChoice === mode));
+    }
+  }
+
+  function setTheme(mode) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    applyTheme(mode);
+  }
+
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+  }
+
+  // Apply theme immediately to avoid flash
+  applyTheme(savedTheme());
+  darkQuery.addEventListener?.('change', () => {
+    if (savedTheme() === 'system') applyTheme('system');
+  });
+
+  function setDetailsOpen(details, open, { animate = true } = {}) {
+    const prior = disclosures.get(details);
+    if ((prior?.open ?? details.open) === open && (animate || !prior)) return;
+    const start = details.getBoundingClientRect().height;
+    if (prior) {
+      prior.animation.cancel();
+      prior.restore();
+      disclosures.delete(details);
+    }
+    details.open = open;
+    if (!animate || reducedMotion.matches || !details.animate || !start) return;
+    const end = details.getBoundingClientRect().height;
+    if (!end || Math.abs(start - end) < 1) return;
+
+    const style = details.style;
+    const { boxSizing, height, overflow } = style;
+    const restore = () => {
+      style.boxSizing = boxSizing;
+      style.height = height;
+      style.overflow = overflow;
+    };
+    details.open = true;
+    style.boxSizing = 'border-box';
+    style.height = `${start}px`;
+    style.overflow = 'hidden';
+    const animation = details.animate({ height: [`${start}px`, `${end}px`] }, {
+      duration: open ? 290 : 210,
+      easing: open ? 'cubic-bezier(0.22, 1.08, 0.36, 1)' : 'cubic-bezier(0.4, 0, 0.2, 1)'
+    });
+    disclosures.set(details, { animation, open, restore });
+    animation.onfinish = () => {
+      if (disclosures.get(details)?.animation !== animation) return;
+      details.open = open;
+      restore();
+      disclosures.delete(details);
+    };
+  }
+
+  function wireSmoothDetails(root = document) {
+    if (disclosureRoots.has(root)) return;
+    disclosureRoots.add(root);
+    root.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      const summary = event.target.closest?.('summary');
+      const details = summary?.parentElement;
+      if (!details?.matches('details') || summary !== details.querySelector(':scope > summary')
+        || event.target.closest('a, button, input, label, select, textarea, [contenteditable]')
+        || !details.animate) return;
+      if (reducedMotion.matches && !disclosures.has(details)) return;
+      event.preventDefault();
+      setDetailsOpen(details, !(disclosures.get(details)?.open ?? details.open), { animate: !reducedMotion.matches });
+    });
+  }
+
+  function revealLinkedSection(hash) {
+    if (!hash) return;
+    let id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    let changed = false;
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details.desk-fold') && !(disclosures.get(parent)?.open ?? parent.open)) {
+        setDetailsOpen(parent, true, { animate: false });
+        changed = true;
+      }
+    }
+    if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+
+  function initShell() {
+    applyTheme(savedTheme());
+    wireSmoothDetails();
+    revealLinkedSection(location.hash);
+    window.addEventListener('hashchange', () => revealLinkedSection(location.hash));
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href*="#"]');
+      if (link?.pathname === location.pathname && link.origin === location.origin
+        && link.search === location.search) revealLinkedSection(link.hash);
+    });
+
+    // Record last visited study page (excluding hub)
+    const pageId = document.body?.dataset?.deskPage;
+    if (pageId && pageId !== 'learn') {
+      try {
+        const title = document.body.dataset.deskTitle || document.querySelector('h1')?.textContent?.trim() || document.title;
+        const subject = document.body.dataset.deskSubject || '';
+        const kind = document.body.dataset.deskKind || 'study';
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          pageId,
+          title,
+          subject,
+          kind,
+          href: location.href,
+          pathname: location.pathname,
+          at: new Date().toISOString()
+        }));
+      } catch {}
+    }
+
+    // Wire theme toggles
+    for (const btn of document.querySelectorAll('[data-desk-theme-toggle]')) {
+      btn.addEventListener('click', toggleTheme);
+    }
+    for (const btn of document.querySelectorAll('[data-desk-theme-choice]')) {
+      btn.addEventListener('click', () => setTheme(btn.dataset.deskThemeChoice));
+    }
+
+    // Wire minimalist topbar popover (⋯)
+    const menuBtn = document.querySelector('[data-desk-menu-toggle]');
+    const popover = document.querySelector('[data-desk-popover]');
+    if (menuBtn && popover) {
+      const setOpen = open => {
+        popover.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setOpen(popover.hidden);
+      });
+      document.addEventListener('click', event => {
+        if (!popover.hidden && !popover.contains(event.target) && !menuBtn.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !popover.hidden) {
+          setOpen(false);
+          menuBtn.focus();
+        }
+      });
+    }
+  }
+
+  window.StudyDeskShell = {
+    getTheme: savedTheme,
+    getResolvedTheme: resolvedTheme,
+    setTheme,
+    toggleTheme,
+    wireSmoothDetails,
+    setDetailsOpen,
+    getLastVisit() {
+      try { return JSON.parse(localStorage.getItem(LAST_KEY)); }
+      catch { return null; }
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShell, { once: true });
+  } else {
+    initShell();
+  }
+})();
+</script>
+</head>
+<body class="study-page rapid" data-course="xigai" data-desk-subject="习概" data-desk-title="原题速刷" data-desk-kind="quiz" data-desk-page="xigai-rapid">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">习概</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="习概学习页">
+          <a href="./rapid.html?set=single" data-track="single">单选</a>
+          <a href="./rapid.html?set=multi" data-track="multi">多选</a>
+          <a href="./rapid.html?set=fill" data-track="fill">填空</a>
+          <a href="./quiz.html#essay">论述</a>
+        </nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换外观">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="preferences" aria-label="更多设置">⋯</button>
+      <div class="desk-popover" id="preferences" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <div class="desk-segment" role="group" aria-label="外观">
+            <button data-desk-theme-choice="system">跟随</button>
+            <button data-desk-theme-choice="light">暖纸</button>
+            <button data-desk-theme-choice="dark">暖炭</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <label><input type="checkbox" data-flow-auto-advance id="auto"> 答对后自动下一题</label>
+          <label><input type="checkbox" id="read"> 本次直接看答案</label>
+        </div>
+        <small>用 A–E 选择，回车核对，左右键翻题。进度只保存在当前浏览器，文字草稿只留在本页。</small>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="rapid-main">
+  <div class="flow-meta-bar">
+    <div class="place"><span id="round"></span><span class="flow-counter" id="position"></span></div>
+    <button id="pick" class="flow-filter-chip" aria-haspopup="dialog" aria-controls="picker">选卷与跳题 <span aria-hidden="true">⌄</span></button>
+  </div>
+  <p id="storage" role="status" hidden>浏览器暂时无法保存进度，当前页仍可练习。</p>
+  <noscript>请在浏览器中开启 JavaScript 后练习。</noscript>
+  <p id="error" hidden role="alert">题目数据不完整，已暂停判分。请返回总入口重新打开。</p>
+  <section id="question" class="flow-card" aria-labelledby="stem" hidden>
+    <div class="flow-card-top">
+      <div class="byline"><b id="kind"></b><span id="number"></span><span id="proof"></span></div>
+      <button id="star" class="text-btn" aria-pressed="false" aria-label="标记此题">
+        <svg width="15" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4z"/></svg>
+        <span>标记</span>
+      </button>
+    </div>
+    <div id="passage" hidden>
+      <p id="case-title"></p>
+      <p id="context"></p>
+    </div>
+    <h1 id="stem" class="flow-stem" aria-live="polite" tabindex="-1"></h1>
+    <div id="choices" class="flow-options" role="group" aria-labelledby="stem"></div>
+    <label id="draft-row" hidden>
+      <span>写几个关键词，或直接看答案</span>
+      <textarea id="draft" rows="2" aria-label="自核草稿" autocomplete="off" spellcheck="false"></textarea>
+    </label>
+    <div id="feedback" class="flow-explain" aria-live="polite" aria-atomic="true" hidden>
+      <strong id="verdict"></strong>
+      <p id="answer" hidden></p>
+      <p id="explanation" hidden></p>
+      <a id="reference" rel="noreferrer" hidden></a>
+    </div>
+    <div class="flow-dock" aria-label="本题操作" role="group">
+      <button id="prev" class="dock-btn">上一题</button>
+      <button id="reveal" class="dock-btn">看答案</button>
+      <button id="check" class="dock-btn" hidden>核对</button>
+      <button id="next" class="dock-btn is-primary">下一题</button>
+    </div>
+  </section>
+  <section class="flow-card" id="finish" hidden>
+    <h1 id="finish-title" tabindex="-1"></h1>
+    <p id="finish-detail"></p>
+    <div class="actions" id="finish-actions"></div>
+  </section>
+  <div class="review-strip">
+    <button id="wrong" class="text-btn"></button>
+    <button id="marked" class="text-btn"></button>
+    <button id="back" class="text-btn" hidden>回到速刷</button>
+    <button id="focus-set" class="text-btn" hidden></button>
+    <span id="record" role="status"></span>
+  </div>
+  <details id="source" class="desk-fold">
+    <summary>本题出处<span id="origin"></span></summary>
+    <div class="inside"><p id="evidence"></p><div id="twins" class="actions"></div></div>
+  </details>
+  <details id="about" class="desk-fold">
+    <summary>复习顺序与范围<span id="coverage"></span></summary>
+    <div class="inside">
+      <p id="plan-note"></p><p id="inventory"></p>
+      <div id="links" class="actions"></div>
+    </div>
+  </details>
+</main>
+<dialog id="picker" aria-labelledby="pick-title">
+  <header><h2 id="pick-title">选卷与跳题</h2><button id="close" class="text-btn" autofocus>关闭</button></header>
+  <div id="menu-body">
+    <div class="actions" id="tabs" role="group" aria-label="选择练习方式"></div>
+    <div id="menu"></div>
+  </div>
+</dialog>
+<script id="rapid-data" type="application/json">{"course":"xigai","subject":"习概","note":"先做期中单选，再看两份作业和专题测验。作业换过选项顺序，核对时看文字。题干挖空与课堂标注分开。","summary":"期中测试、两份课后作业和专题一、二、四、五、六。课程目录未见独立的专题三测验。","links":[["标注填空 · 10 空","./quiz.html#fill"],["论述 · 2 个方向","./quiz.html#essay"],["按题型练习","./quiz.html"],["专题大纲","./index.html#outline"]],"date":"2026-12-20","papers":[{"id":"w3","title":"期中测试","short":"期中测试","items":[{"n":"1","q":"总体国家安全观是新时代国家安全工作的（ ）。","type":"单选","proof":"mark","o":["最高目标","基本遵循","指导思想","最终任务"],"a":"B"},{"n":"2","q":"习近平新时代中国特色社会主义思想明确中国特色社会主义最本质的特征是( )。","type":"单选","proof":"mark","o":["人民当家作主","社会主义市场经济","中国共产党领导","全面依法治国"],"a":"C"},{"n":"3","q":"中国共产党的根本宗旨是( )。","type":"单选","proof":"mark","o":["解放和发展生产力","立党为公、执政为民","全心全意为人民服务","实现共产主义"],"a":"C"},{"n":"4","q":"新时代我国社会主要矛盾是( )。","type":"单选","proof":"mark","o":["人民日益增长的物质文化需要同落后的社会生产之间的矛盾","生产力和生产关系、经济基础和上层建筑之间的矛盾","人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","人口增长与资源环境之间的矛盾"],"a":"C"},{"n":"5","q":"中国特色社会主义法治的价值追求是( )。","type":"单选","proof":"mark","o":["公平正义","社会和谐","党的领导","人民利益"],"a":"A"},{"n":"6","q":"( )是根据我国发展阶段、环境、条件变化提出来的，是重塑我国国际合作和竞争新优势的战略抉择。","type":"单选","proof":"mark","o":["新发展格局","新发展时期","新发展理念","新发展阶段"],"a":"A"},{"n":"7","q":"( )是实现高质量发展的指导原则。","type":"单选","proof":"mark","o":["新发展阶段","供给侧改革","新发展理念","新发展方位"],"a":"C"},{"n":"8","q":"新时代强军目标的最终要求是( )。","type":"单选","proof":"mark","o":["发展核武器","建设世界一流军队","增加军费开支","扩大军队规模"],"a":"B"},{"n":"9","q":"中国特色社会主义正成为（ ）发展的旗帜，成为振兴世界社会主义的中流砥柱。","type":"单选","proof":"mark","o":["21世纪科学社会主义","20世纪世界社会主义","20世纪科学社会主义","21世纪世界社会主义"],"a":"A"},{"n":"10","q":"全面依法治国的主体和力量源泉是( )。","type":"单选","proof":"mark","o":["政府","中国共产党","人民","司法机关"],"a":"C"},{"n":"11","q":"（ ）吸收了 “协和万邦”“天下一家” 的和合智慧。","type":"单选","proof":"mark","o":["全面深化改革","坚持以人民为中心","人与自然和谐共生","推进构建人类命运共同体"],"a":"D"},{"n":"12","q":"( )是推进现代化最坚实的根基、最深厚的力量。","type":"单选","proof":"mark","o":["文化","中华文明","人民","中国共产党的领导"],"a":"C"},{"n":"13","q":"党在新时代的强军目标中，决定军队建设政治方向的是( )。","type":"单选","proof":"mark","o":["能打胜仗","听党指挥","作风优良","军民融合"],"a":"B"},{"n":"14","q":"( )是发展教育的根本尺度。","type":"单选","proof":"mark","o":["科技突破","人民满意","实现共同富裕","发展生产力"],"a":"B"},{"n":"15","q":"习近平指出，保护生态环境就是保护( )。","type":"单选","proof":"mark","o":["生产力","政治稳定","经济利益","自然资源"],"a":"A"},{"n":"16","q":"我国是工人阶级领导的、以工农联盟为基础的( )的社会主义国家，国家一切权力属于人民。","type":"单选","proof":"mark","o":["中国共产党领导","民主专政","人民民主专政","人民当家作主"],"a":"C"},{"n":"17","q":"( )是党领导人民治理国家的基本方式。","type":"单选","proof":"mark","o":["以人民为中心","绿色发展","人民当家作主","依法治国"],"a":"D"},{"n":"18","q":"人民军队的鲜明特色和政治优势是( )。","type":"单选","proof":"mark","o":["装备先进","历史悠久","规模庞大","作风优良"],"a":"D"},{"n":"19","q":"坚持反对外部势力干涉，这是统一的( )。","type":"单选","proof":"mark","o":["外部条件","大政方针","根本动力","战略思想"],"a":"A"},{"n":"20","q":"生态文明建设是关系中华民族永续发展的（ ）。","type":"单选","proof":"mark","o":["短期规划","局部措施","根本大计","次要任务"],"a":"C"},{"n":"21","q":"衡量一切工作得失的根本标准是( )。","type":"单选","proof":"mark","o":["人民拥护不拥护、赞成不赞成、高兴不高兴、答应不答应","经济是否增长","科技是否进步","社会是否稳定"],"a":"A"},{"n":"22","q":"( )是促进国家友好和世界和平与发展的基础，是实现合作共赢的基本前提。","type":"单选","proof":"mark","o":["相互信任","国家强盛","平等相待","人民友好"],"a":"D"},{"n":"23","q":"( )是实现中华民族伟大复兴的根本保证。","type":"单选","proof":"mark","o":["中华民族团结","中国人民主体地位","中国共产党","社会和谐"],"a":"C"},{"n":"24","q":"( )是中国发展全过程人民民主的根本保证。","type":"单选","proof":"mark","o":["中国特色社会主义制度","人民民主专政","人民当家作主","中国共产党的领导"],"a":"D"},{"n":"25","q":"( )把我国建成富强民主文明和谐美丽的社会主义现代化强国。","type":"单选","proof":"mark","o":["从2020年到2045年","从2035年到2050年","从2020年到2035年","从2035年到本世纪中叶"],"a":"D"},{"n":"26","q":"我国国家制度和国家治理体系的“核心密码”是( )。","type":"单选","proof":"mark","o":["中国共产党领导","以人民为中心","全面依法治国","共同富裕"],"a":"A"},{"n":"27","q":"一个国家实行什么样的主义，关键要看这个主义（ ）。","type":"单选","proof":"mark","o":["能否解决这个国家面临的历史性课题","能否获得利益","有没有实践过","是不是来自本土"],"a":"A"},{"n":"28","q":"走（ ）道路，是对国际社会关注中国走向的回应，更是中国对实现自身发展目标的自信和自觉。","type":"单选","proof":"mark","o":["和平发展","绿色发展","融合发展","高速发展"],"a":"A"},{"n":"29","q":"完善香港特别行政区选举制度，需要全面贯彻落实（ ）原则，形成一套符合香港法律地位和实际情况的选举制度。","type":"单选","proof":"mark","o":["“一国两制 ”","“爱国者治港”","“港人治港”","“澳人治澳”"],"a":"B"},{"n":"30","q":"被称为“第一生产力”的是( )?","type":"单选","proof":"mark","o":["教育","创新","科技","人才"],"a":"C"},{"n":"31","q":"发展中国特色社会主义文化的根本途径是( )。","type":"单选","proof":"mark","o":["吸收外来文化","立足中国特色社会主义实践","继承优秀传统文化","推动文化创新"],"a":"B"},{"n":"32","q":"旗帜鲜明讲政治是我们党作为马克思主义政党的（ ）。","type":"单选","proof":"mark","o":["首要任务","根本要求","现实基础","根本原则"],"a":"B"},{"n":"33","q":"全面贯彻新时代党解决台湾问题的总体方略中统一的政治基础是( )。","type":"单选","proof":"mark","o":["坚持在中华民族伟大复兴进程中推进祖国统一","坚持一个中国原则和“九二共识”","必须坚持党中央对台工作的集中统一领导","坚持两岸关系和平发展、融合发展"],"a":"B"},{"n":"34","q":"习近平生态文明思想的核心理念之一是（ ）。","type":"单选","proof":"mark","o":["环境治理应依靠市场机制","环境保护应独立于经济发展","经济发展优先于环境保护","绿水青山就是金山银山"],"a":"D"},{"n":"35","q":"( )是我们攀登世界科技高峰的必由之路。","type":"单选","proof":"mark","o":["信息技术","自主创新","守正创新","脱贫攻坚"],"a":"B"},{"n":"36","q":"摆脱贫困一直是困扰全球发展和治理的突出难题，我国提前( )实现联合国2030年可持续发展议程减贫目标。","type":"单选","proof":"mark","o":["25年","15年","20年","10年"],"a":"D"},{"n":"37","q":"党的领导激发建设中国式现代化的( )。","type":"单选","proof":"mark","o":["战略定力","创新能力","强大动力","发展活力"],"a":"C"},{"n":"38","q":"发挥党的政治建设的统领性作用，必须把握( )、站稳( )、营造良好的( )、提高( )。","type":"单选","proof":"mark","o":["政治立场 政治方向 政治能力 政治生态","政治方向 政治立场 政治生态 政治能力","政治方向 政治立场 政治能力 政治生态","政治立场 政治方向 政治生态 政治能力"],"a":"B"},{"n":"39","q":"建设社会主义文化强国、推动社会主义文化繁荣兴盛，关键在于( )。","type":"单选","proof":"mark","o":["高质量发展","提高综合国力","贯彻新发展理念","坚定中国特色社会主义文化自信"],"a":"D"},{"n":"40","q":"( )是近代以来中国人民的共同梦想，是中国共产党矢志不渝的奋斗目标。","type":"单选","proof":"mark","o":["跨越中等收入陷阱","实现中华民族伟大复兴","科技、教育、人才同步发展","推动中国与世界携手并进"],"a":"B"},{"n":"41","q":"必须坚持教育优先发展，把( )作为教育的根本任务，办好人民满意的教育。","type":"单选","proof":"mark","o":["专业技术","社会实践","立德树人","创新拔尖"],"a":"C"},{"n":"42","q":"提出和贯彻新时代党的组织路线，突出（ ）选贤任能，不断增强党组织政治功能和组织功能。","type":"单选","proof":"mark","o":["综合素养","政治标准","科学素养","文化素养"],"a":"B"},{"n":"43","q":"我们要永远保持对人民的( )。","type":"单选","proof":"mark","o":["感恩之心","赤子之心","关爱之心","敬畏之心"],"a":"B"},{"n":"44","q":"社会建设的根本目的是( )。","type":"单选","proof":"mark","o":["促进社会公平正义","增进人民福祉","实现共同富裕","维护社会稳定"],"a":"B"},{"n":"45","q":"新时代国家安全工作的主要目标是（ ）。","type":"单选","proof":"mark","o":["经济发展","国家安全","社会稳定","科技进步"],"a":"B"},{"n":"46","q":"( )是解决民生问题的 “总钥匙”。","type":"单选","proof":"mark","o":["保障","创新","扶贫","发展"],"a":"D"},{"n":"47","q":"社会保障的基本目标是( )。","type":"单选","proof":"mark","o":["推动经济发展","促进社会公平","保障基本生活","提高生活水平"],"a":"C"},{"n":"48","q":"( )正是在中华民族迎来从站起来、富起来到强起来的伟大飞跃，实现中华民族伟大复兴进入不可逆转的历史进程中创立并不断丰富发展的。","type":"单选","proof":"mark","o":["邓小平理论","科学发展观","习近平新时代中国特色社会主义思想","毛泽东思想"],"a":"C"},{"n":"49","q":"国家安全体系和能力建设取得突破性进展是在( )时期。","type":"单选","proof":"mark","o":["21世纪初","改革开放初期","新中国成立初期","党的十八大以来"],"a":"D"},{"n":"50","q":"经济改革的方向是要让( )在资源配置中发挥决定性作用。","type":"单选","proof":"mark","o":["创新","科技","市场","政府"],"a":"C"},{"n":"51","q":"我国经济体制改革的核心问题是( )。","type":"单选","proof":"mark","o":["处理好计划和市场的关系","处理好公有制和非公有制的关系","处理好政府和市场的关系","处理好生产和消费的关系"],"a":"C"},{"n":"52","q":"以下哪项不属于习近平强军思想中明确的重点?","type":"单选","proof":"mark","o":["优先发展经济","军民融合","科技强军","依法治军"],"a":"A"},{"n":"53","q":"发展是安全的基础，安全是发展的( )。","type":"单选","proof":"mark","o":["结果","前提","条件","保障"],"a":"C"},{"n":"54","q":"社会主义核心价值观的国家层面要求是( )。","type":"单选","proof":"mark","o":["自由、平等、公正、法治","文明、和谐、公正、法治","爱国、敬业、诚信、友善","富强、民主、文明、和谐"],"a":"D"},{"n":"55","q":"共同富裕是( )。","type":"单选","proof":"mark","o":["资本主义的发展目标","空想社会主义的设想","社会主义的本质要求","封建主义的追求"],"a":"C"},{"n":"56","q":"党的领导直接关系中国式现代化的( )。","type":"单选","proof":"mark","o":["科技和人才","根本方向、前途命运、最终成败","资源和环境","速度和规模"],"a":"B"},{"n":"57","q":"下列（ ）不属于建设美丽中国的主要任务。","type":"单选","proof":"mark","o":["提高资源利用效率","加强生态保护修复","推进绿色发展","增加化石能源消耗"],"a":"D"},{"n":"58","q":"党中央从制定和落实中央八项规定开局破题，牢牢抓住( )，坚持从中央做起、从领导干部抓起，以上率下，展现了我们党管党治党的决心，推动全面从严治党不断深入。","type":"单选","proof":"mark","o":["“关键少数”","主要矛盾","“关键多数”","矛盾的主要方面"],"a":"A"},{"n":"59","q":"全面深化改革必须坚持正确的( )。","type":"单选","proof":"mark","o":["社会方向","政治方向","文化方向","经济方向"],"a":"B"},{"n":"60","q":"中国共产党作为马克思主义政党，党性和人民性( )。","type":"单选","proof":"mark","o":["相互统一","相互对立","有时统一有时对立","没有关系"],"a":"A"},{"n":"61","q":"我国经济已由高速增长阶段转向( )，正处在转变发展方式、优化经济结构、转换增长动力的攻关期。","type":"单选","proof":"mark","o":["低速阶段","高水平发展阶段","中高速阶段","高质量发展阶段"],"a":"D"},{"n":"62","q":"坚持马克思主义在意识形态领域指导地位的制度是中国特色社会主义制度体系的一项( )。","type":"单选","proof":"mark","o":["基本制度","重要制度","基本政策","根本制度"],"a":"D"},{"n":"63","q":"党的领导是党和国家的( )，是全国各族人民的利益所系、命运所系。","type":"单选","proof":"mark","o":["根本所在、命脉所在","核心关键、稳定基石","力量源泉、发展动力","重要保障、坚实基础"],"a":"A"},{"n":"64","q":"党的十八大以来，中国特色社会主义进入新时代，这是我国发展新的( )。","type":"单选","proof":"mark","o":["战略格局","历史维度","战略方向","历史方位"],"a":"D"},{"n":"65","q":"( )是世界的基本特征，也是人类进步的源泉。","type":"单选","proof":"mark","o":["文明交流互鉴","文明多样性","文明包容共存","物种多样性"],"a":"B"},{"n":"66","q":"（ ）集中概括了中国式现代化五个方面的中国特色，深刻揭示了中国式现代化的科学内涵，这是理论概括，也是实践要求。","type":"单选","proof":"mark","o":["党的十九大","党的二十大","党的十七大","党的十八大"],"a":"B"},{"n":"67","q":"( )是更基础、更广泛、更深厚的自信，是一个国家、一个民族发展中最基本、最深沉、最持久的力量。","type":"单选","proof":"mark","o":["道路自信","文化自信","制度自信","理论自信"],"a":"B"},{"n":"68","q":"中国和欧盟都是世界多极化、经济全球化进程的重要参与者和塑造者，要始终从战略高度和长远角度看待和发展中欧关系，继续推进中欧和平、( )、改革、文明四大伙伴关系建设。","type":"单选","proof":"mark","o":["相通","增长","交融","协调"],"a":"B"},{"n":"69","q":"( )是国家强盛之基、安全之要。","type":"单选","proof":"mark","o":["共同富裕","人才引进","改革开放","科技自立自强"],"a":"D"},{"n":"70","q":"坚持以行政长官为核心的行政主导体制，需要完善特别行政区司法制度和法律体系，完善同( )和基本法实施相关的制度和机制，夯实依法治港的制度基础。","type":"单选","proof":"mark","o":["刑法","中华人民共和国国家安全法","民法","宪法"],"a":"D"},{"n":"71","q":"民生工作的出发点和落脚点是( )。","type":"单选","proof":"mark","o":["完善社会保障制度","满足人民群众对美好生活的需要","促进社会公平","提高居民收入水平"],"a":"B"},{"n":"72","q":"中国特色社会主义法治的根本价值取向是( )。","type":"单选","proof":"mark","o":["坚持党的领导","促进经济发展","保障人民权益","维护社会稳定"],"a":"C"}]},{"id":"w1","title":"课后作业-副本","short":"作业副本","items":[{"n":"1","q":"全面地理解和把握新发展理念，( )。","type":"多选","proof":"ref","o":["要从忧患意识上把握新发展理念，下好先手棋，打好主动仗","要从根本宗旨上把握新发展理念，坚持以人民为中心的发展思想","新发展理念是引领我国发展全局深刻变革的科学指引","要从问题导向上把握新发展理念，切实解决发展不平衡不充分问题"],"a":"ABCD","origin":"原复习页的参考项。平台未显示完整答案，按原题自核。"},{"n":"2","q":"以下（ ）是大力推动构建新发展格局的举措?","type":"多选","proof":"mark","o":["着力推动实施扩大内需战略同深化供给侧结构性改革有机结合","着力加快科技自立自强","着力推动产业链供应链优化升级","着力发展虚拟经济"],"a":"ABC"},{"n":"3","q":"( )构成我国的基本政治制度。","type":"多选","proof":"mark","o":["人民代表大会制度","基层群众自治制度","中国共产党领导的多党合作和政治协商制度","民族区域自治制度"],"a":"BCD"},{"n":"4","q":"( )三者相互联系、内在统一，是法治中国建设的三大支柱。","type":"多选","proof":"mark","o":["法治个人","法治政府","法治社会","法治国家"],"a":"BCD"},{"n":"5","q":"下列( )是中国生态文明建设的重要举措。","type":"多选","proof":"mark","o":["实施全国重要生态系统保护和修复重大工程","制定修订环境保护法、环境保护税法等法律","开展中央生态环境保护督察","推行生活垃圾分类","优化国土空间开发布局"],"a":"ABCDE"},{"n":"6","q":"改革开放要坚守政治原则和底线，不是改弦易张。这里面最核心的是( )、( )，偏离了这一条，那就南辕北辙了。","type":"多选","proof":"mark","o":["坚持和改善党的领导","坚持和完善中国特色社会主义制度","建成社会主义现代化国家","坚持和改善人民代表大会制度"],"a":"AB"},{"n":"7","q":"中国特色社会主义政治制度( )。","type":"多选","proof":"mark","o":["注重历史和现实、理论和实践、形式和内容有机统一","具有鲜明的中国特色、民族特色、时代特色","把握了现实要求、着眼解决现实问题","既把握了长期形成的历史传承，又把握了走过的发展道路"],"a":"ABCD"},{"n":"8","q":"下列( )体现了习近平生态文明思想的核心理念。","type":"多选","proof":"mark","o":["生态环境保护和经济发展是辩证统一、相辅相成的关系","改善生态环境就是发展生产力","生态环境保护和经济发展是矛盾对立的关系","保护生态环境就是保护生产力","绿水青山就是金山银山"],"a":"ABDE"},{"n":"9","q":"公有制经济包括( )。","type":"多选","proof":"mark","o":["集体经济","国有经济","混合所有制经济中的国有成分","混合所有制经济中的集体成分"],"a":"ABCD"},{"n":"10","q":"中国特色社会主义法治体系是由( )和党内法规体系构成的统一体。","type":"多选","proof":"mark","o":["法律规范体系","法治监督体系","法治实施体系","法治保障体系"],"a":"ABCD"},{"n":"11","q":"党的基本理论、基本路线、____事关党的前途命运，事关中国特色社会主义事业兴衰成败。","type":"填空","proof":"mark","a":"基本方略"},{"n":"12","q":"中国共产党人思考的基本问题是____、____。","type":"填空","proof":"mark","a":"什么是社会主义、怎样建设社会主义"},{"n":"13","q":"习近平新时代中国特色社会主义思想内涵十分丰富，党的十九大、十九届六中全会提出的____、十四个坚持、____概括了习近平新时代中国特色社会主义思想的主要内容。","type":"填空","proof":"mark","a":"十个明确、十三个方面成就"},{"n":"14","q":"“六个必须坚持”是指必须坚持人民至上、必须坚持____、必须坚持守正创新、必须坚持问题导向、必须坚持系统观念、必须坚持胸怀天下。","type":"填空","proof":"mark","a":"自信自立"},{"n":"15","q":"____始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。","type":"填空","proof":"mark","a":"群众路线"},{"n":"16","q":"四大危险是精神懈怠危险、能力不足危险、____、消极腐败危险。","type":"填空","proof":"mark","a":"脱离群众危险"},{"n":"17","q":"党在新时代的强军目标是建设一支____的人民军队。","type":"填空","proof":"mark","a":"听党指挥、能打胜仗、作风优良"},{"n":"18","q":"____是实现民族振兴、赢得国际竞争主动的战略资源。","type":"填空","proof":"mark","a":"人才"},{"n":"19","q":"社会建设要以____为重点，解决好人民最关心最直接最现实的利益问题。","type":"填空","proof":"mark","a":"保障和改善民生"},{"n":"20","q":"___始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。","type":"填空","proof":"mark","a":"群众路线","same":"w1:15"},{"n":"21","q":"国防和军队现代化建设的战略安排要求确保到____年基本实现国防和军队现代化。","type":"填空","proof":"ref","a":"2035","origin":"同卷第 27 题与十九届六中全会决议中的战略安排。","link":["决议原文","https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202111/t20211116_580248.html"]},{"n":"22","q":"中国式现代化是____的社会主义现代化，这是对中国式现代化的定性，是管总、管根本的。","type":"填空","proof":"mark","a":"中国共产党领导"},{"n":"23","q":"____是我们党始终坚持的根本工作方法 。","type":"填空","proof":"mark","a":"群众路线"},{"n":"24","q":"脱贫攻坚战的胜利标志着我国完成了消除____的艰巨任务，创造了又一个彪炳史册的人间奇迹。","type":"填空","proof":"mark","a":"绝对贫困"},{"n":"25","q":"教育、____、人才是全面建设社会主义现代化国家的基础性、战略性支撑。","type":"填空","proof":"mark","a":"科技"},{"n":"26","q":"新闻舆论工作有鲜明的意识形态属性，坚持正确的政治方向是做好新闻舆论工作的第一位要求。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"27","q":"根据全面推进国防和军队现代化的战略安排，到2035年要基本实现国防和军队现代化。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"28","q":"统一是历史大势，是正道;“台独”是历史逆流，是绝路。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"29","q":"坚持党的民主集中制,既充分发扬民主,又善于集中统一,坚决防止和反对个人主义、分散主义、自由主义等,坚决防止和反对宗派主义、圈子文化、码头文化,坚决反对搞两面派、做两面人。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"30","q":"我们党作为百年大党,如何永葆先进性和纯洁性、永葆青春活力,如何永远得到人民拥护和支持,如何实现长期执政,是我们必须回答好、解决好的一个根本性问题。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"31","q":"共同富裕是社会主义的本质要求，是中国式现代化的重要特征。( 判断题)","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"32","q":"单边主义符合各国人民利益,是维护和平、促进发展的有效路径。","type":"判断","proof":"mark","o":["对","错"],"a":"B"},{"n":"33","q":"人民是最高政治领导力量，是中国特色社会主义事业的坚强领导核心。","type":"判断","proof":"mark","o":["对","错"],"a":"B"},{"n":"34","q":"依法治军作为我们党建军治军基本方式，是习近平强军思想'十一个明确'中的内容。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"35","q":"社会治理的核心是政府主导下的单向管理。(判断题 )","type":"判断","proof":"mark","o":["对","错"],"a":"B"},{"n":"36","q":"进入新时代，我国国家安全形势变得更加复杂，但总体国家安全观的提出使得国家安全工作得到了全面加强。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"37","q":"马克思主义在意识形态领域的指导地位是中国特色社会主义文化的灵魂。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"38","q":"依宪治理是最可靠、最稳定的治理。","type":"判断","proof":"ref","o":["对","错"],"a":"B","origin":"原文表述为“依法治理”，本题写成了“依宪治理”。","link":["核对原文","https://www.nopss.gov.cn/n1/2020/0115/c373410-31548832.html"]},{"n":"39","q":"总体国家安全观以人民安全为宗旨，坚持国家安全一切为了人民、一切依靠人民。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"40","q":"深化收入分配制度改革的目标是缩小收入差距。(判断题 )","type":"判断","proof":"mark","o":["对","错"],"a":"B"},{"n":"41","q":"“一国两制”的提出首先是为了实现和维护国家统一，任何危害国家主权安全、挑战中央权力和香港特别行政区基本法权威、利用香港对内地进行渗透破坏的活动，都是绝不能被允许的。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"42","q":"国家安全工作是党治国理政的一项十分重要的工作，也是保障国泰民安的一项十分重要的工作。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"43","q":"党性、党风、党纪是有机整体,党性是根本,党风是表现,党纪是保障。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"44","q":"习近平强军思想提出，战斗力是检验军队建设的唯一根本标准。","type":"判断","proof":"mark","o":["对","错"],"a":"A"},{"n":"45","q":"党的领导是全面的，所以，党组织包揽包办一切事情。","type":"判断","proof":"mark","o":["对","错"],"a":"B"}]},{"id":"w2","title":"课后作业","short":"课后作业","items":[{"n":"1","q":"下列( )体现了习近平生态文明思想的核心理念。","type":"多选","proof":"match","o":["改善生态环境就是发展生产力","生态环境保护和经济发展是辩证统一、相辅相成的关系","生态环境保护和经济发展是矛盾对立的关系","绿水青山就是金山银山","保护生态环境就是保护生产力"],"a":"ABDE","origin":"作业副本第 8 题，按选项内容核对。","same":"w1:8"},{"n":"2","q":"( )三者相互联系、内在统一，是法治中国建设的三大支柱。","type":"多选","proof":"match","o":["法治政府","法治国家","法治个人","法治社会"],"a":"ABD","origin":"作业副本第 4 题，按选项内容核对。","same":"w1:4"},{"n":"3","q":"以下（ ）是大力推动构建新发展格局的举措?","type":"多选","proof":"match","o":["着力加快科技自立自强","着力推动实施扩大内需战略同深化供给侧结构性改革有机结合","着力发展虚拟经济","着力推动产业链供应链优化升级"],"a":"ABD","origin":"作业副本第 2 题，按选项内容核对。","same":"w1:2"},{"n":"4","q":"中国特色社会主义政治制度( )。","type":"多选","proof":"match","o":["既把握了长期形成的历史传承，又把握了走过的发展道路","具有鲜明的中国特色、民族特色、时代特色","注重历史和现实、理论和实践、形式和内容有机统一","把握了现实要求、着眼解决现实问题"],"a":"ABCD","origin":"作业副本第 7 题，按选项内容核对。","same":"w1:7"},{"n":"5","q":"( )构成我国的基本政治制度。","type":"多选","proof":"match","o":["基层群众自治制度","民族区域自治制度","人民代表大会制度","中国共产党领导的多党合作和政治协商制度"],"a":"ABD","origin":"作业副本第 3 题，按选项内容核对。","same":"w1:3"},{"n":"6","q":"改革开放要坚守政治原则和底线，不是改弦易张。这里面最核心的是( )、( )，偏离了这一条，那就南辕北辙了。","type":"多选","proof":"match","o":["坚持和改善人民代表大会制度","建成社会主义现代化国家","坚持和完善中国特色社会主义制度","坚持和改善党的领导"],"a":"CD","origin":"作业副本第 6 题，按选项内容核对。","same":"w1:6"},{"n":"7","q":"中国特色社会主义法治体系是由( )和党内法规体系构成的统一体。","type":"多选","proof":"match","o":["法治保障体系","法律规范体系","法治监督体系","法治实施体系"],"a":"ABCD","origin":"作业副本第 10 题，按选项内容核对。","same":"w1:10"},{"n":"8","q":"全面地理解和把握新发展理念，( )。","type":"多选","proof":"ref","o":["要从问题导向上把握新发展理念，切实解决发展不平衡不充分问题","要从忧患意识上把握新发展理念，下好先手棋，打好主动仗","要从根本宗旨上把握新发展理念，坚持以人民为中心的发展思想","新发展理念是引领我国发展全局深刻变革的科学指引"],"a":"ABCD","origin":"作业副本第 1 题，按选项内容核对。原复习页的参考项。平台未显示完整答案，按原题自核。","same":"w1:1"},{"n":"9","q":"公有制经济包括( )。","type":"多选","proof":"match","o":["混合所有制经济中的集体成分","国有经济","混合所有制经济中的国有成分","集体经济"],"a":"ABCD","origin":"作业副本第 9 题，按选项内容核对。","same":"w1:9"},{"n":"10","q":"下列( )是中国生态文明建设的重要举措。","type":"多选","proof":"match","o":["开展中央生态环境保护督察","优化国土空间开发布局","实施全国重要生态系统保护和修复重大工程","制定修订环境保护法、环境保护税法等法律","推行生活垃圾分类"],"a":"ABCDE","origin":"作业副本第 5 题，按选项内容核对。","same":"w1:5"},{"n":"11","q":"国防和军队现代化建设的战略安排要求确保到____年基本实现国防和军队现代化。","type":"填空","proof":"ref","a":"2035","origin":"作业副本第 21 题，按原句核对。同卷第 27 题与十九届六中全会决议中的战略安排。","link":["决议原文","https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202111/t20211116_580248.html"],"same":"w1:21"},{"n":"12","q":"社会建设要以____为重点，解决好人民最关心最直接最现实的利益问题。","type":"填空","proof":"match","a":"保障和改善民生","origin":"作业副本第 19 题，按原句核对。","same":"w1:19"},{"n":"13","q":"四大危险是精神懈怠危险、能力不足危险、____、消极腐败危险。","type":"填空","proof":"match","a":"脱离群众危险","origin":"作业副本第 16 题，按原句核对。","same":"w1:16"},{"n":"14","q":"教育、____、人才是全面建设社会主义现代化国家的基础性、战略性支撑。","type":"填空","proof":"match","a":"科技","origin":"作业副本第 25 题，按原句核对。","same":"w1:25"},{"n":"15","q":"____是实现民族振兴、赢得国际竞争主动的战略资源。","type":"填空","proof":"match","a":"人才","origin":"作业副本第 18 题，按原句核对。","same":"w1:18"},{"n":"16","q":"“六个必须坚持”是指必须坚持人民至上、必须坚持____、必须坚持守正创新、必须坚持问题导向、必须坚持系统观念、必须坚持胸怀天下。","type":"填空","proof":"match","a":"自信自立","origin":"作业副本第 14 题，按原句核对。","same":"w1:14"},{"n":"17","q":"脱贫攻坚战的胜利标志着我国完成了消除____的艰巨任务，创造了又一个彪炳史册的人间奇迹。","type":"填空","proof":"match","a":"绝对贫困","origin":"作业副本第 24 题，按原句核对。","same":"w1:24"},{"n":"18","q":"____始终是党的生命线和根本工作路线，是我们党永葆青春活力和战斗力的重要传家宝。","type":"填空","proof":"match","a":"群众路线","origin":"作业副本第 15 题，按原句核对。","same":"w1:15"},{"n":"19","q":"____是我们党始终坚持的根本工作方法 。","type":"填空","proof":"match","a":"群众路线","origin":"作业副本第 23 题，按原句核对。","same":"w1:23"},{"n":"20","q":"党在新时代的强军目标是建设一支____的人民军队。","type":"填空","proof":"match","a":"听党指挥、能打胜仗、作风优良","origin":"作业副本第 17 题，按原句核对。","same":"w1:17"},{"n":"21","q":"习近平强军思想提出，战斗力是检验军队建设的唯一根本标准。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 44 题，按选项内容核对。","same":"w1:44"},{"n":"22","q":"依法治军作为我们党建军治军基本方式，是习近平强军思想'十一个明确'中的内容。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 34 题，按选项内容核对。","same":"w1:34"},{"n":"23","q":"依宪治理是最可靠、最稳定的治理。","type":"判断","proof":"ref","o":["对","错"],"a":"B","origin":"作业副本第 38 题，按选项内容核对。原文表述为“依法治理”，本题写成了“依宪治理”。","link":["核对原文","https://www.nopss.gov.cn/n1/2020/0115/c373410-31548832.html"],"same":"w1:38"},{"n":"24","q":"统一是历史大势，是正道;“台独”是历史逆流，是绝路。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 28 题，按选项内容核对。","same":"w1:28"},{"n":"25","q":"党性、党风、党纪是有机整体,党性是根本,党风是表现,党纪是保障。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 43 题，按选项内容核对。","same":"w1:43"},{"n":"26","q":"党的领导是全面的，所以，党组织包揽包办一切事情。","type":"判断","proof":"match","o":["对","错"],"a":"B","origin":"作业副本第 45 题，按选项内容核对。","same":"w1:45"},{"n":"27","q":"新闻舆论工作有鲜明的意识形态属性，坚持正确的政治方向是做好新闻舆论工作的第一位要求。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 26 题，按选项内容核对。","same":"w1:26"},{"n":"28","q":"国家安全工作是党治国理政的一项十分重要的工作，也是保障国泰民安的一项十分重要的工作。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 42 题，按选项内容核对。","same":"w1:42"},{"n":"29","q":"马克思主义在意识形态领域的指导地位是中国特色社会主义文化的灵魂。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 37 题，按选项内容核对。","same":"w1:37"},{"n":"30","q":"共同富裕是社会主义的本质要求，是中国式现代化的重要特征。( 判断题)","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 31 题，按选项内容核对。","same":"w1:31"},{"n":"31","q":"“一国两制”的提出首先是为了实现和维护国家统一，任何危害国家主权安全、挑战中央权力和香港特别行政区基本法权威、利用香港对内地进行渗透破坏的活动，都是绝不能被允许的。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 41 题，按选项内容核对。","same":"w1:41"},{"n":"32","q":"单边主义符合各国人民利益,是维护和平、促进发展的有效路径。","type":"判断","proof":"match","o":["对","错"],"a":"B","origin":"作业副本第 32 题，按选项内容核对。","same":"w1:32"},{"n":"33","q":"社会治理的核心是政府主导下的单向管理。(判断题 )","type":"判断","proof":"match","o":["对","错"],"a":"B","origin":"作业副本第 35 题，按选项内容核对。","same":"w1:35"},{"n":"34","q":"坚持党的民主集中制,既充分发扬民主,又善于集中统一,坚决防止和反对个人主义、分散主义、自由主义等,坚决防止和反对宗派主义、圈子文化、码头文化,坚决反对搞两面派、做两面人。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 29 题，按选项内容核对。","same":"w1:29"},{"n":"35","q":"进入新时代，我国国家安全形势变得更加复杂，但总体国家安全观的提出使得国家安全工作得到了全面加强。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 36 题，按选项内容核对。","same":"w1:36"},{"n":"36","q":"我们党作为百年大党,如何永葆先进性和纯洁性、永葆青春活力,如何永远得到人民拥护和支持,如何实现长期执政,是我们必须回答好、解决好的一个根本性问题。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 30 题，按选项内容核对。","same":"w1:30"},{"n":"37","q":"总体国家安全观以人民安全为宗旨，坚持国家安全一切为了人民、一切依靠人民。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 39 题，按选项内容核对。","same":"w1:39"},{"n":"38","q":"根据全面推进国防和军队现代化的战略安排，到2035年要基本实现国防和军队现代化。","type":"判断","proof":"match","o":["对","错"],"a":"A","origin":"作业副本第 27 题，按选项内容核对。","same":"w1:27"},{"n":"39","q":"深化收入分配制度改革的目标是缩小收入差距。(判断题 )","type":"判断","proof":"match","o":["对","错"],"a":"B","origin":"作业副本第 40 题，按选项内容核对。","same":"w1:40"},{"n":"40","q":"人民是最高政治领导力量，是中国特色社会主义事业的坚强领导核心。","type":"判断","proof":"match","o":["对","错"],"a":"B","origin":"作业副本第 33 题，按选项内容核对。","same":"w1:33"},{"n":"41","q":"党的基本理论、基本路线、____事关党的前途命运，事关中国特色社会主义事业兴衰成败。","type":"填空","proof":"match","note":"题干标为填空，平台列表归在简答栏。","a":"基本方略","origin":"作业副本第 11 题，按原句核对。","same":"w1:11"},{"n":"42","q":"中国式现代化是____的社会主义现代化，这是对中国式现代化的定性，是管总、管根本的。","type":"填空","proof":"match","note":"题干标为填空，平台列表归在简答栏。","a":"中国共产党领导","origin":"作业副本第 22 题，按原句核对。","same":"w1:22"},{"n":"43","q":"____直接关系中国式现代化的根本方向、前途命运、最终成败。","type":"填空","proof":"ref","note":"题干标为填空，平台列表归在简答栏。","a":"党的领导","origin":"《中国式现代化是中国共产党领导的社会主义现代化》。","link":["核对原文","https://www.moe.gov.cn/jyb_xwfb/moe_176/202306/t20230601_1062306.html"]},{"n":"44","q":"中国共产党人思考的基本问题是____、____。","type":"填空","proof":"match","note":"题干标为填空，平台列表归在简答栏。","a":"什么是社会主义、怎样建设社会主义","origin":"作业副本第 12 题，按原句核对。","same":"w1:12"},{"n":"45","q":"习近平新时代中国特色社会主义思想内涵十分丰富，党的十九大、十九届六中全会提出的____、十四个坚持、____概括了习近平新时代中国特色社会主义思想的主要内容。","type":"填空","proof":"match","note":"题干标为填空，平台列表归在简答栏。","a":"十个明确、十三个方面成就","origin":"作业副本第 13 题，按原句核对。","same":"w1:13"}]},{"id":"c1","title":"1.2.4 四、专题一测验 · 1专题一测验","short":"专题一测验","items":[{"n":"1","q":"党十一届六中全会通过的《历史决议》对我国社会主要矛盾作了科学表述( )。","type":"单选","proof":"key","o":["我国社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","我国社会主要矛盾仍然是无产阶级同资产阶级之间的矛盾","我国社会主要矛盾是官僚资本同民族资本之间的矛盾","在社会主义改造基本完成以后,我国所要解决的主要矛盾,是人民日益增长的物质文化需要同落后的社会生产之间的矛盾。"],"a":"D"},{"n":"2","q":"经过长期努力,中国特色社会主义进入新时代,这是我国发展新的( )。","type":"单选","proof":"key","o":["历史地位","历史时期","历史阶段","历史方位"],"a":"D"},{"n":"3","q":"( )是实现中华民族伟大复兴的根本保证。","type":"单选","proof":"key","o":["中华民族团结","中国人民主体地位","社会和谐","中国共产党的领导"],"a":"D"},{"n":"4","q":"( )是中华民族的根和魂,是中国特色社会主义植根的文化沃土。","type":"单选","proof":"key","o":["中国特色社会主义经济","中国特色社会主义政治","中国特色社会主义制度","中国特色社会主义文化"],"a":"D"},{"n":"5","q":"世界未有之大变局正在加速演变。( )仍然是时代主题,但是不稳定不确定性更加突出。","type":"单选","proof":"key","o":["发展与共享","和平与融合","和平与发展","开放与包容"],"a":"C"},{"n":"6","q":"( )是习近平新时代中国特色社会主义思想的核心要义。","type":"单选","proof":"key","o":["坚持党的领导","坚持马克思主义","坚持和发展中国特色社会主义","坚持人民民主专政"],"a":"C"},{"n":"7","q":"党的十八大以来,我们党的全部理论和实践探索都是围绕( )这个主题来展开、深化和拓展的。","type":"单选","proof":"key","o":["什么是社会主义,怎样建设社会主义","建设一个什么样的党,怎样建设党","实现什么样发展,怎样发展","坚持和发展中国特色社会主义"],"a":"D"},{"n":"8","q":"中国特色社会主义的战略布局是( )。","type":"单选","proof":"key","o":["“八个明确”","“十四个坚持”","“四个全面”","“五位一体”"],"a":"C"},{"n":"9","q":"习近平新时代中国特色社会主义思想最新核心的内容是( )。","type":"单选","proof":"key","o":["党的十八大报告概括的“五位一体”","党的十九大报告概括的“五位一体”","党的十九大报告概括的“八个明确”","党的十九届六中全会决议概括的“十个明确”"],"a":"D"},{"n":"10","q":"中国特色社会主义的总体布局是( )。","type":"单选","proof":"key","o":["“三位一体”","“四位一体”","“五位一体”","“六位一体”"],"a":"C"},{"n":"11","q":"中国特色社会主义最本质的特征是( )。.","type":"单选","proof":"key","o":["人民共同富裕","人民当家作主","中国共产党领导","社会主义现代化"],"a":"C"},{"n":"12","q":"坚持和发展中国特色社会主义,总任务是( )。","type":"单选","proof":"key","o":["完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化","建设中国特色社会主义法治体系、建设社会主义法治国家","实现社会主义现代化和中华民族伟大复兴,在全面建成小康社会的基础上,分两步走在本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国","建设一支听党指挥、能打胜仗、作风优良的人民军队,把人民军队建设成为世界一流军队"],"a":"C"},{"n":"13","q":"全面深化改革的总目标是( )。","type":"单选","proof":"key","o":["坚定道路自信、理论自信、制度自信、文化自信","完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化","建设中国特色社会主义法治体系、建设社会主义法治国家","坚持和发展中国特色社会主义"],"a":"B"},{"n":"14","q":"( )是贯彻习近平新时代中国特色社会主义思想的一根红线。","type":"单选","proof":"key","o":["人民立场","人民主体","人民至上","人民幸福"],"a":"C"},{"n":"15","q":"习近平新时代中国特色社会主义思想内容十分丰富,涵盖改革发展稳定、内政外交国防、治党治国治军等各个领域、各个方面,构成了一个系统完整、逻辑严密、相互贯通的思想理论体系。下面是指导思想层面的表述的是( )。","type":"单选","proof":"key","o":["“四个全面”","“十四个坚持”","“八个明确”","“四个伟大”"],"a":"C"},{"n":"16","q":"党的十九大报告指出,中国特色社会主义进入新时代,我国社会主要矛盾已经转化为","type":"单选","proof":"key","o":["人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","人民日益增长的物质文化需要同落后的社会生产之间的矛盾","人民对于建立先进的工业国的要求同落后的农业国的现实之间的矛盾","人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾"],"a":"A"},{"n":"17","q":"当前,我国社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾,发展中的矛盾和问题集中体现在","type":"单选","proof":"key","o":["发展质量上","发展不平衡上","发展不充分上","发展的协调性上"],"a":"A"},{"n":"18","q":"改革开放以来我们党全部理论和实践的鲜明主题是","type":"单选","proof":"key","o":["坚持和发展中国特色社会主义","以经济建设为中心","坚持四项基本原则","坚持改革开放"],"a":"A"},{"n":"19","q":"习近平新时代中国特色社会主义思想是党和人民实践经验和集体智慧的结晶,其主要创立者是习近平,习近平新时代中国特色社会主义思想的核心要义是","type":"单选","proof":"key","o":["协调推进“四个全面”战略布局","坚持党对一切工作的领导","统筹推进“五位一体”总体布局","坚持和发展中国特色社会主义"],"a":"D"},{"n":"20","q":"习近平新时代中国特色社会主义思想内涵十分丰富,其中最重要、最核心的内容就是党的十九大报告概括的“八个明确”。习近平新时代中国特色社会主义思想明确中国特色社会主义最本质的特征是","type":"单选","proof":"key","o":["以人民为中心","中国共产党领导","坚持社会主义核心价值体系","人民当家作主"],"a":"B"},{"n":"21","q":"中国特色社会主义是党和人民历经千辛万苦、付出巨大代价取得的根本成就。中国特色社会主义,最鲜明的特色是","type":"单选","proof":"key","o":["中国共产党领导","坚持以人民为中心","解放思想、实事求是、与时俱进、求真务实","理论创新和实践创新、制度自信和文化自信紧密结合"],"a":"D"},{"n":"22","q":"为了实现中华民族伟大复兴,中国共产党团结带领中国人民,创造了新民主主义革命的伟大成就、社会主义革命和建设的伟大成就、改革开放和社会主义现代化建设的伟大成就、新时代中国特色社会主义的伟大成就。其中,为实现中华民族伟大复兴提供了更为完善的制度保证、更为坚实的物质基础、更为主动的精神力量的是","type":"单选","proof":"key","o":["新民主主义革命的伟大成就","社会主义革命和建设的伟大成就","改革开放和社会主义现代化建设的伟大成就","新时代中国特色社会主义的伟大成就"],"a":"D"},{"n":"23","q":"我国社会主要矛盾的变化( )。","type":"多选","proof":"key","o":["没有改变我们对我国社会主义所处历史阶段的判断","我国仍处于并将长期处于社会主义初级阶段的基本国情没有变","我国是世界最大发展中国家的国际地位没有变","以上都正确"],"a":"ABCD"},{"n":"24","q":"四大危险是指( )。","type":"多选","proof":"key","o":["精神懈怠危险","能力不足危险","脱离群众危险","消极腐败危险"],"a":"ABCD"},{"n":"25","q":"中国特色社会主义新时代,( )。","type":"多选","proof":"key","o":["是承前启后、继往开来,在新的历史条件下继续夺取中国特色社会主义伟大胜利的时代。","是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代。","是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代.","全体中华儿女勠力同心、奋力实现中华民族伟大复兴中国梦的时代。"],"a":"ABCD"},{"n":"26","q":"中国特色社会主义是( )。","type":"多选","proof":"key","o":["既坚持科学社会主义基本原则,又具有鲜明实践特色、理论特色、民族特色、时代特色的社会主义","是中国特色社会主义道路、理论、制度、文化四位一体的社会主义","是统揽伟大斗争、伟大工程、伟大事业、伟大梦想的社会主义","是根植于中国大地、反映中国人民意愿、适应中国和时代发展进步要求的社会主义"],"a":"ABCD"},{"n":"27","q":"( )是中国共产党不可战胜的强大精神力量。","type":"多选","proof":"key","o":["敢于斗争","敢于胜利","敢于纠错","敢于挑战"],"a":"AB"},{"n":"28","q":"中国特色社会主义事业总体布局是“五位一体”、战略布局是“四个全面”,强调坚定( )。","type":"多选","proof":"key","o":["道路自信","理论自信","制度自信","文化自信"],"a":"ABCD"},{"n":"29","q":"社会主义政治发展的必然要求是坚持( )的有机统一。","type":"多选","proof":"key","o":["党的领导","人民当家作主","依法治国","人民民主专政"],"a":"ABC"},{"n":"30","q":"习近平新时代中国特色社会主义思想坚持以社会主义现代化建设进程中的实际问题、以我们正在做的事情为中心,着眼统揽( ),大智慧谋划大格局,大手笔续写大文章,是实践探索、经验总结、理论升华凝结而成的思想结晶。","type":"多选","proof":"key","o":["伟大斗争","伟大工程","伟大使命","伟大梦想"],"a":"ABD"},{"n":"31","q":"发展是解决我国一切问题的基础和关键,发展必须是科学发展,必须坚定不移贯彻创新( )、的发展理念。","type":"多选","proof":"key","o":["协调","绿色","开放","共享"],"a":"ABCD"},{"n":"32","q":"习近平新时代中国特色社会主义思想是当代中国马克思主义、二十一世纪马克思主义,是中华文化和中国精神的时代精华,实现了马克思主义中国化新的飞跃,习近平新时代中国特色社会主义思想科学回答的重大时代课题是","type":"多选","proof":"key","o":["坚持和发展什么样的中国特色社会主义、怎样坚持和发展中国特色社会主义","实现什么样的发展、怎样发展科学发展观","建设什么样的社会主义现代化强国、怎样建设社会主义现代化强国","建设什么样的长期执政的马克思主义政党、怎样建设长期执政的马克思主义政党"],"a":"ACD"},{"n":"33","q":"习近平新时代中国特色社会主义思想是当代中国马克思主义21世纪马克思主义,是中华文化和中国精神的时代精华,实现了马克思主义中国化新的飞跃,这一重大论断","type":"多选","proof":"key","o":["科学阐明了习近平新时代中国特色社会主义思想的理论内涵和重大意义","贯通了中国共产党百年奋斗的历史逻辑、理论逻辑实践逻辑","标明了习近平新时代中国特色社会主义思想在马克思主义发展史上的重要地位","标明了习近平新时代中国特色社会主义思想在中华文明发展史上的重要地位"],"a":"ACD"},{"n":"34","q":"习近平新时代中国特色社会主义思想的主要内容就是党的十九大报告概括的八个明确和十四个坚持”,“八个明确”是","type":"多选","proof":"key","o":["习近平新时代中国特色社会主义思想最重要、最核心的内容","起支撑作用的“四梁八柱”","指导思想层面的表述","落实习近平新时代中国特色社会主义思想的实践要求"],"a":"ABC"},{"n":"35","q":"以习近平同志为主要代表的中国共产党人,坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合,坚持毛泽东思想,邓小平理论、“三个代表”重要思想、科学发展观,深刻总结并充分运用党成立以来的历史经验,从新的实际出发,创立了习近平新时代中国特色社会主义思想。习近平新时代中国特色社会主义思想","type":"多选","proof":"key","o":["是当代中国马克思主义","是中华文化和中国精神的时代精华","实现了马克思主义中国化新的飞跃","是二十一世纪马克思主义"],"a":"ABCD"},{"n":"36","q":"我国社会主要矛盾的变化,没有改变我们对我国社会主义所处历史阶段的判断,我国仍处于并将长期处于社会主义初级阶段的基本国情没有变。社会主义初级阶段是","type":"多选","proof":"key","o":["一个动态、积极有为、始终洋溢着蓬勃生机活力的过程","一个阶梯式递进、不断发展进步、日益接近质的飞跃的量的积累和发展变化的过程","长期性与阶段性统一的动态发展过程","所有国家实现社会主义现代化必须经历的阶段"],"a":"ABC"}]},{"id":"c2","title":"1.3.4 四、专题二测验 · 2专题二测验","short":"专题二测验","items":[{"n":"1","q":"实现社会主义现代化和中华民族伟大复兴,是坚持和发展中国特色社会主义的","type":"单选","proof":"key","o":["总路线","总依据","总布局","总任务"],"a":"D"},{"n":"2","q":"中国梦的主体是","type":"单选","proof":"key","o":["人民","国家","民族","家庭"],"a":"A"},{"n":"3","q":"党的十九大报告明确指出,从2020年到本世纪中叶可以分两个阶段来安排。第一个阶段的奋斗目标是","type":"单选","proof":"key","o":["实现共同富裕","全面实现社会主义现代化","基本实现社会主义现代化","实现国家治理体系和治理能力现代化"],"a":"C"},{"n":"4","q":"2012年11月29日,习近平在参观《复兴之路》展览时首次提出中国梦,并引用三句诗诠释了近代以来中国人民寻梦、追梦、圆梦的历史进程。中华民族的明天,“( )”。","type":"单选","proof":"key","o":["人间正道是沧桑","雄关漫道真如铁","敢叫日月换新天","长风破浪会有时"],"a":"D"},{"n":"5","q":"中国梦归根到底是( ),必须紧紧依靠人民来实现,必须不断为人民造福。","type":"单选","proof":"key","o":["国家的梦","人民的梦","民族的梦","世界的梦"],"a":"B"},{"n":"6","q":"中华民族伟大复兴的中国梦是( )相统一的梦。","type":"单选","proof":"key","o":["国家情怀、民族情怀、人民情怀","国家情怀、民族情怀、社会情怀","民族情怀、世界情怀、人民情怀","国家情怀、家庭情怀、人民情怀"],"a":"A"},{"n":"7","q":"“得其大者可以兼其小。”说的是( )","type":"单选","proof":"key","o":["中国梦是世界梦","每个人都有追逐梦想的机会","个人前途命运与国家和民族前途命运紧密相连","梦想成真必须实干"],"a":"C"},{"n":"8","q":"实现中国梦必须走中国道路,这就是( )。","type":"单选","proof":"key","o":["中华民族大团结之路","社会发展之路","人民民主专政之路","中国特色社会主义道路"],"a":"D"},{"n":"9","q":"实现中国梦必须凝聚中国力量,这就是( )。","type":"单选","proof":"key","o":["各族人民大团结的力量","中国共产党的领导力量","中高速增长的经济力量。","保障有力的军事力量"],"a":"A"},{"n":"10","q":"( )维系着华夏大地上各个民族的团结统一,激励着一代代中华儿女为祖国发展繁荣不懈奋斗。","type":"单选","proof":"key","o":["伟大精神","爱国主义","民族团结","改革创新"],"a":"B"},{"n":"11","q":"综合分析国际国内形势和我国发展条件,党的十九大提出我们要全面建成小康社会,实现第一个百年奋斗目标,然后再乘势而上开启( )新征程。","type":"单选","proof":"key","o":["全面建设社会主义现代化强国","全面建设社会主义现代化国家","基本实现社会主义现代化","全面建成社会主义现代化国家"],"a":"B"},{"n":"12","q":"全面建设社会主义现代化国家进程中的第一个阶段,从2020年到2035年,( )。","type":"单选","proof":"key","o":["把我国建设成富强民主文明和谐美丽的社会主义现代化强国","实现中华民族伟大复兴的中国梦","全面建成小康社会","基本实现社会主义现代化。"],"a":"D"},{"n":"13","q":"改革开放之后,我们党提出的“三步走”战略的第三步,即基本实现现代化,将提前( )年完成。","type":"单选","proof":"key","o":["12年","15年","18年","30年"],"a":"B"},{"n":"14","q":"从全面建设社会主义现代化国家进程的阶段安排看来,到2035年,我国将( )。","type":"单选","proof":"key","o":["全面建成小康社会","实现中华民族伟大复兴的中国梦","把我国建设成为富强美丽文明和谐的社会现代化强国。","基本实现社会主义现代化"],"a":"D"},{"n":"15","q":"实现社会主义现代化和中华民族伟大复兴,在全面建成小康社会的基础上,分两步走在本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国。这是( )。","type":"单选","proof":"key","o":["坚持和发展中国特色社会主义的总依据","坚持和发展中国特色社会主义的总布局","坚持和发展中国特色社会主义的总任务","坚持和发展中国特色社会主义的总安排"],"a":"C"},{"n":"16","q":"把握历史新方位,顺应时代新特点,党的十九大提出分( )实现全面建成社会主义现代化强国的战略安排。","type":"单选","proof":"key","o":["两个阶段","三个阶段","四个阶段","五个阶段"],"a":"A"},{"n":"17","q":"从( )开局之年开始,我国开启全面建设社会主义现代化国家新征程。","type":"单选","proof":"key","o":["“十二五”","“十三五”","“十四五”","“十五五”"],"a":"C"},{"n":"18","q":"我们乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军,这标志着我国进入了一个( )。","type":"单选","proof":"key","o":["新发展时期","新发展方位","新发展阶段","新发展格局"],"a":"C"},{"n":"19","q":"习近平指出:“全面建设社会主义现代化国家、基本实现社会主义现代化,既是( )我国发展的要求,也是我国社会主义从初级阶段向更高阶段迈进的要求。","type":"单选","proof":"key","o":["社会主义初级阶段","社会主义历史时期","社会主义新时代","社会主义实践探索"],"a":"A"},{"n":"20","q":"( )是发展行动的先导。","type":"单选","proof":"key","o":["发展理念","发展格局","发展方向","发展策略"],"a":"A"},{"n":"21","q":"( )的发展理念,相互贯通、相互促进,是具有内在联系的集合体,要统一贯彻,不能顾此失彼,也不能相互替代。","type":"单选","proof":"key","o":["改革、和谐、绿色、开放、共享","创新、协调、和谐、开放、共赢","创新、和谐、绿色、开放、发展","创新、协调、绿色、开放、共享"],"a":"D"},{"n":"22","q":"（）是根据我国发展阶段、环境、条件变化提出来的,是重塑我国国际合作和竞争新优势的战略抉择,是把握未来发展主动权的战略性布局和先手棋。","type":"单选","proof":"key","o":["新发展理念","新发展格局","新发展阶段","新发展时期"],"a":"B"},{"n":"23","q":"中国共产党一经诞生,就把为中国人民谋幸福、为中华民族谋复兴确立为自己的初心使命。一百年来、中国共产党团结带领中国人民进行的一切奋斗、一切牺牲、一切创造,归结起来就是一个主题:","type":"单选","proof":"key","o":["建设中国特色社会主义","全面建成小康社会","实现民族独立、人民解放","实现中华民族伟大复兴"],"a":"D"},{"n":"24","q":"为了实现中华民族伟大复兴,中国共产党团结带领中国人民,浴血奋战、百折不挠,创造了新民主主义革命的伟大成就。新民主主义革命的胜利,为实现中华民族伟大复兴","type":"单选","proof":"key","o":["创造了根本社会条件","奠定了根本政治前提和制度基础","提供了充满新的活力的体制保证和快速发展的物质条件","提供了更为完善的制度保证、更为坚实的物质基础、更为主动的精神力量"],"a":"A"},{"n":"25","q":"发展理念是发展行动的先导,是发展思路、发展方向、发展着力点的集中体现,发展理念是对头,从根本上决定着发展成效乃至成败。新发展阶段必须坚定不移贯彻创新、协调、绿色、开放、共享的发展理念。其中,协调是","type":"单选","proof":"key","o":["引领发展的第一动力","国家繁荣发展的必由之路","持续健康发展的内在要求","中国特色社会主义的本质要求"],"a":"C"},{"n":"26","q":"1935年,在中华民族危急存亡之际,著名教育家张伯苓在南开大学开学典礼上问了三个问题:“你是中国人吗?你爱中国吗?你愿意中国好吗?\"振奋了师生爱国斗志。习近平总书记2018年9月10日在全国教育大会上强调,这一个问题是历史之间,更是时代之间、未来之间我们要一代一代问下去、答下去!新时代加强爱国主义教育,对于振奋民族精神、凝聚全民族力量,向着全面建成社会主义现代化强国的第二个百年奋斗目标迈进,具有重大而深远的意义。新时代加强爱国主义教育的主题是","type":"单选","proof":"key","o":["实现中华民族伟大复兴的中国梦","维护祖国统一和民族团结","广泛开展党史、国史、改革开放史教育","大力弘扬民族精神和时代精神"],"a":"A"},{"n":"27","q":"新发展理念是一个系统的理论体系,回答了关于发展的目的、动力、方式、路径等一系列理论和实践问题,阐明了我们党关于发展的政治立场、价值导向、发展模式、发展道路等重大政治问题。新发展理念的“根\"和“魂\"是","type":"单选","proof":"key","o":["以人民为中心","高质量发展","科技创新与科技自立自强","为人民谋幸福、为民族谋复兴"],"a":"D"},{"n":"28","q":"党的十八大以来我们对经济社会发展提出了许多重大理论和理念,其中最重要、最主要的是","type":"单选","proof":"key","o":["供给侧结构性改革","以人民为中心的发展思想","新发展理念","推动高质量发展"],"a":"C"},{"n":"29","q":"进入新发展阶段、贯彻新发展理念、构建新发展格局,是由我国经济社会发展的理论逻辑、历史逻辑,现实逻辑决定的,三者紧密关联。其中,明确了我国经济现代化路径选择的是","type":"单选","proof":"key","o":["进入新发展阶段","贯彻新发展理念","构建新发展格局","推动高质量发展"],"a":"C"},{"n":"30","q":"进入新发展阶段,完整、准确、全面贯彻新发展理念,必须更加注重","type":"单选","proof":"key","o":["共同富裕问题","发展不平衡不充分问题","区域和城乡协调发展问题","全面深化改革问题"],"a":"A"},{"n":"31","q":"新发展格局是根据我国发展阶段、环境、条件变化提出来的,是重锻我国国际合作和竞争新优势的战略抉择,是把握未来发展主动权的战略性布局和先手棋。构建新发展格局的关键是","type":"单选","proof":"key","o":["实现高水平","建设现代化经济体系","经济循环的畅通无阻","推进供给侧结构性改革"],"a":"C"},{"n":"32","q":"党的十九届五中全会提出,全面建成小康社会、实现第一个百年奋斗目标之后,我们要乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军,这标志着我国进入了一个新发展阶段。作出这样的战略判断的历史依据是","type":"单选","proof":"key","o":["人类社会必然走向共产主义,但实现这一崇高目标必然经历若干历史阶段","发展社会主义不仅是一个长期历史过程,而且是需要划分为不同历史阶段的过程","我们党带领人民迎来从站起来、富起来到强起来的历史性跨越","我们已经拥有开启新征程、实现新的更高目标的雄厚物质基础"],"a":"C"},{"n":"33","q":"坚持和发展中国特色社会主义的总任务是( )","type":"多选","proof":"key","o":["解放和发展社会生产力","实现社会主义现代化和中华民族伟大复兴","实现全面建成小康社会的基础上,分两步走在本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国","中国梦是中华民族伟大复兴的形象表达"],"a":"BCD"},{"n":"34","q":"《复兴之路》展览,回顾了中华民族的昨天,展示了中华民族的今天,宣示了中华民族的明天,习近平引用三句诗对这段历史进行了生动叙说,他们是( )","type":"多选","proof":"key","o":["“雄关漫道真如铁”","“而今迈步从头越”","“人间正道是沧桑”","“长风破浪会有时”"],"a":"ACD"},{"n":"35","q":"中国梦的科学内涵是:","type":"多选","proof":"key","o":["国家富强","社会和谐","民族振兴","人民幸福"],"a":"ACD"},{"n":"36","q":"中国梦的实现途径是:","type":"多选","proof":"key","o":["坚持中国道路","维护世界和平","弘扬中国精神","凝聚中国力量"],"a":"ACD"},{"n":"37","q":"关于中国梦的内涵理解正确的是:","type":"多选","proof":"key","o":["核心内容是国家富强、民族振兴、人民幸福","中国梦是国家的梦、民族的梦、归根到底是人民的梦","国家富强、民族振兴是人民幸福的基础和保障","人民幸福是国家富强、民族振兴的根本出发点和落脚点"],"a":"ABCD"},{"n":"38","q":"奋力实现中国梦,需要( )","type":"多选","proof":"key","o":["实现中国梦必须走中国道路,这就是中国特色社会主义道路","实现中国梦必须弘扬中国精神,这就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神","实现中国梦必须凝聚中国力量,这就是全国各族人民大团结的力量","实现中国梦需要和平,只有和平才能实现梦想"],"a":"ABCD"},{"n":"39","q":"党的十七大、十八大对全面建成小康社会提出了新的要求,作出了新的部署。这就是“两个一百年”的奋斗目标( )","type":"多选","proof":"key","o":["即2007-2107年时建成惠及十几亿人口的更高水平的小康社会","即2012-2112年时基本实现现代化,建成社会主义现代化国家","即到建党100年时建成惠及十几亿人口的更高水平的小康社会","到新中国成立100年时基本实现现代化,建成社会主义现代化国家"],"a":"CD"},{"n":"40","q":"党的十九大报告中提出全面建设社会主义现代化国家的进程分两个阶段来安排( )","type":"多选","proof":"key","o":["第一阶段,从2017年到2037年在全面建成小康社会的基础上,再奋斗15年,基本实现社会主义现代化","第二个阶段,从2037年到本世纪中叶在基本实现现代化的基础上,再奋斗15年,把我国建成富强民主文明和谐美丽的社会主义现代化强国","第一个阶段,从2020年到2035年,在全面建成小康社会的基础上,再奋斗15年,基本实现社会主义现代化","第二个阶段,从2035年到本世纪中叶,在基本实现现代化的基础上,再奋斗15年,把我国建成富强民主文明和谐美丽的社会主义现代化强国"],"a":"CD"},{"n":"41","q":"中国梦是( )的梦,与世界各国人民的美好梦想相通。","type":"多选","proof":"key","o":["和平","发展","合作","共赢"],"a":"ABCD"},{"n":"42","q":"进入( )、贯彻( )、构建( ),是由我国经济社会发展的理论逻辑、历史逻辑、现实逻辑决定的,三者紧密关联。","type":"多选","proof":"key","o":["新发展阶段","新发展理念","新发展格局","新发展时期"],"a":"ABC"},{"n":"43","q":"2020年,“十三五”规划目标任务胜利完成,( ),我国经济实力、科技实力、综合国力和人民生活水平跃上新的大台阶","type":"多选","proof":"key","o":["完成乡村振兴战略","决战脱贫攻坚取得全面胜利","全面建成小康社会取得决定性成就","社会主义现代化开启征程"],"a":"BC"},{"n":"44","q":"( ),是我们党的初心和使命,是党领导现代化建设的出发点和落脚点,也是新发展理念的“根”和“魂","type":"多选","proof":"key","o":["为人民谋幸福","为人民谋复兴","为民族谋复兴","为民族谋幸福"],"a":"AC"},{"n":"45","q":"从2020年到2035年,基本实现社会主义现代化的目标要求( )","type":"多选","proof":"key","o":["在经济建设方面,我国经济实力、科技实力将大幅跃升,跻身创新型国家前列","在政治建设方面,人民平等参与、平等发展权利得到充分保障,法治国家、法治政府、法治社会基本建成,各方面制度更加完善,国家治理体系和治理能力现代化基本实现","在文化建设方面,社会文明程度达到新的高度,国家文化软实力显著增强,中华文化影响更加广泛深入","在生态文明建设方面,生态环境根本好转,美丽中国目标基本实现"],"a":"ABCD"},{"n":"46","q":"从2035年到本世纪中叶,建成社会主义现代化强国的目标要求( )","type":"多选","proof":"key","o":["我国将拥有高度的物质文明,社会生产力水平大幅提高,核心竞争力名列世界前茅,经济总量和市场规模超越其他国家","我国将拥有高度的政治文明,形成又有集中又有民主、又有纪律又有自由、又有统一意志又有个人心情舒畅生动活泼的政治局面,依法治国和以德治国有机结合","我国将拥有高度的精神文明,践行社会主义核心价值观成为全社会自觉行动,国民素质显著提高,中国精神、中国价值、中国力量成为中国发展的重要影响力和推动力","我国将拥有高度的社会文明,城乡居民将普遍拥有较高的收入、富裕的生活、健全的基本公共服务"],"a":"ABCD"},{"n":"47","q":"1911年10月10日,武昌城头枪声一响,拉开了中国完全意义上的近代民族民主革命的序幕辛亥革命110年来的历史启示我们,实现中华民族伟大复兴","type":"多选","proof":"key","o":["必须有领导中国人民前进的坚强力量,这个坚强力量就是中国共产党","道路是最根本的问题","必须依靠中国人民自己的英勇奋斗来实现","必须依靠团结战胜前进道路上一切风险挑战"],"a":"ABCD"},{"n":"48","q":"为了实现中华民族伟大复兴,我们进行社会主义革命,消灭在中国延续几千年的封建剥削压迫制度,确立社会主义基本制度,推进社会主义建设,战胜帝国主义、霸权主义的颠覆破坏和武装挑衅","type":"多选","proof":"key","o":["实现了中华民族有史以来最为广泛而深刻的社会变革","实现了一穷二白、人口众多的东方大国大步迈进社会主义社会的伟大飞跃","为实现中华民族伟大复兴奠定了根本政治前提和制度基础","实现了新中国成立以来党的历史上具有深远意义的伟大转折"],"a":"ABC"},{"n":"49","q":"中华民族伟大复兴的中国梦一经提出,就产生了强大的号召力和感染力。中国梦的本质是国家强民族振兴人民幸福。其中,人民幸福","type":"多选","proof":"key","o":["国家富强、民族振兴的基础","国家富强、民族振兴的题中之义和必然要求","国家富强、民族振兴的根本出发点和落脚点","国家富强、民族振兴的保障"],"a":"BC"},{"n":"50","q":"加快形成以国内大循环为主体、国内国际双循环相互促进的新发展格局,是根据我国发展阶段、环境、条件变化作出的战略决策。构建新发展格局是","type":"多选","proof":"key","o":["塑造我国际经济合作和竞争新优势的战略决择","与时俱进提升我国经济发展水平的战略决择","把握未来发展主动权的战略性布局和先手棋","我国现代化建设的指导原则"],"a":"ABC"},{"n":"51","q":"2021年6月17日9时22分,神舟十二号载人飞船在酒泉卫星发射中心发射升空,随后与天和核心舱对接形成组合体,3名航天员进驻核心舱,进行了为期3个月的驻留,在轨飞行期间进行了2次航天员出舱活动,开展了一系列空间科学实验和技术试验。9月17日13时34分,神舟十二号载人飞船返回舱成功着陆,3名航天员安全顺利出舱,空间站阶段首次载人飞行任务取得圆满成功。中国人首次进入自己的空间站,并在太空驻留3个月时间","type":"多选","proof":"key","o":["表明中国载人航天事业已全面进入空间站阶段","标志着我国载人航天工程“三步走”战略“第二步”的实现","为后续空间站建造运营奠定了更加坚实的基础","充分展示了伟大的中国道路、中国精神、中国力量"],"a":"ACD"},{"n":"52","q":"“十四五”时期,我国经济社会发展以推动高质量发展为主题。高质量发展,就是","type":"多选","proof":"key","o":["能够很好满足人民日益增长的美好生活需要的发展","体现新发展理念的发展","创新成为第一动力、协调成为内生特点、绿色成为普遍形态、开放成为必由之路、共享成为根本目的的发展","更快速度的发展"],"a":"ABC"},{"n":"53","q":"加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局,是“十四五”规划《建议》提出的一项关系我国发展全局的重大战略任务,需要从全局高度准确把握和积极推进。加快构建新发展格局就要","type":"多选","proof":"key","o":["扭住扩大内需战略基点,畅通国民经济循环","大力推动科技创新,打造经济发展新动能","发挥全面深化改革在构建新发展格局中的关键作用","深刻把握国内国际双循环相互促进的关系"],"a":"ABCD"},{"n":"54","q":"党的十九届五中全会提出,全面建成小康社会、实现第一个百年奋斗目标之后,我们要乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军,这标志着我国进入了一个新发展阶段。作出这样的战略判断的理论依据是","type":"多选","proof":"key","o":["人类社会必然走向共产主义,但实现这一崇高目标必然经历若干历史阶段","发展社会主义不仅是一个长期历史过程,而且是需要划分为不同历史阶段的过程","我们党带领人民迎来从站起来、富起来到强起来的历史性跨越","我们已经拥有开启新征程、实现新的更高目标的雄厚物质基础"],"a":"AB"},{"n":"55","q":"党的十九届五中全会提出,全面建成小康社会、实现第一个百年奋斗目标之后,我们要乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军,这标志着我国进入了一个新发展阶段。新发展阶段是","type":"多选","proof":"key","o":["我们党带领人民迎来从站起来、富起来到强起来历史性跨越的新阶段","我国社会主义发展进程中的一个重要阶段","社会主义初级阶段中经过几十年积累、站到了新的起点上的一个阶段","所有国家实现社会主义现代化必须经历的阶段"],"a":"ABC"},{"n":"56","q":"加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局,是“十四五”规划(建议》提出的一项关系我国发展全局的重大战略任务,需要从全局高度准确把握和积极推进。加快构建新发展格局就要","type":"多选","proof":"key","o":["扭住扩大内需战略基点,畅通国民经济循环","大力推动科技创新,打造经济发展新动能","发挥全面深化改革在构建新发展格局中的关键作用","深刻把握国内国际双循环相互促进的关系"],"a":"ABCD"}]},{"id":"c3","title":"1.5.4 四、专题四测验 · 4-1测验","short":"专题四测验","items":[{"n":"1","q":"党的（ ）提出了到2020年全面建成小康社会的奋斗目标","type":"单选","proof":"key","o":["党的十六大","党的十七大","党的十八大","党的十九大"],"a":"C"},{"n":"2","q":"全面建成小康社会，更重要、更难做到的是“全面”，“全面”讲的是：（ ）","type":"单选","proof":"key","o":["发展的平衡性、协调性、可持续性","发展的平衡性","发展的协调性","发展的可持续性"],"a":"A"},{"n":"3","q":"（ ），是全面建成小康社会的底线任务。。","type":"单选","proof":"key","o":["增加城乡居民收入","打赢脱贫攻坚战","提升国内生产总值","增加城乡居民人均收入"],"a":"B"},{"n":"4","q":"（ ）作出“全面建成小康社会胜利在望”的重要判断，将“全面建成小康社会”目标提升为“全面建设社会主义现代化国家”，确立全面建设社会主义现代化国家在“四个全面”战略布局中的引领地位。","type":"单选","proof":"key","o":["党的十九届三中全会","党的十九届四中全会","党的十九届五中全会","党的十九届六中全会"],"a":"C"},{"n":"5","q":"2021年7月1日，习近平在天安门城楼上庄严宣告，经过全党全国各族人民持续奋斗，我们实现了（ ）。","type":"单选","proof":"key","o":["第一个百年奋斗目标","社会主义现代化国家","社会主义现代化强国","中华民族伟大复兴"],"a":"A"},{"n":"6","q":"与西方国家现代化有根本不同，我国的现代化是社会主义现代化，（ ）是本质要求。","type":"单选","proof":"key","o":["民族复兴","人民幸福","社会和谐","共同富裕"],"a":"D"},{"n":"7","q":"党的十九届五中全会赋予“四个全面\"战略布局以新的内涵,在新的“四个全面”战略中,作为战略目标,居于引领地位的是","type":"单选","proof":"key","o":["全面建设社会主义现代化国家","全面深化改革","全面依法治国","全面从严治党"],"a":"A"},{"n":"8","q":"“四个全面\"战略布局是我们党站在新的历史起点上,总给我国发展实践、适应新的发展要求、坚持和发展中国特色社会主义新探索新实践的重要成果，在新的“四个全面”战略布局中,具有突践性和先导性的关键环节是","type":"单选","proof":"key","o":["全面建设社会主主现代化国家","全面深化改革","全面依法治国","全面从严治党"],"a":"B"},{"n":"9","q":"全面建成小康社会是我们党确立的第一个百年奋斗目标 全面建成小康社会的底线任务和标志指标是","type":"单选","proof":"key","o":["防范化解重大风院","脱贫攻坚","污染防治","经济持续健康发展"],"a":"B"},{"n":"10","q":"全面建成小康社会的伟大实践，积累了尊重和保障人权的宝贵经验。最大的人权是","type":"单选","proof":"key","o":["公平正义","以人民为中心","生存权发展权","人民幸福生活"],"a":"D"},{"n":"11","q":"脱贫摘帽不是终点，而是新生活、新奋斗的起点。接下来要做好乡村振兴这篇大文章，让乡亲","type":"单选","proof":"key","o":["活越来越美好。实施乡村振兴战略的总要求是","农业农村现代化","坚持农业农村优先发展","产业兴旺、生态宜居、乡风文明、治理有效、生活富裕","建立健全城乡融合发展体制机制和政策体系"],"a":"C"},{"n":"12","q":"2021年8月17日召开的中央财经委员会第十次会议提到“三次分配”,引发社会广泛关注。会议指出,要坚持以人民为中心的发展思想,在高质量发展中促进共同富裕,正确处理效率和公平的关系,构建初次分配、再分配、三次分配协调配套的基础性制度安排。收人分配是经济社会发展的重大问题,关系人民群众切身利益,关系改革发展稳定大局。三次分配主要是指","type":"单选","proof":"key","o":["清理规范不合理收入,坚决取缔非法收入","健全多层次社会保障体系","加大税收、社保、转移支付等调节力度并提高精准性","发展慈善等社会公益事业"],"a":"D"},{"n":"13","q":"全面小康有更高的标准、更丰富的内涵、更全面的要求，即：（ ）","type":"多选","proof":"key","o":["经济更加发展","民主更加健全","科教更加进步、文化更加繁荣","社会更加和谐、人民生活更加殷实"],"a":"ABCD"},{"n":"14","q":"全面小康：（ ）","type":"多选","proof":"key","o":["覆盖的人口要全面，是惠及全体人民的小康。","覆盖的区域要全面，是城乡区域共同发展的小康。","覆盖的领域要全面，是“五位一体”全面进步的小康。","覆盖的地区要全面，是东西部共同发展的小康。"],"a":"ABC"},{"n":"15","q":"全面建成小康社会的目标要求是：","type":"多选","proof":"key","o":["经济高质量发展","各方面制度更加成熟更加定型","人民生活水平和质量普遍提高","国民素质和社会文明程度显著提高、生态环境质量总体改善","生态环境质量总体改善"],"a":"ABCDE"},{"n":"16","q":"“小康\"一词最早出自《诗经》:\"民亦劳止，范可小康。惠此中国，以缓四方。\"这反映了中华民APC热自古以来追求的理想社会状态。全而小康是全体人民的小啡，表现在","type":"多选","proof":"key","o":["不让一个人掉队","城乡融合发展","区域协调发展","经济与生态环境可持续发展"],"a":"ABC"},{"n":"17","q":"党的十九大把（）一道作为决胜全面建成小康社会的三大攻坚战进行全面部署。","type":"多选","proof":"key","o":["精准脱贫","防范化解重大风险","经济社会持续健康发展","污染防治"],"a":"ABD"},{"n":"18","q":"经过全党全国各族人民持续奋斗，我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化强国的第二个百华奋斗目标迈进，这是中华民族的伟大光采。全面建成小康社会","type":"多选","proof":"key","o":["标志着实现中华民族伟大复兴向前迈出新的一大步","标志着中华民族迎来了从站起来、富起来到强起来的伟大飞跃","彰显了中华民族对美好生活的向往追求和历经磨难始终不屈不挠、敢于斗争、敢于胜利的精神品格","极大增强了民族自信心自豪感和中华民族实现伟大复兴的能力和力量"],"a":"ABCD"},{"n":"19","q":"经过全党全国各族人民持续奋斗，我们实现了第一个百年奋斗目标，在中华大地上全面建成了小康社会，历史性地解决了绝对贫困问题，正在意气风发向着全面建成社会主义现代化查国的第二个百华奋斗目标迈进，这是中国人民的伟大光荣。全面建成小康社会","type":"多选","proof":"key","o":["凝聚着中国人民的聪明才智","浸透着中国人民的辛勤汗水，淬炼了中国人民自强不息的奋斗精神","彰显了中国人民为实现梦想顾强拼搏、“敢教日月换新天”的意志品质","使中国人民生活水平显著提升，道路自信、理论自信、制度自信、文化自信极大增强"],"a":"ABCD"},{"n":"20","q":"我国现代化既有各国现代化的共同特征，更有基于国情的中国特色，是中国式现代化。中国式现代化是","type":"多选","proof":"key","o":["人口规模巨大的现代化","全体人民共同富裕的现代化","物质文明和精神文明相协调的现代化","人与自然和谐共生的现代化","走和平发展道路的现代化"],"a":"ABCDE"},{"n":"21","q":"脱贫攻坚战的全面胜利，标志着我们党在团结带领人民创造美好生活、实现共同富格的道路上迈出了坚实的一大步。同时，解决发展不平衡不充分问题、缩小城乡区域发展差距、实现人的全面发展和全体人民共同富裕仍然任重道远。要切实做好巩固拓展脱贫政坚成果同乡村振兴有效衔接的各项工作，对","type":"多选","proof":"key","o":["易返贫致贫人口要加强监测","脱贫地区产业要长期培育和支持","易地扶贫搬迁群众要搞好后续扶持","脱贫县要扶上马送一程"],"a":"ABCD"}]},{"id":"c4","title":"1.6.4 四、专题五测验 · 5-1测验","short":"专题五测验","items":[{"n":"1","q":"坚持总体国家安全观，必须坚持以（ ）为宗旨。","type":"单选","proof":"key","o":["经济安全","政治安全","国内安全","人民安全"],"a":"D"},{"n":"2","q":"（ ）是人民幸福安康的基本要求，是安邦定国的重要基石。","type":"单选","proof":"key","o":["社会安全","国家安全","人民富裕","社会稳定"],"a":"B"},{"n":"3","q":"把（ ）作为唯一的根本的标准，是有效履行我军根本职能的内在要求，也是提高军队建设质量效益的客观需要。","type":"单选","proof":"key","o":["军事改革","战斗力","政治建军","军事创新"],"a":"B"},{"n":"4","q":"（ ）是国家安全的准则。","type":"单选","proof":"key","o":["国际安全","国家利益至上","政治安全","人民安全"],"a":"B"},{"n":"5","q":"国家安全是安邦定国的重要基石，（ ）是全国各族人民根本利益所在。","type":"单选","proof":"key","o":["加快经济发展","维护国家统一","促进国际合作","维护国家安全"],"a":"D"},{"n":"6","q":"为了推进国家治理体系和治理能力现代化，实现国家长治久安，更好适应我国国家安全面临的新形势新任务，我们党明确提出了总体国家安全观。提出总体国家安全观是因为","type":"多选","proof":"key","o":["国家安全是安邦定国的重要基石","统筹发展和安全是我们党治国理政的一个重大原则","时代我国面临的复杂多变的安全和发展环境要求统揽国家安全全局","维护国家安全是全国各族人民根本利益所在"],"a":"ABCD"},{"n":"7","q":"全面贯彻落实总体国家安全观，要求统筹发展问题和安全问题，统筹","type":"多选","proof":"key","o":["外部安全和内部安全","国士安全和国民安全","传统安全和非传统安全","自身安全和共同安全"],"a":"ABCD"},{"n":"8","q":"要坚持人民安全、政治安全、国家利益至上有机统一，实现人民安居乐业、党的长期执政、国家长治久安。以人民安全为宗旨，就是要","type":"多选","proof":"key","o":["坚持党的领导和中国特色社会主义制度不动摇","坚持以人民为中心，维护人民根本利益","保障人民当家作主各项权利，保障人民生命财产安全和其他合法权益","为人民创造良好生存发展条件和安定生产生活环境"],"a":"BCD"},{"n":"9","q":"要坚持人民安全、政治安全、国家利益至上有机统一，实现人民安居乐业、党的长期执政、国家长治久安。以政治安全为根本，就是要","type":"多选","proof":"key","o":["坚持党的领导和中国特色社会主义制度不动摇","把制度安全、政权安全放在首要位置","为国家安全提供根本政治保证","更坚决更有效地维护好捍卫好国家利益尤其是核心利益"],"a":"ABC"},{"n":"10","q":"近年来，各地区各有关部门进彻党中央决策部署，扎实开展平安中国建设，为推动经济发展、维护社会稳定、保障人民安全作出了重要贡献，建设重高水平的平安中国意义重大。平安是","type":"多选","proof":"key","o":["老百姓解决温饱后的第一需求","极重要的民生","社会建设的根本任务","最基本的发展环境"],"a":"ABD"},{"n":"11","q":"中国共产党诞生于国家内忧外患、民族危难之时，对国家安全的重要性有着刻骨铭心的认识。党的十八大以来，以习近平同志为核心的党中央创新国家安全理念，统揽国家安全全局，创造性提出总体国家安全观。提出总体国家安全观是因为","type":"多选","proof":"key","o":["国家安全是安邦定国的重要基石，是人民安居乐业的保证","统筹发展和安全是我们党治国理政的一个重大原则","新时代我国面临复杂多变的安全和发展环境","安全是发展的引领，发展是安全的核心"],"a":"ABC"},{"n":"12","q":"坚持人民安全、政治安全、国家利益至上有机统一，人民安全是国家安全的崇旨，政治安全是国家发余的根本，国家利益，上是国家安全的准圳，以政治安全为根本，就是要","type":"多选","proof":"key","o":["坚持党的领导和中国特色社会主义制度不动择","把制度安全、收权安全放在首要位置","始终把人风作为国家安全的基础性力量","把国家利益作为制定国家安全战略的出发点"],"a":"AB"},{"n":"13","q":"2021年6月10日，十三届全国人民代表大会常务委员会第二十九次会议通过《中华人民共和国反外国制裁法》，国家主席习近平签署主席令予以公布，自2021年6月10日起施行。制定《反外国制裁法)是","type":"多选","proof":"key","o":["反击某些西方国家霸权主义和强权政治的迫切需要","维护国家主权、安全、发展利益的迫切需要","构建人类命运共同体的迫切需要","统筹推进国内法治和涉外法治的迫切需要"],"a":"ABD"}]},{"id":"c5","title":"1.7.4 四、专题六测验 · 6专题六测验","short":"专题六测验","items":[{"n":"1","q":"坚持以（ ）为统领加强党对对外工作的集中统一领导。","type":"单选","proof":"key","o":["中华民族伟大复兴","维护世界和平、促进共同发展","共商共建共享","维护党中央权威"],"a":"D"},{"n":"2","q":"坚持以（ ）为使命推进中国特色大国外交。","type":"单选","proof":"key","o":["中华民族伟大复兴","维护世界和平、促进共同发展","共商共建共享","维护党中央权威"],"a":"A"},{"n":"3","q":"坚持以（ ）为宗旨推动构建人类命运共同体。","type":"单选","proof":"key","o":["中华民族伟大复兴","维护世界和平、促进共同发展","以共商共建共享","维护党中央权威"],"a":"B"},{"n":"4","q":"坚持以（ ）为原则推动“一带一路”建设。","type":"单选","proof":"key","o":["中华民族伟大复兴","维护世界和平、促进共同发展","共商共建共享","维护党中央权威"],"a":"C"},{"n":"5","q":"坚持以（ ）为依托打造全球伙伴关系。","type":"单选","proof":"key","o":["深化外交布局","维护世界和平、促进共同发展","共商共建共享","维护党中央权威"],"a":"A"},{"n":"6","q":"（ ），习近平先后提出共建“丝绸之路经济带”和“21世纪海上丝绸之路”的重大倡议。","type":"单选","proof":"key","o":["2015 年9 月和10月","2014 年 9 月和10月","2013 年 9 月和10月","2012 年9 月和10月"],"a":"C"},{"n":"7","q":"坚持以（ ）为理念引领全球治理体系变革。","type":"单选","proof":"key","o":["深化外交布局","维护世界和平、促进共同发展","公平正义","国家核心利益"],"a":"C"},{"n":"8","q":"中国提供共建“一带一路”倡议以来，开展了积极行动，得到了全球（ ）和32个国际组织的积极支持和参与。","type":"单选","proof":"key","o":["160多个国家","150多个国家","140多个国家","130多个国家"],"a":"C"},{"n":"9","q":"建设（ ）关乎人类的未来。","type":"单选","proof":"key","o":["工业文明","生态文明","农业文明","技术文明"],"a":"B"},{"n":"10","q":"坚持以（ ）为底线维护国家主权、安全、发展利益。","type":"单选","proof":"key","o":["深化外交布局","维护世界和平、促进共同发展","公平正义","国家核心利益"],"a":"D"},{"n":"11","q":"中国外交政策的宗旨是","type":"单选","proof":"key","o":["维护世界和平、促进共同发展","独立自主","和平共处五项原则","加强和巩固同广大发展中国家的团结与合作"],"a":"A"},{"n":"12","q":"在中国外交工作布局中，大国外交是","type":"单选","proof":"key","o":["首要","关键","基础","舞台"],"a":"B"},{"n":"13","q":"中国独立自主的和平外交政策，就是把（ ）放在第一位。","type":"单选","proof":"key","o":["我国人民的利益","世界人民的利益","国家主权和安全","事情本身的是非曲直"],"a":"C"},{"n":"14","q":"当今世界格局发展的趋势是（ ）","type":"单选","proof":"key","o":["一极独霸世界","两极格局对峙","单边主义抬头","多极化"],"a":"D"},{"n":"15","q":"中国政府倡议，共建“一带一路”，恪守联合国宪章的宗旨和原则，打造政治互信、经济融合、文化包容的利益共同体、命运共同体、（ ）。","type":"单选","proof":"key","o":["责任共同体","发展共同体","理念共同体","经济共同体"],"a":"A"},{"n":"16","q":"构建人类命运共同体思想，核心是“建设持久和平、普遍安全、共同繁荣、（ ）的世界”。","type":"单选","proof":"key","o":["合作共赢、持续发展","开放包容、合作共赢","合作共赢、清洁美丽","开放包容、清洁美丽"],"a":"D"},{"n":"17","q":"要充分估计国际格局发展演变的复杂性，但更要看到（ ）向前推进的态势不会改变。","type":"单选","proof":"key","o":["文化多样化","经济全球化","社会信息化","世界多极化"],"a":"D"},{"n":"18","q":"要优化发展伙伴关系，坚持（ ）主渠道地位，让发展成果更多惠及全体人民，为世界经济全面协调可持续增长提供新动力。","type":"单选","proof":"key","o":["东西合作","南北合作","南南合作","地区合作"],"a":"B"},{"n":"19","q":"（ ）是“一带一路”国际合作的重要内容，如同车之两轮、鸟之两翼。","type":"单选","proof":"key","o":["陆海内外联动","引进来和走出去","东西双向互济","开放与合作"],"a":"B"},{"n":"20","q":"坚持（ ）道路，推动建设新型国际关系。","type":"单选","proof":"key","o":["共同发展","合作共赢","和平发展","相互尊重"],"a":"C"},{"n":"21","q":"我们将秉持（ ）的全球治理观，积极参与全球治理体系改革和建设。","type":"单选","proof":"key","o":["相互尊重","公平正义","合作共赢","共商共建共享"],"a":"D"},{"n":"22","q":"推动建立新型国际关系，要积极参与全球治理体系改革和建设。中国秉持的全球治理观的内容是","type":"单选","proof":"key","o":["和平合作、开放包容","互学互鉴、互利共赢","开放、包容、合作、共赢","共商、共建、共享"],"a":"D"},{"n":"23","q":"中国政府倡议，共建“一带一路”恪守联合国宪章的宗旨和原则，坚持开放合作、和谐包容、市场运作、互利共赢。“一带一路”秉持的理念是","type":"单选","proof":"key","o":["共商、共建、共享","共建、共享、共治","不冲突、不对抗、合作共赢","和平合作、开放包容、互学互鉴、互利共赢"],"a":"D"},{"n":"24","q":"国家主席习近平2021年11月16日上午与美国总统拜登举行视频会议，双方就事关中美关系发展的战略性，全局性根本性问题及共同关心的重要问题，进行了充分深入的沟通和交流，习近平强调中美关系发展经验教训，新时期中美相处应当坚持的原则是","type":"单选","proof":"key","o":["不冲突不对抗，相互尊重，合作共赢","相互尊重，公平正义，合作共赢","相互尊重，和平共处，合作共赢","相互尊重，平等相待，以建设性方式妥善管控和处理分歧"],"a":"C"},{"n":"25","q":"中共中央总书记、国家主席、中央军委主席习近平2021年11月19日在北京出席第三次“一带一路”建设座谈会并发表重要讲话，强调要努力实现更高合作水平、更高投入效益、更高供给质量、更高发展韧性，推动共建“一带一路”高质量发展不断取得新成效。习近平指出，共建\"一带一路\"的目标是","type":"单选","proof":"key","o":["追求发展，崇尚共赢，传递希望","高标准、可持续、惠民生","推动制度型开放，构建广泛的朋友圈，探索促进共同发展的新路子","实现同共建国家互利共赢"],"a":"B"},{"n":"26","q":"2021年6月23日，国家主席习近平向“一带一路”亚太区城国际合作高级别会议发表书面致辞。致辞指出：中国进入新发展阶段、贯彻新发展理念、构建新发展格局，为“一带一路”合作伙伴提供了更多市场机遇、投资机遇、增长机遇。习近平强调，共建“一带一路”秉持的原则是","type":"单选","proof":"key","o":["开放、绿色、廉洁","共商共建共享","高标准、惠民生、可持续","团结合作、互联互通、共同发展"],"a":"B"},{"n":"27","q":"联合国《生物多样性公约》第十五次缩约方大会(COP 15)于2021年10月11日在昆明召开，此次大会的主题是","type":"单选","proof":"key","o":["“采取生物多样性紫急行动，促进可持续发展”","“生态文明:共建地球生命共同体”","“同舟共济，共建万物和谐的美丽世界”","“继往开来，开启全球应对气候变化新征程”"],"a":"B"},{"n":"28","q":"2021年10月12日，国家主席习近平在《生物多样性公约》第十五次缩约方大会领导人峰会上发表题为《共同构建地球生命共同体》的主旨讲话，提出携手同行，开启人类高质量发展新征程的4点主张。习近平指出，协调人与自然关系，要以","type":"单选","proof":"key","o":["生态文明建设为引领","绿色转型为引领","人民福祉为引领","国际法为引领"],"a":"A"},{"n":"29","q":"上海合作组织成立20年来，朋友圈不断扩大，彰显了上合组织合作理念的强大感召力。在上海合作组织成员国元首理事会第二十一次会议上，再一次启动接收新成员国的程序。这次启动接收为成员国程序的国家是","type":"单选","proof":"key","o":["沙特","埃及","卡塔尔","伊朗"],"a":"D"},{"n":"30","q":"和平与发展仍然是当今时代主题，（ ）成为不可阻挡的时代潮流。","type":"多选","proof":"key","o":["和平","发展","合作","共赢"],"a":"ABCD"},{"n":"31","q":"( )深入发展，全球治理体系和国际秩序变革加速推进，各国相互联系和依存日益加深。","type":"多选","proof":"key","o":["世界多级化","经济全球化","文化多样化","社会信息化"],"a":"ABCD"},{"n":"32","q":"20世纪90年代以来，以（ ）为核心的现代科学技术迅猛发展","type":"多选","proof":"key","o":["计算机技术","基因技术","信息技术","生物技术"],"a":"CD"},{"n":"33","q":"中国走和平发展道路的自信和自觉（ ）","type":"多选","proof":"key","o":["来源于中华文明的深厚渊源","来源于对现实中国发展目标条件的认知","来源于对世界发展大势的把握","来源于和平发展的大局"],"a":"ABC"},{"n":"34","q":"和平发展是中国基于（ ）作出的战略抉择。","type":"多选","proof":"key","o":["自身国情","社会制度","文化传统","国际形势"],"a":"ABC"},{"n":"35","q":"中国走和平发展道路（ ）","type":"多选","proof":"key","o":["符合中国根本利益","符合周边国家利益","符合世界各国利益","符合大国利益"],"a":"ABC"},{"n":"36","q":"在处理国际关系和外交关系方面，我们应坚持（ ）的外交工作布局。","type":"多选","proof":"key","o":["大国是关键","周边是首要","发展中国家是基础","多边是舞台"],"a":"ABCD"},{"n":"37","q":"新型国际关系的内容是（ ）","type":"多选","proof":"key","o":["相互尊重","公平正义","合作共赢","和平共处"],"a":"ABC"},{"n":"38","q":"（ ）才是人类社会和平、进步、发展的永恒主题。","type":"多选","proof":"key","o":["和平而不是战争","合作而不是对抗","共赢而不是零和","发展而不是倒退"],"a":"ABC"},{"n":"39","q":"积极推动中美关系稳定发展，同俄罗斯发展全面战略协作伙伴关系，同欧洲发展（ ）伙伴关系。","type":"多选","proof":"key","o":["和平","增长","改革","文明"],"a":"ABCD"},{"n":"40","q":"人类生活在同一个地球村，各国（ ）的程度空前加深。","type":"多选","proof":"key","o":["相互联系","相互依存","相互合作","相互促进"],"a":"ABCD"},{"n":"41","q":"中国的治理理念和实践受到高度赞赏和广泛认同，国际（ ）进一步提高。","type":"多选","proof":"key","o":["影响力","感召力","塑造力","发展力"],"a":"ABC"},{"n":"42","q":"构建人类命运共同体，是一个（ ）的思想体系。","type":"多选","proof":"key","o":["概念深远","科学完整","内涵丰富","意义深远"],"a":"BCD"},{"n":"43","q":"构建人类命运共同体，其核心就是建设持久和平、（ ）的世界。","type":"多选","proof":"key","o":["清洁美丽","普遍安全","共同繁荣","开放包容"],"a":"ABCD"},{"n":"44","q":"建设一个持久和平的世界，根本要义在于国家之间要构建（ ）的伙伴关系。","type":"多选","proof":"key","o":["平等相待","互商互谅","互学互鉴","相互理解"],"a":"ABC"},{"n":"45","q":"在国际安全新形式下，各国应树立（ ）的新安全观。","type":"多选","proof":"key","o":["共同","综合","合作","可持续"],"a":"ABCD"},{"n":"46","q":"构建人类命运共同体，经济上要同舟共济，促进贸易和投资自由化便利化，推进经济全球化朝着更加（ ）共赢的方向发展。","type":"多选","proof":"key","o":["开放","包容","普惠","平衡"],"a":"ABCD"},{"n":"47","q":"要维护世界贸易组织规则，支持以世界贸易组织为核心的（ ）的多边贸易体制。","type":"多选","proof":"key","o":["开放","透明","包容","非歧视"],"a":"ABCD"},{"n":"48","q":"文明发展道路包括（ ）","type":"多选","proof":"key","o":["生产发展","生活富裕","生态良好","人民幸福"],"a":"ABC"},{"n":"49","q":"中国政府倡议，共建“一带一路”恪守联合国宪章的宗旨和原则，坚持（ ）","type":"多选","proof":"key","o":["开放合作","和谐包容","市场运作","互利共赢"],"a":"ABCD"},{"n":"50","q":"中国坚定不移地奉行独立自主的和平外交政策，走和平发展道路。这是从历史、现实、未来的客观判断中得出的结论，是思想自信和实践自觉的有机统一。走和平发展道路","type":"多选","proof":"key","o":["是由我国的社会主义性质和在国际上的地位所决定的","来源于中华文明的深厚渊源","来源于对实现中国发展目标条件的认知","来源于对世界发展大势的把握"],"a":"ABCD"},{"n":"51","q":"中国是世界上最大的发展中国家，走的是和平发展、开放发展、合作发展、共同发展的道路。中国永远不称霸，不扩张，不谋求势力范围，无意跟任何国家打冷战热战，坚持以对话弥合分歧，以谈判化解争端。中国不追求一枝独秀，不搞你输我赢，也不会关起门来封闭运行，将逐步形成以国内大循环为主体、国内国际双循环相互促进的新发展格局，为中国经济发展开辟空间，为世界经济复苏和增长增添动力。中国将继续做","type":"多选","proof":"key","o":["世界和平的建设者","全球发展的贡献者","国际秩序的维护者","全球治理的领导者"],"a":"ABC"},{"n":"52","q":"推动建立新型国际关系是我们党立足时代发展潮流和我国根本利益作出的战略选择，反映了中国人民和世界人民的共同心愿。新型国际关系， “新”在","type":"多选","proof":"key","o":["相互尊重","合作共赢","公平正义","不冲突不对抗"],"a":"ABC"},{"n":"53","q":"中国倡导建立相互尊重、公平正义、合作共赢的新型国际关系，核心是","type":"多选","proof":"key","o":["维护联合国宪章的宗旨和原则","维护不干涉别国内政和尊重国家主权、独立、领土完整等国际关系基本准则","维护联合国及其安理会对世界和平承担的首要责任","开展对话、合作而不是对抗，实现双赢、共赢而不是单赢"],"a":"ABCD"},{"n":"54","q":"构建人类命运共同体思想，是一个科学完整、内涵丰富、意义深远的思想体系，其核心内容除了建设持久和平的世界外，还包括建设","type":"多选","proof":"key","o":["普遍安全的世界","开放包容的世界","共同繁荣的世界","清洁美丽的世界"],"a":"ABCD"},{"n":"55","q":"2018年12月1日，在美国一手策划下，华为公司首席财务官孟晚舟在加拿大转机时，在没有违反任何加拿大法律的情况下被加方无理拘押。中国政府采取一切必要措施，坚定不移维护本国公民和企业正当合法权益。亿万中国人民发出了响亮的正义呼声。2021年9月25日孟晚舟乘坐中国政府包机返间相国，孟晚舟事件","type":"多选","proof":"key","o":["是一起针对中国公民，旨在打压中国高技术企业的政治迫害事件","实质是美国试图阻挠甚至打断中国发展进程","充分表明中国绝不接受任何形式的政治胁迫和滥用司法行为","充分表明中国绝不允许中国公民成为别国政治迫害的牺牲品。"],"a":"ABCD"},{"n":"56","q":"国家主席习近平2021年11月16日上午同美国总统拜登举行视频会晤。双方就事关中美关系发展的战略性、全局性、根本性问题以及共同关心的重要问题进行了充分、深人的沟通和交流。习近平强调，中美应该着力推动的优先事项是","type":"多选","proof":"key","o":["展现大国的担当，引领国际社会合作应对突出挑战","本着平等互利精神，推进各层级各领域交往，为中美关系注人更多正能量","以建设性方式管控分歧和敏感问题，防止中美关系脱轨失控","加强在重大国际和地区热点问题上的协调和合作，为世界提供更多公共产品"],"a":"ABCD"},{"n":"57","q":"2021年9月21日，习近平在第七十六届联合国大会一般性辩论上发表讲话，提出坚持发a)展优先、坚持以人民为中心、坚持普惠包容、坚持创新驱动、坚持人与自然和请共生、坚持行动导向的全球发展倡议。全球发展倡议","type":"多选","proof":"key","o":["顺应了和平与发展的时代主题","蕴含了中国全面建成小康社会的宝贵经验","呼应了各国人民追求更美好生活的强烈愿望","是中国助力重振联合国全球发展伙伴关系的重要宣示"],"a":"ABC"},{"n":"58","q":"1971年10月25日，第26届联合国大会以压倒性多数通过第2758号决议，决定恢复中华人民共和国在联合国的一切权利，承认中华人民共和国政府的代表是中国在联合国的唯一合法代表。这是世界公道正义的胜利，也是联合国宪章宗旨和原则的胜利。其重大意义包括","type":"多选","proof":"key","o":["占世界人口近四分之一的中国人民在联合国有了真正代表","联合国的普遍性、代表性和权威性得到切实增强","国际社会坚持一个中国原则的格局得到极大巩固和发展","世界和平与发展的力量得到空前壮大"],"a":"ABCD"},{"n":"59","q":"2021年10月11日，《生物多样性公约》第十五次缔约方大会在昆明开幕，国家主席习近平12日下午以视频方式出席大会领导人峰会并发表题为《共同构建地球生命共同体》的主旨讲话。讲话站在促进人类可持续发展的高度，深刻闸释保护生物多样性、共建地球生命共同体的重大意义，明确提出开启人类高质量发展新征程的主张。习近平提出的开启人类高质量发展新征程主张的内容主要有","type":"多选","proof":"key","o":["以生态文明建设为引领，协调人与自然关系","以绿色转型为驱动，助力全球可持续发展","以人民福祉为中心，促进社会公平正义","以国际法为基础，维护公平合理的国际治理体系"],"a":"ABCD"},{"n":"60","q":"2021年9月16日，中国商务部部长王文涛向《全面与进步跨太平洋伙伴关系协定》(CPTPP)保存方新西兰贸易与出口增长部长奥康纳提交了中国正式申请加入CPTPP的书面信函。两国部长还举行了电话会议，就中方正式申请加入的有关后续工作进行了沟通。在《区域全面经济伙伴关系协定》达成的基础上，中方加入CPTPP","type":"多选","proof":"key","o":["有利于推动亚太区域经济一体化进程","有利于促进全球疫后经济复苏、贸易发展和投资增长","有利于形成地缘优势，在与其他自贸区竞争中取胜","表明了中国扩大对外开放和推动区域经济合作的坚定决心"],"a":"ABD"},{"n":"61","q":"2021年9月21日，国家主席习近平在北京以视频方式出席第七十六届联合国大会一般性辩论并发表题为《坚定信心共克时艰共建更加美好的世界》的重要讲话，提出全球发展倡议。倡议的主要内容有","type":"多选","proof":"key","o":["坚持发展优先","坚持以人民为中心","坚持普惠包容","坚持创新驱动"],"a":"ABCD"},{"n":"62","q":"中华人民共和国成立以后，曾被挡在联合国大门之外长达22年。但中国人民维护世界和平的意志从未动掘，促进共同发展的努力从未停止，并得到越来越多主持正义国家和人民的支持。1971年10月25日，第26届联大通过2758号决议，决定恢复中华人民共和国在联合国的一切合法权利，承认中华人民共和国政府的代表是中国在联合国的唯一合法代表。这","type":"多选","proof":"key","o":["是中国人民的胜利，也是世界各国人民的胜利","是世界上一切爱好和平和主持正义的国家共同努力的结果","是发展中国家崛起的第一个里程碑和重要标志","使联合国的普遍性、代表性和权威性得到切实增强，世界和平与发展的力量得到空前壮大"],"a":"ABD"},{"n":"63","q":"2021年9月6日，阿富汗塔利班发言人在社交媒体上发布声明称，塔利班已攻占潘杰希尔省全部区域。至此，塔利班已控制阿富汗全部省份。当地时间8月30日，美国五角大楼宣布，已完成从阿富汗的撤军行动。20年前，美国以“反恐”之名，强势人使阿富汗，20年后，美军以要“结束漫长战争”的理由，从喀布尔仓皇“溜走\"。美国对阿富汗政策的战略性失败充分说明","type":"多选","proof":"key","o":["霸权主义和强权政治不得人心","试图将特定的价值观强加给其他民族和文明不可能长久","用强权及军事手段解决问题，只会使问题越来越多","美国穷兵赎武，使其成为全球最大的动乱输出国和人道主义灾难制造者"],"a":"ABCD"}]},{"id":"cards","title":"第四章资源 · 三组材料卡.docx","short":"课堂材料卡","items":[{"n":"1","type":"材料卡","q":"党和人民关系的“密码”","context":"材料卡①（革命年代·半条被子）：1934年11月，红军长征经过湖南汝城县沙洲瑶族村。三名女红军借宿在村民徐解秀家里。那时候穷，徐家连一床完整的被子都没有，晚上盖的是一件旧蓑衣、一条破棉絮。三名女红军临走的时候，把自己仅有的一床被子，剪成两半，留下了半条。徐解秀捧着那半条被子，说了一句话。这句话她念叨了一辈子：什么是共产党？共产党就是自己有一条被子，也要剪半条给老百姓的人。","group":"革命年代 · “半条被子”","a":"党与人民有盐同咸、无盐同淡，人民把党当作“自己的人”","proof":"doc","origin":"材料卡①，取原文开头和课堂活动表对应一行。"},{"n":"2","type":"材料卡","q":"党和人民关系的“密码”","context":"材料卡②（改革岁月·红手印）：1978年冬天，安徽凤阳小岗村，18户农民挤在一间破草屋里，就着一盏煤油灯，在一张纸上按下了红手印。纸上写的是：我们分田到户，每户户主签字盖章。如以后能干，每户保证完成每户全年上交的公粮，不再向国家伸手要钱要粮。如不成，我们干部坐牢杀头也甘心，大家社员也保证把我们的小孩养活到18岁。这是一份生死契约。为什么叫生死契约？因为当时\"包产到户\"是有政治风险的，弄不好要坐牢。这十八个人，是拿命在担保。","group":"改革岁月 · “红手印”大包干","a":"党尊重人民首创精神，人民与党同心同德","proof":"doc","origin":"材料卡②，取原文开头和课堂活动表对应一行。"},{"n":"3","type":"材料卡","q":"党和人民关系的“密码”","context":"材料卡③（新时代·“悬崖村”）：四川凉山昭觉县，有一个村子叫阿土列尔村，因为进村要爬悬崖，人们叫它\"悬崖村\"。村子在海拔一千四五百米的山上，村民进出要攀爬落差约800米的藤梯。孩子上学要爬一个多小时，手脚并用。这些年，有过孩子从藤梯上掉下去。","group":"新时代 · “悬崖村”钢梯与搬迁","a":"党把最困难群众的冷暖放在心上，人民铁了心跟党走","proof":"doc","origin":"材料卡③，取原文开头和课堂活动表对应一行。"}],"extra":true}],"rounds":[{"title":"期中 · 单选","items":["w3:1","w3:2","w3:3","w3:4","w3:5","w3:6","w3:7","w3:8","w3:9","w3:10"]},{"title":"作业 · 多选","items":["w1:2","w1:3","w1:4","w1:5","w1:6","w1:7","w1:8","w1:9","w1:10","w1:1"]},{"title":"作业 · 判断","items":["w1:26","w1:27","w1:28","w1:29","w1:30","w1:31","w1:32","w1:33","w1:34","w1:35","w1:36","w1:37","w1:38","w1:39","w1:40","w1:41","w1:42","w1:43","w1:44","w1:45"]},{"title":"作业 · 原空","items":["w1:11","w1:12","w1:13","w1:14","w1:15","w1:16","w1:17","w1:18","w1:19","w1:21","w1:22","w1:23","w1:24","w1:25","w2:43"]},{"title":"期中其余单选","items":["w3:11","w3:12","w3:13","w3:14","w3:15","w3:16","w3:17","w3:18","w3:19","w3:20","w3:21","w3:22","w3:23","w3:24","w3:25","w3:26","w3:27","w3:28","w3:29","w3:30","w3:31","w3:32","w3:33","w3:34","w3:35","w3:36","w3:37","w3:38","w3:39","w3:40","w3:41","w3:42","w3:43","w3:44","w3:45","w3:46","w3:47","w3:48","w3:49","w3:50","w3:51","w3:52","w3:53","w3:54","w3:55","w3:56","w3:57","w3:58","w3:59","w3:60","w3:61","w3:62","w3:63","w3:64","w3:65","w3:66","w3:67","w3:68","w3:69","w3:70","w3:71","w3:72"]},{"title":"专题一测验","items":["c1:1","c1:2","c1:3","c1:4","c1:5","c1:6","c1:7","c1:8","c1:9","c1:10","c1:11","c1:12","c1:13","c1:14","c1:15","c1:16","c1:17","c1:18","c1:19","c1:20","c1:21","c1:22","c1:23","c1:24","c1:25","c1:26","c1:27","c1:28","c1:29","c1:30","c1:31","c1:32","c1:33","c1:34","c1:35","c1:36"]},{"title":"专题二测验","items":["c2:1","c2:2","c2:3","c2:4","c2:5","c2:6","c2:7","c2:8","c2:9","c2:10","c2:11","c2:12","c2:13","c2:14","c2:15","c2:16","c2:17","c2:18","c2:19","c2:20","c2:21","c2:22","c2:23","c2:24","c2:25","c2:26","c2:27","c2:28","c2:29","c2:30","c2:31","c2:32","c2:33","c2:34","c2:35","c2:36","c2:37","c2:38","c2:39","c2:40","c2:41","c2:42","c2:43","c2:44","c2:45","c2:46","c2:47","c2:48","c2:49","c2:50","c2:51","c2:52","c2:53","c2:54","c2:55","c2:56"]},{"title":"专题四测验","items":["c3:1","c3:2","c3:3","c3:4","c3:5","c3:6","c3:7","c3:8","c3:9","c3:10","c3:11","c3:12","c3:13","c3:14","c3:15","c3:16","c3:17","c3:18","c3:19","c3:20","c3:21"]},{"title":"专题五测验","items":["c4:1","c4:2","c4:3","c4:4","c4:5","c4:6","c4:7","c4:8","c4:9","c4:10","c4:11","c4:12","c4:13"]},{"title":"专题六测验","items":["c5:1","c5:2","c5:3","c5:4","c5:5","c5:6","c5:7","c5:8","c5:9","c5:10","c5:11","c5:12","c5:13","c5:14","c5:15","c5:16","c5:17","c5:18","c5:19","c5:20","c5:21","c5:22","c5:23","c5:24","c5:25","c5:26","c5:27","c5:28","c5:29","c5:30","c5:31","c5:32","c5:33","c5:34","c5:35","c5:36","c5:37","c5:38","c5:39","c5:40","c5:41","c5:42","c5:43","c5:44","c5:45","c5:46","c5:47","c5:48","c5:49","c5:50","c5:51","c5:52","c5:53","c5:54","c5:55","c5:56","c5:57","c5:58","c5:59","c5:60","c5:61","c5:62","c5:63"]},{"title":"第四章 · 材料卡","items":["cards:1","cards:2","cards:3"],"extra":true}]}</script>
+<script id="rapid-app">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const el = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  function button(label, fn, cls) {
+    const b = el('button', label, cls);
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    return b;
+  }
+  function show(node, text) {
+    node.hidden = !text;
+    node.textContent = text || '';
+  }
+  const evidence = {
+    key: '学习通标准答案', mark: '学习通满分或正确批阅', match: '同题批阅核对',
+    doc: '学习通资料附答', slide: '课件原标', dispute: '原标有疑点',
+    ref: '参考答案', guide: '参考要点', hold: '暂无唯一答案'
+  };
+  const labels = {right: '独立答对', assisted: '提示后答对', look: '看过答案', wrong: '待回练', read: '看过依据'};
+  const canGrade = q => Boolean(q.o && q.a && ['key','mark','match','doc','slide'].includes(q.proof));
+  const keyOf = q => q.same || q.id;
+  const origin = q => q.paper.title + ' · ' + (/章|^P/.test(q.n) ? q.n : '第 ' + q.n + ' 题');
+  const short = q => q.paper.short + ' · ' + q.n;
+  const bank = new Map(), cousins = new Map(), tracks = new Map(), steps = new Map();
+  const types = {single:'单选', multi:'多选', fill:'填空', judge:'判断'};
+  const typeLinks = document.querySelectorAll('.desk-segment [data-track]');
+  let data, initial;
+  function indexData() {
+    data = JSON.parse($('rapid-data').textContent);
+    if (!data || data.course !== document.body.dataset.course || !data.rounds.length) throw Error();
+    for (const p of data.papers) {
+      const list = [];
+      for (const row of p.items) {
+        const id = p.id + ':' + row.n;
+        if (!p.id || !row.n || !row.q || !Object.hasOwn(evidence, row.proof) || bank.has(id)) throw Error();
+        const q = {...row, id, paper:p};
+        if (!q.a && q.proof !== 'dispute') q.proof = 'hold';
+        if (q.o && (!Array.isArray(q.o) || q.o.length < 2 || q.o.length > 5 ||
+          q.o.some(v => !v) || (q.a && (!/^[A-E]+$/.test(q.a) ||
+          [...q.a].some(c => !q.o[c.charCodeAt(0)-65]) ||
+          [...new Set(q.a)].sort().join('') !== q.a || (q.type === '多选') !== (q.a.length > 1))))) throw Error();
+        bank.set(id, q);
+        if (!cousins.has(keyOf(q))) cousins.set(keyOf(q), []);
+        cousins.get(keyOf(q)).push(q);
+        list.push(id);
+      }
+      tracks.set('paper/' + p.id, list);
+    }
+    for (const id of cousins.keys()) if (!bank.has(id)) throw Error();
+    const order = [];
+    for (const r of data.rounds) {
+      r.items.forEach((id, index) => {
+        if (!bank.has(id) || steps.has(id)) throw Error();
+        steps.set(id, {round:r, index});
+        order.push(id);
+      });
+    }
+    if (new Set(order.map(id => keyOf(bank.get(id)))).size !== cousins.size || order.length !== cousins.size) throw Error();
+    tracks.set('plan', order);
+    if (data.course === 'xigai') {
+      for (const [name,type] of Object.entries(types)) {
+        const ids = order.filter(id => bank.get(id).type === type && !bank.get(id).paper.extra);
+        if (ids.length) tracks.set(name,ids);
+      }
+    }
+    const slides = [...bank.keys()].filter(id => id.startsWith('ppt'));
+    if (slides.length) tracks.set('slides',slides);
+    if (data.course === 'psych') {
+      // The transcript guides topic order only. All prompts come from the exam and teacher files.
+      const focus = data.rounds.filter(r => r.focus).flatMap(r => r.items);
+      tracks.set('class',focus);
+    }
+    initial = order[0];
+  }
+  try { indexData(); }
+  catch {
+    $('error').hidden = false;
+    ['pick','auto','read','wrong','marked'].forEach(id => $(id).disabled = true);
+    return;
+  }
+
+  const storeKey = 'study-desk:rapid:' + data.course + ':1';
+  const originalCount = data.rounds.filter(r => !r.extra).reduce((n,r) => n+r.items.length,0);
+  const occurrences = data.papers.filter(p => !p.extra).reduce((n,p) => n+p.items.length,0);
+  $('plan-note').textContent = data.note;
+  $('inventory').textContent = data.date + ' 核对。' + data.summary + ' 速刷按题干和选项合并重复题。选卷可回到原题顺序。';
+  $('coverage').textContent = occurrences + ' 题次 · 去重 ' + originalCount + ' 题';
+  for (const [label,href] of data.links) {
+    const link = el('a',label);
+    link.href = href;
+    $('links').append(link);
+  }
+
+  // Persist IDs and outcome types only. Drafts and selected letters live in this tab.
+  let track = 'plan', list = [], pos = 0, current = null, timer = 0;
+  const cursors = new Map(), records = new Map(), wrong = new Map(), marked = new Map(), drafts = new Map();
+  function recordIds(map, ids) {
+    if (!Array.isArray(ids)) return;
+    for (const id of ids) {
+      const q = bank.get(id);
+      if (q && (map !== wrong || canGrade(q))) map.set(keyOf(q), id);
+    }
+  }
+  function load() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); }
+    catch { $('storage').hidden = false; }
+    if (!saved || typeof saved !== 'object') return;
+    for (const [id, state] of Object.entries(saved.records || {})) {
+      if (bank.has(id) && Object.hasOwn(labels, state) && keyOf(bank.get(id)) === id) records.set(id,state);
+    }
+    recordIds(wrong, saved.wrong);
+    recordIds(marked, saved.marked);
+    if (typeof saved.track === 'string') track = saved.track;
+    for (const [name,id] of Object.entries(saved.cursors || {})) {
+      if (bank.has(id)) cursors.set(name,id);
+    }
+    $('auto').checked = saved.auto === true;
+  }
+  function save() {
+    if (current) cursors.set(track,current.id);
+    try {
+      localStorage.setItem(storeKey,JSON.stringify({
+        track, cursors:Object.fromEntries(cursors), records:Object.fromEntries(records),
+        wrong:[...wrong.values()], marked:[...marked.values()], auto:$('auto').checked
+      }));
+    } catch { $('storage').hidden = false; }
+  }
+  function refreshCounters() {
+    $('wrong').textContent = '错题回练 ' + wrong.size;
+    $('wrong').disabled = !wrong.size;
+    $('marked').textContent = '已标记 ' + marked.size;
+    $('marked').disabled = !marked.size;
+    $('back').hidden = track === 'plan';
+    $('focus-set').hidden = !(track === 'plan' || track === 'fill') || !current;
+    $('record').textContent = current ? labels[records.get(keyOf(current))] || '' : '';
+    if (!current) return;
+    const active = marked.has(keyOf(current));
+    $('star').setAttribute('aria-pressed',String(active));
+    $('star').querySelector('span').textContent = active ? '已标记' : '标记';
+  }
+  function cancel() { clearTimeout(timer); }
+  function queue(name) {
+    if (name === 'wrong') return [...wrong.values()];
+    if (name === 'marked') return [...marked.values()];
+    if (name === 'unseen') return tracks.get('plan').filter(id => !records.has(keyOf(bank.get(id))));
+    return tracks.get(name) || [];
+  }
+  function openTrack(name, id, focus = true) {
+    const items = queue(name);
+    track = items.length ? name : 'plan';
+    list = items.length ? items : tracks.get(track);
+    for (const link of typeLinks) {
+      if (link.dataset.track === track) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    if (track === 'wrong') {
+      for (const value of list) drafts.delete(value);
+    }
+    const start = list.indexOf(id || cursors.get(track));
+    if ($('picker').open) $('picker').close();
+    move(Math.max(0,start), focus);
+  }
+  function titleHere() {
+    if (track === 'plan') return steps.get(current.id).round.title;
+    if (Object.hasOwn(types,track)) return '全部' + types[track];
+    return ({wrong:'错题回练', marked:'已标记', unseen:'尚未核对', class:'课堂题型', slides:'课件原题'})[track] || current.paper.short;
+  }
+  function getDraft() {
+    if (!drafts.has(current.id)) drafts.set(current.id, {
+      choices:'', text:'', helped:false, status:'', diff:''
+    });
+    return drafts.get(current.id);
+  }
+  function focusQuestion(focus) {
+    if (!focus) return;
+    (current ? $('stem') : $('finish-title')).focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  function move(index, focus = true) {
+    cancel();
+    if (index < 0 || index > list.length) return;
+    if (index === list.length) return finish();
+    pos = index;
+    current = bank.get(list[pos]);
+    const q = current;
+    const group = track === 'plan' ? steps.get(q.id) : null;
+    $('round').textContent = titleHere();
+    $('position').textContent = (group ? group.index + 1 : pos + 1) + ' / ' + (group ? group.round.items.length : list.length);
+    $('finish').hidden = true;
+    $('question').hidden = false;
+    $('source').hidden = false;
+    $('source').open = false;
+    $('kind').textContent = q.type;
+    $('number').textContent = q.n.includes('章') ? q.n : (q.paper.id === 'exam' ? '期中' : q.paper.short) +
+      (/^P/.test(q.n) ? ' · ' + q.n : ' · 第 ' + q.n + ' 题');
+    const extra = cousins.get(keyOf(q));
+    show($('proof'), q.proof === 'dispute' ? '原标有疑点 · 自核' : !q.a ? '待核 · 不判分' :
+      !canGrade(q) ? '自核' : extra.length>1 ? extra.length + ' 处出现' : '');
+    $('passage').hidden = !q.context;
+    $('case-title').textContent = q.context ? q.group : '';
+    $('context').textContent = q.context || '';
+    $('stem').textContent = q.q;
+    $('choices').replaceChildren();
+    for (const [j, value] of (q.o || []).entries()) {
+      const letter = String.fromCharCode(j+65);
+      const b = button('', () => select(letter),'flow-opt');
+      b.dataset.letter = letter;
+      b.append(el('span',letter,'flow-opt-key'),el('span',value));
+      $('choices').append(b);
+    }
+    $('draft-row').hidden = Boolean(q.o);
+    $('draft').value = getDraft().text;
+    $('prev').disabled = pos === 0;
+    $('next').textContent = pos+1 === list.length ? '看小结' :
+      group && group.index+1 === group.round.items.length ? '下一组' : '下一题';
+    $('origin').textContent = evidence[q.proof];
+    $('evidence').textContent = '学习通 · ' + origin(q) + '。' + ({
+      key:'取原卷公布的标准答案。', mark:'取平台批为正确或给满分的选项或填空。',
+      match:'同题逐项对照，选项按本卷顺序显示。', doc:'按资料随题附答核对。',
+      slide:'取本页练习的原标答案。', dispute:'原标与正文或题意有出入，可点“看依据”对照，不计对错。',
+      ref:'仅提供参考，平台未显示本题标准答案。', guide:'原件未附答案，按引用资料自核。',
+      hold:'现有依据不足，暂不计对错。'
+    })[q.proof];
+    $('twins').replaceChildren();
+    for (const twin of extra) if (twin.id !== q.id) {
+      $('twins').append(button('同题 · ' + short(twin), () => openTrack('paper/'+twin.paper.id,twin.id)));
+    }
+    if ($('read').checked && !getDraft().status) reveal(false);
+    else update();
+    focusQuestion(focus);
+  }
+  function update(announce = false) {
+    const q = current, d = getDraft();
+    const right = d.status === 'ok', miss = d.status === 'miss', shown = right || d.status === 'shown';
+    for (const b of $('choices').children) {
+      const c = b.dataset.letter, chosen = d.choices.includes(c);
+      b.setAttribute('aria-disabled', String(shown));
+      b.setAttribute('aria-pressed',String(chosen));
+      b.classList.toggle('is-picked',!shown && chosen);
+      b.classList.toggle('is-correct',shown && canGrade(q) && Boolean(q.a?.includes(c)));
+      b.classList.toggle('is-miss',miss && c === d.diff && chosen);
+    }
+    $('reveal').textContent = shown ? '再试' : q.a && q.proof !== 'dispute' ? '看答案' : '看依据';
+    $('check').hidden = shown || q.type !== '多选' || !canGrade(q);
+    $('check').disabled = !d.choices;
+    $('feedback').hidden = !d.status;
+    $('feedback').className = 'flow-explain ' + (right ? 'is-ok' : miss ? 'is-miss' : 'is-note');
+    let verdict = '';
+    if (right) verdict = d.helped ? '这次选对了' : '答对了';
+    else if (miss) {
+      const picked = d.choices.includes(d.diff);
+      verdict = q.type === '多选' ? (picked ? d.diff + ' 多选了，再试一次。' : '少选了 ' + d.diff + '，补上再核对。')
+        : d.diff + ' 不符合题意，换一个试试。';
+    } else if (shown) verdict = q.proof === 'dispute' ? (q.a ? '按正文核对 · 仅供参考' : '原标有疑点 · 不判分') :
+      q.a ? evidence[q.proof] : '暂不判分';
+    $('verdict').textContent = verdict;
+    const solution = !q.a ? '' : !q.o ? q.a :
+      [...q.a].map(c => c+'  '+q.o[c.charCodeAt(0)-65]).join('\n');
+    show($('answer'), shown && solution ? solution : '');
+    show($('explanation'), shown ? [q.note,q.origin].filter(Boolean).join(' ') : '');
+    const link = $('reference');
+    link.hidden = !(shown && q.link);
+    link.removeAttribute('href');
+    if (!link.hidden) {
+      link.textContent = q.link[0] + ' ↗';
+      link.href = q.link[1];
+    }
+    refreshCounters();
+    save();
+    if (announce && d.status) {
+      const dock = document.querySelector('.flow-dock');
+      const box = dock.getBoundingClientRect();
+      if (box.bottom > innerHeight - 8) {
+        const long = box.bottom - $('feedback').getBoundingClientRect().top > innerHeight - 154;
+        if (long) $('feedback').scrollIntoView({block:'start',behavior:'instant'});
+        else dock.scrollIntoView({block:'end',behavior:'instant'});
+      }
+    }
+  }
+  function select(letter) {
+    if (!current?.o || !current.o[letter.charCodeAt(0)-65]) return;
+    const d = getDraft();
+    if (d.status === 'ok' || d.status === 'shown') return;
+    d.status = '';
+    if (current.type === '多选') {
+      d.choices = d.choices.includes(letter) ? d.choices.replace(letter,'') : [...d.choices,letter].sort().join('');
+      update();
+    } else {
+      d.choices = letter;
+      if (canGrade(current)) compare();
+      else reveal();
+    }
+  }
+  function compare() {
+    if (!current || !canGrade(current)) return;
+    const d = getDraft(), q = current;
+    if (!d.choices || d.status) return;
+    d.diff = [...d.choices].find(c => !q.a.includes(c)) || [...q.a].find(c => !d.choices.includes(c));
+    if (d.diff) {
+      d.status = 'miss';
+      d.helped = true;
+      wrong.set(keyOf(q),q.id);
+      records.set(keyOf(q),'wrong');
+    } else {
+      d.status = 'ok';
+      if (!d.helped) wrong.delete(keyOf(q));
+      records.set(keyOf(q), d.helped ? 'assisted' : 'right');
+    }
+    update(true);
+    if (!d.diff && $('auto').checked && !$('read').checked && pos+1 < list.length) {
+      timer = setTimeout(() => {
+        if (!document.hidden && !$('picker').open && $('preferences').hidden && current === q) move(pos+1);
+      }, 880);
+    }
+  }
+  function reveal(announce = true) {
+    cancel();
+    if (!current) return;
+    const d = getDraft(), key = keyOf(current);
+    d.status = 'shown';
+    d.helped = true;
+    if (!records.has(key)) records.set(key,current.a ? 'look' : 'read');
+    update(announce);
+  }
+  function revealOrReset() {
+    if (!current) return;
+    cancel();
+    const d = getDraft();
+    if (d.status === 'ok' || d.status === 'shown') {
+      $('read').checked = false;
+      d.status = d.diff = d.choices = '';
+      d.helped = true;
+      update();
+      if (current.o) $('choices').firstElementChild.focus();
+      else $('draft').focus();
+    } else reveal();
+  }
+  function finish() {
+    cancel();
+    const ids = [...new Set(list.map(id => keyOf(bank.get(id))))];
+    const count = name => ids.filter(k => records.get(k) === name).length;
+    const pending = ids.filter(k => !records.has(k)).length;
+    current = null;
+    $('question').hidden = $('source').hidden = true;
+    $('finish').hidden = false;
+    $('round').textContent = '本次范围';
+    $('position').textContent = ids.length + ' 道不同题';
+    $('finish-title').textContent = track === 'plan' ? '已到最后一题，现有材料到这里。' : '这组已到末题。';
+    $('finish-detail').textContent = '最近记录中，独立答对 ' + count('right') + ' 题，提示后答对 ' + count('assisted') +
+      ' 题，答错 ' + count('wrong') + ' 题，查看答案或依据 ' + (count('look')+count('read')) +
+      ' 题，尚未核对 ' + pending + ' 题。';
+    const area = $('finish-actions');
+    area.replaceChildren();
+    if (wrong.size) area.append(button('回练错题 ' + wrong.size,() => openTrack('wrong', [...wrong.values()][0])));
+    const rest = queue('unseen');
+    if (rest.length) area.append(button('接着做未核对题',() => openTrack('unseen',rest[0])));
+    if (track !== 'plan') area.append(button('回到速刷',() => openTrack('plan')));
+    area.append(button('从头再练本组',() => {
+      const first = list[0];
+      for (const id of list) drafts.delete(id);
+      openTrack(track,first);
+    }));
+    area.append(button('返回末题',() => move(list.length-1)));
+    refreshCounters();
+    focusQuestion(true);
+  }
+
+  const picker = $('picker');
+  const tabs = {plan:'速刷顺序', papers:'按原卷', sheet:'答题卡', find:'搜原题'};
+  const flatten = text => text.normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'').toLowerCase();
+  let searchText = '';
+  const searchable = new Map();
+  function findQuestion(menu) {
+    const field = el('input');
+    field.type = 'search';
+    field.id = 'find-question';
+    field.autocomplete = 'off';
+    field.setAttribute('aria-label','搜索题干、选项或出处');
+    field.placeholder = '输入题干、选项或出处的关键词';
+    const status = el('p');
+    status.setAttribute('role','status');
+    const results = el('div');
+    menu.append(field,status,results);
+    if (!searchable.size) for (const [id,q] of bank) {
+      searchable.set(id,flatten([q.q,...(q.o || []),q.context || '',origin(q)].join(' ')));
+    }
+    function search() {
+      searchText = field.value;
+      const keys = searchText.split(/\s+/).map(flatten).filter(Boolean);
+      const hits = keys.length ? [...searchable].filter(([,text]) => keys.every(k => text.includes(k))) : [];
+      status.textContent = !keys.length ? '可用空格组合关键词。搜索只在本页进行。' : hits.length ?
+        '找到 ' + hits.length + ' 个题次，点题干回到原卷。' : '没有找到，试试更短的关键词。';
+      results.replaceChildren();
+      for (const [id] of hits) {
+        const q = bank.get(id);
+        const b = button('',() => openTrack('paper/'+q.paper.id,id),'menu-line hit');
+        b.append(el('small',short(q)),el('span',q.q.length > 90 ? q.q.slice(0,90)+'…' : q.q));
+        results.append(b);
+      }
+    }
+    field.value = searchText;
+    field.oninput = search;
+    search();
+    field.focus();
+  }
+  function menuView(view) {
+    for (const b of $('tabs').children) b.setAttribute('aria-pressed',String(b.dataset.view === view));
+    const menu = $('menu');
+    menu.replaceChildren();
+    const row = (label,total,action,active) => {
+      const b = button('',action,'menu-line');
+      b.append(el('span',label),el('small',total+' 题'));
+      if (active) b.setAttribute('aria-current','true');
+      menu.append(b);
+    };
+    if (view === 'find') findQuestion(menu);
+    else if (view === 'sheet') {
+      menu.append(el('p','按当前练习顺序跳题。空白表示尚未核对。'));
+      const groups = track === 'plan' ? data.rounds : [{items:list, title:'本组'}];
+      let i = 0;
+      for (const g of groups) {
+        const grid = el('div',undefined,'sheet');
+        for (const [local,id] of g.items.entries()) {
+          const index = i++, q = bank.get(id), family = keyOf(q);
+          const b = button(String(local+1),() => { picker.close(); move(index); });
+          b.title = short(q);
+          if (current?.id === id) b.setAttribute('aria-current','true');
+          const status = wrong.has(family) ? 'wrong' : records.get(family);
+          if (status) {
+            b.dataset.state = status;
+            b.append(el('small',({right:'答对',assisted:'提示',look:'已看',wrong:'待练',read:'已读'})[status]));
+          }
+          b.setAttribute('aria-label', short(q) + ' ' + (labels[status] || '未核对'));
+          grid.append(b);
+        }
+        menu.append(el('h3',g.title), grid);
+      }
+    } else if (view === 'papers') {
+      menu.append(el('p','按原顺序练习。重复题共享标记与错题记录，选项保留各卷顺序。'));
+      for (const extra of [false,true]) {
+        menu.append(el('h3', extra ? '教师资料' : '学习通原卷'));
+        for (const p of data.papers.filter(p => Boolean(p.extra) === extra)) {
+          const name = 'paper/'+p.id;
+          row(p.title,p.items.length,() => openTrack(name),track === name);
+        }
+      }
+    } else {
+      menu.append(el('p',data.note));
+      if (track !== 'plan') menu.append(button('回到上次的速刷位置', () => openTrack('plan'),'menu-line'));
+      if (tracks.has('class')) row('课堂题型 · 四种都练',tracks.get('class').length, () => openTrack('class'),track === 'class');
+      if (tracks.has('slides')) row('全部课件练习',tracks.get('slides').length, () => openTrack('slides'),track === 'slides');
+      if (tracks.has('single')) {
+        menu.append(el('h3','按题型 · 含专题测验'));
+        for (const [key,label] of Object.entries(types)) {
+          if (tracks.has(key)) row(label,tracks.get(key).length,() => openTrack(key),track === key);
+        }
+      }
+      for (const extra of [false,true]) {
+        menu.append(el('h3',extra ? '教师资料' : '学习通 · 去重 ' + originalCount + ' 题'));
+        for (const g of data.rounds.filter(g => Boolean(g.extra) === extra)) {
+          row(g.title,g.items.length,() => openTrack('plan',g.items[0]),track === 'plan' && g.items.includes(current?.id));
+        }
+      }
+    }
+    picker.scrollTop = 0;
+    if (view === 'sheet') menu.querySelector('[aria-current=true]')?.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  for (const [name,label] of Object.entries(tabs)) {
+    const b = button(label, () => menuView(name));
+    b.dataset.view = name;
+    $('tabs').append(b);
+  }
+  $('pick').onclick = () => { cancel(); menuView('plan'); picker.showModal(); };
+  $('close').onclick = () => picker.close();
+  picker.onclick = event => {
+    if (event.target !== picker) return;
+    const box = picker.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) picker.close();
+  };
+  $('star').onclick = () => {
+    cancel();
+    if (!current) return;
+    const key = keyOf(current);
+    if (marked.has(key)) marked.delete(key);
+    else marked.set(key,current.id);
+    refreshCounters();
+    save();
+  };
+  $('draft').oninput = () => { if (current) getDraft().text = $('draft').value; };
+  $('prev').onclick = () => move(pos-1);
+  $('next').onclick = () => move(pos+1);
+  $('check').onclick = compare;
+  $('reveal').onclick = revealOrReset;
+  $('wrong').onclick = () => openTrack('wrong');
+  $('marked').onclick = () => openTrack('marked');
+  $('back').onclick = () => openTrack('plan');
+  $('focus-set').textContent = ({psych:'课堂题型',premed:'课件原题',xigai:'标注填空'})[data.course];
+  $('focus-set').onclick = () => {
+    if (data.course === 'xigai') location.href = './quiz.html#fill';
+    else openTrack(data.course === 'psych' ? 'class' : 'slides');
+  };
+  $('auto').onchange = () => { cancel(); save(); };
+  $('read').onchange = () => {
+    cancel();
+    if (current && $('read').checked) reveal(false);
+  };
+  document.addEventListener('visibilitychange',cancel);
+  document.addEventListener('pointerdown',cancel,true);
+  window.addEventListener('keydown',e => {
+    if (!current || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || picker.open ||
+        !$('preferences').hidden || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); move(pos + (e.key === 'ArrowLeft' ? -1 : 1));
+    } else if (/^[a-e]$/i.test(e.key)) {
+      e.preventDefault(); select(e.key.toUpperCase());
+    } else if (e.key === 'Enter' && !e.target.closest('a,button,summary')) {
+      e.preventDefault();
+      const d = getDraft();
+      if (['ok','shown'].includes(d.status)) move(pos+1);
+      else if (!$('check').hidden && d.choices && !d.status) compare();
+      else reveal();
+    }
+  });
+  for (const link of typeLinks) {
+    link.addEventListener('click',event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openTrack(link.dataset.track);
+    });
+  }
+  load();
+  const requested = new URLSearchParams(location.search);
+  const paper = 'paper/' + requested.get('paper');
+  const target = tracks.has(paper) ? paper : requested.get('set');
+  if (tracks.has(target)) {
+    track = target;
+    const id = requested.get('paper') + ':' + requested.get('n');
+    if (tracks.has(paper) && tracks.get(paper).includes(id)) cursors.set(paper,id);
+    // Persist the selected source locally. Reloading should resume at the new question.
+    try { history.replaceState(null,'',location.pathname); } catch {}
+  }
+  openTrack(track,null,false);
+  const remembered = cursors.get('plan');
+  if (!remembered || !steps.has(remembered)) cursors.set('plan',initial);
+})();
+</script>
+</body>
+</html>

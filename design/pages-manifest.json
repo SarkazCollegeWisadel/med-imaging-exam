@@ -9,13 +9,13 @@
   "subject_navigation": [
     {
       "subject": "医学心理学",
-      "primary": [["总览", "psych/index.html"], ["自测卡", "psych/final.html"], ["刷题", "psych/practice.html"]],
-      "secondary": [["名词与案例", "psych/terms.html"], ["详细考纲对照", "psych/guide.html"]]
+      "primary": [["总览", "psych/index.html"], ["自测卡", "psych/final.html"], ["原题速刷", "psych/rapid.html"]],
+      "secondary": [["章节与执医练习", "psych/practice.html"], ["名词与案例", "psych/terms.html"], ["详细考纲对照", "psych/guide.html"]]
     },
     {
       "subject": "预防医学",
-      "primary": [["学习指南", "premed/index.html"], ["自测卡", "premed/final.html"], ["题目抽查", "premed/quiz.html"]],
-      "secondary": [["环境相关疾病自测", "premed/environment.html"]]
+      "primary": [["学习指南", "premed/index.html"], ["自测卡", "premed/final.html"], ["原题速刷", "premed/rapid.html"]],
+      "secondary": [["77 题作业抽查", "premed/quiz.html"], ["环境相关疾病自测", "premed/environment.html"]]
     },
     {
       "subject": "口腔组织病理学",
@@ -35,6 +35,42 @@
     }
   ],
   "med_imaging_exam": [
+    {
+      "path": "xigai/rapid.html",
+      "pageId": "xigai-rapid",
+      "subject": "习概",
+      "title": "习概 · 原题速刷",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["单选", "./rapid.html?set=single"], ["多选", "./rapid.html?set=multi"], ["填空", "./rapid.html?set=fill"], ["论述", "./quiz.html#essay"]],
+      "v3_migrated": true
+    },
+    {
+      "path": "psych/rapid.html",
+      "pageId": "psych-rapid",
+      "subject": "医学心理学",
+      "title": "医学心理学 · 原题速刷",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["原题速刷", null]],
+      "v3_migrated": true
+    },
+    {
+      "path": "premed/rapid.html",
+      "pageId": "premed-rapid",
+      "subject": "预防医学",
+      "title": "预防医学 · 原题速刷",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "./final.html"], ["原题速刷", null]],
+      "v3_migrated": true
+    },
     {
       "path": "xigai/quiz.html",
       "pageId": "xigai-quiz",
@@ -68,7 +104,7 @@
       "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "#practice"], ["刷题", "./practice.html"]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "#practice"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -80,7 +116,7 @@
       "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "#practice"], ["题目抽查", "./quiz.html"]],
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "#practice"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -295,7 +331,7 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", null], ["自测卡", "./final.html"], ["刷题", "./practice.html"]],
+      "segmentedPeers": [["总览", null], ["自测卡", "./final.html"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -307,7 +343,7 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["刷题", null]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -319,7 +355,7 @@
       "kind": "recall",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["刷题", "./practice.html"]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -331,7 +367,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "其他专项与本机工具",
-      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["刷题", "./practice.html"]],
+      "segmentedPeers": [["总览", "./index.html"], ["自测卡", "./final.html"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -491,7 +527,7 @@
       "kind": "guide",
       "status": "latest",
       "archiveJar": null,
-      "segmentedPeers": [["学习指南", null], ["自测卡", "./final.html"], ["题目抽查", "./quiz.html"]],
+      "segmentedPeers": [["学习指南", null], ["自测卡", "./final.html"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -503,7 +539,7 @@
       "kind": "quiz",
       "status": "verified",
       "archiveJar": null,
-      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "./final.html"], ["题目抽查", null]],
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "./final.html"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     },
     {
@@ -515,7 +551,7 @@
       "kind": "guide",
       "status": "legacy",
       "archiveJar": "其他专项与本机工具",
-      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "./final.html"], ["题目抽查", "./quiz.html"]],
+      "segmentedPeers": [["学习指南", "./index.html"], ["自测卡", "./final.html"], ["原题速刷", "./rapid.html"]],
       "v3_migrated": true
     }
   ],

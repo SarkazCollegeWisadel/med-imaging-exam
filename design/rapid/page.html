@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>{{subject}} · 原题速刷</title>
+<style id="rapid-style">
+{{style}}
+</style>
+</head>
+<body class="study-page rapid" data-course="{{course}}" data-desk-subject="{{subject}}" data-desk-title="原题速刷" data-desk-kind="quiz">
+<header class="desk-topbar" role="banner">
+  <div class="desk-topbar-inner">
+    <div class="desk-topbar-left">
+      <a class="desk-back" href="../learn/index.html"><span aria-hidden="true">‹</span>总入口</a>
+      <span class="desk-brand-title">{{subject}}</span>
+    </div>
+    <div class="desk-topbar-center">
+      <nav class="desk-segment" aria-label="{{subject}}学习页">{{segments}}</nav>
+    </div>
+    <div class="desk-topbar-right">
+      <button type="button" class="desk-icon-btn" data-desk-theme-toggle aria-label="切换外观">☾</button>
+      <button type="button" class="desk-icon-btn" data-desk-menu-toggle aria-expanded="false" aria-controls="preferences" aria-label="更多设置">⋯</button>
+      <div class="desk-popover" id="preferences" data-desk-popover hidden>
+        <div class="desk-popover-group">
+          <div class="desk-segment" role="group" aria-label="外观">
+            <button data-desk-theme-choice="system">跟随</button>
+            <button data-desk-theme-choice="light">暖纸</button>
+            <button data-desk-theme-choice="dark">暖炭</button>
+          </div>
+        </div>
+        <div class="desk-popover-group">
+          <label><input type="checkbox" data-flow-auto-advance id="auto"> 答对后自动下一题</label>
+          <label><input type="checkbox" id="read"> 本次直接看答案</label>
+        </div>
+        <small>用 A–E 选择，回车核对，左右键翻题。进度只保存在当前浏览器，文字草稿只留在本页。</small>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="rapid-main">
+  <div class="flow-meta-bar">
+    <div class="place"><span id="round"></span><span class="flow-counter" id="position"></span></div>
+    <button id="pick" class="flow-filter-chip" aria-haspopup="dialog" aria-controls="picker">选卷与跳题 <span aria-hidden="true">⌄</span></button>
+  </div>
+  <p id="storage" role="status" hidden>浏览器暂时无法保存进度，当前页仍可练习。</p>
+  <noscript>请在浏览器中开启 JavaScript 后练习。</noscript>
+  <p id="error" hidden role="alert">题目数据不完整，已暂停判分。请返回总入口重新打开。</p>
+  <section id="question" class="flow-card" aria-labelledby="stem" hidden>
+    <div class="flow-card-top">
+      <div class="byline"><b id="kind"></b><span id="number"></span><span id="proof"></span></div>
+      <button id="star" class="text-btn" aria-pressed="false" aria-label="标记此题">
+        <svg width="15" height="18" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 2h12v16l-6-4-6 4z"/></svg>
+        <span>标记</span>
+      </button>
+    </div>
+    <div id="passage" hidden>
+      <p id="case-title"></p>
+      <p id="context"></p>
+    </div>
+    <h1 id="stem" class="flow-stem" aria-live="polite" tabindex="-1"></h1>
+    <div id="choices" class="flow-options" role="group" aria-labelledby="stem"></div>
+    <label id="draft-row" hidden>
+      <span>写几个关键词，或直接看答案</span>
+      <textarea id="draft" rows="2" aria-label="自核草稿" autocomplete="off" spellcheck="false"></textarea>
+    </label>
+    <div id="feedback" class="flow-explain" aria-live="polite" aria-atomic="true" hidden>
+      <strong id="verdict"></strong>
+      <p id="answer" hidden></p>
+      <p id="explanation" hidden></p>
+      <a id="reference" rel="noreferrer" hidden></a>
+    </div>
+    <div class="flow-dock" aria-label="本题操作" role="group">
+      <button id="prev" class="dock-btn">上一题</button>
+      <button id="reveal" class="dock-btn">看答案</button>
+      <button id="check" class="dock-btn" hidden>核对</button>
+      <button id="next" class="dock-btn is-primary">下一题</button>
+    </div>
+  </section>
+  <section class="flow-card" id="finish" hidden>
+    <h1 id="finish-title" tabindex="-1"></h1>
+    <p id="finish-detail"></p>
+    <div class="actions" id="finish-actions"></div>
+  </section>
+  <div class="review-strip">
+    <button id="wrong" class="text-btn"></button>
+    <button id="marked" class="text-btn"></button>
+    <button id="back" class="text-btn" hidden>回到速刷</button>
+    <button id="focus-set" class="text-btn" hidden></button>
+    <span id="record" role="status"></span>
+  </div>
+  <details id="source" class="desk-fold">
+    <summary>本题出处<span id="origin"></span></summary>
+    <div class="inside"><p id="evidence"></p><div id="twins" class="actions"></div></div>
+  </details>
+  <details id="about" class="desk-fold">
+    <summary>复习顺序与范围<span id="coverage"></span></summary>
+    <div class="inside">
+      <p id="plan-note"></p><p id="inventory"></p>
+      <div id="links" class="actions"></div>
+    </div>
+  </details>
+</main>
+<dialog id="picker" aria-labelledby="pick-title">
+  <header><h2 id="pick-title">选卷与跳题</h2><button id="close" class="text-btn" autofocus>关闭</button></header>
+  <div id="menu-body">
+    <div class="actions" id="tabs" role="group" aria-label="选择练习方式"></div>
+    <div id="menu"></div>
+  </div>
+</dialog>
+<script id="rapid-data" type="application/json">{{data}}</script>
+<script id="rapid-app">
+{{script}}
+</script>
+</body>
+</html>

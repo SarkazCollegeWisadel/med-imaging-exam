@@ -2,7 +2,9 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../finals/review.css"><link rel="stylesheet" href="../learn/transfer.css">
 <script defer src="../finals/review.js"></script><script defer src="../learn/transfer.js"></script>
-<title>医学心理学 · 学习台</title><style id="study-desk-theme">
+<title>医学心理学 · 学习台</title>
+<style>.study-page main a {color:var(--desk-accent-ink)}</style>
+<style id="study-desk-theme">
 /* ==========================================================================
    Study Desk Design System v3 · Claude Warm Paper × OLED Charcoal × Apple Fluidity
    Canonical source: med-imaging-exam/design/study-desk.css
@@ -1663,7 +1665,7 @@ body.study-page {
       <nav class="desk-segment" aria-label="学科内切换">
           <span aria-current="page">总览</span>
           <a href="./final.html">自测卡</a>
-          <a href="./practice.html">刷题</a>
+          <a href="./rapid.html">原题速刷</a>
         </nav>
     </div>
     <div class="desk-topbar-right">
@@ -1673,6 +1675,7 @@ body.study-page {
         <nav class="desk-popover-group desk-section-menu" aria-label="本学科其他页面">
           <span class="desk-popover-label">本学科其他页面</span>
           <div class="desk-popover-actions">
+            <a href="./practice.html">章节与执医练习</a>
             <a href="./terms.html">名词与案例</a>
             <a href="./guide.html">详细考纲对照</a>
           </div>
@@ -1697,12 +1700,16 @@ body.study-page {
 </header>
 
 <main class="desk"><header class="study-hero"><h1>医学心理学 · 总览</h1>
-<p class="sub">297 道题、49 条名词、20 个案例；重点先看核心两块。</p></header>
-
-<div class="note"><p><strong>医学心理学基础（含认知/情绪/意志/需要动机/人格）约占三分之一，心理治疗与心理咨询约占四分之一。这两块合计六成，是必须拿下的部分。</strong>心理应激与心身疾病排第三。心理评估题量中等但题型固定、答案唯一，性价比最高。医患关系与患者心理在执医卷里题少，在平台练习里反而不少——本校出题更可能跟平台走。</p></div>
+<p class="sub">先做期中卷（三）的 3 组共用备选，再接单选和章测。</p></header>
+<div class="flow-card">
+  <div class="tools"><a class="flow-filter-chip" href="./rapid.html">原题速刷 · 225 题</a><a class="flow-filter-chip" href="./rapid.html?paper=exam">按期中卷练</a></div>
+  <p>12 月 14 日课堂录音提到单选、共用备选、名词解释和案例。期中卷可用来熟悉难度。案例先找材料里的具体表现，再写判断和对应措施。</p>
+  <div class="tools"><a class="flow-filter-chip" href="./rapid.html?paper=b">43 组 B 型题</a><a class="flow-filter-chip" href="./rapid.html?paper=terms">49 条名词</a><a class="flow-filter-chip" href="./rapid.html?paper=cases">20 个案例</a></div>
+  <p>学习通另有 8 份第二版课件的 103 个练习小题。下表统计的是章节练习册和执医教辅，用来补漏。</p>
+</div>
 
 <details class="desk-fold" id="focus">
-<summary><span>题量分布统计表</span><span class="fold-sub">执医真题 124 题 + 平台章节 123 题</span></summary>
+<summary><span>资料题量</span><span class="fold-sub">执医 124 题 · 章节 123 题</span></summary>
 <div class="desk-fold-body">
 <h3>执医历年真题 124 题 · 按考纲单元</h3>
 <table><thead><tr><th>单元</th><th class="num">题数</th><th class="num">占比</th><th>分布</th></tr></thead><tbody>
@@ -1731,7 +1738,7 @@ body.study-page {
 </details>
 
 <details class="desk-fold" id="what">
-<summary><span>资料清单与题源说明</span><span class="fold-sub">学习指南、本地原件与 OCR 口径</span></summary>
+<summary><span>题源说明</span><span class="fold-sub">原件与识别说明</span></summary>
 <div class="desk-fold-body">
 <ul>
 <li><strong><a href="practice.html">抽查版</a></strong>：章节练习 123 题 + 历年真题 124 题，可选就判分，答错自动进回练。</li>
@@ -1747,8 +1754,8 @@ body.study-page {
 </ul>
 <h3 id="bound">口径说明</h3>
 <ul>
-<li>所有题目、答案、解析<strong>逐字取自来源文件</strong>，不编题、不改写。</li>
-<li>平台作业区与考试区当前为空（0 份），所以没有「平台作业原题」这一类，抽查用的是资料区那三套题源。</li>
+<li>原题按题源分列。课件原标有疑点或仅找到教辅参考答案时，保留出处供自核。</li>
+<li>12 月 20 日核到期中卷（三）51 个小题和 8 份章测 181 题，合并重复题后为 225 题。题目与来源对照见<a href="./rapid.html">原题速刷</a>。</li>
 <li>历年真题原件里有 5 道题的选项在原文件中被 OCR 粘成一串（如「感觉适应感觉过敏感觉减退」），<strong>没有替你切分</strong>，页面标注了「选项在原卷中粘连」。</li>
 </ul>
 </div>
