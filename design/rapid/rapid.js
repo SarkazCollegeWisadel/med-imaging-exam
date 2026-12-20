@@ -28,6 +28,7 @@
   const origin = q => q.paper.title + ' · ' + (/章|^P/.test(q.n) ? q.n : '第 ' + q.n + ' 题');
   const short = q => q.paper.short + ' · ' + q.n;
   const bank = new Map(), cousins = new Map(), tracks = new Map(), steps = new Map();
+  const variants = new Map();
   const types = {single:'单选', multi:'多选', fill:'填空', judge:'判断'};
   const typeLinks = document.querySelectorAll('.desk-segment [data-track]');
   let data, initial;
@@ -69,12 +70,22 @@
         if (ids.length) tracks.set(name,ids);
       }
     }
+    // A changed option can reverse a key. Keep each variant's own answer and record.
+    for (const pair of data.contrasts || []) {
+      if (pair.length !== 2 || pair[0] === pair[1] || pair.some(id => !cousins.has(id) || variants.has(id))) throw Error();
+      const [first,second] = pair;
+      variants.set(first,second);
+      variants.set(second,first);
+    }
+    if (variants.size) tracks.set('contrast',[...variants.keys()]);
     const slides = [...bank.keys()].filter(id => id.startsWith('ppt'));
     if (slides.length) tracks.set('slides',slides);
     if (data.course === 'psych') {
       // The transcript guides topic order only. All prompts come from the exam and teacher files.
-      const focus = data.rounds.filter(r => r.focus).flatMap(r => r.items);
-      tracks.set('class',focus);
+      const example = data.rounds.filter(r => r.example).flatMap(r => r.items);
+      const focus = data.rounds.filter(r => r.focus && !r.example).flatMap(r => r.items);
+      if (example.length) tracks.set('example',example);
+      tracks.set('class',[...example,...focus]);
     }
     initial = order[0];
   }
@@ -113,13 +124,19 @@
     catch { $('storage').hidden = false; }
     if (!saved || typeof saved !== 'object') return;
     for (const [id, state] of Object.entries(saved.records || {})) {
-      if (bank.has(id) && Object.hasOwn(labels, state) && keyOf(bank.get(id)) === id) records.set(id,state);
+      const q = bank.get(id);
+      if (!q || !Object.hasOwn(labels,state)) continue;
+      // Never carry a prior grade onto a question now flagged for self-check.
+      if (['right','assisted','wrong'].includes(state) && !canGrade(q)) continue;
+      const key = keyOf(q);
+      if (id === key || !records.has(key)) records.set(key,state);
     }
     recordIds(wrong, saved.wrong);
     recordIds(marked, saved.marked);
     if (typeof saved.track === 'string') track = saved.track;
     for (const [name,id] of Object.entries(saved.cursors || {})) {
-      if (bank.has(id)) cursors.set(name,id);
+      const q = bank.get(id);
+      if (q) cursors.set(name,name === 'plan' && !steps.has(id) ? keyOf(q) : id);
     }
     $('auto').checked = saved.auto === true;
   }
@@ -170,7 +187,8 @@
   function titleHere() {
     if (track === 'plan') return steps.get(current.id).round.title;
     if (Object.hasOwn(types,track)) return '全部' + types[track];
-    return ({wrong:'错题回练', marked:'已标记', unseen:'尚未核对', class:'课堂题型', slides:'课件原题'})[track] || current.paper.short;
+    return ({wrong:'错题回练', marked:'已标记', unseen:'尚未核对', class:'课堂题型',
+      example:'课堂原例', contrast:'同题干换选项', slides:'课件原题'})[track] || current.paper.short;
   }
   function getDraft() {
     if (!drafts.has(current.id)) drafts.set(current.id, {
@@ -201,8 +219,9 @@
     $('number').textContent = q.n.includes('章') ? q.n : (q.paper.id === 'exam' ? '期中' : q.paper.short) +
       (/^P/.test(q.n) ? ' · ' + q.n : ' · 第 ' + q.n + ' 题');
     const extra = cousins.get(keyOf(q));
+    const variant = bank.get(variants.get(keyOf(q)));
     show($('proof'), q.proof === 'dispute' ? '原标有疑点 · 自核' : !q.a ? '待核 · 不判分' :
-      !canGrade(q) ? '自核' : extra.length>1 ? extra.length + ' 处出现' : '');
+      !canGrade(q) ? '自核' : variant ? '选项有变' : extra.length>1 ? extra.length + ' 处出现' : '');
     $('passage').hidden = !q.context;
     $('case-title').textContent = q.context ? q.group : '';
     $('context').textContent = q.context || '';
@@ -231,6 +250,10 @@
     $('twins').replaceChildren();
     for (const twin of extra) if (twin.id !== q.id) {
       $('twins').append(button('同题 · ' + short(twin), () => openTrack('paper/'+twin.paper.id,twin.id)));
+    }
+    if (variant) {
+      $('evidence').append(' 另有一道同题干的题，选项有变。两题分别核对和记录。');
+      $('twins').append(button('换一版 · ' + short(variant), () => openTrack('contrast',keyOf(variant))));
     }
     if ($('read').checked && !getDraft().status) reveal(false);
     else update();
@@ -455,7 +478,10 @@
       menu.append(el('p',data.note));
       if (track !== 'plan') menu.append(button('回到上次的速刷位置', () => openTrack('plan'),'menu-line'));
       if (tracks.has('class')) row('课堂题型 · 四种都练',tracks.get('class').length, () => openTrack('class'),track === 'class');
+      if (tracks.has('example')) row('老师举例 · 评估方法',tracks.get('example').length, () => openTrack('example'),track === 'example');
       if (tracks.has('slides')) row('全部课件练习',tracks.get('slides').length, () => openTrack('slides'),track === 'slides');
+      if (tracks.has('contrast')) row('同题干换选项 · ' + variants.size/2 + ' 组',variants.size,
+        () => openTrack('contrast'),track === 'contrast');
       if (tracks.has('single')) {
         menu.append(el('h3','按题型 · 含专题测验'));
         for (const [key,label] of Object.entries(types)) {

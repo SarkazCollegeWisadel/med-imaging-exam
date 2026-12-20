@@ -16,7 +16,7 @@ BANKS = {k: json.loads((ROOT / k / "rapid.json").read_text(encoding="utf-8"))
 
 class SourceTest(unittest.TestCase):
     def test_papers_and_rounds(self):
-        expected = {"xigai": (351, 306, 3), "psych": (232, 225, 343), "premed": (262, 231, 125)}
+        expected = {"xigai": (351, 306, 3), "psych": (232, 225, 347), "premed": (262, 231, 125)}
         files = json.loads((ROOT / "design/pages-manifest.json").read_text(encoding="utf-8"))
         rapid = [v["path"] for v in files["med_imaging_exam"] if v["pageId"].endswith("-rapid")]
         self.assertCountEqual(rapid, [k + "/rapid.html" for k in BANKS])
@@ -51,6 +51,13 @@ class SourceTest(unittest.TestCase):
                 schedule = [i for r in data["rounds"] for i in r["items"]]
                 self.assertCountEqual([ids[i].get("same", i) for i in schedule],
                                       [i for i in ids if "same" not in ids[i]])
+                pairs = data["contrasts"]
+                self.assertEqual(len(pairs), {"xigai": 1, "psych": 4, "premed": 11}[name])
+                for a, b in pairs:
+                    self.assertNotIn("same", ids[a])
+                    self.assertNotIn("same", ids[b])
+                    self.assertEqual(re.sub(r"[\W_]", "", ids[a]["q"]), re.sub(r"[\W_]", "", ids[b]["q"]))
+                    self.assertNotEqual(sorted(ids[a]["o"]), sorted(ids[b]["o"]))
                 for q in ids.values():
                     if "same" in q:
                         self.assertEqual(self.text_answer(ids[q["same"]]), self.text_answer(q))
@@ -149,6 +156,52 @@ class RapidTest(unittest.TestCase):
         p.tap("#check")
         self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
 
+    def test_variants_keep_separate_grading_and_records(self):
+        p = self.page
+        self.visit("premed", "?set=contrast")
+        self.assertEqual(p.inner_text("#position"), "1 / 22")
+        stem = p.inner_text("#stem")
+        for letter in "ACDE":
+            p.keyboard.press(letter)
+        p.tap("#check")
+        self.assertIn("C 多选了", p.inner_text("#verdict"))
+        p.tap("#source summary")
+        p.locator("#twins button", has_text="换一版").tap()
+        self.assertEqual(p.inner_text("#position"), "2 / 22")
+        self.assertEqual(p.inner_text("#stem"), stem)
+        self.assertEqual(p.inner_text("#record"), "")
+        for letter in "ACDE":
+            p.keyboard.press(letter)
+        p.tap("#check")
+        self.assertEqual(p.inner_text("#record"), "独立答对")
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 1")
+        p.tap("#wrong")
+        self.assertIn("无关", p.inner_text("[data-letter=C]"))
+        self.visit("premed", "?paper=ppt6&n=P59")
+        p.tap("[data-letter=B]")
+        self.assertIn("不判分", p.inner_text("#verdict"))
+        self.assertIn("B（组氨酸）", p.inner_text("#explanation"))
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 1")
+
+    def test_removed_grade_and_merged_source_resume(self):
+        p = self.page
+        self.visit("premed")
+        p.evaluate("""() => localStorage.setItem('study-desk:rapid:premed:1', JSON.stringify({
+            track:'paper/ppt6', cursors:{'paper/ppt6':'ppt6:P59'},
+            records:{'ppt6:P59':'wrong'}, wrong:['ppt6:P59'], marked:['ppt6:P59']
+        }))""")
+        p.reload()
+        self.assertIn("P59", p.inner_text("#number"))
+        self.assertEqual(p.inner_text("#record"), "")
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
+        self.assertEqual(p.inner_text("#marked"), "已标记 1")
+        p.evaluate("""() => localStorage.setItem('study-desk:rapid:psych:1', JSON.stringify({
+            track:'plan', cursors:{plan:'b:5（2）'}, records:{'b:5（2）':'right'}
+        }))""")
+        self.visit("psych")
+        self.assertIn("42（2）", p.inner_text("#number"))
+        self.assertEqual(p.inner_text("#record"), "独立答对")
+
     def test_self_check_and_source(self):
         p = self.page
         self.visit("premed", "?paper=w1&n=23")
@@ -173,7 +226,7 @@ class RapidTest(unittest.TestCase):
         p = self.page
         self.visit("psych")
         p.tap("#focus-set")
-        self.assertEqual(p.inner_text("#position"), "1 / 38")
+        self.assertEqual(p.inner_text("#position"), "1 / 42")
         p.tap("#back")
         p.tap("#pick")
         p.tap("[data-view=find]")
@@ -215,9 +268,24 @@ class RapidTest(unittest.TestCase):
         self.visit("xigai", "?set=judge")
         self.assertEqual(p.inner_text("#position"), "1 / 20")
         self.visit("psych", "?set=class")
-        self.assertEqual(p.inner_text("#position"), "1 / 38")
+        self.assertEqual(p.inner_text("#position"), "1 / 42")
         self.visit("premed", "?set=slides")
         self.assertEqual(p.inner_text("#position"), "1 / 101")
+
+    def test_teacher_example_order_is_visual_not_pdf_extraction_order(self):
+        p = self.page
+        self.visit("psych", "?set=example")
+        pairs = [("基本资料调查表", "调查法"), ("咨询师通过与其交流", "会谈法"),
+                 ("咨询过程观察", "观察法"), ("SCL-90", "测验法")]
+        for n, (prompt, expected) in enumerate(pairs, 1):
+            self.assertTrue(p.inner_text("#stem").startswith(prompt))
+            self.assertEqual(p.inner_text("#position"), f"{n} / 4")
+            p.tap("#reveal")
+            self.assertEqual(p.inner_text("#answer"), expected)
+            self.assertIn("第 7 页", p.inner_text("#explanation"))
+            self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
+            p.tap("#next")
+        self.assertTrue(p.is_visible("#finish"))
 
     def test_storage_failure_and_missing_key(self):
         p = self.page
