@@ -25,6 +25,16 @@
   const labels = {right: '独立答对', assisted: '提示后答对', look: '看过答案', wrong: '待回练', read: '看过依据'};
   const canGrade = q => Boolean(q.o && q.a && ['key','mark','match','doc','slide'].includes(q.proof));
   const keyOf = q => q.same || q.id;
+  const isReference = q => ['dispute','ref','guide','hold'].includes(q.proof);
+  const sourceLabel = q => q.a ? q.basis || evidence[q.proof] : evidence.hold;
+  const solutionFor = q => !q.a ? '' : !q.o ? q.a :
+    [...q.a].map(c => c+'  '+q.o[c.charCodeAt(0)-65]).join('\n');
+  const annotation = q => [q.note,q.origin].filter(Boolean).join(' ');
+  const peerLabel = q => q.near ? '对照题库近题 →' : '对照题库原题 →';
+  function peerHref(q) {
+    if (data.course === 'psych' && /^(?:zt|ch)[\w-]+$/.test(q.peer || '')) return './practice.html#' + q.peer;
+    return '';
+  }
   const origin = q => q.paper.title + ' · ' + (/章|^P/.test(q.n) ? q.n : '第 ' + q.n + ' 题');
   const short = q => q.paper.short + ' · ' + q.n;
   const bank = new Map(), cousins = new Map(), tracks = new Map(), steps = new Map();
@@ -92,7 +102,7 @@
   try { indexData(); }
   catch {
     $('error').hidden = false;
-    ['pick','auto','read','wrong','marked'].forEach(id => $(id).disabled = true);
+    ['pick','auto','read','wrong','marked','answers-open'].forEach(id => $(id).disabled = true);
     return;
   }
 
@@ -220,7 +230,7 @@
       (/^P/.test(q.n) ? ' · ' + q.n : ' · 第 ' + q.n + ' 题');
     const extra = cousins.get(keyOf(q));
     const variant = bank.get(variants.get(keyOf(q)));
-    show($('proof'), q.proof === 'dispute' ? '原标有疑点 · 自核' : !q.a ? '待核 · 不判分' :
+    show($('proof'), !q.a ? '待核 · 不判分' : q.proof === 'dispute' ? '分歧 · 自核' :
       !canGrade(q) ? '自核' : variant ? '选项有变' : extra.length>1 ? extra.length + ' 处出现' : '');
     $('passage').hidden = !q.context;
     $('case-title').textContent = q.context ? q.group : '';
@@ -239,12 +249,12 @@
     $('prev').disabled = pos === 0;
     $('next').textContent = pos+1 === list.length ? '看小结' :
       group && group.index+1 === group.round.items.length ? '下一组' : '下一题';
-    $('origin').textContent = evidence[q.proof];
+    $('origin').textContent = sourceLabel(q);
     $('evidence').textContent = '学习通 · ' + origin(q) + '。' + ({
       key:'取原卷公布的标准答案。', mark:'取平台批为正确或给满分的选项或填空。',
       match:'同题逐项对照，选项按本卷顺序显示。', doc:'按资料随题附答核对。',
-      slide:'取本页练习的原标答案。', dispute:'原标与正文或题意有出入，可点“看依据”对照，不计对错。',
-      ref:'仅提供参考，平台未显示本题标准答案。', guide:'原件未附答案，按引用资料自核。',
+      slide:'取本页练习的原标答案。', dispute:'原标、正文或题意有差异。点“看答案”对照不同口径，不计对错。',
+      ref:'按所列资料自核，未见本题平台标准答案。', guide:'原件未附答案，按引用资料自核。',
       hold:'现有依据不足，暂不计对错。'
     })[q.proof];
     $('twins').replaceChildren();
@@ -270,7 +280,7 @@
       b.classList.toggle('is-correct',shown && canGrade(q) && Boolean(q.a?.includes(c)));
       b.classList.toggle('is-miss',miss && c === d.diff && chosen);
     }
-    $('reveal').textContent = shown ? '再试' : q.a && q.proof !== 'dispute' ? '看答案' : '看依据';
+    $('reveal').textContent = shown ? '再试' : q.a ? '看答案' : '看依据';
     $('check').hidden = shown || q.type !== '多选' || !canGrade(q);
     $('check').disabled = !d.choices;
     $('feedback').hidden = !d.status;
@@ -281,13 +291,19 @@
       const picked = d.choices.includes(d.diff);
       verdict = q.type === '多选' ? (picked ? d.diff + ' 多选了，再试一次。' : '少选了 ' + d.diff + '，补上再核对。')
         : d.diff + ' 不符合题意，换一个试试。';
-    } else if (shown) verdict = q.proof === 'dispute' ? (q.a ? '按正文核对 · 仅供参考' : '原标有疑点 · 不判分') :
-      q.a ? evidence[q.proof] : '暂不判分';
+    } else if (shown) verdict = !q.a ? '暂不判分' :
+      sourceLabel(q) + (isReference(q) ? ' · 自核' : '');
     $('verdict').textContent = verdict;
-    const solution = !q.a ? '' : !q.o ? q.a :
-      [...q.a].map(c => c+'  '+q.o[c.charCodeAt(0)-65]).join('\n');
-    show($('answer'), shown && solution ? solution : '');
-    show($('explanation'), shown ? [q.note,q.origin].filter(Boolean).join(' ') : '');
+    show($('answer'), shown ? solutionFor(q) : '');
+    show($('alternative'), shown ? q.alternate : '');
+    show($('explanation'), shown ? annotation(q) : '');
+    const peer = $('peer');
+    peer.hidden = !(shown && peerHref(q));
+    peer.removeAttribute('href');
+    if (!peer.hidden) {
+      peer.href = peerHref(q);
+      peer.textContent = peerLabel(q);
+    }
     const link = $('reference');
     link.hidden = !(shown && q.link);
     link.removeAttribute('href');
@@ -433,7 +449,102 @@
     search();
     field.focus();
   }
-  function menuView(view) {
+  // Browsing this table does not grade, move a cursor or mark a solution as seen.
+  function answerTable(menu, initialFilter) {
+    const rows = [...bank.values()];
+    const label = el('label','选择题源','answer-filter');
+    const filter = el('select');
+    filter.id = 'answer-filter';
+    const count = el('p');
+    count.id = 'answer-count';
+    count.setAttribute('role','status');
+    const output = el('div');
+    output.id = 'answer-list';
+    function option(value,title) {
+      const opt = el('option',title);
+      opt.value = value;
+      filter.append(opt);
+    }
+    const refs = rows.filter(isReference);
+    const originals = refs.filter(q => !q.paper.extra);
+    const disputed = refs.filter(q => q.proof === 'dispute');
+    const collections = new Map([['all',rows],['review',refs]]);
+    option('all','全部答案 · 按原卷题号');
+    option('review','参考答案与分歧题 · '+refs.length);
+    if (originals.length && originals.length < refs.length) {
+      collections.set('original',originals);
+      option('original','只看原卷参考答案 · '+originals.length);
+    }
+    if (disputed.length) {
+      collections.set('dispute',disputed);
+      option('dispute','只看课件分歧题 · '+disputed.length);
+    }
+    for (const p of data.papers) option(p.id,p.short+' · '+p.items.length+' 题');
+    filter.value = initialFilter === 'original' && refs.length === originals.length ? 'review' : initialFilter;
+    if (!filter.value) filter.value = 'all';
+    label.append(filter);
+    menu.append(label,count,output);
+    function renderTable() {
+      const selected = filter.value;
+      const list = collections.get(selected) || rows.filter(q => q.paper.id === selected);
+      const frag = document.createDocumentFragment();
+      let previous;
+      for (const q of list) {
+        if (q.paper !== previous) {
+          previous = q.paper;
+          const title = q.paper.title.includes(' 章节测验 · ') ?
+            q.paper.short+' · '+q.paper.title.split(' · ').pop() : q.paper.title;
+          frag.append(el('h3',title));
+        }
+        const block = el('article',undefined,'answer-row');
+        const bar = el('div',undefined,'answer-line');
+        const jump = button(q.n+' · 原题 ›',() => openTrack('paper/'+q.paper.id,q.id),'answer-jump');
+        jump.setAttribute('aria-label','回到'+origin(q));
+        bar.append(jump,el('small',sourceLabel(q)+(isReference(q) ? ' · 自核' : '')));
+        block.append(bar,el('p',q.q,'answer-question'),el('div',solutionFor(q) || '缺少答案，暂不判分。','answer-value'));
+        if (q.alternate) block.append(el('p',q.alternate,'answer-alt'));
+        if (q.o || annotation(q) || q.link || peerHref(q) || q.context) {
+          const fold = el('details');
+          fold.append(el('summary',q.o ? '原选项与依据' : q.context ? '原材料与依据' : '核对依据'));
+          if (q.context) fold.append(el('p',q.context));
+          if (q.o) {
+            const choices = el('ol',undefined,'answer-options');
+            choices.type = 'A';
+            for (const option of q.o) choices.append(el('li',option));
+            fold.append(choices);
+          }
+          if (annotation(q)) fold.append(el('p',annotation(q)));
+          if (peerHref(q)) {
+            const peer = el('a',peerLabel(q));
+            peer.href = peerHref(q);
+            fold.append(peer);
+          }
+          if (q.link) {
+            const link = el('a',q.link[0]+' ↗');
+            link.href = q.link[1];
+            link.rel = 'noreferrer';
+            fold.append(link);
+          }
+          block.append(fold);
+        }
+        frag.append(block);
+      }
+      output.replaceChildren(frag);
+      count.textContent = list.length + ' 个题次。查表不计进度。点题号可回原题，自核项保留依据。';
+      picker.scrollTop = 0;
+    }
+    filter.onchange = renderTable;
+    renderTable();
+  }
+  function openAnswers(value) {
+    cancel();
+    menuView('answers',value);
+    if (!picker.open) picker.showModal();
+    picker.scrollTop = 0;
+  }
+  function menuView(view, value) {
+    $('pick-title').textContent = view === 'answers' ? '答案表' : '选卷与跳题';
+    $('tabs').hidden = view === 'answers';
     for (const b of $('tabs').children) b.setAttribute('aria-pressed',String(b.dataset.view === view));
     const menu = $('menu');
     menu.replaceChildren();
@@ -443,7 +554,8 @@
       if (active) b.setAttribute('aria-current','true');
       menu.append(b);
     };
-    if (view === 'find') findQuestion(menu);
+    if (view === 'answers') answerTable(menu,value);
+    else if (view === 'find') findQuestion(menu);
     else if (view === 'sheet') {
       menu.append(el('p','按当前练习顺序跳题。空白表示尚未核对。'));
       const groups = track === 'plan' ? data.rounds : [{items:list, title:'本组'}];
@@ -476,6 +588,10 @@
       }
     } else {
       menu.append(el('p',data.note));
+      row('答案表 · 按原卷查看',bank.size,() => {
+        openAnswers('all');
+        $('answer-filter').focus();
+      },false);
       if (track !== 'plan') menu.append(button('回到上次的速刷位置', () => openTrack('plan'),'menu-line'));
       if (tracks.has('class')) row('课堂题型 · 四种都练',tracks.get('class').length, () => openTrack('class'),track === 'class');
       if (tracks.has('example')) row('老师举例 · 评估方法',tracks.get('example').length, () => openTrack('example'),track === 'example');
@@ -504,6 +620,7 @@
     $('tabs').append(b);
   }
   $('pick').onclick = () => { cancel(); menuView('plan'); picker.showModal(); };
+  $('answers-open').onclick = () => openAnswers(current?.paper.id || 'all');
   $('close').onclick = () => picker.close();
   picker.onclick = event => {
     if (event.target !== picker) return;
@@ -575,4 +692,10 @@
   openTrack(track,null,false);
   const remembered = cursors.get('plan');
   if (!remembered || !steps.has(remembered)) cursors.set('plan',initial);
+  if (requested.has('answers')) {
+    openAnswers(requested.get('answers'));
+    picker.addEventListener('close',() => {
+      try { history.replaceState(null,'',location.pathname); } catch {}
+    },{once:true});
+  }
 })();

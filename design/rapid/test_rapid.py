@@ -38,7 +38,15 @@ class SourceTest(unittest.TestCase):
                         else:
                             families.add(q.get("same", ident))
                         self.assertTrue(q["q"].strip())
-                        self.assertTrue(q.get("a") or q["proof"] in ("hold", "dispute"))
+                        self.assertTrue(q.get("a"))
+                        if q["proof"] in ("dispute", "ref"):
+                            self.assertTrue(q["basis"] and q["origin"])
+                            if not paper.get("extra"):
+                                self.assertTrue(q["note"])
+                        if q.get("peer"):
+                            self.assertEqual(name, "psych")
+                            self.assertIn('id="' + q["peer"] + '"',
+                                          (ROOT / "psych/practice.html").read_text(encoding="utf-8"))
                         self.assertFalse({"points", "choice", "credited", "student", "cookie", "icon"} & q.keys())
                         if q.get("o") and q.get("a"):
                             self.assertTrue(all(q["o"]))
@@ -179,7 +187,9 @@ class RapidTest(unittest.TestCase):
         self.assertIn("无关", p.inner_text("[data-letter=C]"))
         self.visit("premed", "?paper=ppt6&n=P59")
         p.tap("[data-letter=B]")
-        self.assertIn("不判分", p.inner_text("#verdict"))
+        self.assertIn("自核", p.inner_text("#verdict"))
+        self.assertTrue(p.inner_text("#answer").startswith("C"))
+        self.assertEqual(p.locator(".is-correct").count(), 0)
         self.assertIn("B（组氨酸）", p.inner_text("#explanation"))
         self.assertEqual(p.inner_text("#wrong"), "错题回练 1")
 
@@ -205,9 +215,11 @@ class RapidTest(unittest.TestCase):
     def test_self_check_and_source(self):
         p = self.page
         self.visit("premed", "?paper=w1&n=23")
-        self.assertIn("待核", p.inner_text("#proof"))
-        p.tap('[data-letter=A]')
-        self.assertIn("暂不判分", p.inner_text("#verdict"))
+        self.assertIn("自核", p.inner_text("#proof"))
+        p.tap('[data-letter=B]')
+        self.assertIn("教材推定", p.inner_text("#verdict"))
+        self.assertIn("医院", p.inner_text("#answer"))
+        self.assertIn("医疗服务体系", p.inner_text("#explanation"))
         self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
         self.visit("premed", "?paper=ppt6&n=P57")
         p.tap("#reveal")
@@ -215,12 +227,94 @@ class RapidTest(unittest.TestCase):
         self.assertEqual(p.locator(".is-correct").count(), 0)
         self.visit("psych", "?paper=cases")
         p.fill("#draft", "my scratchpad")
+        p.tap("#answers-open")
+        p.tap("#close")
+        self.assertEqual(p.input_value("#draft"), "my scratchpad")
         p.tap("#reveal")
         p.tap("#next")
         self.assertEqual(p.input_value("#draft"), "")
         p.tap("#prev")
         self.assertEqual(p.input_value("#draft"), "my scratchpad")
         self.assertNotIn("my scratchpad", p.evaluate("JSON.stringify(localStorage)"))
+
+    def test_key_table_references_and_no_credit(self):
+        p = self.page
+        for course, total, review in [("xigai", 354, 7), ("psych", 579, 32), ("premed", 387, 33)]:
+            with self.subTest(course=course):
+                self.visit(course, "?answers=all")
+                self.assertTrue(p.is_visible("#answer-list"))
+                self.assertEqual(p.locator(".answer-row").count(), total)
+                self.assertNotIn("缺少答案", p.inner_text("#answer-list"))
+                self.assertTrue(p.eval_on_selector("#picker", "el=>el.scrollWidth <= el.clientWidth + 1"))
+                p.select_option("#answer-filter", "review")
+                self.assertEqual(p.locator(".answer-row").count(), review)
+                p.locator(".answer-row summary").first.tap()
+                self.assertTrue(p.locator(".answer-options").first.is_visible())
+                p.tap("#close")
+                self.assertEqual(p.inner_text("#record"), "")
+                self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
+                self.assertFalse(p.is_visible("#feedback"))
+                p.tap("#answers-open")
+                self.assertTrue(p.is_visible("#answer-list"))
+                p.tap("#close")
+        self.visit("psych", "?answers=review")
+        row = p.locator(".answer-row").filter(has_text="3岁幼儿大脑")
+        self.assertIn("3/4", row.inner_text())
+        row.locator(".answer-jump").tap()
+        self.assertIn("3岁幼儿", p.inner_text("#stem"))
+        p.tap("#reveal")
+        self.assertTrue(p.inner_text("#answer").startswith("D"))
+        self.assertIn("第 55 页", p.inner_text("#explanation"))
+        self.assertEqual(p.locator(".is-correct").count(), 0)
+        self.visit("premed", "?paper=w2&n=36")
+        p.tap("#reveal")
+        self.assertEqual("".join(line[0] for line in p.inner_text("#answer").splitlines()), "ACD")
+        self.assertEqual(p.locator(".is-correct").count(), 0)
+
+    def test_original_reference_filter_and_slide_disputes(self):
+        p = self.page
+        for course, original, disputed in [("premed", 4, 2), ("psych", 24, 6), ("xigai", 7, 0)]:
+            with self.subTest(course=course):
+                self.visit(course, "?answers=original")
+                self.assertEqual(p.locator(".answer-row").count(), original)
+                self.assertEqual(p.locator(".answer-row .answer-jump[aria-label*='课件']").count(), 0)
+                if course == "psych":
+                    memory = p.locator(".answer-row").filter(has_text="短时记忆的保持时间")
+                    self.assertIn("5 秒～1 分钟", memory.text_content())
+                    self.assertIn("5 秒～2 分钟", memory.text_content())
+                if disputed:
+                    p.select_option("#answer-filter", "dispute")
+                    self.assertEqual(p.locator(".answer-row").count(), disputed)
+                    self.assertTrue(all(t.startswith("P") for t in p.locator(".answer-jump").all_inner_texts()))
+                else:
+                    self.assertEqual(p.locator('#answer-filter option[value="dispute"]').count(), 0)
+                p.tap("#close")
+                self.assertEqual(p.inner_text("#record"), "")
+
+    def test_disputed_peers_open_the_same_material_without_grading(self):
+        p = self.page
+        for paper in BANKS["psych"]["papers"]:
+            for q in paper["items"]:
+                if not q.get("peer") or q["proof"] != "dispute":
+                    continue
+                with self.subTest(peer=q["peer"]):
+                    query = "?paper=" + paper["id"] + "&n=" + q["n"]
+                    self.visit("psych", query)
+                    p.tap("#reveal")
+                    self.assertIn("近题" if q.get("near") else "原题", p.inner_text("#peer"))
+                    p.tap("#peer")
+                    p.wait_for_url("**/practice.html#" + q["peer"])
+                    source = p.locator("#" + q["peer"])
+                    self.assertEqual(p.inner_text("#flow-stage .flow-stem"), source.locator("h3").inner_text())
+                    p.locator("#flow-stage .flow-opt").nth(ord(q["a"]) - 65).tap()
+                    self.assertEqual(p.locator("#flow-stage .is-miss, #flow-stage .is-correct").count(), 0)
+                    self.assertIn(q["note"], p.inner_text("#flow-stage .is-note"))
+                    self.assertIn("自评", p.inner_text("#flow-stage .flow-explain-title"))
+                    p.tap("#flow-stage .is-note details summary")
+                    self.assertIn("来源答案", p.inner_text("#flow-stage .is-note details"))
+                    self.assertEqual(p.get_attribute("#flow-stage .is-note a", "href"), "./rapid.html" + query)
+                    p.tap("#flow-stage .is-note a")
+                    self.assertEqual(p.inner_text("#stem"), q["q"])
 
     def test_find_and_move_between_sets(self):
         p = self.page

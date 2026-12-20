@@ -68,7 +68,9 @@
     <div id="feedback" class="flow-explain" aria-live="polite" aria-atomic="true" hidden>
       <strong id="verdict"></strong>
       <p id="answer" hidden></p>
+      <p id="alternative" hidden></p>
       <p id="explanation" hidden></p>
+      <a id="peer" hidden>对照题库原题 →</a>
       <a id="reference" rel="noreferrer" hidden></a>
     </div>
     <div class="flow-dock" aria-label="本题操作" role="group">
@@ -88,6 +90,7 @@
     <button id="marked" class="text-btn"></button>
     <button id="back" class="text-btn" hidden>回到速刷</button>
     <button id="focus-set" class="text-btn" hidden></button>
+    <button id="answers-open" class="text-btn" aria-haspopup="dialog" aria-controls="picker">答案表</button>
     <span id="record" role="status"></span>
   </div>
   <details id="source" class="desk-fold">

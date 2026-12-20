@@ -6,6 +6,7 @@ import posixpath
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 
 
 DESIGN = Path(__file__).resolve().parent
@@ -65,6 +66,39 @@ SEGMENT = re.compile(r'(<nav class="desk-segment"[^>]*>).*?(</nav>)', re.S)
 POPOVER = re.compile(r'<div class="desk-popover"[^>]*\bdata-desk-popover\b[^>]*>')
 SECTION_MENU = re.compile(r'\n        <nav class="desk-popover-group desk-section-menu".*?</nav>', re.S)
 RESUME_ROUTES = re.compile(r'(<script type="application/json" id="desk-resume-routes">).*?(</script>)', re.S)
+
+
+def apply_psych_checks(source):
+    """Keep the source answers intact, using the review page's own self-check mode."""
+    bank = json.loads((ROOT / "psych/rapid.json").read_text(encoding="utf-8"))
+    # Remove only the wrappers added here, including checks dropped since the last build.
+    source = source.replace(' data-check="rapid"', '')
+    source = re.sub(r'<!--rapid-note-->.*?<!--/rapid-note-->', '', source, flags=re.S)
+    for paper in bank["papers"]:
+        for q in paper["items"]:
+            if not q.get("peer") or q["proof"] != "dispute":
+                continue
+            tag = f'<article id="{q["peer"]}" class="question"'
+            if source.count(tag + ">") != 1:
+                raise ValueError(f'Missing or duplicated reference for {q["peer"]}')
+            start = source.index(tag)
+            end = source.index("</article>", start)
+            card = source[start:end].replace(tag, tag + ' data-check="rapid"', 1)
+            split = card.index("</summary>", card.index('<details class="solution">')) + len("</summary>")
+            close = card.rindex("</details>")
+            query = urlencode({"paper": paper["id"], "n": q["n"]})
+            answer = "、".join(c + " " + q["o"][ord(c) - 65] for c in q["a"])
+            note = (
+                '<!--rapid-note--><p><strong>' + escape(q["basis"] + " · " + answer) + '</strong></p>'
+                '<p>' + escape(q["note"]) + '</p><p class="note">' + escape(q["origin"]) + '</p>'
+                '<p><a href="./rapid.html?' + escape(query) + '">'
+                + escape(paper["short"] + " " + q["n"]) + ' · 对照课件与依据 →</a></p>'
+                '<details><summary>展开原题库答案与附解</summary><!--/rapid-note-->'
+            )
+            card = (card[:split] + note + card[split:close]
+                    + '<!--rapid-note--></details><!--/rapid-note-->' + card[close:])
+            source = source[:start] + card + source[end:]
+    return source
 
 
 def render_rapid(page):
@@ -286,6 +320,8 @@ def main():
         source = render_rapid(name) if name in RAPID else before.decode("utf-8")
         newline = "\r\n" if "\r\n" in source else "\n"
         updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, flows)
+        if name == "psych/practice.html":
+            updated = apply_psych_checks(updated)
         updated = apply_navigation(updated, name, navigation)
         updated = apply_december(updated, PAGES[name])
         after = updated.replace("\n", newline).encode("utf-8")

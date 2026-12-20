@@ -67,7 +67,26 @@
 .rapid:has(#picker[open]) { overflow: hidden; }
 .rapid #picker header { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; background: var(--desk-paper); position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--desk-line); }
 .rapid #picker h2,.rapid #finish-title { font-size: 1.13rem; margin: 0; }
-.rapid #close { color: var(--desk-accent-ink); }
+.rapid #close, .rapid #answers-open { color: var(--desk-accent-ink); }
+.rapid #alternative { font-weight: 600; margin: 6px 0; }
+.rapid #peer, .rapid #answer-list a { display: block; margin-top: 8px; color: var(--desk-accent-ink); }
+.rapid .answer-filter { display: grid; gap: 5px; font-size: .85rem; color: var(--desk-muted); }
+.rapid #answer-filter {
+  width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--desk-line-strong); padding: 6px 8px;
+  color: var(--desk-ink); background: var(--desk-paper); border-radius: var(--radius-sm); font: inherit; font-size: 1rem;
+}
+.rapid .answer-line { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.rapid .answer-line small { color: var(--desk-muted); font-size: .81rem; }
+.rapid .answer-row { border-top: 1px solid var(--desk-line); padding: 12px 0 17px; line-height: 1.65; }
+.rapid #menu .answer-row .answer-jump { padding: 2px 8px; min-height: 38px; color: var(--desk-accent-ink); }
+.rapid #menu .answer-row .answer-question { margin: 8px 0 3px; font-size: .96rem; color: var(--desk-ink); }
+.rapid .answer-value { color: var(--desk-accent-ink); font-size: .98rem; font-weight: 570; white-space: pre-wrap; }
+.rapid #menu .answer-row .answer-alt { margin: 4px 0; color: var(--desk-ink-secondary); }
+.rapid .answer-row summary { cursor: pointer; font-size: .85rem; color: var(--desk-ink-secondary); padding: 8px 0; }
+.rapid .answer-row details a { font-size: .9rem; }
+.rapid .answer-row details p { white-space: pre-wrap; }
+.rapid .answer-options { margin: 2px 0 8px; padding-inline-start: 1.65rem; font-size: .91rem; }
+.rapid .answer-options li { margin: 3px 0; }
 .rapid #menu-body { padding: 14px 16px 22px; }
 .rapid #tabs button { flex: 1 1 0; padding: 4px; white-space: nowrap; }
 .rapid #menu p { margin: 12px 0; font-size: .88rem; line-height: 1.65; color: var(--desk-muted); }
