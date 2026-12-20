@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>{{subject}} · 原题速刷</title>
+<title>{{subject}} · {{title}}</title>
 <style id="rapid-style">
 {{style}}
 </style>
 </head>
-<body class="study-page rapid" data-course="{{course}}" data-desk-subject="{{subject}}" data-desk-title="原题速刷" data-desk-kind="quiz">
+<body class="study-page rapid" data-course="{{course}}" data-rapid-area="{{area}}" data-desk-subject="{{subject}}" data-desk-title="{{title}}" data-desk-kind="quiz">
 <header class="desk-topbar" role="banner">
   <div class="desk-topbar-inner">
     <div class="desk-topbar-left">
@@ -79,6 +79,7 @@
       <button id="check" class="dock-btn" hidden>核对</button>
       <button id="next" class="dock-btn is-primary">下一题</button>
     </div>
+    <p id="stop-note" hidden></p>
   </section>
   <section class="flow-card" id="finish" hidden>
     <h1 id="finish-title" tabindex="-1"></h1>
@@ -88,8 +89,7 @@
   <div class="review-strip">
     <button id="wrong" class="text-btn"></button>
     <button id="marked" class="text-btn"></button>
-    <button id="back" class="text-btn" hidden>回到速刷</button>
-    <button id="focus-set" class="text-btn" hidden></button>
+    <button id="back" class="text-btn" hidden>回到主线</button>
     <button id="answers-open" class="text-btn" aria-haspopup="dialog" aria-controls="picker">答案表</button>
     <span id="record" role="status"></span>
   </div>
@@ -98,9 +98,11 @@
     <div class="inside"><p id="evidence"></p><div id="twins" class="actions"></div></div>
   </details>
   <details id="about" class="desk-fold">
-    <summary>复习顺序与范围<span id="coverage"></span></summary>
+    <summary>复习路线<span id="coverage"></span></summary>
     <div class="inside">
-      <p id="plan-note"></p><p id="inventory"></p>
+      <p id="plan-note"></p>
+      <div id="path-actions" class="actions"></div>
+      <p id="inventory"></p>
       <div id="links" class="actions"></div>
     </div>
   </details>

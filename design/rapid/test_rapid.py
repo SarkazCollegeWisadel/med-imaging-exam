@@ -20,11 +20,17 @@ class SourceTest(unittest.TestCase):
         files = json.loads((ROOT / "design/pages-manifest.json").read_text(encoding="utf-8"))
         rapid = [v["path"] for v in files["med_imaging_exam"] if v["pageId"].endswith("-rapid")]
         self.assertCountEqual(rapid, [k + "/rapid.html" for k in BANKS])
+        extra_pages = [v["path"] for v in files["med_imaging_exam"] if v["pageId"].startswith("supplement-")]
+        self.assertCountEqual(extra_pages, ["supplement/index.html"] + ["supplement/" + k + ".html" for k in BANKS])
         for name, data in BANKS.items():
             with self.subTest(name=name):
                 raw = (ROOT / name / "rapid.html").read_text(encoding="utf-8")
                 inline = re.search(r'<script id="rapid-data" type="application/json">(.*?)</script>', raw, re.S)
                 self.assertEqual(json.loads(inline[1]), data)
+                other = (ROOT / "supplement" / (name + ".html")).read_text(encoding="utf-8")
+                self.assertIn('data-rapid-area="original"', raw)
+                self.assertIn('data-rapid-area="supplement"', other)
+                self.assertIn(inline[0], other)
                 ids = {}
                 extra = 0
                 families = set()
@@ -106,9 +112,11 @@ class RapidTest(unittest.TestCase):
     def tearDown(self):
         self.assertFalse(self.errors)
 
-    def visit(self, course, suffix=""):
+    def visit(self, course, suffix="", extra=False):
         p = self.page
-        p.goto(self.base + course + "/rapid.html" + suffix)
+        path = "supplement/" + course + ".html" if extra else course + "/rapid.html"
+        p.goto(self.base + path + suffix)
+        p.wait_for_selector("#question")
         self.assertTrue(p.is_visible("#question"))
         self.assertFalse(p.is_visible("#error"))
         self.assertFalse(p.is_checked("#auto"))
@@ -167,7 +175,7 @@ class RapidTest(unittest.TestCase):
     def test_variants_keep_separate_grading_and_records(self):
         p = self.page
         self.visit("premed", "?set=contrast")
-        self.assertEqual(p.inner_text("#position"), "1 / 22")
+        self.assertEqual(p.inner_text("#position"), "1 / 4")
         stem = p.inner_text("#stem")
         for letter in "ACDE":
             p.keyboard.press(letter)
@@ -175,7 +183,7 @@ class RapidTest(unittest.TestCase):
         self.assertIn("C 多选了", p.inner_text("#verdict"))
         p.tap("#source summary")
         p.locator("#twins button", has_text="换一版").tap()
-        self.assertEqual(p.inner_text("#position"), "2 / 22")
+        self.assertEqual(p.inner_text("#position"), "2 / 4")
         self.assertEqual(p.inner_text("#stem"), stem)
         self.assertEqual(p.inner_text("#record"), "")
         for letter in "ACDE":
@@ -191,16 +199,22 @@ class RapidTest(unittest.TestCase):
         self.assertTrue(p.inner_text("#answer").startswith("C"))
         self.assertEqual(p.locator(".is-correct").count(), 0)
         self.assertIn("B（组氨酸）", p.inner_text("#explanation"))
+        self.assertIn("/supplement/premed.html", p.url)
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
+        self.visit("premed")
         self.assertEqual(p.inner_text("#wrong"), "错题回练 1")
 
     def test_removed_grade_and_merged_source_resume(self):
         p = self.page
-        self.visit("premed")
+        p.goto(self.base + "learn/index.html")
         p.evaluate("""() => localStorage.setItem('study-desk:rapid:premed:1', JSON.stringify({
             track:'paper/ppt6', cursors:{'paper/ppt6':'ppt6:P59'},
             records:{'ppt6:P59':'wrong'}, wrong:['ppt6:P59'], marked:['ppt6:P59']
         }))""")
-        p.reload()
+        self.visit("premed")
+        self.assertNotIn("P59", p.inner_text("#number"))
+        self.assertEqual(p.inner_text("#marked"), "已标记 0")
+        self.visit("premed", extra=True)
         self.assertIn("P59", p.inner_text("#number"))
         self.assertEqual(p.inner_text("#record"), "")
         self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
@@ -239,17 +253,24 @@ class RapidTest(unittest.TestCase):
 
     def test_key_table_references_and_no_credit(self):
         p = self.page
-        for course, total, review in [("xigai", 354, 7), ("psych", 579, 32), ("premed", 387, 33)]:
-            with self.subTest(course=course):
-                self.visit(course, "?answers=all")
+        for course, extra, total, review in [
+            ("xigai", False, 351, 7), ("psych", False, 232, 24), ("premed", False, 262, 4),
+            ("xigai", True, 3, 0), ("psych", True, 347, 8), ("premed", True, 125, 29),
+        ]:
+            with self.subTest(course=course, extra=extra):
+                self.visit(course, "?answers=all", extra)
                 self.assertTrue(p.is_visible("#answer-list"))
                 self.assertEqual(p.locator(".answer-row").count(), total)
                 self.assertNotIn("缺少答案", p.inner_text("#answer-list"))
                 self.assertTrue(p.eval_on_selector("#picker", "el=>el.scrollWidth <= el.clientWidth + 1"))
-                p.select_option("#answer-filter", "review")
-                self.assertEqual(p.locator(".answer-row").count(), review)
-                p.locator(".answer-row summary").first.tap()
-                self.assertTrue(p.locator(".answer-options").first.is_visible())
+                if review:
+                    p.select_option("#answer-filter", "review")
+                    self.assertEqual(p.locator(".answer-row").count(), review)
+                    row = p.locator(".answer-row").filter(has=p.locator(".answer-options")).first
+                    row.locator("summary").tap()
+                    self.assertTrue(row.locator(".answer-options").is_visible())
+                else:
+                    self.assertEqual(p.locator("option[value=review]").count(), 0)
                 p.tap("#close")
                 self.assertEqual(p.inner_text("#record"), "")
                 self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
@@ -282,12 +303,13 @@ class RapidTest(unittest.TestCase):
                     memory = p.locator(".answer-row").filter(has_text="短时记忆的保持时间")
                     self.assertIn("5 秒～1 分钟", memory.text_content())
                     self.assertIn("5 秒～2 分钟", memory.text_content())
+                self.assertEqual(p.locator('#answer-filter option[value="dispute"]').count(), 0)
                 if disputed:
-                    p.select_option("#answer-filter", "dispute")
+                    self.visit(course, "?answers=dispute")
+                    self.assertIn("/supplement/", p.url)
+                    self.assertEqual(p.input_value("#answer-filter"), "dispute")
                     self.assertEqual(p.locator(".answer-row").count(), disputed)
                     self.assertTrue(all(t.startswith("P") for t in p.locator(".answer-jump").all_inner_texts()))
-                else:
-                    self.assertEqual(p.locator('#answer-filter option[value="dispute"]').count(), 0)
                 p.tap("#close")
                 self.assertEqual(p.inner_text("#record"), "")
 
@@ -312,16 +334,18 @@ class RapidTest(unittest.TestCase):
                     self.assertIn("自评", p.inner_text("#flow-stage .flow-explain-title"))
                     p.tap("#flow-stage .is-note details summary")
                     self.assertIn("来源答案", p.inner_text("#flow-stage .is-note details"))
-                    self.assertEqual(p.get_attribute("#flow-stage .is-note a", "href"), "./rapid.html" + query)
+                    self.assertEqual(p.get_attribute("#flow-stage .is-note a", "href"), "../supplement/psych.html" + query)
                     p.tap("#flow-stage .is-note a")
                     self.assertEqual(p.inner_text("#stem"), q["q"])
 
     def test_find_and_move_between_sets(self):
         p = self.page
         self.visit("psych")
-        p.tap("#focus-set")
-        self.assertEqual(p.inner_text("#position"), "1 / 42")
-        p.tap("#back")
+        p.tap("#about summary")
+        p.tap("#path-actions a")
+        self.assertEqual(p.inner_text("#position"), "1 / 4")
+        p.tap('.desk-segment a[href*="rapid.html"]')
+        p.wait_for_url("**/psych/rapid.html")
         p.tap("#pick")
         p.tap("[data-view=find]")
         p.fill("#find-question", "熊掌 不可")
@@ -340,7 +364,7 @@ class RapidTest(unittest.TestCase):
     def test_type_links_and_class_shortcuts(self):
         p = self.page
         self.visit("xigai")
-        for name, count in [("single", 172), ("multi", 99), ("fill", 15)]:
+        for name, count in [("single", 72), ("multi", 10), ("fill", 15)]:
             p.tap(f'[data-track="{name}"]')
             self.assertEqual(p.inner_text("#position"), f"1 / {count}")
             self.assertEqual(p.get_attribute(f'[data-track="{name}"]', "aria-current"), "page")
@@ -349,7 +373,7 @@ class RapidTest(unittest.TestCase):
             p.locator(".sheet button").last.tap()
             self.assertEqual(p.inner_text("#position"), f"{count} / {count}")
             if name != "fill":
-                self.assertIn("专题六", p.inner_text("#number"))
+                self.assertIn("期中" if name == "single" else "作业", p.inner_text("#number"))
         p.fill("#draft", "仅在当前页")
         p.tap("#star")
         p.tap("#marked")
@@ -357,12 +381,13 @@ class RapidTest(unittest.TestCase):
         p.tap("#back")
         p.tap('[data-track=fill]')
         self.assertEqual(p.input_value("#draft"), "仅在当前页")
-        p.tap("#focus-set")
+        p.tap("#about summary")
+        p.tap('#links a[href$="#fill"]')
         p.wait_for_url("**/xigai/quiz.html#fill")
         self.visit("xigai", "?set=judge")
         self.assertEqual(p.inner_text("#position"), "1 / 20")
         self.visit("psych", "?set=class")
-        self.assertEqual(p.inner_text("#position"), "1 / 42")
+        self.assertEqual(p.inner_text("#position"), "1 / 25")
         self.visit("premed", "?set=slides")
         self.assertEqual(p.inner_text("#position"), "1 / 101")
 
@@ -380,6 +405,137 @@ class RapidTest(unittest.TestCase):
             self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
             p.tap("#next")
         self.assertTrue(p.is_visible("#finish"))
+        p.locator("#finish-actions button", has_text="接着练名词").tap()
+        self.assertIn("名词", p.inner_text("#round"))
+        self.assertNotIn("基本资料调查表", p.inner_text("#stem"))
+
+    def test_three_routes_and_explicit_endings(self):
+        p = self.page
+        for course, main, chapters, extra in [
+            ("xigai", 117, 189, 3), ("psych", 51, 174, 316), ("premed", 231, 0, 105)
+        ]:
+            for route, size in [("plan", main), ("chapters", chapters), ("supplement", extra)]:
+                if not size:
+                    continue
+                with self.subTest(course=course, route=route):
+                    self.visit(course, "?set=chapters" if route == "chapters" else "", route == "supplement")
+                    if route == "plan":
+                        self.assertEqual(p.inner_text("#position"), "1 / 10")
+                    self.assertFalse(p.is_visible("#inventory"))
+                    p.tap("#pick")
+                    p.tap("[data-view=sheet]")
+                    self.assertEqual(p.locator(".sheet button").count(), size)
+                    self.assertEqual(p.locator(".sheet button[data-state]").count(), 0)
+                    p.locator(".sheet button").last.tap()
+                    self.assertEqual(p.inner_text("#next"), "看小结")
+                    p.tap("#next")
+                    self.assertTrue(p.is_visible("#finish"))
+                    self.assertIn("尚未核对 " + str(size) + " 题", p.inner_text("#finish-detail"))
+                    self.assertTrue(p.is_hidden("#question"))
+                    self.assertIn("supplement/" if route == "supplement" else course + "/rapid", p.url)
+                    if route == "plan":
+                        self.assertEqual(p.locator("#finish-actions button", has_text="接着练章测").count(),
+                                         int(bool(chapters)))
+
+    def test_resume_with_shuffled_midterm_and_optional_modes(self):
+        p = self.page
+        self.visit("premed")
+        p.tap("#pick")
+        p.tap("[data-view=sheet]")
+        p.locator('.sheet button[title$=" · 6"][title*="期中"]').first.tap()
+        self.assertIn("第 6 题", p.inner_text("#number"))
+        stem = p.inner_text("#stem")
+        p.reload()
+        self.assertEqual(stem, p.inner_text("#stem"))
+        p.tap("#star")
+        p.tap("[data-letter=A]")
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 1")
+        self.visit("premed", extra=True)
+        self.assertEqual(p.inner_text("#marked"), "已标记 0")
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
+        p.tap("#next")
+        p.tap("#star")
+        slide = p.inner_text("#number")
+        p.tap('.desk-segment a[href*="rapid.html"]')
+        p.wait_for_url("**/premed/rapid.html")
+        self.assertEqual(stem, p.inner_text("#stem"))
+        self.assertEqual(p.inner_text("#marked"), "已标记 1")
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 1")
+        self.visit("premed", extra=True)
+        self.assertEqual(p.inner_text("#number"), slide)
+        self.assertEqual(p.get_attribute("#star", "aria-pressed"), "true")
+        self.visit("psych")
+        p.tap("#next")
+        main = p.inner_text("#stem")
+        p.tap("#about summary")
+        p.tap("#path-actions [data-switch]")
+        p.tap("#next")
+        chapter = p.inner_text("#stem")
+        p.tap("#star")
+        p.tap(".desk-back")
+        p.wait_for_url("**/learn/index.html")
+        self.assertEqual(p.get_attribute("#resume-link", "href"), "../psych/rapid.html?set=chapters")
+        p.tap("#resume-link")
+        p.wait_for_url("**/psych/rapid.html?set=chapters")
+        self.assertEqual(chapter, p.inner_text("#stem"))
+        p.tap("#back")
+        self.assertEqual(main, p.inner_text("#stem"))
+        self.assertEqual(p.inner_text("#marked"), "已标记 0")
+
+    def test_supplement_entry_search_and_legacy_links(self):
+        p = self.page
+        p.goto(self.base + "learn/index.html")
+        for term in ("补充练习", "補充練習"):
+            p.fill("#search", term)
+            self.assertTrue(p.is_visible("#supplement-project"))
+            self.assertFalse(p.is_visible("#empty"))
+        p.fill("#search", "no-such-source")
+        self.assertTrue(p.is_hidden("#supplement-project"))
+        p.fill("#search", "补充练习")
+        p.focus("#supplement-project")
+        p.keyboard.press("Enter")
+        p.wait_for_url("**/supplement/index.html")
+        self.assertEqual(p.locator(".start").count(), 3)
+        p.tap("#psych .start")
+        p.wait_for_url("**/supplement/psych.html")
+        self.assertEqual(p.inner_text("#position"), "1 / 4")
+        self.assertTrue(p.inner_text("#stem").startswith("基本资料调查表"))
+        p.tap("#pick")
+        p.tap("[data-view=papers]")
+        self.assertNotIn("期中卷", p.inner_text("#menu"))
+        self.assertIn("课件", p.inner_text("#menu"))
+        self.visit("premed", "?paper=ppt6&n=P59&set=chapters")
+        self.assertIn("P59", p.inner_text("#number"))
+        self.assertIn("/supplement/", p.url)
+        self.visit("premed", "?paper=w1&n=23&answers=ppt4", extra=True)
+        self.assertNotIn("/supplement/", p.url)
+        self.assertIn("第 23 题", p.text_content("#number"))
+
+    def test_short_route_and_optional_cross_project_variants(self):
+        p = self.page
+        p.goto(self.base + "learn/index.html#short-route")
+        p.wait_for_selector("#short-route")
+        self.assertEqual(p.locator("#short-route a").count(), 4)
+        p.tap('#short-route a[href$="premed/rapid.html"]')
+        p.wait_for_url("**/premed/rapid.html")
+        self.assertEqual(p.inner_text("#position"), "1 / 10")
+        p.tap("#pick")
+        catalog = p.locator(".group-index", has_text="原卷与补充练习")
+        self.assertFalse(catalog.locator("a").first.is_visible())
+        catalog.locator("summary").tap()
+        self.assertEqual(catalog.locator("a").count(), 9)
+        catalog.locator("button").first.tap()
+        self.assertIn("第 13 题", p.inner_text("#number"))
+        question = p.inner_text("#stem")
+        p.tap("#source summary")
+        p.locator("#twins a", has_text="换一版").tap()
+        p.wait_for_url("**/supplement/premed.html?paper=ppt6*")
+        self.assertIn("P59", p.inner_text("#number"))
+        self.assertEqual(p.inner_text("#stem"), question)
+        p.tap("#source summary")
+        p.locator("#twins a", has_text="换一版").tap()
+        p.wait_for_url("**/premed/rapid.html?paper=w3*")
+        self.assertIn("第 13 题", p.inner_text("#number"))
 
     def test_storage_failure_and_missing_key(self):
         p = self.page

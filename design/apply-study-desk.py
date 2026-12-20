@@ -11,9 +11,13 @@ from urllib.parse import urlencode
 
 DESIGN = Path(__file__).resolve().parent
 ROOT = DESIGN.parent
-RAPID = {f"{course}/rapid.html": f"{course}-rapid" for course in ("xigai", "psych", "premed")}
+RAPID_COURSES = ("xigai", "psych", "premed")
+RAPID = {f"{course}/rapid.html": f"{course}-rapid" for course in RAPID_COURSES}
+SUPPLEMENTS = {f"supplement/{course}.html": f"supplement-{course}" for course in RAPID_COURSES}
 PAGES = {
     **RAPID,
+    **SUPPLEMENTS,
+    "supplement/index.html": "supplement-index",
     "xigai/index.html": "dec26-x",
     "xigai/quiz.html": "xigai-quiz",
     "psych/final.html": "dec26-p",
@@ -91,7 +95,7 @@ def apply_psych_checks(source):
             note = (
                 '<!--rapid-note--><p><strong>' + escape(q["basis"] + " · " + answer) + '</strong></p>'
                 '<p>' + escape(q["note"]) + '</p><p class="note">' + escape(q["origin"]) + '</p>'
-                '<p><a href="./rapid.html?' + escape(query) + '">'
+                '<p><a href="../supplement/psych.html?' + escape(query) + '">'
                 + escape(paper["short"] + " " + q["n"]) + ' · 对照课件与依据 →</a></p>'
                 '<details><summary>展开原题库答案与附解</summary><!--/rapid-note-->'
             )
@@ -102,12 +106,18 @@ def apply_psych_checks(source):
 
 
 def render_rapid(page):
-    """Build only the three non-core quizzes from their reviewed, public-safe banks."""
+    """Build original and supplement views from the same reviewed bank per non-core course."""
     folder = DESIGN / "rapid"
-    bank = json.loads((ROOT / page).with_suffix(".json").read_text(encoding="utf-8"))
-    if page not in RAPID or bank["course"] != posixpath.dirname(page):
+    supplement = page in SUPPLEMENTS
+    course = Path(page).stem if supplement else posixpath.dirname(page)
+    if course not in RAPID_COURSES:
+        raise ValueError(f"{page}: unexpected course")
+    bank = json.loads((ROOT / course / "rapid.json").read_text(encoding="utf-8"))
+    if bank["course"] != course:
         raise ValueError(f"{page}: incorrect course bank")
     fields = {
+        "area": "supplement" if supplement else "original",
+        "title": "补充练习" if supplement else "原题速刷",
         "subject": escape(bank["subject"]),
         "course": escape(bank["course"]),
         "data": json.dumps(bank, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
@@ -115,7 +125,13 @@ def render_rapid(page):
         "style": (folder / "rapid.css").read_text(encoding="utf-8").strip(),
         "segments": "",
     }
-    if bank["course"] == "xigai":
+    if supplement:
+        fields["segments"] = (
+            '<a href="./index.html">补充目录</a>'
+            f'<a href="../{course}/rapid.html">回原题</a>'
+            '<span aria-current="page">补充练习</span>'
+        )
+    elif bank["course"] == "xigai":
         fields["segments"] = "\n          " + "\n          ".join([
             f'<a href="./rapid.html?set={mode}" data-track="{mode}">{label}</a>'
             for mode, label in (("single", "单选"), ("multi", "多选"), ("fill", "填空"))
@@ -316,8 +332,9 @@ def main():
             navigation[page] = group
     for name in pages:
         file = ROOT / name
-        before = file.read_bytes() if file.exists() or name not in RAPID else b""
-        source = render_rapid(name) if name in RAPID else before.decode("utf-8")
+        generated = name in RAPID or name in SUPPLEMENTS
+        before = file.read_bytes() if file.exists() or not generated else b""
+        source = render_rapid(name) if generated else before.decode("utf-8")
         newline = "\r\n" if "\r\n" in source else "\n"
         updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, flows)
         if name == "psych/practice.html":

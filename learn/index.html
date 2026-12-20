@@ -236,6 +236,11 @@ a.exam-title:active { transform: scale(0.975); }
   letter-spacing: 0.04em;
 }
 
+.hub-main #short-route { scroll-margin-top: 132px; }
+.hub-main #short-route p { margin: 0; padding: 8px 0; line-height: 1.65; font-size: .92rem; color: var(--desk-ink-secondary); }
+.hub-main #short-route p + p { border-top: 1px solid var(--desk-line); }
+.hub-main #short-route a { display: inline-block; padding: 9px 0; font-weight: 600; color: var(--desk-accent-ink); }
+.hub-main #short-route small { margin-right: .6em; color: var(--desk-muted); font-variant-numeric: tabular-nums; }
 .groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -243,7 +248,7 @@ a.exam-title:active { transform: scale(0.975); }
   align-items: start;
 }
 
-.subject-drawer {
+.subject-drawer, .supplement-entry {
   background: var(--desk-paper);
   border: 1px solid var(--desk-line);
   border-radius: var(--radius-lg);
@@ -253,7 +258,7 @@ a.exam-title:active { transform: scale(0.975); }
   border-color: var(--desk-line-strong);
   box-shadow: var(--desk-shadow-xs);
 }
-.subject-drawer > summary {
+.subject-drawer > summary, .supplement-entry {
   list-style: none;
   display: flex;
   align-items: center;
@@ -264,6 +269,10 @@ a.exam-title:active { transform: scale(0.975); }
   cursor: pointer;
   user-select: none;
 }
+.supplement-entry { text-decoration: none; color: var(--desk-ink); }
+.supplement-entry[hidden] { display: none; }
+.supplement-entry:hover { border-color: var(--desk-accent); }
+.supplement-entry .subj-head { font-family: var(--desk-display); font-size: 1.06rem; font-weight: 600; line-height: 1.25; }
 .subject-drawer > summary::-webkit-details-marker { display: none; }
 .subj-head {
   display: flex;
@@ -2183,10 +2192,20 @@ body.study-page {
       <section class="resume-strip" id="resume-card" aria-label="快速继续">
         <div class="resume-left">
           <span class="resume-dot" aria-hidden="true"></span>
-          <div class="resume-text" id="resume-text"><span>刷题</span>习概 · 原题速刷</div>
+          <div class="resume-text" id="resume-text"><span>刷题</span>习概 · 先练 10 题</div>
         </div>
         <a class="resume-cta" id="resume-link" href="../xigai/rapid.html">开始刷题 →</a>
       </section>
+
+      <details class="desk-fold" id="short-paths">
+        <summary>三科最短复习路线</summary>
+        <div class="desk-fold-body" id="short-route">
+          <p><small>12 月 22 日</small><a href="../xigai/rapid.html">习概 · 期中单选 →</a><br>先试 10 题，再练作业多选、判断和填空。换序题记选项文字。</p>
+          <p><small>12 月 25 日</small><a href="../psych/rapid.html">医学心理学 · 共用备选 →</a><br>先练 10 题，接着是 7 道期中与章测重现题。再试<a href="../supplement/psych.html?set=example">老师的 4 段评估原例</a>。</p>
+          <p><small>12 月 29 日</small><a href="../premed/rapid.html">预防医学 · 跨卷重现 →</a><br>先做前 10 题，回练错题。有时间再做其余 21 道重现题。</p>
+          <p>每组都可以停。章测和补充练习按需选，不会自动接到主线后面。</p>
+        </div>
+      </details>
 
       <div class="search-row" id="searchbar" hidden>
         <label><span class="visually-hidden">搜索科目或题库</span><input type="search" id="search" placeholder="搜科目、考点或题库…"></label>
@@ -2225,10 +2244,11 @@ body.study-page {
         <details class="subject-drawer" data-keywords="习概 习近平新时代中国特色社会主义思想概论 思政 期末 自测 刷题 单选 多选 选择题 填空 论述 课后作业 期中测试 原题">
           <summary>
             <span class="subj-head"><h2>习概</h2></span>
-            <span class="subj-right"><span class="subj-hint">3 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+            <span class="subj-right"><span class="subj-hint">4 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
           </summary>
           <ul class="resources">
-            <li data-kind="quiz" data-keywords="学习通 原题 速刷 习概 思政 期中 专题 判断 原空 填空 多选 课堂材料"><a href="../xigai/rapid.html"><span class="res-left"><strong>原题速刷 · 期中、作业与专题 306 题</strong><span class="desk-tag" data-kind="quiz">速刷</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz" data-keywords="学习通 原题 速刷 习概 思政 期中 判断 作业 原空 填空 多选"><a href="../xigai/rapid.html"><span class="res-left"><strong>期中与作业 · 117 题</strong><span class="desk-tag" data-kind="quiz">主线</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz" data-keywords="原题 学习通 章测 选练 专题测验"><a href="../xigai/rapid.html?set=chapters"><span class="res-left"><strong>专题测验 · 按专题练</strong><span class="desk-tag" data-kind="quiz">选练</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="quiz" data-keywords="学习通 期中测试 课后作业 原题 单选 多选 填空 论述"><a href="../xigai/quiz.html"><span class="res-left"><strong>分题型练习 · 标注填空与论述</strong><span class="desk-tag" data-kind="quiz">刷题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="recall" data-keywords="轻量 复习 作业 自测 期末"><a href="../xigai/index.html#practice"><span class="res-left"><strong>自测卡与大纲</strong><span class="desk-tag" data-kind="recall">自测</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
           </ul>
@@ -2237,10 +2257,11 @@ body.study-page {
         <details class="subject-drawer" data-keywords="心理 医学心理 心理治疗 心理咨询 心身 应激 评估 名词 案例">
           <summary>
             <span class="subj-head"><h2>医学心理学</h2></span>
-            <span class="subj-right"><span class="subj-hint">5 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+            <span class="subj-right"><span class="subj-hint">6 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
           </summary>
           <ul class="resources">
-            <li data-kind="quiz" data-keywords="学习通 原题 速刷 心理学 共用备选 B 型题 章测 期中 名词 案例 课件"><a href="../psych/rapid.html"><span class="res-left"><strong>原题速刷 · 期中与章测 225 题</strong><span class="desk-tag" data-kind="quiz">速刷</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz" data-keywords="学习通 原题 速刷 心理学 共用备选 B 型题 期中 单选"><a href="../psych/rapid.html"><span class="res-left"><strong>期中卷 · 51 题</strong><span class="desk-tag" data-kind="quiz">主线</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz" data-keywords="原题 学习通 章测 选练 章节测验"><a href="../psych/rapid.html?set=chapters"><span class="res-left"><strong>章节测验 · 跳过期中重复题</strong><span class="desk-tag" data-kind="quiz">选练</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="recall" data-keywords="轻量 复习 作业 自测 期末"><a href="../psych/final.html"><span class="res-left"><strong>自测卡与大纲</strong><span class="desk-tag" data-kind="recall">自测</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="quiz"><a href="../psych/practice.html"><span class="res-left"><strong>章节与执医练习（247 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="guide"><a href="../psych/terms.html"><span class="res-left"><strong>名词与案例分析</strong><span class="desk-tag" data-kind="recall">背诵</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -2254,12 +2275,17 @@ body.study-page {
             <span class="subj-right"><span class="subj-hint">4 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
           </summary>
           <ul class="resources">
-            <li data-kind="quiz" data-keywords="学习通 原题 速刷 预防医学 环卫 营养 期中 职业卫生 课件 案例"><a href="../premed/rapid.html"><span class="res-left"><strong>原题速刷 · 五份卷 231 题</strong><span class="desk-tag" data-kind="quiz">速刷</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz" data-keywords="学习通 原题 速刷 预防医学 环卫 营养 期中 职业卫生 作业"><a href="../premed/rapid.html"><span class="res-left"><strong>先练跨卷重现的 31 题</strong><span class="desk-tag" data-kind="quiz">主线</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="recall" data-keywords="轻量 复习 作业 自测 期末"><a href="../premed/final.html"><span class="res-left"><strong>自测卡与大纲</strong><span class="desk-tag" data-kind="recall">自测</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="quiz" data-keywords="预防 公卫 作业"><a href="../premed/quiz.html"><span class="res-left"><strong>第一、六章作业（77 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="guide" data-keywords="预防 指南"><a href="../premed/index.html"><span class="res-left"><strong>预防医学学习指南</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
           </ul>
         </details>
+
+        <a class="supplement-entry" id="supplement-project" href="../supplement/index.html" data-kind="quiz" data-keywords="补充练习 选练 補充練習 习概 心理学 预防医学 课件 材料卡 案例 原例 课堂 名词 B 型题">
+          <span class="subj-head">补充练习</span>
+          <span class="subj-right">课件 · 案例 · 材料卡<span aria-hidden="true">→</span></span>
+        </a>
       </div>
 
       <!-- 已考完科目归档（默认折叠，保留所有入口不删除） -->
@@ -2362,7 +2388,7 @@ body.study-page {
   </div>
 </main>
 
-<script type="application/json" id="desk-resume-routes">{"xigai-rapid": "xigai/rapid.html", "psych-rapid": "psych/rapid.html", "premed-rapid": "premed/rapid.html", "dec26-x": "xigai/index.html", "xigai-quiz": "xigai/quiz.html", "dec26-p": "psych/final.html", "dec26-y": "premed/final.html", "dec26-plan": "learn/december.html", "premed-environment": "premed/environment.html", "imaging-desk": "index.html", "imaging-guide": "guide.html", "oral-index": "oral-finals/index.html", "oral-labs": "oral-finals/labs.html", "oral-plan": "oral-finals/plan.html", "oral-practice": "oral-finals/practice.html", "oral-materials": "oral-finals/materials.html", "diagnosis-index": "diagnostics-finals/index.html", "diagnosis-plan": "diagnostics-finals/plan.html", "diagnosis-practice": "diagnostics-finals/practice.html", "diagnosis-outline": "diagnostics-finals/outline.html", "diagnosis-cards": "diagnostics-finals/cards.html", "diagnosis-materials": "diagnostics-finals/materials.html", "imaging-exam": "真题卡片.html", "imaging-list": "阅片列表.html", "imaging-notes": "阅片速记.html", "imaging-quiz": "quiz/index.html", "patho": "patho/index.html", "patho-lab-review": "patho/lab-review.html", "odontogenic": "odontogenic/index.html", "premed-guide": "premed/index.html", "premed-quiz": "premed/quiz.html", "epi-guide": "epi/index.html", "epi-quiz": "epi/quiz.html", "dental-materials-guide": "dental-materials/index.html", "dental-materials-quiz": "dental-materials/quiz.html", "pharm": "pharm/index.html", "pharm-guide": "pharm/guide/index.html", "pharm-mock": "pharm/mock/index.html", "pharm-endodontic": "pharm/endodontic/index.html", "pharm-perio": "pharm/perio/index.html", "psych-index": "psych/index.html", "psych-guide": "psych/guide.html", "psych-practice": "psych/practice.html", "psych-terms": "psych/terms.html"}</script>
+<script type="application/json" id="desk-resume-routes">{"xigai-rapid": "xigai/rapid.html", "psych-rapid": "psych/rapid.html", "premed-rapid": "premed/rapid.html", "supplement-xigai": "supplement/xigai.html", "supplement-psych": "supplement/psych.html", "supplement-premed": "supplement/premed.html", "supplement-index": "supplement/index.html", "dec26-x": "xigai/index.html", "xigai-quiz": "xigai/quiz.html", "dec26-p": "psych/final.html", "dec26-y": "premed/final.html", "dec26-plan": "learn/december.html", "premed-environment": "premed/environment.html", "imaging-desk": "index.html", "imaging-guide": "guide.html", "oral-index": "oral-finals/index.html", "oral-labs": "oral-finals/labs.html", "oral-plan": "oral-finals/plan.html", "oral-practice": "oral-finals/practice.html", "oral-materials": "oral-finals/materials.html", "diagnosis-index": "diagnostics-finals/index.html", "diagnosis-plan": "diagnostics-finals/plan.html", "diagnosis-practice": "diagnostics-finals/practice.html", "diagnosis-outline": "diagnostics-finals/outline.html", "diagnosis-cards": "diagnostics-finals/cards.html", "diagnosis-materials": "diagnostics-finals/materials.html", "imaging-exam": "真题卡片.html", "imaging-list": "阅片列表.html", "imaging-notes": "阅片速记.html", "imaging-quiz": "quiz/index.html", "patho": "patho/index.html", "patho-lab-review": "patho/lab-review.html", "odontogenic": "odontogenic/index.html", "premed-guide": "premed/index.html", "premed-quiz": "premed/quiz.html", "epi-guide": "epi/index.html", "epi-quiz": "epi/quiz.html", "dental-materials-guide": "dental-materials/index.html", "dental-materials-quiz": "dental-materials/quiz.html", "pharm": "pharm/index.html", "pharm-guide": "pharm/guide/index.html", "pharm-mock": "pharm/mock/index.html", "pharm-endodontic": "pharm/endodontic/index.html", "pharm-perio": "pharm/perio/index.html", "psych-index": "psych/index.html", "psych-guide": "psych/guide.html", "psych-practice": "psych/practice.html", "psych-terms": "psych/terms.html"}</script>
 <script>
 (() => {
   const field = document.getElementById('search');
@@ -2454,7 +2480,7 @@ body.study-page {
         .find(item => item && Date.parse(item.dataset.end) >= now.getTime());
       const label = document.getElementById('resume-text');
       const link = document.getElementById('resume-link');
-      label.lastChild.textContent = course ? course.dataset.shortTitle + ' · 原题速刷' : '三科 · 原题速刷';
+      label.lastChild.textContent = course ? course.dataset.shortTitle + ' · 先练 10 题' : '三科 · 原题速刷';
       link.href = course ? course.querySelector('.exam-title').getAttribute('href') : './december.html';
     }
     let next = '';
@@ -2496,6 +2522,12 @@ body.study-page {
       if (filtering || wasFiltering) setOpen(subject, filtering && count > 0);
       mainTotal += count;
     }
+
+    document.getElementById('short-paths').hidden = filtering;
+    const project = document.getElementById('supplement-project');
+    const contents = (project.textContent + ' ' + project.dataset.keywords).toLocaleLowerCase();
+    project.hidden = !matchesKind(project) || !terms.every(t => contents.includes(t));
+    if (!project.hidden) mainTotal++;
 
     for (const jar of archiveJars) {
       const context = jar.querySelector('summary').textContent + ' ' + (jar.dataset.keywords || '');

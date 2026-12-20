@@ -36,6 +36,53 @@
   ],
   "med_imaging_exam": [
     {
+      "path": "supplement/index.html",
+      "pageId": "supplement-index",
+      "subject": "补充练习",
+      "title": "补充练习",
+      "archetype": "guide",
+      "kind": "guide",
+      "status": "latest",
+      "archiveJar": null,
+      "v3_migrated": true
+    },
+    {
+      "path": "supplement/xigai.html",
+      "pageId": "supplement-xigai",
+      "subject": "补充练习",
+      "title": "习概 · 补充练习",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["补充目录", "./index.html"], ["回原题", "../xigai/rapid.html"], ["补充练习", null]],
+      "v3_migrated": true
+    },
+    {
+      "path": "supplement/psych.html",
+      "pageId": "supplement-psych",
+      "subject": "补充练习",
+      "title": "医学心理学 · 补充练习",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["补充目录", "./index.html"], ["回原题", "../psych/rapid.html"], ["补充练习", null]],
+      "v3_migrated": true
+    },
+    {
+      "path": "supplement/premed.html",
+      "pageId": "supplement-premed",
+      "subject": "补充练习",
+      "title": "预防医学 · 补充练习",
+      "archetype": "flow-quiz",
+      "kind": "quiz",
+      "status": "latest",
+      "archiveJar": null,
+      "segmentedPeers": [["补充目录", "./index.html"], ["回原题", "../premed/rapid.html"], ["补充练习", null]],
+      "v3_migrated": true
+    },
+    {
       "path": "xigai/rapid.html",
       "pageId": "xigai-rapid",
       "subject": "习概",
