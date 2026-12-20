@@ -10,6 +10,7 @@ body{margin:0}
 .light #dec-go{display:inline-block;padding:10px 22px;border-radius:var(--radius-sm);color:var(--desk-paper);background:var(--desk-ink);font-size:15px;text-decoration:none}
 .light .tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--desk-muted);margin:10px 0}
 .light .action-note{font-size:13px;color:var(--desk-muted)}
+#plan-links a, #plan-ended a { display: inline-block; padding: 12px 5px; color: var(--desk-accent-ink); }
 .light tr.complete .daynum{color:var(--ok)}
 .light tr.today .weekday::after{content:' · 今天';color:var(--desk-accent-ink)}
 .light table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}

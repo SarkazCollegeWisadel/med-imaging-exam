@@ -63,6 +63,16 @@ body[data-desk-page="learn"] { --desk-topbar-max: 1160px; }
 .exam-board-arrow { flex: none; color: var(--desk-muted); }
 .exam-board[open] > summary .exam-board-arrow { transform: rotate(180deg); }
 .exam-board-body { padding: 0 14px 10px; }
+.exam-zone, #exam-empty { font-size: 12px; margin: 0 0 10px; color: var(--desk-muted); }
+#dec-plan-link, .archived-resume { display: block; padding: 12px 0; font-size: 13px; }
+.archived-resume { color: var(--desk-accent-ink); }
+#exam-board, #done-subjects-box { scroll-margin-top: 120px; }
+#done-extras > * { margin-block: 10px 0; }
+#done-subjects .subj-head h2 { font-size: .94rem; }
+#done-subjects .subj-head, .subject-drawer .subj-head { flex-wrap: wrap; gap: 5px 8px; }
+#done-subjects .subj-chevron { display: none; }
+#done-subjects .subj-hint { display: inline; font-size: 12px; font-weight: 450; color: var(--desk-muted); }
+#done-subjects .subject-date { display: none; }
 .exam-list { list-style: none; margin: 0; padding: 0; }
 .exam-item {
   display: grid;
@@ -2075,116 +2085,100 @@ body.study-page {
         <summary>
           <span class="exam-board-title">近期安排</span>
           <span class="desk-tag exam-board-count" data-status="legacy">近期安排</span>
-          <span class="exam-next" id="exam-next">下一场 · 12-22 习概</span>
+          <span class="exam-next" id="exam-next">查看考试时间</span>
           <span class="exam-board-arrow" aria-hidden="true">▾</span>
         </summary>
         <div class="exam-board-body">
+          <!-- exams:board -->
+          <p class="exam-zone">北京时间 · UTC+8</p>
           <ol class="exam-list" id="exam-upcoming">
-            <li class="exam-item" id="cet4" data-short-title="英语四级">
-              <time class="exam-time" datetime="2026-12-12T09:00:00+08:00">12-12 周六</time>
-              <div class="exam-row">
-                <span class="exam-title">CET-4 大学英语四级</span>
-                <span class="desk-tag exam-countdown" data-status="legacy" hidden></span>
-              </div>
-            </li>
-            <li class="exam-item" id="dec26-x-exam" data-short-title="习概" data-end="2026-12-22T14:00:00+08:00">
+            <li class="exam-item" id="dec26-x-exam" data-exam="xigai" data-short-title="习概" data-end="2026-12-22T14:00:00+08:00">
               <time class="exam-time" datetime="2026-12-22T12:30:00+08:00">12-22 周二 12:30–14:00</time>
-              <div class="exam-row">
-                <a class="exam-title" href="../xigai/rapid.html">习概期末考试</a>
-                <span class="desk-tag exam-countdown" data-status="legacy" hidden></span>
+              <div class="exam-row"><a class="exam-title" href="../xigai/rapid.html">习概期末考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="legacy" hidden></span></div>
               </div>
             </li>
-            <li class="exam-item" id="dec26-p-exam" data-short-title="医学心理学" data-end="2026-12-25T12:00:00+08:00">
+            <li class="exam-item" id="dec26-p-exam" data-exam="psych" data-short-title="医学心理学" data-end="2026-12-25T12:00:00+08:00">
               <time class="exam-time" datetime="2026-12-25T10:30:00+08:00">12-25 周五 10:30–12:00</time>
-              <div class="exam-row">
-                <a class="exam-title" href="../psych/rapid.html">医学心理学期末考试</a>
-                <span class="desk-tag exam-countdown" data-status="legacy" hidden></span>
+              <div class="exam-row"><a class="exam-title" href="../psych/rapid.html">医学心理学期末考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="legacy" hidden></span></div>
               </div>
             </li>
-            <li class="exam-item" id="dec26-y-exam" data-short-title="预防医学" data-end="2026-12-29T14:00:00+08:00">
+            <li class="exam-item" id="dec26-y-exam" data-exam="premed" data-short-title="预防医学" data-end="2026-12-29T14:00:00+08:00">
               <time class="exam-time" datetime="2026-12-29T12:30:00+08:00">12-29 周二 12:30–14:00</time>
-              <div class="exam-row">
-                <a class="exam-title" href="../premed/rapid.html">预防医学期末考试</a>
-                <span class="desk-tag exam-countdown" data-status="legacy" hidden></span>
+              <div class="exam-row"><a class="exam-title" href="../premed/rapid.html">预防医学期末考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="legacy" hidden></span></div>
               </div>
             </li>
-            <li class="exam-item" id="patho-lab-exam" data-tbd="true">
-              <span class="exam-time">下周（时间待定）</span>
-              <div class="exam-row">
-                <a class="exam-title" href="../oral-finals/labs.html">口组病实验切片考试</a>
-                <div class="exam-actions">
-                  <span class="desk-tag exam-countdown" data-status="tbd" data-urgency="tbd">下周</span>
-                  <a class="desk-tag exam-secondary" data-kind="atlas" href="../patho/index.html">70片</a>
-                </div>
+            <li class="exam-item" id="oral-theory-exam" data-exam="oral-finals" data-short-title="口组病理论" data-end="2027-01-04T10:30:00+08:00">
+              <time class="exam-time" datetime="2027-01-04T08:30:00+08:00">2027-01-04 周一 08:30–10:30</time>
+              <div class="exam-row"><a class="exam-title" href="../oral-finals/index.html">口腔组织病理学理论期末</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="legacy" hidden></span><a class="desk-tag exam-secondary" data-kind="quiz" href="../oral-finals/practice.html">题库</a></div>
               </div>
             </li>
-            <li class="exam-item" id="diag-exam" data-tbd="true">
-              <span class="exam-time">期末（时间待定）</span>
-              <div class="exam-row">
-                <a class="exam-title" href="../diagnostics-finals/outline.html">诊断学期末考试（二类单选）</a>
-                <div class="exam-actions">
-                  <span class="desk-tag exam-countdown" data-status="tbd" data-urgency="tbd">待定</span>
-                  <a class="desk-tag exam-secondary" data-kind="quiz" href="../diagnostics-finals/practice.html">刷题</a>
-                </div>
-              </div>
-            </li>
-            <li class="exam-item" id="oral-theory-exam" data-tbd="true">
-              <span class="exam-time">期末（时间待定）</span>
-              <div class="exam-row">
-                <a class="exam-title" href="../oral-finals/index.html">口腔组织病理学理论期末</a>
-                <div class="exam-actions">
-                  <span class="desk-tag exam-countdown" data-status="tbd" data-urgency="tbd">待定</span>
-                  <a class="desk-tag exam-secondary" data-kind="quiz" href="../oral-finals/practice.html">题库</a>
-                </div>
-              </div>
-            </li>
-            <li class="exam-item" id="ent-defense" data-tbd="true">
-              <span class="exam-time">时间待定</span>
-              <div class="exam-row">
-                <span class="exam-title">耳鼻咽喉头颈外科学小组案例汇报答辩</span>
-                <span class="desk-tag exam-countdown" data-status="tbd" data-urgency="tbd">待定</span>
+            <li class="exam-item" id="diag-exam" data-exam="diagnostics-finals" data-short-title="诊断学" data-end="2027-01-08T10:30:00+08:00">
+              <time class="exam-time" datetime="2027-01-08T08:30:00+08:00">2027-01-08 周五 08:30–10:30</time>
+              <div class="exam-row"><a class="exam-title" href="../diagnostics-finals/outline.html">诊断学期末考试（二类单选）</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="legacy" hidden></span><a class="desk-tag exam-secondary" data-kind="quiz" href="../diagnostics-finals/practice.html">刷题</a></div>
               </div>
             </li>
           </ol>
-          <a class="exam-title" href="december.html" style="display:block;padding:10px 0;font-size:13px">12 月 15–29 日复习日程 →</a>
+          <p id="exam-empty" hidden>本轮考试已全部结束。</p>
+          <a class="exam-title" id="dec-plan-link" href="december.html">12 月 15–29 日复习日程 →</a>
           <details class="exam-done-fold" id="exam-done-fold">
-            <summary>已考完 · 5 项</summary>
-            <div class="exam-item" id="imaging-exam">
-              <time class="exam-time" datetime="2026-12-09T12:00:00+08:00">12-09 周三 12:00–14:00</time>
-              <div class="exam-row">
-                <a class="exam-title" href="../guide.html">医学影像学考试</a>
-                <span class="desk-tag" data-status="done">✓ 已考完</span>
+            <summary>已结束 · 8 项</summary>
+            <ol class="exam-list" id="exam-ended">
+            <li class="exam-item" id="ent-defense" data-exam="ent" data-short-title="耳鼻喉汇报" data-end="2026-12-15T11:30:00+08:00">
+              <time class="exam-time" datetime="2026-12-15T10:00:00+08:00">12-15 周二 10:00–11:30</time>
+              <div class="exam-row"><span class="exam-title">耳鼻喉实验课汇报</span>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span></div>
               </div>
-            </div>
-            <div class="exam-item" id="epi-exam">
+            </li>
+            <li class="exam-item" id="patho-lab-exam" data-exam="patho" data-short-title="口组病切片" data-end="2026-12-14T10:40:00+08:00">
+              <time class="exam-time" datetime="2026-12-14T10:30:00+08:00">12-14 周一 10:30–10:40</time>
+              <div class="exam-row"><a class="exam-title" href="../oral-finals/labs.html">口组病实验切片考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span><a class="desk-tag exam-secondary" data-kind="atlas" href="../patho/index.html">70 片</a></div>
+              </div>
+            </li>
+            <li class="exam-item" id="cet4" data-exam="cet4" data-short-title="英语四级" data-end="2026-12-12T11:20:00+08:00">
+              <time class="exam-time" datetime="2026-12-12T09:00:00+08:00">12-12 周六 09:00–11:20</time>
+              <div class="exam-row"><span class="exam-title">CET-4 大学英语四级</span>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span></div>
+              </div>
+            </li>
+            <li class="exam-item" id="imaging-exam" data-exam="imaging" data-short-title="医学影像" data-end="2026-12-09T14:30:00+08:00">
+              <time class="exam-time" datetime="2026-12-09T12:30:00+08:00">12-09 周三 12:30–14:30</time>
+              <div class="exam-row"><a class="exam-title" href="../guide.html">医学影像学考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span></div>
+              </div>
+            </li>
+            <li class="exam-item" id="epi-exam" data-exam="epi" data-short-title="流行病学" data-end="2026-12-08T14:00:00+08:00">
               <time class="exam-time" datetime="2026-12-08T12:30:00+08:00">12-08 周二 12:30–14:00</time>
-              <div class="exam-row">
-                <a class="exam-title" href="../epi/quiz.html">流行病学考试</a>
-                <span class="desk-tag" data-status="done">✓ 已考完</span>
+              <div class="exam-row"><a class="exam-title" href="../epi/quiz.html">流行病学考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span></div>
               </div>
-            </div>
-            <div class="exam-item" id="skills-semi">
-              <time class="exam-time" datetime="2026-12-07T18:30:00+08:00">12-07 周一 18:30</time>
-              <div class="exam-row">
-                <span class="exam-title">口腔技能大赛复赛</span>
-                <span class="desk-tag" data-status="done">✓ 已结束</span>
+            </li>
+            <li class="exam-item" id="skills-semi" data-exam="skills" data-short-title="技能复赛" data-end="2026-12-07T22:30:00+08:00">
+              <time class="exam-time" datetime="2026-12-07T18:30:00+08:00">12-07 周一 18:30–22:30</time>
+              <div class="exam-row"><span class="exam-title">口腔技能大赛复赛</span>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span></div>
               </div>
-            </div>
-            <div class="exam-item" id="pharm-exam">
+            </li>
+            <li class="exam-item" id="pharm-exam" data-exam="pharm" data-short-title="口腔药物" data-end="2026-12-07T14:00:00+08:00">
               <time class="exam-time" datetime="2026-12-07T12:30:00+08:00">12-07 周一 12:30–14:00</time>
-              <div class="exam-row">
-                <a class="exam-title" href="../pharm/index.html">口腔临床药物学考试</a>
-                <span class="desk-tag" data-status="done">✓ 已考完</span>
+              <div class="exam-row"><a class="exam-title" href="../pharm/index.html">口腔临床药物学考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span></div>
               </div>
-            </div>
-            <div class="exam-item" id="materials-exam">
+            </li>
+            <li class="exam-item" id="materials-exam" data-exam="dental-materials" data-short-title="口腔材料" data-end="2026-12-04T14:00:00+08:00">
               <time class="exam-time" datetime="2026-12-04T12:30:00+08:00">12-04 周五 12:30–14:00</time>
-              <div class="exam-row">
-                <a class="exam-title" href="../dental-materials/">口腔材料学考试</a>
-                <span class="desk-tag" data-status="done">✓ 已考完</span>
+              <div class="exam-row"><a class="exam-title" href="../dental-materials/">口腔材料学考试</a>
+                <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="done" data-urgency="past">已结束</span></div>
               </div>
-            </div>
+            </li>
+            </ol>
           </details>
+<!-- /exams -->
         </div>
       </details>
     </aside>
@@ -2200,9 +2194,9 @@ body.study-page {
       <details class="desk-fold" id="short-paths">
         <summary>三科最短复习路线</summary>
         <div class="desk-fold-body" id="short-route">
-          <p><small>12 月 22 日</small><a href="../xigai/rapid.html">习概 · 期中单选 →</a><br>先试 10 题，再练作业多选、判断和填空。换序题记选项文字。</p>
-          <p><small>12 月 25 日</small><a href="../psych/rapid.html">医学心理学 · 共用备选 →</a><br>先练 10 题，接着是 7 道期中与章测重现题。再试<a href="../supplement/psych.html?set=example">老师的 4 段评估原例</a>。</p>
-          <p><small>12 月 29 日</small><a href="../premed/rapid.html">预防医学 · 跨卷重现 →</a><br>先做前 10 题，回练错题。有时间再做其余 21 道重现题。</p>
+          <p data-exam="xigai"><small>12 月 22 日</small><a href="../xigai/rapid.html">习概 · 期中单选 →</a><br>先试 10 题，再练作业多选、判断和填空。换序题记选项文字。</p>
+          <p data-exam="psych"><small>12 月 25 日</small><a href="../psych/rapid.html">医学心理学 · 共用备选 →</a><br>先练 10 题，接着是 7 道期中与章测重现题。再试<a href="../supplement/psych.html?set=example">老师的 4 段评估原例</a>。</p>
+          <p data-exam="premed"><small>12 月 29 日</small><a href="../premed/rapid.html">预防医学 · 跨卷重现 →</a><br>先做前 10 题，回练错题。有时间再做其余 21 道重现题。</p>
           <p>每组都可以停。章测和补充练习按需选，不会自动接到主线后面。</p>
         </div>
       </details>
@@ -2213,37 +2207,9 @@ body.study-page {
       </div>
 
       <div class="groups" id="main-groups">
-        <details class="subject-drawer is-priority" data-keywords="组织 病理 口腔 切片 牙源 成釉 肿瘤 实验 PPT">
+        <details class="subject-drawer" data-exam="xigai" data-keywords="习概 习近平新时代中国特色社会主义思想概论 思政 期末 自测 刷题 单选 多选 选择题 填空 论述 课后作业 期中测试 原题">
           <summary>
-            <span class="subj-head"><h2>口腔组织病理学</h2><span class="desk-tag" data-status="exam">下周实验考</span></span>
-            <span class="subj-right"><span class="subj-hint">4 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
-          </summary>
-          <ul class="resources">
-            <li data-kind="atlas"><a href="../oral-finals/labs.html"><span class="res-left"><strong>实验切片灯箱（43页Word核心 + 实验一～九PPT补充）</strong><span class="desk-tag" data-kind="atlas">灯箱</span><span class="desk-tag" data-status="latest">最新</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="atlas"><a href="../patho/index.html"><span class="res-left"><strong>70 切片标准名核验（打字默写）</strong><span class="desk-tag" data-kind="atlas">看图</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="quiz"><a href="../oral-finals/practice.html"><span class="res-left"><strong>口组病期末题库（214 张卡）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="guide"><a href="../oral-finals/"><span class="res-left"><strong>口组病期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          </ul>
-        </details>
-
-        <details class="subject-drawer is-priority" data-keywords="诊断 ECG 心电 心脏 脑神经 牵涉痛 桶卡 华西 大纲">
-          <summary>
-            <span class="subj-head"><h2>诊断学与心电</h2><span class="desk-tag" data-status="latest">已升级</span></span>
-            <span class="subj-right"><span class="subj-hint">6 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
-          </summary>
-          <ul class="resources">
-            <li data-kind="guide"><a href="../diagnostics-finals/outline.html"><span class="res-left"><strong>诊断学第 10 版大纲（华西体系）</strong><span class="desk-tag" data-kind="guide">大纲</span><span class="desk-tag" data-status="latest">最新</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="guide"><a href="../diagnostics-finals/cards.html"><span class="res-left"><strong>诊断学桶卡（高频孤岛速查）</strong><span class="desk-tag" data-kind="recall">速查</span><span class="desk-tag" data-status="latest">最新</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="quiz"><a href="../diagnostics-finals/practice.html"><span class="res-left"><strong>诊断学期末刷题（10 套原题 · 170 道）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/xinxiang-ecg-learning/"><span class="res-left"><strong>心向 · 三维心电向量</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/"><span class="res-left"><strong>诊断学随身图谱</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-            <li data-kind="guide"><a href="../diagnostics-finals/"><span class="res-left"><strong>诊断学期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
-          </ul>
-        </details>
-
-        <details class="subject-drawer" data-keywords="习概 习近平新时代中国特色社会主义思想概论 思政 期末 自测 刷题 单选 多选 选择题 填空 论述 课后作业 期中测试 原题">
-          <summary>
-            <span class="subj-head"><h2>习概</h2></span>
+            <span class="subj-head"><h2>习概</h2><span class="desk-tag subject-date" data-status="legacy" hidden></span></span>
             <span class="subj-right"><span class="subj-hint">4 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
           </summary>
           <ul class="resources">
@@ -2254,9 +2220,9 @@ body.study-page {
           </ul>
         </details>
 
-        <details class="subject-drawer" data-keywords="心理 医学心理 心理治疗 心理咨询 心身 应激 评估 名词 案例">
+        <details class="subject-drawer" data-exam="psych" data-keywords="心理 医学心理 心理治疗 心理咨询 心身 应激 评估 名词 案例">
           <summary>
-            <span class="subj-head"><h2>医学心理学</h2></span>
+            <span class="subj-head"><h2>医学心理学</h2><span class="desk-tag subject-date" data-status="legacy" hidden></span></span>
             <span class="subj-right"><span class="subj-hint">6 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
           </summary>
           <ul class="resources">
@@ -2269,9 +2235,9 @@ body.study-page {
           </ul>
         </details>
 
-        <details class="subject-drawer" data-keywords="预防 公卫 公共卫生">
+        <details class="subject-drawer" data-exam="premed" data-keywords="预防 公卫 公共卫生">
           <summary>
-            <span class="subj-head"><h2>预防医学</h2></span>
+            <span class="subj-head"><h2>预防医学</h2><span class="desk-tag subject-date" data-status="legacy" hidden></span></span>
             <span class="subj-right"><span class="subj-hint">4 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
           </summary>
           <ul class="resources">
@@ -2282,17 +2248,51 @@ body.study-page {
           </ul>
         </details>
 
-        <a class="supplement-entry" id="supplement-project" href="../supplement/index.html" data-kind="quiz" data-keywords="补充练习 选练 補充練習 习概 心理学 预防医学 课件 材料卡 案例 原例 课堂 名词 B 型题">
+        <details class="subject-drawer" data-exam="oral-finals" data-keywords="口组病 理论 组织 病理 口腔 牙源 成釉 肿瘤">
+          <summary>
+            <span class="subj-head"><h2>口腔组织病理学</h2><span class="desk-tag subject-date" data-status="legacy" hidden></span></span>
+            <span class="subj-right"><span class="subj-hint">2 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+          </summary>
+          <ul class="resources">
+            <li data-kind="quiz"><a href="../oral-finals/practice.html"><span class="res-left"><strong>口组病期末题库（214 张卡）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="guide"><a href="../oral-finals/"><span class="res-left"><strong>口组病期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </details>
+
+        <details class="subject-drawer" data-exam="diagnostics-finals" data-keywords="诊断 ECG 心电 心脏 脑神经 牵涉痛 桶卡 华西 大纲">
+          <summary>
+            <span class="subj-head"><h2>诊断学与心电</h2><span class="desk-tag subject-date" data-status="legacy" hidden></span></span>
+            <span class="subj-right"><span class="subj-hint">6 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+          </summary>
+          <ul class="resources">
+            <li data-kind="guide"><a href="../diagnostics-finals/outline.html"><span class="res-left"><strong>诊断学第 10 版大纲（华西体系）</strong><span class="desk-tag" data-kind="guide">大纲</span><span class="desk-tag" data-status="latest">最新</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="guide"><a href="../diagnostics-finals/cards.html"><span class="res-left"><strong>诊断学桶卡（高频孤岛速查）</strong><span class="desk-tag" data-kind="recall">速查</span><span class="desk-tag" data-status="latest">最新</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz"><a href="../diagnostics-finals/practice.html"><span class="res-left"><strong>诊断学期末刷题（10 套原题 · 170 道）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/xinxiang-ecg-learning/"><span class="res-left"><strong>心向 · 三维心电向量</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="atlas"><a href="https://sarkazcollegewisadel.github.io/diagnostics-atlas/"><span class="res-left"><strong>诊断学随身图谱</strong><span class="desk-tag" data-kind="atlas">看图</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="guide"><a href="../diagnostics-finals/"><span class="res-left"><strong>诊断学期末总览</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </details>
+
+        <a class="supplement-entry" id="supplement-project" href="../supplement/index.html" data-kind="quiz" data-keywords="补充练习 选练 補充練習 课件 材料卡 案例 原例 课堂 名词 B 型题">
           <span class="subj-head">补充练习</span>
           <span class="subj-right">课件 · 案例 · 材料卡<span aria-hidden="true">→</span></span>
         </a>
       </div>
 
-      <!-- 已考完科目归档（默认折叠，保留所有入口不删除） -->
+      <!-- 已考内容折叠保留，补充目录随最后一门非核心课归档。 -->
       <details class="archive-box" id="done-subjects-box">
-        <summary><span>✓ 已考完科目归档 · 4 门（影像 / 流病 / 口药 / 口材）</span></summary>
-        <div class="archive-jars">
-          <details class="archive-jar" data-keywords="影像 读片 放射 CT X线 MRI 大纲 生化 论述">
+        <summary><span id="done-subjects-title">已考归档 · 5 项</span></summary>
+        <a id="archived-resume" class="archived-resume" hidden></a>
+        <div class="archive-jars" id="done-subjects">
+          <details class="archive-jar" data-exam="patho" data-keywords="口腔组织病理学 口组病 实验 切片 灯箱 看图 打字 标准名">
+            <summary><span>口组病 · 实验切片</span><span class="jar-count">2 项</span></summary>
+            <ul class="resources">
+              <li data-kind="atlas"><a href="../oral-finals/labs.html"><span class="res-left"><strong>实验切片灯箱（43页Word核心 + 实验一～九PPT补充）</strong><span class="desk-tag" data-kind="atlas">灯箱</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+              <li data-kind="atlas"><a href="../patho/index.html"><span class="res-left"><strong>70 切片标准名核验（打字默写）</strong><span class="desk-tag" data-kind="atlas">看图</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+          </details>
+          <details class="archive-jar" data-exam="imaging" data-keywords="影像 读片 放射 CT X线 MRI 大纲 生化 论述">
             <summary><span>医学影像学</span><span class="jar-count">4 项</span></summary>
             <ul class="resources">
               <li data-kind="guide"><a href="../guide.html"><span class="res-left"><strong>期末大纲与查漏指南（24口腔校准）</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -2302,7 +2302,7 @@ body.study-page {
             </ul>
           </details>
 
-          <details class="archive-jar" data-keywords="流行病 流病 epi 队列 病例对照 偏倚 筛检 临床流行病学">
+          <details class="archive-jar" data-exam="epi" data-keywords="流行病 流病 epi 队列 病例对照 偏倚 筛检 临床流行病学">
             <summary><span>临床流行病学</span><span class="jar-count">2 项</span></summary>
             <ul class="resources">
               <li data-kind="quiz"><a href="../epi/quiz.html"><span class="res-left"><strong>流行病学考试题库（236 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -2310,7 +2310,7 @@ body.study-page {
             </ul>
           </details>
 
-          <details class="archive-jar" data-keywords="口腔 临床 药理 药物">
+          <details class="archive-jar" data-exam="pharm" data-keywords="口腔 临床 药理 药物">
             <summary><span>口腔临床药物学</span><span class="jar-count">3 项</span></summary>
             <ul class="resources">
               <li data-kind="quiz"><a href="../pharm/index.html"><span class="res-left"><strong>药物学抽查（110 题）</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 原题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -2319,7 +2319,7 @@ body.study-page {
             </ul>
           </details>
 
-          <details class="archive-jar" data-keywords="口腔材料 材料学 印模 石膏 基托 水门汀 根充 树脂 陶瓷 期末">
+          <details class="archive-jar" data-exam="dental-materials" data-keywords="口腔材料 材料学 印模 石膏 基托 水门汀 根充 树脂 陶瓷 期末">
             <summary><span>口腔材料学</span><span class="jar-count">2 项</span></summary>
             <ul class="resources">
               <li data-kind="quiz"><a href="../dental-materials/quiz.html?scope=teacher"><span class="res-left"><strong>重点原题 · 心流刷题</strong><span class="desk-tag" data-kind="quiz">刷题</span><span class="desk-tag" data-status="verified">✓ 已核</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -2327,6 +2327,7 @@ body.study-page {
             </ul>
           </details>
         </div>
+        <div id="done-extras"></div>
       </details>
 
       <!-- 封存盒：旧版与补充入口（盒子里套小罐子，双层默认折叠） -->
@@ -2389,183 +2390,305 @@ body.study-page {
 </main>
 
 <script type="application/json" id="desk-resume-routes">{"xigai-rapid": "xigai/rapid.html", "psych-rapid": "psych/rapid.html", "premed-rapid": "premed/rapid.html", "supplement-xigai": "supplement/xigai.html", "supplement-psych": "supplement/psych.html", "supplement-premed": "supplement/premed.html", "supplement-index": "supplement/index.html", "dec26-x": "xigai/index.html", "xigai-quiz": "xigai/quiz.html", "dec26-p": "psych/final.html", "dec26-y": "premed/final.html", "dec26-plan": "learn/december.html", "premed-environment": "premed/environment.html", "imaging-desk": "index.html", "imaging-guide": "guide.html", "oral-index": "oral-finals/index.html", "oral-labs": "oral-finals/labs.html", "oral-plan": "oral-finals/plan.html", "oral-practice": "oral-finals/practice.html", "oral-materials": "oral-finals/materials.html", "diagnosis-index": "diagnostics-finals/index.html", "diagnosis-plan": "diagnostics-finals/plan.html", "diagnosis-practice": "diagnostics-finals/practice.html", "diagnosis-outline": "diagnostics-finals/outline.html", "diagnosis-cards": "diagnostics-finals/cards.html", "diagnosis-materials": "diagnostics-finals/materials.html", "imaging-exam": "真题卡片.html", "imaging-list": "阅片列表.html", "imaging-notes": "阅片速记.html", "imaging-quiz": "quiz/index.html", "patho": "patho/index.html", "patho-lab-review": "patho/lab-review.html", "odontogenic": "odontogenic/index.html", "premed-guide": "premed/index.html", "premed-quiz": "premed/quiz.html", "epi-guide": "epi/index.html", "epi-quiz": "epi/quiz.html", "dental-materials-guide": "dental-materials/index.html", "dental-materials-quiz": "dental-materials/quiz.html", "pharm": "pharm/index.html", "pharm-guide": "pharm/guide/index.html", "pharm-mock": "pharm/mock/index.html", "pharm-endodontic": "pharm/endodontic/index.html", "pharm-perio": "pharm/perio/index.html", "psych-index": "psych/index.html", "psych-guide": "psych/guide.html", "psych-practice": "psych/practice.html", "psych-terms": "psych/terms.html"}</script>
-<script>
+<!-- exams:runtime -->
+<script id="exam-runtime">
 (() => {
-  const field = document.getElementById('search');
-  const clear = document.getElementById('clear');
-  const mainSubjects = [...document.querySelectorAll('#main-groups .subject-drawer')];
-  const archiveBox = document.getElementById('archive-box');
-  const archiveJars = [...document.querySelectorAll('.archive-jar')];
-  const kindButtons = [...document.querySelectorAll('[data-kind-filter]')];
-  const examBoard = document.getElementById('exam-board');
-  const desktopBoard = window.matchMedia('(min-width: 1024px)');
-  const nextExam = document.getElementById('exam-next');
-  const exams = [...document.querySelectorAll('#exam-upcoming > .exam-item')].map(item => {
-    const dateTime = item.querySelector('time')?.dateTime;
-    return {
-      tbd: item.dataset.tbd === 'true',
-      start: dateTime ? new Date(dateTime) : null,
-      end: item.dataset.end ? new Date(item.dataset.end) : null,
-      dateLabel: dateTime?.slice(5, 10),
-      title: item.dataset.shortTitle,
-      badge: item.querySelector('.exam-countdown'),
-    };
-  });
-  let activeKind = 'all';
-  let wasFiltering = false;
+  'use strict';
+  const times = {"dental-materials":["2026-12-04T12:30:00+08:00","2026-12-04T14:00:00+08:00"],"pharm":["2026-12-07T12:30:00+08:00","2026-12-07T14:00:00+08:00"],"skills":["2026-12-07T18:30:00+08:00","2026-12-07T22:30:00+08:00"],"epi":["2026-12-08T12:30:00+08:00","2026-12-08T14:00:00+08:00"],"imaging":["2026-12-09T12:30:00+08:00","2026-12-09T14:30:00+08:00"],"cet4":["2026-12-12T09:00:00+08:00","2026-12-12T11:20:00+08:00"],"patho":["2026-12-14T10:30:00+08:00","2026-12-14T10:40:00+08:00"],"ent":["2026-12-15T10:00:00+08:00","2026-12-15T11:30:00+08:00"],"xigai":["2026-12-22T12:30:00+08:00","2026-12-22T14:00:00+08:00"],"psych":["2026-12-25T10:30:00+08:00","2026-12-25T12:00:00+08:00"],"premed":["2026-12-29T12:30:00+08:00","2026-12-29T14:00:00+08:00"],"oral-finals":["2027-01-04T08:30:00+08:00","2027-01-04T10:30:00+08:00"],"diagnostics-finals":["2027-01-08T08:30:00+08:00","2027-01-08T10:30:00+08:00"]};
+// All events use Beijing wall time. Compare instants for [start, end), even abroad.
+  const byId = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const exams = Object.entries(times).map(([course, [from, to]]) => ({
+    course, start: Date.parse(from), end: Date.parse(to),
+    date: from.slice(0,10), hour: from.slice(11,16), until: to.slice(11,16)
+  }));
+  const eventFor = key => exams.find(e => e.course === key);
+  const shortDate = e => Number(e.date.slice(5,7))+' 月 '+Number(e.date.slice(8))+' 日';
+  const period = e => shortDate(e)+' '+e.hour+'–'+e.until;
+  const day = 86400000, offset = 8*3600000;
+  const localDay = ms => Math.floor((ms + offset) / day);
 
-  const last = window.StudyDeskShell?.getLastVisit?.();
-  const routes = JSON.parse(document.getElementById('desk-resume-routes').textContent);
-  const hasLast = last?.title && Object.hasOwn(routes, last.pageId);
-  if (hasLast) {
-    const text = document.getElementById('resume-text');
-    const link = document.getElementById('resume-link');
-    const route = '../' + routes[last.pageId];
-    const destination = new URL(route, location.href);
+  // Preserve the actual links, listeners and answer state. Do not rebuild a list on every tick.
+  function place(parent, nodes, before = null) {
+    for (let i=nodes.length-1; i>=0; i--) {
+      const node = nodes[i];
+      if (node.parentElement !== parent || node.nextElementSibling !== before) parent.insertBefore(node, before);
+      before = node;
+    }
+  }
+
+  function watch(render) {
+    let timer;
+    function sync() {
+      clearTimeout(timer);
+      const now = Date.now();
+      const today = localDay(now);
+      let boundary = (today+1)*day - offset;
+      for (const exam of exams) {
+        exam.ended = now >= exam.end;
+        exam.running = !exam.ended && now >= exam.start;
+        exam.days = localDay(exam.start)-today;
+        if (exam.start > now) boundary = Math.min(boundary,exam.start);
+        if (exam.end > now) boundary = Math.min(boundary,exam.end);
+      }
+      render();
+      // Wake at the boundary itself. A one-minute ceiling also handles manual clock changes.
+      if (!document.hidden) timer = setTimeout(sync,Math.max(1,Math.min(60000,boundary-Date.now())));
+    }
+    window.addEventListener('pageshow',sync);
+    window.addEventListener('focus',sync);
+    document.addEventListener('visibilitychange',sync);
+    window.addEventListener('pagehide',() => clearTimeout(timer));
+    sync();
+  }
+const board = byId('exam-board');
+  const wide = window.matchMedia('(min-width: 1024px)');
+  const main = byId('main-groups');
+  const archive = byId('done-subjects-box');
+  const archiveGrid = byId('done-subjects');
+  const legacy = byId('archive-box');
+  const extras = byId('done-extras');
+  const project = byId('supplement-project');
+  const shortcuts = byId('short-paths');
+  const steps = all('#short-route [data-exam]');
+  const plan = byId('dec-plan-link');
+  const field = byId('search');
+  const clear = byId('clear');
+  const kindButtons = all('[data-kind-filter]');
+  const routes = JSON.parse(byId('desk-resume-routes').textContent);
+  const cards = all('#main-groups > details[data-exam], #done-subjects > details[data-exam]');
+  const setOpen = (el,open,options) => {
+    if (window.StudyDeskShell) window.StudyDeskShell.setDetailsOpen(el,open,options);
+    else el.open = open;
+  };
+  for (const exam of exams) {
+    exam.item = board.querySelector('[data-exam="'+exam.course+'"]');
+    exam.card = cards.find(card => card.dataset.exam === exam.course);
+    exam.step = steps.find(row => row.dataset.exam === exam.course);
+    if (exam.step) {
+      exam.step.querySelector('small').textContent = period(exam);
+      const entry = document.createElement('li');
+      entry.dataset.kind = 'quiz';
+      entry.dataset.keywords = '補充練習';
+      const a = document.createElement('a');
+      a.href = '../supplement/index.html#'+exam.course;
+      a.innerHTML = '<span class="res-left"><strong></strong></span><span class="arrow" aria-hidden="true">→</span>';
+      a.querySelector('strong').textContent = '补充练习 · '+exam.item.dataset.shortTitle;
+      entry.append(a);
+      exam.extra = entry;
+    }
+  }
+  const noncore = exams.filter(e => e.step);
+  let activeKind = 'all', wasFiltering = false;
+  let previousState;
+
+  function countdown(e) {
+    if (e.ended) return ['已结束','past'];
+    if (e.running) return ['进行中','now'];
+    if (!e.days) return ['今天 '+e.hour,'now'];
+    if (e.days === 1) return ['明天','soon'];
+    return ['剩 '+e.days+' 天',e.days<=3 ? 'soon' : 'later'];
+  }
+  function showExams(active, ended) {
+    const focus = document.activeElement?.closest('.exam-item');
+    place(byId('exam-upcoming'),active.map(e => e.item));
+    place(byId('exam-ended'),ended.map(e => e.item));
+    if (focus && byId('exam-ended').contains(focus)) byId('exam-done-fold').querySelector('summary').focus();
+    for (const e of exams) {
+      const [text,urgency] = countdown(e);
+      const badge = e.item.querySelector('.exam-countdown');
+      badge.textContent = text;
+      badge.dataset.urgency = urgency;
+      badge.dataset.status = e.ended ? 'done' : 'legacy';
+      badge.hidden = false;
+    }
+    const next = active[0];
+    board.querySelector('.exam-board-count').textContent = next ?
+      active.length+(next.running ? ' 项未结束' : ' 项待考') : '全部结束';
+    byId('exam-empty').hidden = Boolean(next);
+    byId('exam-next').textContent = next ?
+      (next.running ? '进行中' : '下一场')+' · '+next.date.slice(5)+' '+next.item.dataset.shortTitle+
+      ' · '+(next.running ? next.until+' 结束' : countdown(next)[0]) : '全部结束 · 可查归档';
+    const past = byId('exam-done-fold');
+    past.querySelector('summary').textContent = '已结束 · '+ended.length+' 项';
+    past.hidden = !ended.length;
+    if (noncore.every(e => e.ended)) {
+      if (plan.parentElement !== past) past.append(plan);
+    }
+    else if (plan.parentElement === past) past.before(plan);
+  }
+
+  function showSubjects(active,ended) {
+    const remaining = noncore.filter(e => !e.ended);
+    const pending = active.filter(e => e.card);
+    const finished = ended.filter(e => e.card);
+    const focus = document.activeElement;
+    const moving = finished.find(e => main.contains(e.card) && e.card.contains(focus));
+    for (const e of [...pending,...finished]) {
+      const card = e.card;
+      if (e.ended === card.classList.contains('subject-drawer')) setOpen(card,false,{animate:false});
+      card.classList.toggle('is-priority', e === pending[0]);
+      card.classList.toggle('subject-drawer',!e.ended);
+      card.classList.toggle('archive-jar',e.ended);
+      const when = card.querySelector('.subject-date');
+      if (when) {
+        when.textContent = e.date.slice(5);
+        when.title = period(e)+' 北京时间';
+        when.dataset.status = e === pending[0] ? 'exam' : 'legacy';
+        when.hidden = e.ended;
+      }
+      if (e.extra) {
+        if (e.ended && !e.extra.parentElement) card.querySelector('ul').append(e.extra);
+        if (!e.ended) e.extra.remove();
+        card.querySelector('.subj-hint').textContent = card.querySelectorAll('li').length+' 项';
+        e.step.hidden = Boolean(remaining.length) && e.ended;
+      }
+    }
+    const nodes = pending.map(e => e.card);
+    if (remaining.length) {
+      nodes.push(project);
+      if (shortcuts.parentElement === extras) byId('searchbar').before(shortcuts);
+    } else {
+      if (shortcuts.parentElement !== extras) setOpen(shortcuts,false,{animate:false});
+      place(extras,[shortcuts,project]);
+    }
+    place(main,nodes);
+    place(archiveGrid,finished.map(e => e.card));
+    shortcuts.querySelector('summary').textContent = remaining.length===3 ? '三科最短复习路线' :
+      remaining.length ? '最短复习路线' : '三科最短复习路线 · 已归档';
+    byId('done-subjects-title').textContent = '已考归档 · '+finished.length+' 项';
+    if (moving) archive.querySelector('summary').focus({preventScroll:true});
+  }
+
+  // A remembered URL can only refine a registered page. Never promote a finished course.
+  function lastVisit() {
+    const last = window.StudyDeskShell?.getLastVisit?.();
+    if (!last?.title || !Object.hasOwn(routes,last.pageId)) return null;
+    const path = routes[last.pageId], route = '../'+path;
+    const destination = new URL(route,location.href);
     try {
-      const saved = new URL(last.href, location.href);
-      const normalize = path => path.replace(/\/index\.html$/, '/');
-      if (saved.protocol === destination.protocol && saved.host === destination.host
-          && normalize(saved.pathname) === normalize(destination.pathname)) {
+      const saved = new URL(last.href,location.href);
+      const normal = value => value.replace(/\/index\.html$/, '/');
+      if (saved.origin===destination.origin && saved.protocol===destination.protocol &&
+          normal(saved.pathname)===normal(destination.pathname)) {
         destination.search = saved.search;
         destination.hash = saved.hash;
       }
     } catch {}
-    const label = last.subject ? `${last.subject} · ${last.title}` : last.title;
-    text.replaceChildren();
+    let course = path.split('/')[0];
+    if (path === 'oral-finals/labs.html' || course === 'odontogenic') course = 'patho';
+    if (course === 'supplement') course = path === 'supplement/index.html' ?
+      destination.hash.slice(1) : path.split('/')[1].slice(0,-5);
+    const group = path === 'learn/december.html' || path === 'supplement/index.html';
+    const e = eventFor(course);
+    const ended = e ? e.ended : group ? noncore.every(exam => exam.ended) : true;
+    return {ended,href:route+destination.search+destination.hash,
+      label:last.subject ? last.subject+' · '+last.title : last.title, quiz:last.kind==='quiz'};
+  }
+
+  function recommend(active) {
+    const last = lastVisit();
+    const archived = byId('archived-resume');
+    archived.hidden = !last?.ended;
+    if (last?.ended) {
+      archived.href = last.href;
+      archived.textContent = '继续上次 · '+last.label+' →';
+    }
+    const label = byId('resume-text');
+    const link = byId('resume-link');
     const tag = document.createElement('span');
-    tag.textContent = '继续上次';
-    text.append(tag, document.createTextNode(label));
-    link.href = route + destination.search + destination.hash;
-    link.textContent = last.kind === 'quiz' ? '继续刷题 →' : '继续 →';
-  }
-
-  for (const btn of kindButtons) {
-    btn.addEventListener('click', () => {
-      activeKind = btn.dataset.kindFilter;
-      for (const other of kindButtons) {
-        other.setAttribute('aria-pressed', String(other === btn));
-      }
-      filter();
-    });
-  }
-
-  function matchesKind(li) {
-    return activeKind === 'all' || li.dataset.kind === activeKind;
-  }
-
-  const setOpen = (details, open, options) => {
-    if (window.StudyDeskShell) window.StudyDeskShell.setDetailsOpen(details, open, options);
-    else details.open = open;
-  };
-
-  const localDay = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-  const localTime = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-
-  function countdown(exam, now) {
-    if (exam.tbd) return ['待定', 'tbd'];
-    const days = Math.round((localDay(exam.start) - localDay(now)) / 86400000);
-    if (exam.end ? now > exam.end : days < 0) return ['已结束', 'past'];
-    if (days === 0) {
-      if (now >= exam.start) return [exam.end ? '进行中' : '已开始', 'now'];
-      return [`今天 ${localTime.format(exam.start)}`, 'now'];
-    }
-    if (days === 1) return ['明天', 'soon'];
-    return [`剩 ${days} 天`, days <= 3 ? 'soon' : 'later'];
-  }
-
-  function renderSchedule(now = new Date()) {
-    if (!hasLast) {
-      const course = ['x', 'p', 'y'].map(key => document.getElementById('dec26-' + key + '-exam'))
-        .find(item => item && Date.parse(item.dataset.end) >= now.getTime());
-      const label = document.getElementById('resume-text');
-      const link = document.getElementById('resume-link');
-      label.lastChild.textContent = course ? course.dataset.shortTitle + ' · 先练 10 题' : '三科 · 原题速刷';
-      link.href = course ? course.querySelector('.exam-title').getAttribute('href') : './december.html';
-    }
-    let next = '';
-    let pending = 0;
-    for (const exam of exams) {
-      const [label, urgency] = countdown(exam, now);
-      if (urgency !== 'past') pending++;
-      exam.badge.textContent = label;
-      exam.badge.dataset.urgency = urgency;
-      exam.badge.hidden = false;
-      if (!next && urgency !== 'past' && urgency !== 'tbd') {
-        next = `下一场 · ${exam.dateLabel} ${exam.title} · ${label}`;
-      }
-    }
-    examBoard.querySelector('.exam-board-count').textContent = pending + ' 项待考';
-    nextExam.textContent = next || '暂无已定时间的安排';
-  }
-
-  function syncBoardResponsive() {
-    setOpen(examBoard, desktopBoard.matches, { animate: false });
+    const next = active.find(e => e.card);
+    const resume = last && !last.ended;
+    tag.textContent = resume ? '继续上次' : next ? next.step ? '刷题' : '复习' : '归档';
+    const title = next && (next.item.dataset.shortTitle+(next.step ? ' · 先练 10 题' : ' · '+shortDate(next)));
+    label.replaceChildren(tag,document.createTextNode(resume ? last.label : title || '本轮考试已结束'));
+    link.href = resume ? last.href : next ? next.item.querySelector('.exam-title').getAttribute('href') : '#done-subjects-box';
+    link.textContent = resume ? last.quiz ? '继续刷题 →' : '继续 →' : next ?
+      next.step ? '开始刷题 →' : '开始复习 →' : '查看归档 →';
   }
 
   function filter() {
     const terms = field.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
     const filtering = activeKind !== 'all' || terms.length > 0;
-    let mainTotal = 0;
-    let archiveTotal = 0;
-
-    for (const subject of mainSubjects) {
-      const context = subject.querySelector('h2').textContent + ' ' + (subject.dataset.keywords || '');
+    const matches = (text,kind) => (activeKind==='all' || kind===activeKind) &&
+      terms.every(t => text.toLocaleLowerCase().includes(t));
+    function matching(container) {
       let count = 0;
-      for (const li of subject.querySelectorAll('li')) {
-        const searchable = [context, li.textContent, li.dataset.keywords || ''].join(' ').toLocaleLowerCase();
-        const show = matchesKind(li) && terms.every(t => searchable.includes(t));
-        li.hidden = !show;
-        if (show) count++;
+      for (const panel of container.querySelectorAll('.subject-drawer, .archive-jar')) {
+        const context = panel.querySelector('h2, summary > span:first-child').textContent+' '+(panel.dataset.keywords || '');
+        let hits = 0;
+        for (const row of panel.querySelectorAll('li')) {
+          row.hidden = !matches([context,row.textContent,row.dataset.keywords || ''].join(' '),row.dataset.kind);
+          if (!row.hidden) hits++;
+        }
+        panel.hidden = !hits;
+        if (filtering || wasFiltering) setOpen(panel,!!hits && (container===main ? filtering : !!terms.length));
+        count += hits;
       }
-      subject.hidden = count === 0;
-      if (filtering || wasFiltering) setOpen(subject, filtering && count > 0);
-      mainTotal += count;
+      return count;
     }
-
-    document.getElementById('short-paths').hidden = filtering;
-    const project = document.getElementById('supplement-project');
-    const contents = (project.textContent + ' ' + project.dataset.keywords).toLocaleLowerCase();
-    project.hidden = !matchesKind(project) || !terms.every(t => contents.includes(t));
-    if (!project.hidden) mainTotal++;
-
-    for (const jar of archiveJars) {
-      const context = jar.querySelector('summary').textContent + ' ' + (jar.dataset.keywords || '');
-      let count = 0;
-      for (const li of jar.querySelectorAll('li')) {
-        const searchable = [context, li.textContent, li.dataset.keywords || ''].join(' ').toLocaleLowerCase();
-        const show = matchesKind(li) && terms.every(t => searchable.includes(t));
-        li.hidden = !show;
-        if (show) count++;
-      }
-      jar.hidden = count === 0;
-      if (filtering || wasFiltering) setOpen(jar, terms.length > 0 && count > 0);
-      archiveTotal += count;
+    let live = matching(main);
+    let past = matching(archiveGrid);
+    const old = matching(legacy);
+    const current = noncore.filter(e => !e.ended);
+    const keywords = (current.length ? current : noncore).map(e => e.item.dataset.shortTitle).join(' ');
+    project.hidden = !matches(project.textContent+' '+project.dataset.keywords+' '+keywords,project.dataset.kind);
+    if (!project.hidden) {
+      if (current.length) live++;
+      else past++;
     }
-
-    archiveBox.hidden = archiveTotal === 0;
-    if (filtering || wasFiltering) setOpen(archiveBox, terms.length > 0 && archiveTotal > 0 && mainTotal === 0);
+    main.hidden = !live;
+    shortcuts.hidden = filtering;
+    archive.hidden = !past;
+    legacy.hidden = !old;
+    if (filtering || wasFiltering) {
+      setOpen(archive,terms.length>0 && past>0);
+      setOpen(legacy,terms.length>0 && old>0 && !live && !past);
+    }
     wasFiltering = filtering;
-
-    clear.hidden = terms.length === 0;
-    document.getElementById('empty').hidden = (mainTotal + archiveTotal) > 0;
+    clear.hidden = !terms.length;
+    byId('empty').hidden = Boolean(live+past+old);
   }
 
-  field.addEventListener('input', filter);
-  window.addEventListener('pageshow', filter);
-  clear.addEventListener('click', () => {
-    field.value = '';
+  for (const btn of kindButtons) btn.addEventListener('click',() => {
+    activeKind = btn.dataset.kindFilter;
+    for (const other of kindButtons) other.setAttribute('aria-pressed',String(other===btn));
     filter();
-    field.focus();
   });
-  document.getElementById('searchbar').hidden = false;
-  desktopBoard.addEventListener('change', syncBoardResponsive);
-  window.addEventListener('pageshow', () => renderSchedule());
-  window.setInterval(renderSchedule, 60000);
-  syncBoardResponsive();
-  renderSchedule();
-  filter();
+  field.addEventListener('input',filter);
+  clear.addEventListener('click',() => { field.value = ''; filter(); field.focus(); });
+  byId('searchbar').hidden = false;
+  const syncBoard = () => setOpen(board,wide.matches,{animate:false});
+  wide.addEventListener('change',syncBoard);
+  syncBoard();
+  watch(() => {
+    const active = exams.filter(e => !e.ended);
+    const ended = exams.filter(e => e.ended).reverse();
+    const key = exams.map(e => [e.ended,e.running,e.days].join('/')).join(',');
+    if (key!==previousState) {
+      previousState = key;
+      showExams(active,ended);
+      showSubjects(active,ended);
+      filter();
+    }
+    recommend(active);
+  });
+  function revealArchive() {
+    if (location.hash === '#exam-board') setOpen(board,true,{animate:false});
+    const short = location.hash === '#short-route';
+    if ((short && extras.contains(shortcuts)) || location.hash === '#done-subjects-box') {
+      setOpen(archive,true,{animate:false});
+    }
+    if (short) setOpen(shortcuts,true,{animate:false});
+  }
+  window.addEventListener('hashchange',revealArchive);
+  byId('resume-link').addEventListener('click',e => {
+    if (e.currentTarget.hash==='#done-subjects-box') setOpen(archive,true,{animate:false});
+  });
+  window.addEventListener('pageshow',filter);
+  revealArchive();
 })();
 </script>
+<!-- /exams -->
 </body>
 </html>

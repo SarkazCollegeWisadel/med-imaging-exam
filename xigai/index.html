@@ -1990,7 +1990,7 @@ const DecemberDesk = (() => {
     addEventListener('pageshow',refresh);
     addEventListener('storage',e=>{if(!e.key || e.key.startsWith(prefix))refresh();});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-    setInterval(()=>{if(!document.hidden)refresh();},60000);
+    document.addEventListener('desk:exam-clock',refresh);
     refresh();
   }
   return {read,write,clock,taskFor,setDone,done,today,courses};

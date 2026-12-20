@@ -3,6 +3,7 @@ import json
 import re
 import threading
 import unittest
+from datetime import datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -105,6 +106,7 @@ class RapidTest(unittest.TestCase):
         self.page = self.browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
                                           reduced_motion="reduce")
         self.page.set_default_timeout(4000)
+        self.page.clock.set_fixed_time(datetime.fromisoformat("2026-12-20T12:00:00+08:00"))
         self.errors = []
         self.page.on("pageerror", lambda err: self.errors.append(str(err)))
         self.addCleanup(self.page.close)

@@ -19,6 +19,7 @@ body{margin:0}
 .light #dec-go{display:inline-block;padding:10px 22px;border-radius:var(--radius-sm);color:var(--desk-paper);background:var(--desk-ink);font-size:15px;text-decoration:none}
 .light .tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--desk-muted);margin:10px 0}
 .light .action-note{font-size:13px;color:var(--desk-muted)}
+#plan-links a, #plan-ended a { display: inline-block; padding: 12px 5px; color: var(--desk-accent-ink); }
 .light tr.complete .daynum{color:var(--ok)}
 .light tr.today .weekday::after{content:' · 今天';color:var(--desk-accent-ink)}
 .light table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}
@@ -1727,19 +1728,98 @@ body.study-page {
   </div>
 </header>
 <main class="light">
-<div class="study-hero"><h1>12 月 15–29 日</h1><p class="sub">考试按北京时间显示。</p></div>
+<div class="study-hero"><h1>12 月 15–29 日</h1><p class="sub" id="plan-caption">考试按北京时间显示。</p></div>
 <section id="dec-agenda" class="flow-card" aria-label="近期复习">
 <div id="dec-label"></div><h2 id="dec-title" class="flow-stem"></h2><a id="dec-go"></a>
 </section>
-<p class="action-note">原题速刷　<a href="../xigai/rapid.html">习概</a>　<a href="../psych/rapid.html">医学心理学</a>　<a href="../premed/rapid.html">预防医学</a>　<a href="../supplement/index.html">补充练习</a></p>
+<p class="action-note" id="plan-links">原题速刷
+<a data-exam="xigai" href="../xigai/rapid.html">习概</a>
+<a data-exam="psych" href="../psych/rapid.html">医学心理学</a>
+<a data-exam="premed" href="../premed/rapid.html">预防医学</a>
+<a id="plan-extras" href="../supplement/index.html">补充练习</a></p>
 <details class="desk-fold" id="all-days">
 <summary>完整日程</summary><div class="desk-fold-body">
+<p class="action-note" id="plan-ended" hidden>已考归档</p>
 <div class="tools"><span id="progress"></span><button class="flow-filter-chip" id="print">打印日程</button></div>
 <table id="calendar" aria-label="12 月 15 日至 29 日期末复习日程"><colgroup><col style="width:17%"><col><col style="width:14%"></colgroup>
 <thead><tr><th>日期</th><th>考试与复习任务</th><th>复习用时</th></tr></thead><tbody><tr class="" data-date="2026-12-15"><td><span class="daynum">12.15</span><span class="weekday">周二</span></td><td><div class="task"><input type="checkbox" data-task="15-0" aria-label="12 月 15 日完成习概理清理论、方略、成就"><a data-peer href="../xigai/index.html?unit=1"><b>习概</b>理清理论、方略、成就</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="15-1" aria-label="12 月 15 日完成习概用两步走串起总任务"><a data-peer href="../xigai/index.html?unit=2"><b>习概</b>用两步走串起总任务</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-16"><td><span class="daynum">12.16</span><span class="weekday">周三</span></td><td><div class="task"><input type="checkbox" data-task="16-0" aria-label="12 月 16 日完成习概区分阶段、理念、格局"><a data-peer href="../xigai/index.html?unit=3"><b>习概</b>区分阶段、理念、格局</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="16-1" aria-label="12 月 16 日完成医学心理学判断感觉、知觉与动机冲突"><a data-peer href="../psych/final.html?unit=1"><b>医学心理学</b>判断感觉、知觉与动机冲突</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-17"><td><span class="daynum">12.17</span><span class="weekday">周四</span></td><td><div class="task"><input type="checkbox" data-task="17-0" aria-label="12 月 17 日完成习概同一材料分辨两套布局"><a data-peer href="../xigai/index.html?unit=4"><b>习概</b>同一材料分辨两套布局</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="17-1" aria-label="12 月 17 日完成预防医学按时间线填三级预防别名"><a data-peer href="../premed/final.html?unit=1"><b>预防医学</b>按时间线填三级预防别名</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-18"><td><span class="daynum">12.18</span><span class="weekday">周五</span></td><td><div class="task"><input type="checkbox" data-task="18-0" aria-label="12 月 18 日完成习概分清安全与外交的关键词"><a data-peer href="../xigai/index.html?unit=5"><b>习概</b>分清安全与外交的关键词</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="18-1" aria-label="12 月 18 日完成医学心理学同一症状换两种干预方法"><a data-peer href="../psych/final.html?unit=2"><b>医学心理学</b>同一症状换两种干预方法</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-19"><td><span class="daynum">12.19</span><span class="weekday">周六</span></td><td><div class="task"><input type="checkbox" data-task="19-0" aria-label="12 月 19 日完成习概区分确立、维护与人民立场"><a data-peer href="../xigai/index.html?unit=6"><b>习概</b>区分确立、维护与人民立场</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="19-1" aria-label="12 月 19 日完成预防医学对照营养参考值与蛋白质互补"><a data-peer href="../premed/final.html?unit=2"><b>预防医学</b>对照营养参考值与蛋白质互补</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-20"><td><span class="daynum">12.20</span><span class="weekday">周日</span></td><td><div class="task"><input type="checkbox" data-task="20-0" aria-label="12 月 20 日完成习概用县乡医疗写三句材料题"><a data-peer href="../xigai/index.html?unit=7"><b>习概</b>用县乡医疗写三句材料题</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="20-1" aria-label="12 月 20 日完成医学心理学判信效度，选对测验工具"><a data-peer href="../psych/final.html?unit=3"><b>医学心理学</b>判信效度，选对测验工具</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-21"><td><span class="daynum">12.21</span><span class="weekday">周一</span></td><td><div class="task"><input type="checkbox" data-task="21-0" aria-label="12 月 21 日完成习概回练标记卡，口述两步走与两套布局"><a data-peer href="../xigai/index.html?mode=review"><b>习概</b>回练标记卡，口述两步走与两套布局</a><span class="mins">20 分</span></div></td><td class="mins">20 分钟</td></tr><tr class="examday" data-date="2026-12-22"><td><span class="daynum">12.22</span><span class="weekday">周二</span></td><td><div class="examtag">习概考试　12:30–14:00</div><div class="task"><input type="checkbox" data-task="22-0" aria-label="12 月 22 日完成习概考前只看四张易混卡"><a data-peer href="../xigai/index.html?mode=quick"><b>习概</b>考前只看四张易混卡</a><span class="mins">8 分</span></div></td><td class="mins">8 分钟</td></tr><tr class="" data-date="2026-12-23"><td><span class="daynum">12.23</span><span class="weekday">周三</span></td><td><div class="task"><input type="checkbox" data-task="23-0" aria-label="12 月 23 日完成医学心理学从事件推到评价、应对、反应"><a data-peer href="../psych/final.html?unit=4"><b>医学心理学</b>从事件推到评价、应对、反应</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="23-1" aria-label="12 月 23 日完成医学心理学辨别医患模式和患者角色"><a data-peer href="../psych/final.html?unit=5"><b>医学心理学</b>辨别医患模式和患者角色</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-24"><td><span class="daynum">12.24</span><span class="weekday">周四</span></td><td><div class="task"><input type="checkbox" data-task="24-0" aria-label="12 月 24 日完成医学心理学用复诊案例串起医学模式"><a data-peer href="../psych/final.html?unit=6"><b>医学心理学</b>用复诊案例串起医学模式</a><span class="mins">10 分</span></div><div class="task"><input type="checkbox" data-task="24-1" aria-label="12 月 24 日完成医学心理学回练干预、测量和沟通易混点"><a data-peer href="../psych/final.html?mode=review"><b>医学心理学</b>回练干预、测量和沟通易混点</a><span class="mins">15 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="examday" data-date="2026-12-25"><td><span class="daynum">12.25</span><span class="weekday">周五</span></td><td><div class="examtag">医学心理学考试　10:30–12:00<span data-private="room"></span></div><div class="task"><input type="checkbox" data-task="25-0" aria-label="12 月 25 日完成医学心理学考前只看四张易混卡"><a data-peer href="../psych/final.html?mode=quick"><b>医学心理学</b>考前只看四张易混卡</a><span class="mins">8 分</span></div></td><td class="mins">8 分钟</td></tr><tr class="" data-date="2026-12-26"><td><span class="daynum">12.26</span><span class="weekday">周六</span></td><td><div class="task"><input type="checkbox" data-task="26-0" aria-label="12 月 26 日完成预防医学食物与症状配对，回看原作业"><a data-peer href="../premed/final.html?unit=3"><b>预防医学</b>食物与症状配对，回看原作业</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="26-1" aria-label="12 月 26 日完成预防医学用水源案例推环境暴露"><a data-peer href="../premed/final.html?unit=4"><b>预防医学</b>用水源案例推环境暴露</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-27"><td><span class="daynum">12.27</span><span class="weekday">周日</span></td><td><div class="task"><input type="checkbox" data-task="27-0" aria-label="12 月 27 日完成预防医学比较罹患率，分清食物中毒分类"><a data-peer href="../premed/final.html?unit=5"><b>预防医学</b>比较罹患率，分清食物中毒分类</a><span class="mins">15 分</span></div><div class="task"><input type="checkbox" data-task="27-1" aria-label="12 月 27 日完成预防医学职业防护和戒烟咨询各过一遍"><a data-peer href="../premed/final.html?unit=6"><b>预防医学</b>职业防护和戒烟咨询各过一遍</a><span class="mins">10 分</span></div></td><td class="mins">25 分钟</td></tr><tr class="" data-date="2026-12-28"><td><span class="daynum">12.28</span><span class="weekday">周一</span></td><td><div class="task"><input type="checkbox" data-task="28-0" aria-label="12 月 28 日完成预防医学回练标记卡，再对照作业填空和环卫"><a data-peer href="../premed/final.html?mode=review"><b>预防医学</b>回练标记卡，再对照作业填空和环卫</a><span class="mins">20 分</span></div></td><td class="mins">20 分钟</td></tr><tr class="examday" data-date="2026-12-29"><td><span class="daynum">12.29</span><span class="weekday">周二</span></td><td><div class="examtag">预防医学考试　12:30–14:00<span data-private="seat"></span></div><div class="task"><input type="checkbox" data-task="29-0" aria-label="12 月 29 日完成预防医学考前只看四张易混卡"><a data-peer href="../premed/final.html?mode=quick"><b>预防医学</b>考前只看四张易混卡</a><span class="mins">8 分</span></div></td><td class="mins">8 分钟</td></tr></tbody></table>
 <p class="schedule-note">考前只做四张卡。12 月 29 日考完收尾，12 月 30 日至 1 月 1 日留空。</p><p class="action-note" id="storage">按小节完成自测后自动勾选，也可手动调整。进度保存在当前浏览器，考试按北京时间显示。</p></div></details>
 </main>
 
+<!-- exams:runtime -->
+<script id="exam-runtime">
+(() => {
+  'use strict';
+  const times = {"xigai":["2026-12-22T12:30:00+08:00","2026-12-22T14:00:00+08:00"],"psych":["2026-12-25T10:30:00+08:00","2026-12-25T12:00:00+08:00"],"premed":["2026-12-29T12:30:00+08:00","2026-12-29T14:00:00+08:00"]};
+// All events use Beijing wall time. Compare instants for [start, end), even abroad.
+  const byId = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const exams = Object.entries(times).map(([course, [from, to]]) => ({
+    course, start: Date.parse(from), end: Date.parse(to),
+    date: from.slice(0,10), hour: from.slice(11,16), until: to.slice(11,16)
+  }));
+  const eventFor = key => exams.find(e => e.course === key);
+  const shortDate = e => Number(e.date.slice(5,7))+' 月 '+Number(e.date.slice(8))+' 日';
+  const period = e => shortDate(e)+' '+e.hour+'–'+e.until;
+  const day = 86400000, offset = 8*3600000;
+  const localDay = ms => Math.floor((ms + offset) / day);
+
+  // Preserve the actual links, listeners and answer state. Do not rebuild a list on every tick.
+  function place(parent, nodes, before = null) {
+    for (let i=nodes.length-1; i>=0; i--) {
+      const node = nodes[i];
+      if (node.parentElement !== parent || node.nextElementSibling !== before) parent.insertBefore(node, before);
+      before = node;
+    }
+  }
+
+  function watch(render) {
+    let timer;
+    function sync() {
+      clearTimeout(timer);
+      const now = Date.now();
+      const today = localDay(now);
+      let boundary = (today+1)*day - offset;
+      for (const exam of exams) {
+        exam.ended = now >= exam.end;
+        exam.running = !exam.ended && now >= exam.start;
+        exam.days = localDay(exam.start)-today;
+        if (exam.start > now) boundary = Math.min(boundary,exam.start);
+        if (exam.end > now) boundary = Math.min(boundary,exam.end);
+      }
+      render();
+      // Wake at the boundary itself. A one-minute ceiling also handles manual clock changes.
+      if (!document.hidden) timer = setTimeout(sync,Math.max(1,Math.min(60000,boundary-Date.now())));
+    }
+    window.addEventListener('pageshow',sync);
+    window.addEventListener('focus',sync);
+    document.addEventListener('visibilitychange',sync);
+    window.addEventListener('pagehide',() => clearTimeout(timer));
+    sync();
+  }
+const links = byId('plan-links');
+  const past = byId('plan-ended');
+  const project = byId('plan-extras');
+  for (const e of exams) e.link = links.querySelector('[data-exam="'+e.course+'"]');
+  let count;
+  watch(() => {
+    document.dispatchEvent(new Event('desk:exam-clock'));
+    const done = exams.filter(e => e.ended).reverse();
+    if (count===done.length) return;
+    count=done.length;
+    const remaining = exams.filter(e => !e.ended).map(e => e.link);
+    const archived = done.map(e => e.link);
+    (remaining.length ? remaining : archived).push(project);
+    place(links,remaining);
+    place(past,archived);
+    links.hidden = !remaining.length;
+    past.hidden = !archived.length;
+    byId('all-days').querySelector('summary').textContent = remaining.length ? '完整日程' : '已归档 · 完整日程';
+    byId('plan-caption').textContent = remaining.length ? '考试按北京时间显示。' : '三科考试已结束，原题与日程均可回看。';
+  });
+})();
+</script>
+<!-- /exams -->
 <!-- december:script -->
 <script id="december-plan" type="application/json">{"courses":{"x":{"name":"习概","date":"2026-12-22","start":"12:30","end":"14:00","path":"xigai/index.html"},"p":{"name":"医学心理学","date":"2026-12-25","start":"10:30","end":"12:00","path":"psych/final.html"},"y":{"name":"预防医学","date":"2026-12-29","start":"12:30","end":"14:00","path":"premed/final.html"}},"tasks":[{"date":"2026-12-15","id":"15-0","k":"x","part":1,"minutes":15,"text":"理清理论、方略、成就"},{"date":"2026-12-15","id":"15-1","k":"x","part":2,"minutes":10,"text":"用两步走串起总任务"},{"date":"2026-12-16","id":"16-0","k":"x","part":3,"minutes":15,"text":"区分阶段、理念、格局"},{"date":"2026-12-16","id":"16-1","k":"p","part":1,"minutes":10,"text":"判断感觉、知觉与动机冲突"},{"date":"2026-12-17","id":"17-0","k":"x","part":4,"minutes":15,"text":"同一材料分辨两套布局"},{"date":"2026-12-17","id":"17-1","k":"y","part":1,"minutes":10,"text":"按时间线填三级预防别名"},{"date":"2026-12-18","id":"18-0","k":"x","part":5,"minutes":15,"text":"分清安全与外交的关键词"},{"date":"2026-12-18","id":"18-1","k":"p","part":2,"minutes":10,"text":"同一症状换两种干预方法"},{"date":"2026-12-19","id":"19-0","k":"x","part":6,"minutes":15,"text":"区分确立、维护与人民立场"},{"date":"2026-12-19","id":"19-1","k":"y","part":2,"minutes":10,"text":"对照营养参考值与蛋白质互补"},{"date":"2026-12-20","id":"20-0","k":"x","part":7,"minutes":15,"text":"用县乡医疗写三句材料题"},{"date":"2026-12-20","id":"20-1","k":"p","part":3,"minutes":10,"text":"判信效度，选对测验工具"},{"date":"2026-12-21","id":"21-0","k":"x","part":"review","minutes":20,"text":"回练标记卡，口述两步走与两套布局"},{"date":"2026-12-22","id":"22-0","k":"x","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-23","id":"23-0","k":"p","part":4,"minutes":15,"text":"从事件推到评价、应对、反应"},{"date":"2026-12-23","id":"23-1","k":"p","part":5,"minutes":10,"text":"辨别医患模式和患者角色"},{"date":"2026-12-24","id":"24-0","k":"p","part":6,"minutes":10,"text":"用复诊案例串起医学模式"},{"date":"2026-12-24","id":"24-1","k":"p","part":"review","minutes":15,"text":"回练干预、测量和沟通易混点"},{"date":"2026-12-25","id":"25-0","k":"p","part":"quick","minutes":8,"text":"考前只看四张易混卡"},{"date":"2026-12-26","id":"26-0","k":"y","part":3,"minutes":15,"text":"食物与症状配对，回看原作业"},{"date":"2026-12-26","id":"26-1","k":"y","part":4,"minutes":10,"text":"用水源案例推环境暴露"},{"date":"2026-12-27","id":"27-0","k":"y","part":5,"minutes":15,"text":"比较罹患率，分清食物中毒分类"},{"date":"2026-12-27","id":"27-1","k":"y","part":6,"minutes":10,"text":"职业防护和戒烟咨询各过一遍"},{"date":"2026-12-28","id":"28-0","k":"y","part":"review","minutes":20,"text":"回练标记卡，再对照作业填空和环卫"},{"date":"2026-12-29","id":"29-0","k":"y","part":"quick","minutes":8,"text":"考前只看四张易混卡"}]}</script>
 <script id="december-agenda">
@@ -1850,7 +1930,7 @@ const DecemberDesk = (() => {
     addEventListener('pageshow',refresh);
     addEventListener('storage',e=>{if(!e.key || e.key.startsWith(prefix))refresh();});
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-    setInterval(()=>{if(!document.hidden)refresh();},60000);
+    document.addEventListener('desk:exam-clock',refresh);
     refresh();
   }
   return {read,write,clock,taskFor,setDone,done,today,courses};

@@ -50,7 +50,11 @@ function startServer() {
   });
 }
 
+// Layout assertions use the published snapshot. Boundary assertions advance the same page.
+const snapshotDate = () => new Date('2026-12-20T12:00:00+08:00');
+
 async function verifyDisclosures(page, base) {
+  await page.clock.setFixedTime(snapshotDate());
   await page.goto(`${base}/learn/index.html`);
   const drawer = page.locator('.subject-drawer').first();
   const motion = open => drawer.evaluate((details, expectedOpen) => {
@@ -141,6 +145,7 @@ async function verifyTypedPathology(page, base) {
 const noHorizontalScroll = () => document.documentElement.scrollWidth <= window.innerWidth;
 
 async function verifyDesktopHub(page, base, viewport) {
+  await page.clock.setFixedTime(snapshotDate());
   const { width } = viewport;
   const desktop = width >= 1024;
   await page.goto(`${base}/learn/index.html`, { waitUntil: 'load' });
@@ -185,7 +190,7 @@ async function verifyDesktopHub(page, base, viewport) {
   });
   assert.ok(animated, 'tapping the summary must animate open');
   await page.waitForFunction(() => !document.getElementById('exam-board').style.height);
-  assert.equal(await page.locator('#exam-upcoming > .exam-item:visible').count(), 8);
+  assert.equal(await page.locator('#exam-upcoming > .exam-item:visible').count(), 5);
   assert.ok(await page.evaluate(noHorizontalScroll), 'open schedule caused horizontal scrolling');
 }
 
@@ -196,31 +201,30 @@ async function verifyExamSchedule(page) {
       item.dataset.end || '', [...item.querySelectorAll('a')].map(a => a.getAttribute('href'))];
   }));
   assert.deepEqual(entries, [
-    ['cet4', 'CET-4 大学英语四级', '12-12 周六', '2026-12-12T09:00:00+08:00', '', []],
     ['dec26-x-exam', '习概期末考试', '12-22 周二 12:30–14:00', '2026-12-22T12:30:00+08:00', '2026-12-22T14:00:00+08:00', ['../xigai/rapid.html']],
     ['dec26-p-exam', '医学心理学期末考试', '12-25 周五 10:30–12:00', '2026-12-25T10:30:00+08:00', '2026-12-25T12:00:00+08:00', ['../psych/rapid.html']],
     ['dec26-y-exam', '预防医学期末考试', '12-29 周二 12:30–14:00', '2026-12-29T12:30:00+08:00', '2026-12-29T14:00:00+08:00', ['../premed/rapid.html']],
-    ['patho-lab-exam', '口组病实验切片考试', '下周（时间待定）', '', '', ['../oral-finals/labs.html', '../patho/index.html']],
-    ['diag-exam', '诊断学期末考试（二类单选）', '期末（时间待定）', '', '', ['../diagnostics-finals/outline.html', '../diagnostics-finals/practice.html']],
-    ['oral-theory-exam', '口腔组织病理学理论期末', '期末（时间待定）', '', '', ['../oral-finals/index.html', '../oral-finals/practice.html']],
-    ['ent-defense', '耳鼻咽喉头颈外科学小组案例汇报答辩', '时间待定', '', '', []],
+    ['oral-theory-exam', '口腔组织病理学理论期末', '2027-01-04 周一 08:30–10:30', '2027-01-04T08:30:00+08:00', '2027-01-04T10:30:00+08:00', ['../oral-finals/index.html', '../oral-finals/practice.html']],
+    ['diag-exam', '诊断学期末考试（二类单选）', '2027-01-08 周五 08:30–10:30', '2027-01-08T08:30:00+08:00', '2027-01-08T10:30:00+08:00', ['../diagnostics-finals/outline.html', '../diagnostics-finals/practice.html']],
   ]);
   const drawers = page.locator('#main-groups .subject-drawer');
   assert.deepEqual(await drawers.locator('h2').allTextContents(),
-    ['口腔组织病理学', '诊断学与心电', '习概', '医学心理学', '预防医学']);
+    ['习概', '医学心理学', '预防医学', '口腔组织病理学', '诊断学与心电']);
   assert.deepEqual(await drawers.evaluateAll(nodes => nodes.map(n =>
     [...n.querySelectorAll('a[href$="/rapid.html"]')].map(a => a.getAttribute('href')))),
-    [[], [], ['../xigai/rapid.html'], ['../psych/rapid.html'], ['../premed/rapid.html']]);
+    [['../xigai/rapid.html'], ['../psych/rapid.html'], ['../premed/rapid.html'], [], []]);
   for (const drawer of await drawers.all()) {
     assert.equal(await drawer.locator('.subj-hint').textContent(), (await drawer.locator('.resources li').count()) + ' 项');
   }
   const done = page.locator('#exam-done-fold');
   assert.equal(await done.evaluate(el => el.open), false);
   assert.deepEqual(await done.locator('.exam-item').evaluateAll(items => items.map(n => n.id)),
-    ['imaging-exam','epi-exam','skills-semi','pharm-exam','materials-exam']);
+    ['ent-defense','patho-lab-exam','cet4','imaging-exam','epi-exam','skills-semi','pharm-exam','materials-exam']);
   assert.equal(await done.locator('#materials-exam .exam-title').getAttribute('href'), '../dental-materials/');
   assert.ok(!(await page.locator('meta[name=description]').getAttribute('content')).includes('与英语'));
-  assert.equal(await page.locator('#ent-defense .exam-countdown[data-status=tbd]').textContent(), '待定');
+  assert.equal(await done.locator('[data-end$="+08:00"] time[datetime$="+08:00"]').count(), 8);
+  assert.equal(await done.locator('#patho-lab-exam .exam-time').textContent(), '12-14 周一 10:30–10:40');
+  assert.equal(await done.locator('#imaging-exam .exam-time').textContent(), '12-09 周三 12:30–14:30');
   const results = await page.locator('#exam-board a[href]').evaluateAll(links =>
     Promise.all(links.map(async link => [link.getAttribute('href'), (await fetch(link.href)).status])));
   assert.equal(results.length, 14);
@@ -229,10 +233,13 @@ async function verifyExamSchedule(page) {
     ['2026-12-19T12:00:00+08:00', '剩 3 天', 'soon', /12-22 习概/, '../xigai/rapid.html'],
     ['2026-12-21T20:00:00+08:00', '明天', 'soon', /习概 · 明天/, '../xigai/rapid.html'],
     ['2026-12-22T09:00:00+08:00', '今天 12:30', 'now', /习概 · 今天 12:30/, '../xigai/rapid.html'],
-    ['2026-12-22T12:30:00+08:00', '进行中', 'now', /习概 · 进行中/, '../xigai/rapid.html'],
-    ['2026-12-22T14:00:01+08:00', '已结束', 'past', /12-25 医学心理学/, '../psych/rapid.html'],
-    ['2026-12-25T12:00:01+08:00', '已结束', 'past', /12-29 预防医学/, '../premed/rapid.html'],
-    ['2026-12-29T14:00:01+08:00', '已结束', 'past', /暂无已定时间的安排/, './december.html'],
+    ['2026-12-22T12:30:00+08:00', '进行中', 'now', /进行中.*习概.*14:00 结束/, '../xigai/rapid.html'],
+    ['2026-12-22T13:59:59+08:00', '进行中', 'now', /进行中.*习概/, '../xigai/rapid.html'],
+    ['2026-12-22T14:00:00+08:00', '已结束', 'past', /12-25 医学心理学/, '../psych/rapid.html'],
+    ['2026-12-25T12:00:00+08:00', '已结束', 'past', /12-29 预防医学/, '../premed/rapid.html'],
+    ['2026-12-29T14:00:00+08:00', '已结束', 'past', /01-04 口组病理论/, '../oral-finals/index.html'],
+    ['2027-01-04T10:30:00+08:00', '已结束', 'past', /01-08 诊断学/, '../diagnostics-finals/outline.html'],
+    ['2027-01-08T10:30:00+08:00', '已结束', 'past', /全部结束/, '#done-subjects-box'],
   ];
   const badge = page.locator('#dec26-x-exam .exam-countdown');
   for (const [time, label, urgency, next, target] of cases) {
@@ -266,7 +273,7 @@ async function verifyResponsiveWorkspaces(browser, ipadBrowser, base) {
       await verifyDesktopHub(page, base, { width });
       if (device === 'laptop') {
         await verifyExamSchedule(page);
-        console.log('PASS 考试顺序、倒计时与推荐 7 个时间状态、三科速刷隔离、已考完隔离及 14/14 链接');
+        console.log('PASS 考试顺序、倒计时与推荐 10 个时间状态、三科速刷隔离、已考完隔离及 14/14 链接');
         await page.setViewportSize({ width: 1023, height });
         await page.waitForFunction(() => !document.getElementById('exam-board').open);
         await page.setViewportSize({ width: 1024, height });
@@ -318,6 +325,8 @@ async function run() {
         const errs = [];
         page.on('pageerror', e => errs.push(e.message));
         try {
+          if (['learn/index.html','learn/december.html','supplement/index.html'].includes(meta.path))
+            await page.clock.setFixedTime(snapshotDate());
           const resp = await page.goto(`${base}/${encodeURI(meta.path)}`, { waitUntil: 'networkidle' });
           if (!resp || resp.status() >= 400) errs.push(`HTTP ${resp?.status()}`);
 

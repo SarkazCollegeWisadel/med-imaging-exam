@@ -1,0 +1,20 @@
+  const links = byId('plan-links');
+  const past = byId('plan-ended');
+  const project = byId('plan-extras');
+  for (const e of exams) e.link = links.querySelector('[data-exam="'+e.course+'"]');
+  let count;
+  watch(() => {
+    document.dispatchEvent(new Event('desk:exam-clock'));
+    const done = exams.filter(e => e.ended).reverse();
+    if (count===done.length) return;
+    count=done.length;
+    const remaining = exams.filter(e => !e.ended).map(e => e.link);
+    const archived = done.map(e => e.link);
+    (remaining.length ? remaining : archived).push(project);
+    place(links,remaining);
+    place(past,archived);
+    links.hidden = !remaining.length;
+    past.hidden = !archived.length;
+    byId('all-days').querySelector('summary').textContent = remaining.length ? '完整日程' : '已归档 · 完整日程';
+    byId('plan-caption').textContent = remaining.length ? '考试按北京时间显示。' : '三科考试已结束，原题与日程均可回看。';
+  });

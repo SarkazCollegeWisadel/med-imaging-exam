@@ -1,0 +1,138 @@
+{
+  "asOf": "2026-12-20T23:30:00+08:00",
+  "events": [
+    {
+      "id": "materials-exam",
+      "course": "dental-materials",
+      "title": "口腔材料学考试",
+      "short": "口腔材料",
+      "date": "2026-12-04",
+      "start": "12:30",
+      "end": "14:00",
+      "href": "../dental-materials/"
+    },
+    {
+      "id": "pharm-exam",
+      "course": "pharm",
+      "title": "口腔临床药物学考试",
+      "short": "口腔药物",
+      "date": "2026-12-07",
+      "start": "12:30",
+      "end": "14:00",
+      "href": "../pharm/index.html"
+    },
+    {
+      "id": "skills-semi",
+      "course": "skills",
+      "title": "口腔技能大赛复赛",
+      "short": "技能复赛",
+      "date": "2026-12-07",
+      "start": "18:30",
+      "end": "22:30"
+    },
+    {
+      "id": "epi-exam",
+      "course": "epi",
+      "title": "流行病学考试",
+      "short": "流行病学",
+      "date": "2026-12-08",
+      "start": "12:30",
+      "end": "14:00",
+      "href": "../epi/quiz.html"
+    },
+    {
+      "id": "imaging-exam",
+      "course": "imaging",
+      "title": "医学影像学考试",
+      "short": "医学影像",
+      "date": "2026-12-09",
+      "start": "12:30",
+      "end": "14:30",
+      "href": "../guide.html"
+    },
+    {
+      "id": "cet4",
+      "course": "cet4",
+      "title": "CET-4 大学英语四级",
+      "short": "英语四级",
+      "date": "2026-12-12",
+      "start": "09:00",
+      "end": "11:20"
+    },
+    {
+      "id": "patho-lab-exam",
+      "course": "patho",
+      "title": "口组病实验切片考试",
+      "short": "口组病切片",
+      "date": "2026-12-14",
+      "start": "10:30",
+      "end": "10:40",
+      "href": "../oral-finals/labs.html",
+      "secondary": [
+        "70 片",
+        "../patho/index.html",
+        "atlas"
+      ]
+    },
+    {
+      "id": "ent-defense",
+      "course": "ent",
+      "title": "耳鼻喉实验课汇报",
+      "short": "耳鼻喉汇报",
+      "date": "2026-12-15",
+      "start": "10:00",
+      "end": "11:30"
+    },
+    {
+      "id": "dec26-x-exam",
+      "course": "xigai",
+      "title": "习概期末考试",
+      "plan": "x",
+      "href": "../xigai/rapid.html"
+    },
+    {
+      "id": "dec26-p-exam",
+      "course": "psych",
+      "title": "医学心理学期末考试",
+      "plan": "p",
+      "href": "../psych/rapid.html"
+    },
+    {
+      "id": "dec26-y-exam",
+      "course": "premed",
+      "title": "预防医学期末考试",
+      "plan": "y",
+      "href": "../premed/rapid.html"
+    },
+    {
+      "id": "oral-theory-exam",
+      "course": "oral-finals",
+      "title": "口腔组织病理学理论期末",
+      "short": "口组病理论",
+      "date": "2027-01-04",
+      "start": "08:30",
+      "end": "10:30",
+      "href": "../oral-finals/index.html",
+      "secondary": [
+        "题库",
+        "../oral-finals/practice.html",
+        "quiz"
+      ]
+    },
+    {
+      "id": "diag-exam",
+      "course": "diagnostics-finals",
+      "title": "诊断学期末考试（二类单选）",
+      "short": "诊断学",
+      "date": "2027-01-08",
+      "start": "08:30",
+      "end": "10:30",
+      "href": "../diagnostics-finals/outline.html",
+      "secondary": [
+        "刷题",
+        "../diagnostics-finals/practice.html",
+        "quiz"
+      ]
+    }
+  ]
+}

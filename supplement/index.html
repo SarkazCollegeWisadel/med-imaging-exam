@@ -23,6 +23,8 @@
 .supplements .more a + a { border-top: 1px solid var(--desk-line); }
 .supplements .more small { flex-shrink: 0; }
 .supplements .more a:hover, .supplements .start:hover b { color: var(--desk-accent-ink); }
+.supplements #supplement-ended { padding: 0; border: 0; }
+.supplements #supplement-archive > summary { min-height: 48px; padding-inline: 4px; color: var(--desk-ink); }
 .supplements .foot { font-size: .86rem; line-height: 1.75; color: var(--desk-muted); padding-inline: 2px; }
 @media(max-width:560px) {
   .supplements main { padding-inline: 12px; }
@@ -1696,8 +1698,9 @@ body.study-page {
 <main>
   <header class="study-hero">
     <h1>补充练习</h1>
-    <p class="sub">按需选练，和原题主线分开记录。</p>
+    <p class="sub" id="supplement-note">按需选练，和原题主线分开记录。</p>
   </header>
+  <div id="supplement-active">
   <section id="xigai" class="flow-card" aria-labelledby="xigai-title">
     <a href="./xigai.html" class="start">
       <span><b id="xigai-title">习概</b><small>第四章 · 从“半条被子”开始</small></span>
@@ -1749,7 +1752,93 @@ body.study-page {
       </div>
     </details>
   </section>
+  </div>
+  <details class="desk-fold" id="supplement-archive" hidden>
+    <summary>已考归档</summary>
+    <div class="desk-fold-body" id="supplement-ended"></div>
+  </details>
   <p class="foot">点科目按去重顺序练习，下次在同一浏览器接着做。展开查原资料时保留重复题和原题号。</p>
 </main>
+<!-- exams:runtime -->
+<script id="exam-runtime">
+(() => {
+  'use strict';
+  const times = {"xigai":["2026-12-22T12:30:00+08:00","2026-12-22T14:00:00+08:00"],"psych":["2026-12-25T10:30:00+08:00","2026-12-25T12:00:00+08:00"],"premed":["2026-12-29T12:30:00+08:00","2026-12-29T14:00:00+08:00"]};
+// All events use Beijing wall time. Compare instants for [start, end), even abroad.
+  const byId = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const exams = Object.entries(times).map(([course, [from, to]]) => ({
+    course, start: Date.parse(from), end: Date.parse(to),
+    date: from.slice(0,10), hour: from.slice(11,16), until: to.slice(11,16)
+  }));
+  const eventFor = key => exams.find(e => e.course === key);
+  const shortDate = e => Number(e.date.slice(5,7))+' 月 '+Number(e.date.slice(8))+' 日';
+  const period = e => shortDate(e)+' '+e.hour+'–'+e.until;
+  const day = 86400000, offset = 8*3600000;
+  const localDay = ms => Math.floor((ms + offset) / day);
+
+  // Preserve the actual links, listeners and answer state. Do not rebuild a list on every tick.
+  function place(parent, nodes, before = null) {
+    for (let i=nodes.length-1; i>=0; i--) {
+      const node = nodes[i];
+      if (node.parentElement !== parent || node.nextElementSibling !== before) parent.insertBefore(node, before);
+      before = node;
+    }
+  }
+
+  function watch(render) {
+    let timer;
+    function sync() {
+      clearTimeout(timer);
+      const now = Date.now();
+      const today = localDay(now);
+      let boundary = (today+1)*day - offset;
+      for (const exam of exams) {
+        exam.ended = now >= exam.end;
+        exam.running = !exam.ended && now >= exam.start;
+        exam.days = localDay(exam.start)-today;
+        if (exam.start > now) boundary = Math.min(boundary,exam.start);
+        if (exam.end > now) boundary = Math.min(boundary,exam.end);
+      }
+      render();
+      // Wake at the boundary itself. A one-minute ceiling also handles manual clock changes.
+      if (!document.hidden) timer = setTimeout(sync,Math.max(1,Math.min(60000,boundary-Date.now())));
+    }
+    window.addEventListener('pageshow',sync);
+    window.addEventListener('focus',sync);
+    document.addEventListener('visibilitychange',sync);
+    window.addEventListener('pagehide',() => clearTimeout(timer));
+    sync();
+  }
+const active = byId('supplement-active');
+  const archive = byId('supplement-archive');
+  const finished = byId('supplement-ended');
+  let count;
+  watch(() => {
+    const done = exams.filter(e => e.ended).reverse();
+    if (count === done.length) return;
+    count = done.length;
+    const focus = document.activeElement;
+    const moveFocus = done.some(e => active.contains(byId(e.course)) && byId(e.course).contains(focus));
+    place(active,exams.filter(e => !e.ended).map(e => byId(e.course)));
+    place(finished,done.map(e => byId(e.course)));
+    archive.hidden = !count;
+    archive.querySelector('summary').textContent = '已考归档 · '+count+' 科';
+    byId('supplement-note').textContent = count===exams.length ?
+      '三科考试都已结束。可从归档继续练习。' : '按需选练，和原题主线分开记录。';
+    if (moveFocus) archive.querySelector('summary').focus({preventScroll:true});
+  });
+  function findCourse() {
+    const card = byId(location.hash.slice(1));
+    if (!card || !finished.contains(card)) return;
+    if (window.StudyDeskShell) window.StudyDeskShell.setDetailsOpen(archive,true,{animate:false});
+    else archive.open=true;
+    requestAnimationFrame(() => card.scrollIntoView({block:'start'}));
+  }
+  window.addEventListener('hashchange',findCourse);
+  findCourse();
+})();
+</script>
+<!-- /exams -->
 </body>
 </html>

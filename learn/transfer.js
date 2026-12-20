@@ -86,14 +86,6 @@
     field.textContent = '资料';
     resource = document.createElement('select');
     resource.setAttribute('aria-label','资料');
-    resource.append(new Option('帮学总入口',''));
-    for (const link of document.querySelectorAll('.resources a')) {
-      const authored = link.getAttribute('href');
-      const target = authored.startsWith('https:') ? link.href : new URL(authored,source).href;
-      if (new URL(target).hostname === 'sarkazcollegewisadel.github.io') {
-        resource.append(new Option(link.querySelector('strong').textContent,target));
-      }
-    }
     field.append(resource);
     form.prepend(field);
     resource.onchange = () => {
@@ -107,7 +99,18 @@
   toggle.addEventListener('click', () => {
     if (panel.hidden) {
       active = capture();
-      if (resource) resource.value = '';
+      if (resource) {
+        // The hub can archive a course and its extra materials while this page stays open.
+        resource.replaceChildren(new Option('帮学总入口',''));
+        const origin = new URL(source).origin;
+        for (const link of document.querySelectorAll('.resources a[href]')) {
+          const target = new URL(link.getAttribute('href'),source);
+          const label = link.querySelector('strong')?.textContent || link.textContent.trim();
+          if (target.origin === origin && label) {
+            resource.append(new Option(label,target.href));
+          }
+        }
+      }
       topic.value = active.position;
       panel.querySelector('[data-current]').textContent = '当前资料 · ' + active.title;
       status.textContent = '本浏览器可备份 ' + stored().length + ' 条记录';

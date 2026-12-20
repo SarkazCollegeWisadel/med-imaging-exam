@@ -4,6 +4,7 @@ import argparse
 import json
 import posixpath
 import re
+from datetime import datetime
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
@@ -190,6 +191,108 @@ def mark_body(match, page_id):
 
 
 # Each course is standalone. Only the separate calendar includes multiple subjects.
+EXAM_SLOT = re.compile(r"<!-- exams:(board|runtime) -->.*?<!-- /exams -->", re.S)
+
+
+def exam_events():
+    """Static snapshot for no-script readers. Actual placement follows the viewer's clock."""
+    config = json.loads((DESIGN / "exams/events.json").read_text(encoding="utf-8"))
+    refs = json.loads((DESIGN / "december/plan.json").read_text(encoding="utf-8"))["courses"]
+    events = config["events"]
+    for key in ("id", "course"):
+        if len({e[key] for e in events}) != len(events):
+            raise ValueError(f"Duplicate exam {key}")
+    if sorted(e["plan"] for e in events if "plan" in e) != sorted(refs):
+        raise ValueError("Each December course needs one exam")
+    for e in events:
+        if "plan" in e:
+            src = refs[e["plan"]]
+            if src["path"].split("/")[0] != e["course"]:
+                raise ValueError("Exam and lesson subjects differ")
+            e.update(short=src["name"], **{k: src[k] for k in ("date", "start", "end")})
+        for k in ("start", "end"):
+            e[k + "_iso"] = e["date"] + "T" + e[k] + ":00+08:00"
+        start = datetime.fromisoformat(e["start_iso"])
+        end = datetime.fromisoformat(e["end_iso"])
+        if end <= start:
+            raise ValueError(f"Invalid time interval for {e['id']}")
+        e["done"] = end <= datetime.fromisoformat(config["asOf"])
+        e["day"] = ("一二三四五六日")[start.weekday()]
+        date = e["date"][5:] if e["date"][:4] == config["asOf"][:4] else e["date"]
+        e["label"] = f"{date} 周{e['day']} {e['start']}–{e['end']}"
+    return sorted(events, key=lambda e: e["start_iso"])
+
+
+def exam_board(events):
+    def row(e):
+        title = escape(e["title"])
+        link = (f'<a class="exam-title" href="{escape(e["href"])}">{title}</a>'
+                if e.get("href") else f'<span class="exam-title">{title}</span>')
+        badge = ('data-status="done" data-urgency="past">已结束' if e["done"]
+                 else 'data-status="legacy" hidden>')
+        extra = ""
+        if "secondary" in e:
+            label, url, kind = map(escape, e["secondary"])
+            extra = f'<a class="desk-tag exam-secondary" data-kind="{kind}" href="{url}">{label}</a>'
+        return (
+            f'            <li class="exam-item" id="{escape(e["id"])}" data-exam="{escape(e["course"])}"'
+            f' data-short-title="{escape(e["short"])}" data-end="{e["end_iso"]}">\n'
+            f'              <time class="exam-time" datetime="{e["start_iso"]}">{e["label"]}</time>\n'
+            f'              <div class="exam-row">{link}\n'
+            f'                <div class="exam-actions"><span class="desk-tag exam-countdown" {badge}</span>{extra}</div>\n'
+            f'              </div>\n'
+            f'            </li>'
+        )
+
+    active = [row(e) for e in events if not e["done"]]
+    archived = [row(e) for e in reversed(events) if e["done"]]
+    return "\n".join([
+        '          <p class="exam-zone">北京时间 · UTC+8</p>',
+        '          <ol class="exam-list" id="exam-upcoming">', *active, '          </ol>',
+        '          <p id="exam-empty" hidden>本轮考试已全部结束。</p>',
+        '          <a class="exam-title" id="dec-plan-link" href="december.html">12 月 15–29 日复习日程 →</a>',
+        '          <details class="exam-done-fold" id="exam-done-fold">',
+        f'            <summary>已结束 · {len(archived)} 项</summary>',
+        '            <ol class="exam-list" id="exam-ended">', *archived, '            </ol>',
+        '          </details>',
+    ])
+
+
+def apply_exams(source, page_id):
+    # Course plans and historical guides use the same times as the live schedule.
+    stamps = {"oral-plan": "oral-finals", "diagnosis-plan": "diagnostics-finals",
+              "patho": "patho", "imaging-guide": "imaging", "pharm-guide": "pharm"}
+    if page_id in stamps:
+        event = next(e for e in exam_events() if e["course"] == stamps[page_id])
+        stamp = re.compile(r"<!-- exams:time -->.*?<!-- /exams -->", re.S)
+        if len(stamp.findall(source)) != 1:
+            raise ValueError(f"{page_id}: missing course exam time")
+        when = f'{event["date"]} 周{event["day"]} {event["start"]}–{event["end"]}（北京时间）'
+        text = f'<time datetime="{event["start_iso"]}" data-end="{event["end_iso"]}">{when}</time>'
+        return stamp.sub(f"<!-- exams:time -->{text}<!-- /exams -->", source)
+    scripts = {"learn": "hub.js", "supplement-index": "supplement.js", "dec26-plan": "agenda.js"}
+    if page_id not in scripts:
+        return source
+    if EXAM_SLOT.findall(source) != (["board", "runtime"] if page_id == "learn" else ["runtime"]):
+        raise ValueError(f"{page_id}: missing exam sections")
+    events = exam_events()
+    folder = DESIGN / "exams"
+    data = {e["course"]: [e["start_iso"], e["end_iso"]] for e in events
+            if page_id == "learn" or "plan" in e}
+    clock = (folder / "clock.js").read_text(encoding="utf-8").strip()
+    script = (folder / scripts[page_id]).read_text(encoding="utf-8").strip()
+    def embed(m):
+        if m[1] == "board":
+            content = exam_board(events)
+        else:
+            times = json.dumps(data, separators=(",", ":"))
+            content = (f'<script id="exam-runtime">\n(() => {{\n  \'use strict\';\n'
+                       f'  const times = {times};\n{clock}\n{script}\n}})();\n</script>')
+        return f"<!-- exams:{m[1]} -->\n{content}\n<!-- /exams -->"
+
+    return EXAM_SLOT.sub(embed, source)
+
+
 DECEMBER_SLOT = re.compile(r"<!-- december:(style|script) -->.*?<!-- /december -->", re.S)
 
 
@@ -341,6 +444,7 @@ def main():
             updated = apply_psych_checks(updated)
         updated = apply_navigation(updated, name, navigation)
         updated = apply_december(updated, PAGES[name])
+        updated = apply_exams(updated, PAGES[name])
         after = updated.replace("\n", newline).encode("utf-8")
         if before != after:
             stale.append(name)
