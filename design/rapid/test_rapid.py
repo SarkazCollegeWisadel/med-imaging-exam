@@ -16,6 +16,40 @@ BANKS = {k: json.loads((ROOT / k / "rapid.json").read_text(encoding="utf-8"))
 
 
 class SourceTest(unittest.TestCase):
+    def test_premed_video_matches_slides_and_homework(self):
+        groups = json.loads((ROOT / "design/rapid/premed-video.json").read_text(encoding="utf-8"))
+        payloads = []
+        for name in ["learn/index.html", "premed/index.html"]:
+            html = (ROOT / name).read_text(encoding="utf-8")
+            payloads.append(json.loads(re.search('<script id="video-data" type="application/json">(.*?)</script>',html)[1]))
+        self.assertEqual(payloads[0],payloads[1])
+        first, bill = payloads[0][0]["items"][:2]
+        row = next(p for p in BANKS["premed"]["papers"] if p["id"] == "w2")["items"][0]
+        self.assertEqual(first["prompt"], row["q"])
+        self.assertEqual(first["at"],"9.2 18:16")
+        self.assertEqual(first["options"][0], "加强通风排毒")
+        self.assertNotEqual(first["options"], row["o"])
+        self.assertCountEqual(first["options"],row["o"])
+        self.assertEqual(first["key"],"E")
+        self.assertEqual(first["options"][4],row["o"][ord(row["a"])-65])
+        self.assertEqual(bill["amounts"], [56000,44000])
+        self.assertEqual(bill["at"], "9.1 25:51")
+        all_q = [q for g in payloads[0] for q in g["items"]]
+        self.assertEqual(len({q["id"] for q in all_q}), sum(len(g["items"]) for g in groups))
+        self.assertEqual({q["at"][:3] for q in payloads[0][0]["items"]}, {"9.1","9.2","9.3"})
+        notes = json.loads((ROOT / "design/rapid/premed-focus.json").read_text(encoding="utf-8"))
+        chapter = {c["id"]:ch["number"] for ch in notes["chapters"] for c in ch["cards"]}
+        self.assertEqual({chapter[q["topic"]] for q in payloads[0][1]["items"]},{1,4,5,6,7,14,15})
+        self.assertEqual([len(g["items"]) for g in payloads[0][:2]],[6,8])
+        self.assertTrue(all(q["kind"] in {"slide", "flash"} or not (q.get("options") or q.get("amounts")) for q in all_q))
+        self.assertEqual(sum(bool(q.get("options")) for q in all_q),52)
+        self.assertEqual(sum(len(q.get("also",[])) for q in all_q),4)
+        self.assertNotIn("ppt6:P107", [q.get("ppt") for q in all_q])
+        self.assertTrue(all(q.get("answer") or q.get("amounts") or q.get("table") for q in all_q))
+        self.assertFalse(any(q.get("query","").startswith("paper=ppt") for q in all_q))
+        for name in ["xigai/rapid.html", "psych/rapid.html", "supplement/premed.html"]:
+            self.assertNotIn('id="video-data"', (ROOT / name).read_text(encoding="utf-8"))
+
     def test_premed_lecture_sources(self):
         notes = json.loads((ROOT / "design/rapid/premed-focus.json").read_text(encoding="utf-8"))
         original = {p["id"] + ":" + q["n"]: q for p in BANKS["premed"]["papers"] if not p.get("extra")
@@ -546,7 +580,8 @@ class RapidTest(unittest.TestCase):
         p = self.page
         p.goto(self.base + "learn/index.html#short-route")
         p.wait_for_selector("#short-route")
-        self.assertEqual(p.locator("#short-route a").count(), 4)
+        self.assertEqual(p.locator("#short-route a").count(), 5)
+        self.assertTrue(p.is_visible('#short-route a[href="../premed/index.html#video"]'))
         p.tap('#short-route a[href$="premed/rapid.html?set=focus"]')
         p.wait_for_url("**/premed/rapid.html?set=focus")
         self.assertEqual(p.inner_text("#position"), "1 / 10")
@@ -567,6 +602,173 @@ class RapidTest(unittest.TestCase):
         p.locator("#twins a", has_text="换一版").tap()
         p.wait_for_url("**/premed/rapid.html?paper=w3*")
         self.assertIn("第 13 题", p.inner_text("#number"))
+
+    def test_video_priority_resume_and_isolated_marks(self):
+        p = self.page
+        p.clock.set_fixed_time(datetime.fromisoformat("2026-12-27T19:00:00+08:00"))
+        self.visit("premed", extra=True)
+        p.tap(".desk-back")
+        p.wait_for_url("**/learn/index.html")
+        self.assertIn("supplement/premed",p.get_attribute("#resume-link","href"))
+        self.assertLess(p.locator("#video").bounding_box()["y"], p.locator("#resume-card").bounding_box()["y"])
+        self.assertLess(p.locator("#v-options button").last.bounding_box()["y"]+44,844)
+        self.assertEqual(p.locator("#v-options .is-correct").count(),0)
+        p.tap("#v-options button:first-child")
+        self.assertIn("已放入稍后练",p.inner_text("#v-status"))
+        self.assertIn("定期对工人进行体检",p.inner_text("#v-answer"))
+        p.tap("#v-next")
+        p.fill("#v-insured","56000")
+        p.goto(self.base+"premed/index.html#video")
+        self.assertEqual(p.input_value("#v-insured"),"56000")
+        p.tap("#v-review")
+        self.assertFalse(p.is_visible("#v-answer"))
+        p.tap("#v-options button:last-child")
+        self.assertEqual(p.inner_text("#v-status"),"选对了。")
+        self.assertFalse(p.is_visible("#v-review"))
+        p.tap('#v-answer a[href*="rapid.html"]')
+        p.wait_for_selector("#question")
+        self.assertEqual(p.inner_text("#stem"),"在职业病的危害防治和职业人群健康监护中，不属于第一级预防的措施是")
+        self.assertFalse(p.is_visible("#answer"))
+        self.assertEqual(p.inner_text("#wrong"),"错题回练 0")
+        self.assertEqual(p.inner_text("#marked"),"已标记 0")
+        p.tap('a[href="./index.html#video"]')
+        p.wait_for_selector("#v-prompt")
+        self.assertEqual(p.input_value("#v-jump"),"work-check")
+
+    def test_video_bill_counterexamples_and_deep_link(self):
+        p = self.page
+        p.goto(self.base+"premed/index.html?video=bill#video")
+        self.assertEqual(p.input_value("#v-jump"),"bill")
+        self.assertNotIn("video=bill",p.url)
+        for first, second, hint in [
+                ("", "", "请填医保报销"), ("5,60,00", "44000", "请填医保报销"),
+                ("56e3", "44000", "请填医保报销"), ("56000.00001", "44000", "先看报销"),
+                ("68600", "31400","先看报销"), ("５６，０００元","24000", "自付用总费用")]:
+            p.fill("#v-insured", first)
+            p.fill("#v-paid", second)
+            p.tap("#v-bill button")
+            self.assertIn(hint,p.inner_text("#v-status"))
+            self.assertFalse(p.is_visible("#v-answer"))
+            if "请填" in hint:
+                self.assertFalse(p.is_visible("#v-review"))
+        p.fill("#v-insured","5.6万元")
+        p.fill("#v-paid","44,000")
+        p.tap("#v-bill button")
+        self.assertIn("都对",p.inner_text("#v-status"))
+        self.assertFalse(p.is_visible("#v-review"))
+        self.assertEqual(p.locator("#v-answer ol li").count(),4)
+        p.fill("#v-insured","5.5万")
+        self.assertFalse(p.is_visible("#v-answer"))
+        self.assertTrue(p.is_visible("#v-bill button"))
+        p.tap("#v-show")
+        self.assertIn("44000",p.inner_text("#v-answer"))
+        self.assertNotIn("都对",p.inner_text("#v-status"))
+        p.tap("#v-next")
+        p.reload()
+        self.assertEqual(p.input_value("#v-jump"),"pairing")
+
+    def test_video_table_storage_and_sequential_navigation(self):
+        p = self.page
+        p.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})")
+        p.goto(self.base+"premed/index.html?video=food-table#video")
+        self.assertTrue(p.is_visible("#v-storage"))
+        self.assertEqual(p.locator("#v-rows details").count(),4)
+        self.assertEqual(p.locator("#v-rows details[open]").count(),0)
+        p.tap("#v-rows summary")
+        self.assertEqual(p.locator("#v-rows details[open]").count(),1)
+        p.tap("#v-show")
+        self.assertIn("5～71 h",p.inner_text("#v-rows"))
+        self.assertEqual(p.locator("#v-rows details[open]").count(),4)
+        p.tap("#v-next")
+        self.assertEqual(p.input_value("#v-jump"),"pollution-kind")
+        p.select_option("#v-jump","target")
+        p.tap("#v-show")
+        self.assertIn("个体和确定的群体",p.inner_text("#v-answer"))
+        self.assertFalse(p.inner_text("#v-status"))
+        p.select_option("#v-jump","vitamins")
+        p.tap("#v-show")
+        self.assertEqual(p.locator("#v-rows details[open]").count(),6)
+        self.assertIn("末尾",p.inner_text("#v-end"))
+        p.tap("#v-next")
+        self.assertEqual(p.input_value("#v-jump"),"work-check")
+
+    def test_video_singles_all_choices_and_switch_back(self):
+        p = self.page
+        p.goto(self.base + "premed/index.html?video=bill#video")
+        p.fill("#v-insured","5.6万")
+        p.tap("#v-mark")
+        p.check("#v-only")
+        self.assertFalse(p.is_visible("#v-review"))
+        self.assertEqual(p.input_value("#v-jump"),"work-check")
+        self.assertEqual(p.locator("#v-jump optgroup").first.locator("option").count(),5)
+        p.tap("#v-next")
+        self.assertEqual(p.input_value("#v-jump"),"pairing")
+        p.reload()
+        self.assertTrue(p.is_checked("#v-only"))
+        self.assertEqual(p.input_value("#v-jump"),"pairing")
+        p.uncheck("#v-only")
+        self.assertEqual(p.input_value("#v-jump"),"bill")
+        self.assertEqual(p.input_value("#v-insured"),"5.6万")
+        self.assertTrue(p.is_visible("#v-review"))
+        p.goto(self.base + "premed/index.html?mode=single#video")
+        self.assertEqual(p.input_value("#v-jump"),"pairing")
+        self.assertTrue(p.is_checked("#v-only"))
+        result = p.evaluate("""() => {
+          const $ = id => document.getElementById('v-'+id);
+          const all = JSON.parse(document.getElementById('video-data').textContent).flatMap(g=>g.items);
+          const ids = [...$('jump').options].map(opt=>opt.value), failed = [];
+          let choices = 0;
+          for (const id of ids) {
+            const q = all.find(item=>item.id===id);
+            $('jump').value = id;
+            $('jump').dispatchEvent(new Event('change'));
+            if (!q.options || q.options.length!==$('options').children.length) throw Error(id);
+            for (const [i,opt] of q.options.entries()) {
+              const btn = $('options').children[i];
+              if (!$('answer').hidden || btn.lastChild.textContent!==opt) failed.push(id);
+              btn.click();
+              const yes = q.key==='ABCDE'[i];
+              if ($('answer').hidden || !$('answer').innerText.includes(q.answer) ||
+                  yes!==btn.classList.contains('is-correct') || yes===btn.classList.contains('is-miss') ||
+                  yes!==$('status').textContent.startsWith('选对了') ||
+                  document.documentElement.scrollWidth>innerWidth) failed.push(id);
+              $('retry').click();
+              choices++;
+            }
+            $('next').click();
+            if ($('jump').value!==ids[(ids.indexOf(id)+1)%ids.length]) failed.push(id);
+          }
+          return [ids.length,choices,failed];
+        }""")
+        self.assertEqual(result,[52,259,[]])
+        p.select_option("#v-jump",index=51)
+        p.tap("#v-show")
+        self.assertIn("视频单选末尾",p.inner_text("#v-end"))
+        p.goto(self.base + "premed/index.html#infant-check")
+        p.wait_for_selector("#infant-check + div")
+        self.assertIn("1个月",p.inner_text("#infant-check + div"))
+        self.assertIn("7 个月",p.inner_text("#infant-check + div"))
+        self.assertEqual(p.locator("#infant-check + div button").count(),0)
+
+    def test_video_guide_returns_to_the_matching_question(self):
+        p = self.page
+        p.goto(self.base + "premed/index.html#topic-iron")
+        all_q = [q for group in json.loads(p.text_content("#video-data")) for q in group["items"]]
+        links = p.locator("a[data-video-ref]").evaluate_all("""nodes => nodes.map(a => [
+            a.closest('.desk-fold').querySelector('summary').id, a.dataset.videoRef,
+            a.getAttribute('href')])""")
+        self.assertCountEqual(links, [["topic-"+q["topic"],q["id"],"./index.html?video="+q["id"]+"#video"]
+                                     for q in all_q])
+        p.tap("#topic-iron + div details summary")
+        p.tap('a[data-video-ref="iron-absorb"]')
+        p.wait_for_selector("#v-options button")
+        self.assertEqual(p.input_value("#v-jump"),"iron-absorb")
+        self.assertTrue(p.is_hidden("#v-answer"))
+        p.tap("#v-show")
+        p.tap('#v-answer a[href="#topic-iron"]')
+        p.wait_for_selector("#topic-iron + div")
+        self.assertTrue(p.is_visible("#topic-iron"))
+        self.assertEqual(p.input_value("#v-jump"),"iron-absorb")
 
     def test_premed_focus_all_rounds_and_reveal(self):
         p = self.page

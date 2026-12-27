@@ -5,6 +5,10 @@
   let count;
   watch(() => {
     document.dispatchEvent(new Event('desk:exam-clock'));
+    const priority = exams.find(e => !e.ended);
+    const feature = priority?.course === 'premed' && !priority.running;
+    byId('dec-video').hidden = !feature;
+    byId('dec-agenda').hidden = feature;
     const done = exams.filter(e => e.ended).reverse();
     if (count===done.length) return;
     count=done.length;

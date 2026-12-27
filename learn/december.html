@@ -1729,13 +1729,18 @@ body.study-page {
 </header>
 <main class="light">
 <div class="study-hero"><h1>12 月 15–29 日</h1><p class="sub" id="plan-caption">考试按北京时间显示。</p></div>
+<section id="dec-video" class="flow-card" aria-label="预防医学老师重点" hidden>
+<h2 class="flow-stem">预防医学 · 先试老师视频里的题</h2>
+<a class="flow-filter-chip" href="../premed/index.html#video">打开视频题 →</a>
+<p class="action-note">答完可以接着做配套原题。原定的自测卡仍在完整日程里。</p>
+</section>
 <section id="dec-agenda" class="flow-card" aria-label="近期复习">
 <div id="dec-label"></div><h2 id="dec-title" class="flow-stem"></h2><a id="dec-go"></a>
 </section>
 <p class="action-note" id="plan-links">原题速刷
 <a data-exam="xigai" href="../xigai/rapid.html">习概</a>
 <a data-exam="psych" href="../psych/rapid.html">医学心理学</a>
-<a data-exam="premed" href="../premed/rapid.html?set=focus">预防医学 · 老师重点</a>
+<a data-exam="premed" href="../premed/rapid.html?set=focus">预防医学 · 配套原题</a>
 <a id="plan-extras" href="../supplement/index.html">补充练习</a></p>
 <details class="desk-fold" id="all-days">
 <summary>完整日程</summary><div class="desk-fold-body">
@@ -1804,6 +1809,10 @@ const links = byId('plan-links');
   let count;
   watch(() => {
     document.dispatchEvent(new Event('desk:exam-clock'));
+    const priority = exams.find(e => !e.ended);
+    const feature = priority?.course === 'premed' && !priority.running;
+    byId('dec-video').hidden = !feature;
+    byId('dec-agenda').hidden = feature;
     const done = exams.filter(e => e.ended).reverse();
     if (count===done.length) return;
     count=done.length;

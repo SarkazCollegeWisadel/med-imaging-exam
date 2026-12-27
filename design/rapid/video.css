@@ -1,0 +1,85 @@
+/* Inside the normal page flow, including the single-question preview on the hub. */
+#video {
+  padding: clamp(14px, 3vw, 24px);
+  margin: 0 0 16px;
+  scroll-margin-top: 116px;
+  overflow-wrap: anywhere;
+  font-family: var(--desk-sans);
+  animation: none;
+}
+#video *, #video { box-sizing: border-box; }
+#video[hidden], #video [hidden] { display: none !important; }
+#video .flow-card-top { margin-bottom: 4px; gap: 4px; }
+#video .flow-card-top strong { font-size: 1rem; color: var(--desk-accent-ink); }
+#video .v-jump {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: var(--desk-accent-ink);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+#video .v-jump:focus-within { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+#video .v-jump select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }
+#video .v-meta, #video .v-actions, #video .v-links, #video .v-related {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px;
+}
+#video .v-meta, #video #v-storage, #video #v-end { font-size: .82rem; color: var(--desk-muted); line-height: 1.65; }
+#video .v-meta { justify-content: space-between; font-variant-numeric: tabular-nums; }
+#video .v-mode { display: inline-flex; align-items: center; cursor: pointer; min-height: 40px; margin: -5px 0; }
+#video #v-only { accent-color: var(--desk-accent-ink); margin: 0 6px 0 0; width: 16px; height: 16px; }
+#video .v-actions button { min-width: 44px; }
+#video .v-actions { scroll-margin-bottom: 14px; }
+#video .flow-stem { margin: 12px 0; font-size: clamp(1.05rem, 2.2vw, 1.18rem); text-align: start; border: 0; padding: 0; }
+#video p { margin: 6px 0; font-size: .95rem; line-height: 1.7; }
+#video :is(p,.v-table-answer) { white-space: pre-line; }
+#video #v-given { margin-top: 12px; }
+#video button { font-family: inherit; cursor: pointer; }
+#video .flow-options { gap: 7px; }
+#video .flow-opt { padding: 9px 12px; align-items: center; min-height: 46px; }
+#video .flow-opt[aria-disabled=true] { cursor: default; }
+#video :is(.v-links,.v-related) a, #video button:not(.flow-opt) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--desk-accent-ink);
+  padding: 6px 0;
+  font-size: .9rem;
+  line-height: 1.5;
+  font-weight: 550;
+  text-decoration: none;
+  margin: 0;
+}
+#video .v-links { border-top: 1px solid var(--desk-line); margin-top: 8px; justify-content: space-between; padding-top: 3px; }
+#video .v-actions { margin-top: 10px; column-gap: 16px; }
+#video .v-actions button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+#video button.v-primary { border-radius: var(--radius-pill); padding: 8px 18px; background: var(--desk-accent-ink); color: var(--desk-paper); }
+#video .v-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 12px; }
+#video .v-fields label { font-size: .9rem; }
+#video .v-fields input {
+  width: 100%; margin-top: 5px; min-height: 46px; background: var(--desk-paper); color: var(--desk-ink);
+  padding: 8px; border: 1px solid var(--desk-line-strong); border-radius: var(--radius-md); font: inherit; font-size: 16px;
+}
+#video input[aria-invalid="true"] { border-color: var(--bad); }
+#video #v-status:not(:empty) { margin-top: 12px; color: var(--desk-accent-ink); }
+#video #v-answer { margin-top: 10px; scroll-margin-top: 116px; }
+#video #v-answer ol { margin: 8px 0; padding-left: 1.4em; }
+#video #v-rows details { border-bottom: 1px solid var(--desk-line); margin: 0; padding: 0; background: transparent; }
+#video #v-rows summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--desk-accent-ink); }
+#video :is(#v-prompt,#v-answer):focus { outline: none; }
+#video :is(select, input, button, summary, a):focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+#video:not([hidden]) ~ #resume-card { box-shadow: none; background: transparent; }
+#video:not([hidden]) ~ #resume-card .resume-cta { background: transparent; color: var(--desk-accent-ink); }
+#teacher { scroll-margin-top: 112px; }
+@media (max-width: 480px) {
+  #video { padding: 9px 13px 7px; }
+  #video .flow-opt { font-size: .94rem; gap: 9px; padding: 8px 10px; }
+  #video .v-meta { column-gap: 7px; }
+  #video .v-actions { column-gap: 13px; }
+  #video .flow-card-top strong { font-size: .95rem; }
+  #video .v-jump { font-size: .8rem; }
+}

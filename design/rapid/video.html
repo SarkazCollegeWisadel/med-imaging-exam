@@ -1,0 +1,37 @@
+<section id="video" class="flow-card" aria-label="预防医学老师视频题" data-guide="{{guide}}" data-base="{{base}}"{{hidden}}>
+  <div class="flow-card-top">
+    <strong>预防医学 · 老师视频题</strong>
+    <label class="v-jump"><span id="v-count">换题</span><select id="v-jump" aria-label="跳到其他视频题"></select></label>
+  </div>
+  <div id="v-body" hidden>
+    <div class="v-meta"><span id="v-source"></span><label class="v-mode"><input type="checkbox" id="v-only">只练单选</label></div>
+    <p id="v-given" hidden></p>
+    <h2 class="flow-stem" id="v-prompt" tabindex="-1"></h2>
+    <div id="v-options" class="flow-options" role="group" aria-labelledby="v-prompt" hidden></div>
+    <form id="v-bill" hidden>
+      <div class="v-fields">
+        <label>医保报销（元）<input inputmode="decimal" maxlength="20" autocomplete="off" id="v-insured"></label>
+        <label>个人自付（元）<input inputmode="decimal" maxlength="20" autocomplete="off" id="v-paid"></label>
+      </div>
+      <button type="submit" class="v-primary">核对金额</button>
+    </form>
+    <div id="v-rows" hidden></div>
+    <div role="status" id="v-status"></div>
+    <div id="v-answer" class="flow-explain" tabindex="-1" hidden></div>
+    <div class="v-actions">
+      <button id="v-show" aria-controls="v-answer" type="button">看答案</button>
+      <button id="v-next" type="button">跳过</button>
+      <button type="button" id="v-retry" hidden>再试一次</button>
+      <button id="v-mark" type="button" aria-pressed="false">稍后练</button>
+      <button id="v-review" type="button" hidden></button>
+    </div>
+    <p id="v-end" hidden></p>
+  </div>
+  <p id="v-storage" role="status" hidden>当前页仍可练习，浏览器未能保存位置。</p>
+  <nav class="v-links" aria-label="配套复习"><a href="{{base}}rapid.html?set=focus">配套原题 · 先练 10 题 →</a><a href="{{guide}}#teacher">七章讲解</a></nav>
+  <noscript>视频题需要启用 JavaScript，仍可直接查看七章讲解。</noscript>
+</section>
+<script id="video-data" type="application/json">{{data}}</script>
+<script id="video-practice">
+{{js}}
+</script>

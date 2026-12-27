@@ -57,7 +57,7 @@ def rapid_focus(bank):
     return '<script id="teacher-focus" type="application/json">' + value.replace("<", "\\u003c") + '</script>\n'
 
 
-def render_card(c, selected, papers):
+def render_card(c, selected, papers, prompts):
     key = c["id"]
     stamp = c["at"].replace(" ", "&nbsp;")
     out = [
@@ -87,6 +87,18 @@ def render_card(c, selected, papers):
     if "link" in c:
         label, href = c["link"]
         out.append(f'<p><a rel="noreferrer" href="{escape(href)}">{escape(label)}</a></p>')
+    if prompts:
+        # The chapter itself stays short. Only list the matching questions on request.
+        if len(prompts) > 1:
+            out.append(f'<details><summary>练这部分的视频题 · {len(prompts)} 项</summary>')
+        practice = []
+        for q in prompts:
+            title = "按菌名遮表回忆" if q["id"] == "food-table" else q["title"]
+            practice.append(f'<a data-video-ref="{q["id"]}" href="./index.html?video={q["id"]}#video">'
+                            f'{escape(title)} · {escape(q["at"])} →</a>')
+        out.append('<p>' + ('试做视频题 · ' if len(prompts) == 1 else '') + '<br>'.join(practice) + '</p>')
+        if len(prompts) > 1:
+            out.append('</details>')
     links = []
     for ref in c["items"] + c.get("review", []):
         paper, n = ref.split(":")
@@ -99,24 +111,38 @@ def render_card(c, selected, papers):
     if key == "food-table":
         out.append('<p><a href="#topic-salmonella">从沙门菌原题开始对照 →</a></p>')
     if key == "insurance":
-        out.append('<p><a href="#topic-bill">试算老师的 10 万元例题 →</a></p>')
+        out.append('<p><a href="./index.html?video=bill#video">试算老师的 10 万元例题 →</a></p>')
     out.append('</div></details>')
     return out
 
 
-def apply_guide(source, bank):
+def apply_guide(source, bank, videos):
     data = checked_focus(bank)
+    by_topic = {}
+    for group in videos:
+        for prompt in group["items"]:
+            by_topic.setdefault(prompt["topic"], []).append(prompt)
+    infant = next(q for p in bank["papers"] if p["id"] == "ppt6" for q in p["items"] if q["n"] == "P107")
+    if "7个月" not in infant["q"] or infant["a"] != "A" or infant["o"][0] != "肝泥":
+        raise ValueError("premed: recheck slide 107 against the video before publication")
     selected = {i for r in data["rounds"] for i in r["items"]}
     papers = {p["id"]: p["short"] for p in bank["papers"]}
     out = [
         '<!-- teacher-focus:start -->',
+        '<header class="study-hero"><h1>预防医学 · 老师重点</h1></header>',
+        '<!-- video-practice:start --><!-- video-practice:end -->',
         '<header class="study-hero" id="teacher">',
-        '<h1>预防医学 · 老师重点</h1>',
-        '<p class="sub">第一组用 10 道原题复习七章。答完就能对照老师的讲解和视频时间。</p>',
-        '<p class="tools"><a class="flow-filter-chip" href="./rapid.html?set=focus">先试 10 题 →</a></p>',
+        '<h2>按章回看</h2>',
+        '<p class="tools"><a href="#video">继续视频题</a> · <a href="./rapid.html?set=focus">配套原题 · 先练 10 题 →</a></p>',
         '</header>',
         '<p><a href="#topic-heat">中暑三型</a> · <a href="#topic-food-table">四种食物中毒</a> · <a href="#topic-bill">医保计算</a></p>',
-        '<h2>按章回看</h2>',
+        '<details class="desk-fold"><summary id="infant-check">一题需自核 · 婴儿辅食的月龄</summary><div class="desk-fold-body">',
+        '<p><strong>两处月龄不同。这题退出自动判分。</strong></p>',
+        '<p>第 9.3 段 10:57.81 的第 4 题写“女婴，1个月。人工喂养为主。体检发现Hb偏低。目前最适宜添加的辅食是”。</p>',
+        '<p>' + '　'.join(f'{chr(65+i)}. {escape(text)}' for i,text in enumerate(infant["o"])) + '</p>',
+        '<p>视频标 A。<a href="../supplement/premed.html?paper=ppt6&amp;n=P107">第六章课件第 107 页</a>的第 3 题写的是 <strong>7 个月</strong>，也标 A。'
+        '不能把 7 月龄题的答案套给 1 月龄婴儿。辅食通常从 6 月龄开始添加。详见<a href="https://www.who.int/publications/i/item/9789240081864" rel="noreferrer">世界卫生组织辅食指南</a>。</p>',
+        '<p><a href="#video">回到视频题 →</a></p></div></details>',
         '<p>先回想，再展开核对。时间从学习通第 9 单元各段视频开头算起。</p>',
     ]
     for ch in data["chapters"]:
@@ -124,7 +150,7 @@ def apply_guide(source, bank):
                     f'<summary>{escape(ch["title"])} · {escape(ch["topic"])}</summary>',
                     '<div class="desk-fold-body">'])
         for c in ch["cards"]:
-            out.extend(render_card(c, selected, papers))
+            out.extend(render_card(c, selected, papers, by_topic.get(c["id"], [])))
         out.append('</div></details>')
     out.extend([
         '<details class="desk-fold"><summary>三段讲解与选题依据</summary><div class="desk-fold-body">',
@@ -135,7 +161,10 @@ def apply_guide(source, bank):
         out.append(f'<li>{clip} {escape(info["title"])}{note}</li>')
     out.extend([
         '</ul>',
-        f'<p>讲解按课内要点整理，题目仍取五份已完成原卷。重点路线从中选 {len(selected)} 道有标准答案或满分批阅的选择题，'
+        '<p>视频题先练投影片，再按主题回忆老师的口头提问。“翻页原题”是快速翻页时在画面中出现的题，不能据此推断老师特别强调过。'
+        '口述整理和遮表回忆供自己核对。视频中的同题保留投影片选项顺序，'
+        '单独保存位置和标记，不重复算入原卷。</p>',
+        f'<p>配套原题取自五份已完成原卷。重点路线从中选 {len(selected)} 道有标准答案或满分批阅的选择题，'
         '首组覆盖七章，后面可按组跳选。选题顺序由学习台整理，老师未公布期末题目和分值。</p>',
         '<p>无直接原题的知识点只作回忆。填空和参考答案题另列自核，课堂例题不计分。法规、医保和药名只供核对课堂问法。</p>',
         '</div></details>',

@@ -131,6 +131,28 @@ class ExamDeskTest(unittest.TestCase):
                 self.jump(p, "2027-01-04T00:00:00")
                 self.assertEqual(p.text_content("#oral-theory-exam .exam-countdown"), "今天 08:30")
 
+    def test_video_priority_and_archive_without_reload(self):
+        p = self.page(HUB, "2026-12-29T13:59:59", "America/Toronto", 390, running=True)
+        p.click("#v-options button")
+        self.assertTrue(p.is_visible("#v-answer"))
+        p.clock.run_for(1001)
+        self.assertFalse(p.is_visible("#video"))
+        self.assertTrue(p.is_visible("#resume-link"))
+        self.assertEqual(p.get_attribute("#resume-link", "href"), "../oral-finals/index.html")
+        p.click("#done-subjects-box > summary")
+        p.click('#done-subjects [data-exam="premed"] > summary')
+        p.click('#done-subjects a[href$="premed/index.html#video"]')
+        self.assertEqual(p.inner_text('#v-review'), "回练 1 项")
+        self.assertTrue(p.is_visible("#v-prompt"))
+        agenda = self.page(PLAN, "2026-12-27T20:00:00")
+        self.assertTrue(agenda.is_visible("#dec-video a"))
+        self.assertEqual(agenda.get_attribute("#dec-video a", "href"), "../premed/index.html#video")
+        self.jump(agenda, "2026-12-29T12:30:00")
+        self.assertFalse(agenda.is_visible("#dec-video"))
+        self.assertEqual(agenda.inner_text("#dec-title"), "考试中")
+        self.jump(agenda, ENDS[2])
+        self.assertEqual(agenda.inner_text("#dec-title"), "考试已结束")
+
     def test_cross_end_by_timer_without_reload(self):
         for url in (HUB, PLAN, EXTRA):
             with self.subTest(page=url):
@@ -213,7 +235,9 @@ class ExamDeskTest(unittest.TestCase):
         p.click(".desk-back")
         self.assertEqual(p.get_attribute("#resume-link", "href"), "../psych/rapid.html")
         self.jump(p, ENDS[1])
-        self.assertEqual(p.get_attribute("#resume-link", "href"), "../premed/rapid.html?set=focus")
+        self.assertEqual(p.get_attribute("#resume-link", "href"), "../premed/index.html#video")
+        self.assertTrue(p.is_visible("#v-prompt"))
+        self.assertTrue(p.is_visible('#video a[href="../premed/rapid.html?set=focus"]'))
         p.click("#done-subjects-box > summary")
         self.assertEqual(p.get_attribute("#archived-resume", "href"), "../psych/rapid.html")
         p.click("#archived-resume")

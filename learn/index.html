@@ -2040,6 +2040,93 @@ body.study-page {
   }
 })();
 </script>
+<style id="lecture-style">
+/* Inside the normal page flow, including the single-question preview on the hub. */
+#video {
+  padding: clamp(14px, 3vw, 24px);
+  margin: 0 0 16px;
+  scroll-margin-top: 116px;
+  overflow-wrap: anywhere;
+  font-family: var(--desk-sans);
+  animation: none;
+}
+#video *, #video { box-sizing: border-box; }
+#video[hidden], #video [hidden] { display: none !important; }
+#video .flow-card-top { margin-bottom: 4px; gap: 4px; }
+#video .flow-card-top strong { font-size: 1rem; color: var(--desk-accent-ink); }
+#video .v-jump {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: var(--desk-accent-ink);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+#video .v-jump:focus-within { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+#video .v-jump select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }
+#video .v-meta, #video .v-actions, #video .v-links, #video .v-related {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px;
+}
+#video .v-meta, #video #v-storage, #video #v-end { font-size: .82rem; color: var(--desk-muted); line-height: 1.65; }
+#video .v-meta { justify-content: space-between; font-variant-numeric: tabular-nums; }
+#video .v-mode { display: inline-flex; align-items: center; cursor: pointer; min-height: 40px; margin: -5px 0; }
+#video #v-only { accent-color: var(--desk-accent-ink); margin: 0 6px 0 0; width: 16px; height: 16px; }
+#video .v-actions button { min-width: 44px; }
+#video .v-actions { scroll-margin-bottom: 14px; }
+#video .flow-stem { margin: 12px 0; font-size: clamp(1.05rem, 2.2vw, 1.18rem); text-align: start; border: 0; padding: 0; }
+#video p { margin: 6px 0; font-size: .95rem; line-height: 1.7; }
+#video :is(p,.v-table-answer) { white-space: pre-line; }
+#video #v-given { margin-top: 12px; }
+#video button { font-family: inherit; cursor: pointer; }
+#video .flow-options { gap: 7px; }
+#video .flow-opt { padding: 9px 12px; align-items: center; min-height: 46px; }
+#video .flow-opt[aria-disabled=true] { cursor: default; }
+#video :is(.v-links,.v-related) a, #video button:not(.flow-opt) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--desk-accent-ink);
+  padding: 6px 0;
+  font-size: .9rem;
+  line-height: 1.5;
+  font-weight: 550;
+  text-decoration: none;
+  margin: 0;
+}
+#video .v-links { border-top: 1px solid var(--desk-line); margin-top: 8px; justify-content: space-between; padding-top: 3px; }
+#video .v-actions { margin-top: 10px; column-gap: 16px; }
+#video .v-actions button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+#video button.v-primary { border-radius: var(--radius-pill); padding: 8px 18px; background: var(--desk-accent-ink); color: var(--desk-paper); }
+#video .v-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 12px; }
+#video .v-fields label { font-size: .9rem; }
+#video .v-fields input {
+  width: 100%; margin-top: 5px; min-height: 46px; background: var(--desk-paper); color: var(--desk-ink);
+  padding: 8px; border: 1px solid var(--desk-line-strong); border-radius: var(--radius-md); font: inherit; font-size: 16px;
+}
+#video input[aria-invalid="true"] { border-color: var(--bad); }
+#video #v-status:not(:empty) { margin-top: 12px; color: var(--desk-accent-ink); }
+#video #v-answer { margin-top: 10px; scroll-margin-top: 116px; }
+#video #v-answer ol { margin: 8px 0; padding-left: 1.4em; }
+#video #v-rows details { border-bottom: 1px solid var(--desk-line); margin: 0; padding: 0; background: transparent; }
+#video #v-rows summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--desk-accent-ink); }
+#video :is(#v-prompt,#v-answer):focus { outline: none; }
+#video :is(select, input, button, summary, a):focus-visible { outline: 2px solid var(--desk-accent); outline-offset: 2px; }
+#video:not([hidden]) ~ #resume-card { box-shadow: none; background: transparent; }
+#video:not([hidden]) ~ #resume-card .resume-cta { background: transparent; color: var(--desk-accent-ink); }
+#teacher { scroll-margin-top: 112px; }
+@media (max-width: 480px) {
+  #video { padding: 9px 13px 7px; }
+  #video .flow-opt { font-size: .94rem; gap: 9px; padding: 8px 10px; }
+  #video .v-meta { column-gap: 7px; }
+  #video .v-actions { column-gap: 13px; }
+  #video .flow-card-top strong { font-size: .95rem; }
+  #video .v-jump { font-size: .8rem; }
+}
+</style>
 </head>
 <body class="study-page" data-desk-page="learn" data-desk-title="总入口">
 <header class="desk-topbar" role="banner">
@@ -2106,7 +2193,7 @@ body.study-page {
             </li>
             <li class="exam-item" id="dec26-y-exam" data-exam="premed" data-short-title="预防医学" data-end="2026-12-29T14:00:00+08:00">
               <time class="exam-time" datetime="2026-12-29T12:30:00+08:00">12-29 周二 12:30–14:00</time>
-              <div class="exam-row"><a class="exam-title" href="../premed/rapid.html?set=focus">预防医学期末考试</a>
+              <div class="exam-row"><a class="exam-title" href="../premed/index.html#video">预防医学期末考试</a>
                 <div class="exam-actions"><span class="desk-tag exam-countdown" data-status="legacy" hidden></span></div>
               </div>
             </li>
@@ -2183,6 +2270,342 @@ body.study-page {
       </details>
     </aside>
     <div class="hub-main">
+      <!-- video-practice:start -->
+<section id="video" class="flow-card" aria-label="预防医学老师视频题" data-guide="../premed/index.html" data-base="../premed/" hidden>
+  <div class="flow-card-top">
+    <strong>预防医学 · 老师视频题</strong>
+    <label class="v-jump"><span id="v-count">换题</span><select id="v-jump" aria-label="跳到其他视频题"></select></label>
+  </div>
+  <div id="v-body" hidden>
+    <div class="v-meta"><span id="v-source"></span><label class="v-mode"><input type="checkbox" id="v-only">只练单选</label></div>
+    <p id="v-given" hidden></p>
+    <h2 class="flow-stem" id="v-prompt" tabindex="-1"></h2>
+    <div id="v-options" class="flow-options" role="group" aria-labelledby="v-prompt" hidden></div>
+    <form id="v-bill" hidden>
+      <div class="v-fields">
+        <label>医保报销（元）<input inputmode="decimal" maxlength="20" autocomplete="off" id="v-insured"></label>
+        <label>个人自付（元）<input inputmode="decimal" maxlength="20" autocomplete="off" id="v-paid"></label>
+      </div>
+      <button type="submit" class="v-primary">核对金额</button>
+    </form>
+    <div id="v-rows" hidden></div>
+    <div role="status" id="v-status"></div>
+    <div id="v-answer" class="flow-explain" tabindex="-1" hidden></div>
+    <div class="v-actions">
+      <button id="v-show" aria-controls="v-answer" type="button">看答案</button>
+      <button id="v-next" type="button">跳过</button>
+      <button type="button" id="v-retry" hidden>再试一次</button>
+      <button id="v-mark" type="button" aria-pressed="false">稍后练</button>
+      <button id="v-review" type="button" hidden></button>
+    </div>
+    <p id="v-end" hidden></p>
+  </div>
+  <p id="v-storage" role="status" hidden>当前页仍可练习，浏览器未能保存位置。</p>
+  <nav class="v-links" aria-label="配套复习"><a href="../premed/rapid.html?set=focus">配套原题 · 先练 10 题 →</a><a href="../premed/index.html#teacher">七章讲解</a></nav>
+  <noscript>视频题需要启用 JavaScript，仍可直接查看七章讲解。</noscript>
+</section>
+<script id="video-data" type="application/json">[{"title":"先试这几题","items":[{"id":"work-check","topic":"monitor","at":"9.2 18:16","kind":"slide","title":"职业病预防","source":"第 64 页 · 第 11 题","match":"w2:1","options":["加强通风排毒","改革工艺，采用无毒原料","生产过程机械化、自动化、密闭化","制订职业接触限值","定期对工人进行体检"],"key":"E","why":"题干问“不属于”。定期体检为了早期发现损害，属第二级预防。其余四项着眼于控制职业危害。","note":"原卷第五章第 1 题的选项换过顺序。","label":"投影片原题","query":"set=focus&at=w2%3A1","prompt":"在职业病的危害防治和职业人群健康监护中，不属于第一级预防的措施是","answer":"E · 定期对工人进行体检"},{"id":"bill","at":"9.1 25:51","kind":"slide","title":"医保计算","source":"25:58 出示算式","given":"某地政策：住院起付线：2000元；共付比例：医保报70%，个人自付30%；封顶线：80000元。\n患者住院总费用：100000元","prompt":"请问：医保报销多少钱？患者自付多少钱？","amounts":[56000,44000],"topic":"bill","label":"投影片原题","steps":["扣起付线。100000 − 2000 = 98000 元。","按老师例题，98000 超过 80000，取 80000 元计算。","医保报销 80000 × 70% = 56000 元。","个人自付 100000 − 56000 = 44000 元。"],"why":"老师的示例把 80000 元作为乘比例前的计算上限。只用于这道课堂例题，不套用到其他医保政策。"},{"id":"pairing","topic":"amino","at":"9.3 05:09.37","kind":"flash","title":"营养互补","ppt":"ppt6:P56","key":"C","why":"不同蛋白质中相对缺少的必需氨基酸可以互补。","ref":"w3:59","label":"翻页原题","source":"另见第六章课件第 56 页","prompt":"食物蛋白质的营养互补作用是","options":["蛋白质的营养价值与脂肪酸的作用互补","营养必需氨基酸与营养必需微量元素的互补","营养必需氨基酸之间的互相补充","营养必需氨基酸和非营养必需氨基酸互补","营养物质与非营养物质的互补"],"query":"set=focus&at=w3%3A59","answer":"C · 营养必需氨基酸之间的互相补充"},{"id":"iron-absorb","topic":"iron","at":"9.3 10:13.56","kind":"flash","title":"非血红素铁吸收","prompt":"使非血红素铁吸收降低的因素是","options":["维生素C","维生素B₁","半胱氨酸","蛋氨酸","植酸"],"key":"E","why":"注意“降低”。维生素 C 的作用方向相反。","label":"翻页原题","answer":"E · 植酸"},{"id":"sea","topic":"vibrio","at":"9.3 26:17.44","kind":"flash","title":"海鱼案例","prompt":"患者主诉午餐食入海鱼后，腹痛腹泻，以阵发性绞痛为主，恶心呕吐，大便呈血水样便，体温上升，最有可能的原因是","options":["沙门菌","变形杆菌","麻痹性贝类中毒","副溶血性弧菌中毒","肉毒梭菌毒素中毒"],"key":"D","why":"本题把海鱼、阵发性绞痛和血水样便放在一起。","ref":"w4:40","label":"翻页原题","query":"paper=w4&n=40","answer":"D · 副溶血性弧菌中毒"},{"id":"food-table","at":"9.3 26:04","kind":"table","title":"食物中毒辨别","prompt":"看菌名，回想常见食物、潜伏期、体温和突出表现。","source":"20:54 也出现过 · 第六章课件第 236 页","why":"按原课件与分段讲解核对遮住的内容。肉毒梭菌一栏看神经表现。时间和体温仅用于课堂辨认。","topic":"food-table","label":"遮表回忆","table":[["沙门菌","肉、蛋、奶 · 4～48 h · 38～40 ℃\n黄或黄绿色水样便"],["副溶血性弧菌","海产、盐渍食品 · 5～71 h · 37.7～39.5 ℃\n洗肉水样、黏液或脓血便"],["变形杆菌","熟肉、凉拌菜 · 5～18 h · 38～39 ℃\n水样或黏液便"],["肉毒梭菌","自制发酵豆谷制品 · 多为 12～48 h · 通常无热\n复视、吞咽困难、肌肉麻痹"]]}]},{"title":"七章重点回想","items":[{"id":"pollution-kind","topic":"secondary","at":"9.2 02:16.53","kind":"flash","title":"污染物按性质分","ppt":"ppt4:P53","key":"C","why":"题干问性质。生产性、交通性、生活性是按来源分。","ref":"w4:15","note":"老师在 9.2 的 01:51 讲了分类，02:16 翻到这道题。","label":"翻页原题","source":"另见第四章课件第 53 页","prompt":"环境污染物按性质分","options":["工业性、农业性和生活性污染","生产性、交通性和生活性污染","化学性、物理性和生物性污染","生活性、实验性和医源性污染","生物性、农业性和化学性污染"],"query":"set=focus&at=w4%3A15","answer":"C · 化学性、物理性和生物性污染"},{"id":"prevention","topic":"priority","at":"9.1 03:03","kind":"slide","title":"三级预防","prompt":"请同学们思考：如何正确理解与运用三级预防？","source":"03:23 起对照不同类型的疾病","answer":"一级控病因，二级做三早，三级防残、促康复。","why":"病因明确的疾病以一级为主。\n病因未明、危险因素明确时，努力做好一级，兼顾二、三级。\n两者均不清楚时，以三级为主，争取做好二级。","ref":"w3:45","label":"投影片原题","query":"set=focus&at=w3%3A45"},{"id":"monitor","at":"9.2 18:23","kind":"oral","title":"职业健康检查","prompt":"就业前、在岗期间、离岗时之外，还有哪两类职业健康检查？","answer":"离岗后检查和应急健康检查。","why":"职业人群医学检查与工作场所有害因素监测要区分。","ref":"w2:8","topic":"monitor","label":"口述整理","query":"paper=w2&n=8"},{"id":"calcium","at":"9.3 08:01","kind":"oral","title":"钙吸收","prompt":"哪些膳食因素能增加钙的吸收？哪些会降低钙的吸收？","answer":"促进吸收的有维生素 D、乳糖、某些氨基酸。降低吸收的有植酸、草酸等。","why":"口述列举时把促进和抑制分开。","ref":"w4:29","topic":"calcium","label":"口述整理","query":"set=focus&at=w4%3A29"},{"id":"factors","at":"9.1 11:55","kind":"oral","title":"倾向因素","prompt":"哪些属于影响行为的倾向因素？","answer":"为行为改变提供理由或动机的因素，例如知识、信念、态度、价值观、自我效能。","why":"原卷问“态度”时，想它在行为发生前提供了动机。","ref":"w1:27","topic":"factors","label":"口述整理","query":"set=focus&at=w1%3A27"},{"id":"exclude","topic":"events","at":"9.1 18:10","kind":"cue","title":"排除题的范围","prompt":"“以下哪一种不属于突发公共卫生事件？”老师提示要对照哪四类？","answer":"重大传染病疫情、群体性不明原因疾病、重大食物和职业中毒、其他严重影响公众健康的事件。","why":"老师只说了问法，未给备选项。下方作业里有一道同方向的选择题。","ref":"w1:35","label":"口述考法","query":"paper=w1&n=35"},{"id":"grade","at":"9.1 19:12","kind":"oral","title":"四个级别","prompt":"突发公共卫生事件有哪四个级别？","answer":"Ⅰ 特别重大、Ⅱ 重大、Ⅲ 较大、Ⅳ 一般。先记最高是 Ⅰ 级。","ref":"w1:16","topic":"grade","label":"口述整理","query":"set=focus&at=w1%3A16"},{"id":"insurance","at":"9.1 25:29","kind":"oral","title":"三个费用概念","prompt":"什么是起付线、共付比例和封顶线？","answer":"起付线是保险开始支付的最低标准。共付比例说明保险和个人怎样分担。封顶线是规定的最高限额。","why":"25:51 的例题用老师给出的计算口径，具体按 25:58 的算式核对。","ref":"w1:26","topic":"insurance","label":"口述整理","query":"set=focus&at=w1%3A26"}]},{"title":"作业环境与职业危害","items":[{"id":"hot","topic":"heat","at":"9.1 05:04.50","kind":"flash","title":"湿热作业","prompt":"思考：为什么湿热作业中暑风险、重症比例最高、危害最重？","answer":"湿度大时，汗液不容易蒸发，人体很难靠蒸发把热量散出去。","why":"看 05:12 的热平衡图。高温环境中体内热量不断积累，持续出汗还会丢失水和盐。课件用这一问比较作业类型。","links":[["NIOSH · 职业热暴露与散热","https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf#page=60"]],"label":"翻页原题"},{"id":"prevent-work","topic":"injury","at":"9.2 17:09","kind":"slide","title":"职业性损害","prompt":"有效预防职业性损害的基本措施？","answer":"控制病因、保护易感者、消除作用条件。","why":"按投影片的图，分别对应职业因素、个体因素和两者之间的作用条件。","label":"投影片原题"},{"id":"lead-iron","topic":"lead","at":"9.2 20:39","kind":"slide","title":"铅与血铁","given":"铅中毒性贫血","prompt":"血铁的变化趋势是正常或增高，为什么？","answer":"铅干扰血红素合成，使铁的利用受阻。","why":"铁难以嵌入原卟啉形成血红素。血红蛋白下降，血铁仍可能正常或升高。视频给出了变化趋势，原因按图示与下方资料整理。","links":[["ATSDR · 铅与血红素合成","https://archive.cdc.gov/www_atsdr_cdc_gov/csem/leadtoxicity/physiological_effects.html"],["MSD · 铁的利用障碍","https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-deficient-erythropoiesis/sideroblastic-anemias"]],"label":"投影片原题"},{"id":"nerves","topic":"mercury","at":"9.2 22:40","kind":"figure","title":"慢性汞中毒","given":"慢性汞中毒 · 神经系统","prompt":"神经衰弱的症状有哪些？","answer":"脑力与体力易疲劳、情绪不稳定、睡眠障碍。","why":"图中举例有注意力不集中、记忆力减退、容易激动、入睡困难。这是投影片右侧小图，整页还强调易兴奋。","source":"慢性汞中毒投影片右侧小图","label":"插图提问"},{"id":"solubility","topic":"irritant","at":"9.2 24:14","kind":"slide","title":"刺激性气体","given":"影响刺激作用程度和部位的决定因素 · 水溶性","prompt":"预防医学意义？","answer":"水溶性大小影响肺水肿的潜伏期和留观时间。","why":"水溶性小的刺激性气体，对上呼吸道刺激较弱，却可进入深部。投影片特别提示高浓度、低水溶性的情况。","ref":"w2:12","label":"投影片原题","query":"paper=w2&n=12"}]},{"title":"蛋白质","items":[{"id":"nitrogen-case","topic":"nitrogen","at":"9.3 05:08.93","kind":"flash","title":"氮平衡","ppt":"ppt6:P53","key":"C","why":"妊娠期合成组织，氮的摄入量多于排出量。","ref":"w4:31","label":"翻页原题","source":"另见第六章课件第 53 页","prompt":"下列属于正氮平衡的情况是（ ）","options":["创伤","饥饿","妊娠","出血","贫血"],"query":"set=focus&at=w4%3A31","answer":"C · 妊娠"},{"id":"protein-value","topic":"protein","at":"9.3 05:09.67","kind":"flash","title":"蛋白质生物价","ppt":"ppt6:P60","key":"E","why":"注意问的是生物价。消化率和蛋白质含量是另外两项评价指标。","ref":"w3:41","label":"翻页原题","source":"另见第六章课件第 60 页","prompt":"食物蛋白质生物学价值的高低主要取决于","options":["蛋白质真消化率","蛋白质表现消化率","蛋白质的含量","食物蛋白质所含氨基酸的数量","蛋白质所含必需氨基酸的含量和比值"],"query":"paper=w3&n=41","answer":"E · 蛋白质所含必需氨基酸的含量和比值"},{"id":"protein-food","topic":"protein","at":"9.3 05:10.04","kind":"flash","title":"山区膳食案例","ppt":"ppt6:P61","key":"E","why":"题面给出低白蛋白和水肿。五个选项中先看能提供较多优质蛋白质的豆类。","prompt":"某山区一妇女育有3个子女，生活贫困，长期从事重体力劳动。近期感觉头昏、乏力、腿部水肿，去医院检查：血清白蛋白28g/L，铁蛋白20μg/L。在下列食物中，建议该妇女多吃的是","label":"翻页原题","source":"另见第六章课件第 61 页","options":["白面","红薯","绿叶菜","大米","豆类及其制品"],"answer":"E · 豆类及其制品"},{"id":"essential","topic":"amino","at":"9.3 05:10.41","kind":"flash","title":"必需氨基酸","ppt":"ppt6:P54","key":"A","why":"按九种必需氨基酸表核对。其余选项含丙氨酸或谷氨酸。","ref":"w4:6","label":"翻页原题","source":"另见第六章课件第 54 页","prompt":"下列属于必需氨基酸的是 （ ）","options":["苏氨酸、苯丙氨酸、色氨酸、缬氨酸","丙氨酸、苏氨酸、缬氨酸、甘氨酸","蛋氨酸、丙氨酸、精氨酸、赖氨酸","异亮氨酸、亮氨酸、蛋氨酸、谷氨酸","丙氨酸、精氨酸、蛋氨酸、甘氨酸"],"query":"set=focus&at=w4%3A6","answer":"A · 苏氨酸、苯丙氨酸、色氨酸、缬氨酸"},{"id":"protein-kj","topic":"energy","at":"9.3 05:10.74","kind":"flash","title":"蛋白质供能","prompt":"一克蛋白质供给能量","options":["16.7kJ","20.7kJ","24.7kJ","34.7kJ","35.7kJ"],"key":"A","why":"投影片标 16.7 kJ。06:32 的换算表写 16.74 kJ，约为 4 kcal。","label":"翻页原题","answer":"A · 16.7kJ"},{"id":"mix","topic":"amino","at":"9.3 04:40","kind":"slide","title":"蛋白质互补","prompt":"怎么样才能提高植物蛋白质的营养价值了？","answer":"利用蛋白质的互补作用。","why":"谷类的第一限制氨基酸是赖氨酸，大豆相对缺蛋氨酸。谷类和豆类一起吃，氨基酸组成更接近人体需要。","ref":"w3:59","source":"照录投影片的问法","label":"投影片原题","query":"set=focus&at=w3%3A59"}]},{"title":"脂肪与糖类","items":[{"id":"oil","topic":"fat","at":"9.3 05:44.96","kind":"flash","title":"油脂辨别","prompt":"在以下食物中饱和脂肪酸含量最低的油脂是","options":["猪油","鱼油","牛油","羊油","胆固醇"],"key":"B","why":"按投影片标 B。鱼油含较多多不饱和脂肪酸。末项胆固醇属于固醇类。","ref":"w4:35","label":"翻页原题","query":"paper=w4&n=35","answer":"B · 鱼油"},{"id":"fatty","topic":"fat","at":"9.3 05:45.44","kind":"flash","title":"必需脂肪酸","ppt":"ppt6:P69","key":"E","why":"区分依据是人体能否自行合成。","label":"翻页原题","source":"另见第六章课件第 69 页","prompt":"必需脂肪酸与非必需脂肪酸的区别是","options":["前者不能在人体内消化，而后者可以","后者不能在人体内消化，而前者可以","所含氮元素的量不一样","后者不能在人体合成，而前者可以","前者不能在人体合成，而后者可以"],"answer":"E · 前者不能在人体合成，而后者可以"},{"id":"carb-kj","topic":"energy","at":"9.3 06:28.82","kind":"flash","title":"碳水化合物供能","prompt":"每克食物碳水化合物在体内代谢产生能量为","options":["2.39kJ","4.18kJ","16.8kJ","37.6kJ","33.4kJ"],"key":"C","why":"本张练习标 C。06:32 换算表约为 16.8 kJ，即约 4 kcal。","label":"翻页原题","answer":"C · 16.8kJ"},{"id":"carb-source","topic":"energy","at":"9.3 06:29.26","kind":"flash","title":"碳水化合物来源","prompt":"我国居民碳水化合物的主要来源是","options":["葡萄糖","蔗糖","淀粉","糖原","纤维素"],"key":"C","why":"题目问膳食中的主要来源，联系谷类、薯类。","label":"翻页原题","answer":"C · 淀粉"},{"id":"sugar","topic":"energy","at":"9.3 06:30.04","kind":"flash","title":"多糖识别","prompt":"下列物质中属于多糖的是","options":["糖原","蔗糖","麦芽糖","葡萄糖","寡糖"],"key":"A","why":"糖原是多糖。蔗糖和麦芽糖都是双糖。","label":"翻页原题","answer":"A · 糖原"},{"id":"fiber-function","topic":"fat","at":"9.3 06:29.63","kind":"flash","title":"膳食纤维功能","prompt":"下列不属于膳食纤维功能的是","options":["增强肠道功能","降低血糖和血胆固醇","控制体重和减肥","预防结肠癌","预防骨质疏松"],"key":"E","why":"注意“不属于”。按 06:10 讲解，膳食纤维的功能包括促进排便、增加饱腹感等。","label":"翻页原题","answer":"E · 预防骨质疏松"},{"id":"porridge","topic":"fat","at":"9.3 06:30.37","kind":"flash","title":"饮食与便秘","ppt":"ppt6:P79","key":"A","why":"结合题干中主食、肉类和蛋类的描述，找膳食纤维的来源。","label":"翻页原题","source":"另见第六章课件第 79 页","prompt":"一老人因为牙口不好，经常以大米粥，稀饭等为主食，也经常食用肉类、蛋类， 但经常出现便秘，考虑老人便秘的原因为","options":["蔬菜进食过少","以谷类食物为主","肉类进食过少","豆制品进食过多","以面食为主食"],"answer":"A · 蔬菜进食过少"},{"id":"fiber","topic":"fat","at":"9.3 06:24","kind":"slide","title":"膳食纤维","prompt":"思考：膳食纤维摄入过多对人体有无影响？","answer":"有。摄入过多会影响营养物质的吸收。","why":"课件列了两组。蛋白质、脂肪和糖类，以及钙、铁、锌、铜等矿物质。","ref":"w4:47","label":"投影片原题","query":"paper=w4&n=47"},{"id":"excess-fat","topic":"fat","at":"9.3 05:43.85","kind":"flash","title":"脂肪与健康","prompt":"脂肪摄入过多会导致哪些疾病？","answer":"画面先举肥胖，随后提到心血管疾病和高血压。","why":"后一页把过量摄入列为危险因素。","label":"翻页原题"}]},{"title":"钙与铁","items":[{"id":"ca-child","topic":"calcium","at":"9.3 08:26.22","kind":"flash","title":"儿童长期缺钙","prompt":"儿童长期缺乏钙易引起","options":["干眼病","佝偻病","坏血病","脚气病","骨软化症"],"key":"B","why":"先看年龄。投影片问儿童，选佝偻病。","label":"翻页原题","answer":"B · 佝偻病"},{"id":"ca-source","topic":"calcium","at":"9.3 08:26.74","kind":"flash","title":"钙的食物来源","prompt":"钙最好的食物来源是","options":["乳类及乳制品","绿色蔬菜","豆类","薯类","瓜子"],"key":"A","why":"按课件综合比较钙含量和吸收利用率。","label":"翻页原题","answer":"A · 乳类及乳制品"},{"id":"ca-rni","topic":"calcium","at":"9.3 08:27.15","kind":"flash","title":"成人膳食钙","prompt":"成人膳食钙的RNI是","options":["500mg/d","800mg/d","1000mg/d","1200mg/d","2000mg/d"],"key":"B","why":"按本张成人膳食练习，RNI 指推荐摄入量。勿把上限当推荐值。","label":"翻页原题","answer":"B · 800mg/d"},{"id":"iron-source","topic":"iron","at":"9.3 10:14.26","kind":"flash","title":"铁的食物来源","ppt":"ppt6:P106","key":"B","why":"这组食物中，老师选动物肝脏。","ref":"w4:3","also":["9.3 10:57.59"],"label":"翻页原题","source":"另见第六章课件第 106 页 · 另见 9.3 10:57.59","prompt":"下列食物中，铁的良好来源是","options":["小麦","动物肝脏","鱼","蛋黄","大豆"],"query":"set=focus&at=w4%3A3","answer":"B · 动物肝脏"},{"id":"pregnancy","topic":"iron","at":"9.3 10:58.56","kind":"flash","title":"孕期膳食案例","ppt":"ppt6:P109","key":"E","why":"按本组营养学考题看铁的食物来源。仅对照题面，不作个体饮食处方。","label":"翻页原题","source":"另见第六章课件第 109 页","prompt":"孕妇，30岁。主诉乏力，易倦，检查血红蛋白低于正常。 应该补充的物质是","options":["蔬菜，水果","豆浆，牛奶","淀粉类主食","含钙多的物质","猪肝，肉类"],"answer":"E · 猪肝，肉类"},{"id":"heme","topic":"iron","at":"9.3 10:58.78","kind":"flash","title":"铁与代谢","ppt":"ppt6:P110","key":"B","why":"题干限定“直接”。铁参与血红素的合成。","label":"翻页原题","source":"另见第六章课件第 110 页","prompt":"铁缺乏可直接导致的代谢障碍是","options":["磷脂合成障碍","血红素合成障碍","糖原合成障碍","尿素合成障碍","胆红素合成障碍"],"answer":"B · 血红素合成障碍"},{"id":"broth","topic":"calcium","at":"9.3 07:54.93","kind":"flash","title":"骨头汤","prompt":"骨头汤补钙吗？","answer":"单靠骨头汤补钙效果有限。","why":"课件让你同时看含钙量和吸收利用率。汤的含钙量通常较低。","links":[["淮南市市场监管局 · 骨头汤中的钙","https://scjgj.huainan.gov.cn/ztgz/spaqpy/yyzl/551862164.html"]],"label":"翻页原题"}]},{"title":"锌与矿物质","items":[{"id":"zinc-effect","topic":"zinc","at":"9.3 10:56.63","kind":"flash","title":"锌的功能","prompt":"对锌的生理功能描述不正确的是","options":["金属酶的组成成分或酶的激活剂","促进生长发育","促进机体免疫功能","维持正常造血功能"],"key":"D","why":"按这张四选项练习，前三项是课件列出的锌的功能。题目按课件分类作答。","label":"翻页原题","answer":"D · 维持正常造血功能"},{"id":"minerals","topic":"zinc","at":"9.3 10:57.19","kind":"flash","title":"微量元素","ppt":"ppt6:P105","key":"C","why":"镁属于常量元素。做同题干的作业时，先看这次给的是哪些选项。","label":"翻页原题","source":"另见第六章课件第 105 页","prompt":"不是微量元素的是","options":["铁","碘","镁","锌","铜"],"answer":"C · 镁"},{"id":"zinc-child","topic":"zinc","at":"9.3 10:58.22","kind":"flash","title":"儿童生长与食欲","ppt":"ppt6:P108","key":"D","why":"题干把生长发育迟缓、食欲减退和异食癖放在一起。","ref":"w4:32","label":"翻页原题","source":"另见第六章课件第 108 页","prompt":"儿童生长发育迟缓、食欲减退或异食癖，可能缺哪种物质？","options":["钙","硒","镁","锌","钠"],"query":"set=focus&at=w4%3A32","answer":"D · 锌"},{"id":"zinc-case","topic":"zinc","at":"9.3 10:59.15","kind":"flash","title":"山区儿童案例","ppt":"ppt6:P111","key":"B","why":"课件提示异食癖，题干还说明血红蛋白等指标正常。","prompt":"一名3岁的小孩，居住于山区，经济贫困，不喜欢吃肉和鱼，喜欢吃素，表现出爱吃土的异食癖症状。经检查，其血红蛋白、白蛋白等指标均正常。该症状最可能提示小孩体内缺乏哪种营养物质，并应给予相应补充","label":"翻页原题","source":"另见第六章课件第 111 页","options":["钙","锌","铁","碘","蛋白质"],"answer":"B · 锌"},{"id":"symbol","topic":"zinc","at":"9.3 10:59.78","kind":"flash","title":"微量元素符号","prompt":"某儿童食欲减退、有异食癖，生长发育较同龄儿童迟缓，可能缺乏","options":["Ca","Mg","Zn","I","Se"],"key":"C","why":"锌的元素符号是 Zn。与 10:58 的题同考点，选项改用了元素符号。","label":"翻页原题","answer":"C · Zn"}]},{"title":"维生素 A、D 与 B₁","items":[{"id":"vit-a","topic":"vitamins","at":"9.3 13:59.81","kind":"flash","title":"维生素 A 的来源","prompt":"含维生素A最丰富的食物是","options":["动物肝脏","胡萝卜","肉类","菠菜","鸡蛋"],"key":"A","why":"本题辨别维生素 A 与维生素 A 原。胡萝卜主要提供的是胡萝卜素。","label":"翻页原题","answer":"A · 动物肝脏"},{"id":"bitot","topic":"vitamins","at":"9.3 14:00.26","kind":"flash","title":"眼部体征","prompt":"出现“比奥斑”提示儿童缺乏","options":["维生素B₁","维生素B₆","维生素D","维生素A","维生素E"],"key":"D","why":"投影片用“比奥斑”，17:26 的病例写作“毕脱斑”。两处都指向维生素 A。","label":"翻页原题","answer":"D · 维生素A"},{"id":"night","topic":"vitamins","at":"9.3 14:00.70","kind":"flash","title":"维生素 A 与视力","prompt":"维生素A缺乏最早出现的症状为","options":["毕脱氏斑","夜盲症","暗适应能力下降","皮肤干燥","失明"],"key":"C","why":"题干限定“最早”，先看暗适应能力下降。","label":"翻页原题","answer":"C · 暗适应能力下降"},{"id":"vit-d","topic":"vitamins","at":"9.3 14:23.04","kind":"flash","title":"膳食与皮肤","prompt":"人体能通过膳食和皮肤两种途径获得的维生素是","options":["烟酸","维生素D","维生素E","维生素A","维生素K"],"key":"B","why":"课件把皮肤合成和食物来源并列。","also":["9.3 14:47.41"],"label":"翻页原题","source":"另见 9.3 14:47.41","answer":"B · 维生素D"},{"id":"thiamine","topic":"vitamins","at":"9.3 15:41.56","kind":"flash","title":"硫胺素缺乏","prompt":"长期缺乏硫胺素容易引起","options":["脚气病","侏儒症","呆小症","干眼病","克山病"],"key":"A","why":"硫胺素是维生素 B₁ 的别名。","label":"翻页原题","answer":"A · 脚气病"},{"id":"dry","topic":"vitamins","at":"9.3 15:42.11","kind":"flash","title":"干性脚气病","prompt":"干性脚气病的主要临床表现是","options":["对称性皮炎","舌炎、口角炎","心肌炎","多发性神经炎","脂溢性皮炎"],"key":"D","why":"题干中的“干性”提示以周围神经损害为主。","label":"翻页原题","answer":"D · 多发性神经炎"},{"id":"beriberi","topic":"vitamins","at":"9.3 17:25.74","kind":"flash","title":"脚气病的原因","ppt":"ppt6:P128","key":"E","why":"这个问法从疾病反推缺乏的维生素。","label":"翻页原题","source":"另见第六章课件第 128 页","prompt":"某人患有脚气病，可能是由于","options":["维生素A","核黄素","叶酸","维生素D","硫胺素（维生素B1）"],"answer":"E · 硫胺素（维生素B1）"}]},{"title":"维生素案例","items":[{"id":"folate","topic":"vitamins","at":"9.3 16:10.19","kind":"flash","title":"叶酸与孕期","prompt":"孕妇补充叶酸的核心目的是？","options":["促进胎儿视力发育","预防孕妇贫血","降低胎儿神经管缺陷风险","增强孕妇免疫力","促进胎儿骨骼生长"],"key":"C","why":"按题干的“核心目的”选择神经管缺陷。","also":["9.3 16:19.89"],"label":"翻页原题","source":"另见 9.3 16:19.89","answer":"C · 降低胎儿神经管缺陷风险"},{"id":"boil","topic":"vitamins","at":"9.3 17:26.22","kind":"flash","title":"烹调损失","ppt":"ppt6:P129","key":"E","why":"维生素 C 易在烹调过程中损失。","label":"翻页原题","source":"另见第六章课件第 129 页","prompt":"小白菜在烹调过程中最易损失的营养素为","options":["维生素A","维生素E","维生素D","维生素B1","维生素C"],"answer":"E · 维生素C"},{"id":"anemia","topic":"vitamins","at":"9.3 17:26.63","kind":"flash","title":"孕期贫血","ppt":"ppt6:P130","key":"C","why":"按这一题的孕期背景，课件标叶酸。维生素 B₁₂ 缺乏也能导致巨幼细胞性贫血，不能从病名单独排除。","label":"翻页原题","source":"另见第六章课件第 130 页","prompt":"孕期出现巨幼细胞性贫血主要是由于缺乏","options":["维生素B12","泛酸","叶酸","蛋白质","铁"],"answer":"C · 叶酸"},{"id":"eye-case","topic":"vitamins","at":"9.3 17:26.89","kind":"flash","title":"男孩视力案例","ppt":"ppt6:P131","key":"A","why":"夜间视力减弱、皮肤干燥和毕脱斑是同一组线索。","prompt":"男孩，4岁，发现夜间视力减弱半年，平素纳差，素食为主，常患呼吸道感染和腹泻。查体：皮肤干燥，双侧眼角膜外侧有毕脱斑。该男孩缺乏的维生素是","label":"翻页原题","source":"另见第六章课件第 131 页","options":["维生素A","维生素D","维生素B2","维生素C","维生素B1"],"answer":"A · 维生素A"},{"id":"spine","topic":"vitamins","at":"9.3 17:27.19","kind":"flash","title":"脊柱裂病例","ppt":"ppt6:P132","key":"A","why":"课件以脊柱裂为神经管缺陷的例子。","label":"翻页原题","source":"另见第六章课件第 132 页","prompt":"某新生儿为先天性脊柱裂，出生2天后死亡，1年后该患儿母亲再生 1胎。怀孕前建议其服用","options":["叶酸","维生素A","锌","亚油酸","碘"],"answer":"A · 叶酸"},{"id":"lipid-vit","topic":"vitamins","at":"9.3 17:27.52","kind":"flash","title":"脂溶性维生素","ppt":"ppt6:P133","key":"D","why":"脂溶性有 A、D、E、K。题中只有维生素 A 符合。","label":"翻页原题","source":"另见第六章课件第 133 页","prompt":"属于脂溶性维生素的是","options":["维生素 PP","维生素 B","维生素 C","维生素 A","维生素 B12"],"answer":"D · 维生素 A"}]},{"title":"食源性疾病","items":[{"id":"clam","topic":"food","at":"9.3 19:38.56","kind":"flash","title":"食源性疾病辨别一","prompt":"请问1988年在上海等地因食用毛蚶引起的甲型肝炎属于食物中毒吗？","answer":"不属于。","why":"按课件分类，这属于食源性肠道传染病。","ppt":"ppt6:P206","label":"翻页原题","source":"另见第六章课件第 206 页"},{"id":"milk","topic":"food","at":"9.3 19:39.07","kind":"flash","title":"食源性疾病辨别二","prompt":"食用牛奶过敏属于食物中毒吗？","answer":"不属于。","why":"食物过敏归入食源性变态反应性疾病。","ppt":"ppt6:P207","label":"翻页原题","source":"另见第六章课件第 207 页"},{"id":"overeating","topic":"food","at":"9.3 19:39.52","kind":"flash","title":"食源性疾病辨别三","prompt":"暴饮暴食而引起的急性胃肠炎属于食物中毒吗？","answer":"不属于。","why":"课件把暴饮暴食引起的急性胃肠炎另列。","ppt":"ppt6:P208","label":"翻页原题","source":"另见第六章课件第 208 页"},{"id":"durian","topic":"vibrio","at":"9.3 23:03.63","kind":"flash","title":"海上货船案例","prompt":"请试着分析该事件为何种疾病，导致大量患者生病的原因？","answer":"课件揭示为副溶血性弧菌食物中毒。","why":"共同进食的是曾漂在海面上的榴莲。先看海水暴露和共同进食史，再看症状。","given":"课件案例节录。装载榴莲的货船在沿海海域侧翻，居民捡食漂在海上的榴莲。一天后，多人出现腹痛、腹泻、呕吐。","ref":"w4:40","label":"翻页原题","query":"paper=w4&n=40"},{"id":"salmonella-form","topic":"salmonella","at":"9.3 26:17.96","kind":"flash","title":"常见临床型","ppt":"ppt6:P242","key":"D","why":"题干问最常见的临床型。对照小结表中的发热、腹泻。","label":"翻页原题","source":"另见第六章课件第 242 页","prompt":"沙门氏菌食物中毒最常见的临床型为","options":["败血症型","类霍乱型","类伤寒型","胃肠炎型","类感冒型"],"answer":"D · 胃肠炎型"},{"id":"botulism","topic":"botulinum","at":"9.3 26:18.41","kind":"flash","title":"病死率辨别","ppt":"ppt6:P243","key":"B","why":"注意“病死率最高”。老师在 20:29 提醒肉毒梭菌是例外。","label":"翻页原题","source":"另见第六章课件第 243 页","prompt":"病死率最高的细菌性食物中毒为","options":["沙门氏菌食物中毒","肉毒梭菌食物中毒","副溶血性弧菌","变形杆菌","葡萄球菌食物中毒"],"answer":"B · 肉毒梭菌食物中毒"},{"id":"season","topic":"food","at":"9.3 26:19.00","kind":"flash","title":"季节特点","prompt":"细菌性食物中毒多见于夏秋季，主要是由于","options":["夏季食物易受污染","进食熟肉类食品多","人口流动性大","气温较高，微生物易于生长繁殖","生熟交叉污染"],"key":"D","why":"题目限定季节，先找与气温直接有关的选项。","label":"翻页原题","answer":"D · 气温较高，微生物易于生长繁殖"}]},{"title":"霉变与天然毒素","items":[{"id":"drunk","topic":"mold","at":"9.3 27:19.74","kind":"flash","title":"醉酒样表现","prompt":"下列哪种中毒能引起“醉酒症状”？","options":["赤霉病麦中毒","砷中毒","亚硝酸盐中毒","锌中毒","毒蕈中毒"],"key":"A","why":"课件用“醉谷病”来提示。","label":"翻页原题","answer":"A · 赤霉病麦中毒"},{"id":"wheat","topic":"mold","at":"9.3 27:20.26","kind":"flash","title":"赤霉病麦","prompt":"下列关于赤霉病麦叙述不正确的是（　）。","options":["可出现醉酒样表现","属于霉菌毒素引起的中毒","临床表现为胃肠道症状","该毒素对热不稳定","预后大多良好"],"key":"D","why":"留意否定词。原片标 D，不能把加热当作安全保障。","label":"翻页原题","answer":"D · 该毒素对热不稳定"},{"id":"sugarcane","topic":"mold","at":"9.3 27:20.70","kind":"flash","title":"霉变甘蔗","prompt":"导致霉变甘蔗中毒的主要致病物质是？","options":["黄曲霉素","3-硝基丙酸","龙葵素","展青霉素","伏马菌素"],"key":"B","why":"按 26:26 之后的课件，霉变甘蔗与赤霉病麦分开记。","label":"翻页原题","answer":"B · 3-硝基丙酸"},{"id":"cane-except","topic":"mold","at":"9.3 27:21.11","kind":"flash","title":"甘蔗病例排除项","prompt":"霉变甘蔗中毒的典型临床表现不包括以下哪项？","options":["早期出现恶心、呕吐、腹痛等消化道症状","进展期可出现视力模糊、复视、瞳孔异常","严重时可发生肢体抽搐、意识障碍甚至昏迷","皮肤黏膜出现明显紫绀（发绀）","部分患者可遗留智力障碍、瘫痪等后遗症"],"key":"D","why":"按投影片选 D。明显发绀是本课亚硝酸盐中毒的辨认线索。","label":"翻页原题","answer":"D · 皮肤黏膜出现明显紫绀（发绀）"},{"id":"fish-cause","topic":"fish","at":"9.3 28:48.56","kind":"flash","title":"河豚鱼中毒","prompt":"食用河豚鱼发生食物中毒是因为（　）。","options":["河豚鱼腐败变质","河豚鱼含有的组胺","河豚鱼中有毒金属","河豚鱼含有的毒素","河豚鱼受到有毒物质污染"],"key":"D","why":"区分天然毒素与组胺中毒。","also":["9.3 28:54.37"],"label":"翻页原题","source":"另见 9.3 28:54.37","answer":"D · 河豚鱼含有的毒素"},{"id":"fish-question","topic":"fish","at":"9.3 28:54.81","kind":"flash","title":"河豚鱼辨别","prompt":"河豚鱼的哪种器官河豚毒素含量最高？","options":["皮肤","眼睛","卵巢","肾脏","血液"],"key":"C","why":"按投影片所列备选项核对。其他部位也可能有毒。","label":"翻页原题","answer":"C · 卵巢"},{"id":"classification","topic":"mold","at":"9.3 28:55.19","kind":"flash","title":"食物中毒分类","prompt":"下列哪项不属于有毒动植物中毒？","options":["霉变甘蔗中毒","毒蕈中毒","发芽马铃薯中毒","四季豆中毒","河豚毒素中毒"],"key":"A","why":"按本课分类，霉变甘蔗归真菌及其毒素食物中毒。","label":"翻页原题","answer":"A · 霉变甘蔗中毒"},{"id":"cane-system","topic":"mold","at":"9.3 28:55.52","kind":"flash","title":"主要受累系统","prompt":"霉变甘蔗中毒主要以哪个系统的症状为主","options":["生殖系统","泌尿系统","血液系统","中枢神经系统","周围神经系统"],"key":"D","why":"题干问主要受累的系统。按课堂案例看抽搐、意识障碍等表现。","label":"翻页原题","answer":"D · 中枢神经系统"},{"id":"mushroom-safety","topic":"mushroom","at":"9.3 28:47.67","kind":"flash","title":"辨别毒蕈","prompt":"思考：“民间偏方鉴别毒蕈”是否可靠？","answer":"不可靠。","why":"颜色、银器试毒和高温烹煮都不能保证安全。","links":[["南山疾控 · 野生蘑菇安全提示","https://www.szns.gov.cn/xxgk/qzfxxgkml/bmdt/content/post_12856554.html"]],"label":"翻页原题"},{"id":"methylene","topic":"nitrite","at":"9.3 30:32","kind":"slide","title":"美蓝与血红蛋白","given":"亚硝酸盐中毒 · 课件机制图","prompt":"为什么不用大剂量美蓝？","answer":"美蓝（亚甲蓝）兼有氧化和还原作用。大剂量时，氧化作用反而可使高铁血红蛋白增加。","why":"看图中铁的价态。二价铁被氧化成三价铁，方向与期望相反。本题只核对机制。","links":[["NCBI · 高铁血红蛋白血症","https://www.ncbi.nlm.nih.gov/sites/books/NBK537317/?report=printable"]],"label":"投影片原题"}]},{"title":"预防与物理因素","items":[{"id":"target","at":"9.1 00:43","kind":"oral","title":"工作对象","prompt":"预防医学的工作对象是谁？","answer":"个体和确定的群体。","why":"答“人群”时，别漏了个体。","ref":"w4:13","topic":"target","label":"口述整理","query":"set=focus&at=w4%3A13"},{"id":"level","at":"9.1 02:32","kind":"oral","title":"一级预防","prompt":"第一级预防又称什么预防？主要有哪些措施？","answer":"病因预防。在疾病发生前控制病因和危险因素。","why":"课件举了环境保护、职业卫生、食品卫生和公众健康教育等例子。筛检属于二级预防。","ref":"w4:39","topic":"level","label":"口述整理","query":"set=focus&at=w4%3A39"},{"id":"infection","topic":"priority","at":"9.1 03:45","kind":"oral","title":"传染病的预防","prompt":"按老师列举的疾病，传染病的三级预防重点是什么？","answer":"第一级预防。","why":"这里按病因是否明确来选。老师把传染病、公害病和食源性疾病放在病因明确的一组。","label":"口述整理"},{"id":"pressure","at":"9.1 06:18","kind":"oral","title":"高气压作业","prompt":"高气压作业对应的职业病是什么？","answer":"减压病。","why":"注意从高气压环境快速减压这个环节。最早可有皮肤瘙痒，最常见的是骨关节痛。","topic":"pressure","label":"口述整理"},{"id":"plateau","topic":"pressure","at":"9.1 06:57","kind":"oral","title":"低气压作业","prompt":"低气压作业要记住哪个海拔数字？对应什么职业病？","answer":"课堂以海拔 2500 m 为线索，对应职业性高原病。","why":"高原低气压缺氧与从高压环境快速减压要分清。","label":"口述整理"},{"id":"rays","at":"9.1 09:23","kind":"oral","title":"辐射分类","prompt":"哪些属于电离辐射，哪些属于非电离辐射？","answer":"X 射线属于电离辐射，激光、微波、红外线、紫外线属于非电离辐射。","why":"按这组原卷的例子回答。","ref":"w2:37","topic":"rays","label":"口述整理","query":"set=focus&at=w2%3A37"},{"id":"eyes","topic":"rays","at":"9.1 10:02","kind":"oral","title":"职业性眼病","prompt":"哪些非电离辐射可引起职业性白内障或电光性眼炎？电光性眼炎常见于什么工种？","answer":"白内障看微波、红外线、激光等。电光性眼炎看紫外线，常见于电焊工和电焊辅助工。","why":"10:12 的投影片还列了激光。题目有电焊作业时，先找紫外线。","ref":"w2:21","label":"口述整理","query":"paper=w2&n=21"}]},{"title":"健康教育与应急","items":[{"id":"promotion","at":"9.1 13:35","kind":"oral","title":"健康教育与促进","prompt":"怎样区分健康教育与健康促进？","answer":"健康教育通过知识、态度和技能影响行为，健康促进还要创造支持性环境。","why":"前者抓健康行为的养成，后者还包括政策、环境等方面的支持。","ref":"w1:25","topic":"promotion","label":"口述整理","query":"set=focus&at=w1%3A25"},{"id":"events","at":"9.1 17:26","kind":"oral","title":"突发公共卫生事件","prompt":"什么是突发公共卫生事件？","answer":"按课堂定义，指突然发生，造成或者可能造成社会公众健康严重损害的事件。","why":"说全四类。重大传染病疫情、群体性不明原因疾病、重大食物和职业中毒，以及其他严重影响公众健康的事件。","topic":"events","label":"口述整理"},{"id":"report","at":"9.1 20:16","kind":"oral","title":"报告时限","prompt":"按课上这张图，监测机构和省级政府分别在几小时内报到哪里？","answer":"先圈报告主体。按这组原题，监测或医疗卫生机构报县级卫生行政部门看 2 小时，省级政府报国务院卫生行政部门看 1 小时。","why":"按本组课件和原卷核对报告主体。实际报告要求可从讲解页查阅现行法规。","ref":"w1:11","topic":"report","label":"口述整理","query":"set=focus&at=w1%3A11"},{"id":"emergency","at":"9.1 21:18","kind":"oral","title":"一案三制","prompt":"“一案”指什么？“三制”是哪三制？","answer":"一案指应急预案。三制是应急管理体制、应急机制和应急法制。","ref":"w1:38","topic":"emergency","label":"口述整理","query":"set=focus&at=w1%3A38"}]},{"title":"卫生组织与医保","items":[{"id":"groups","at":"9.1 22:39","kind":"oral","title":"卫生组织","prompt":"哪些是卫生行政组织、卫生服务组织和第三方组织？","answer":"卫健委、卫健局属于卫生行政组织，医院、疾控和妇幼机构提供卫生服务。","why":"学会、协会、基金会等归第三方组织。","topic":"groups","label":"口述整理"},{"id":"coverage","at":"9.1 23:39","kind":"oral","title":"医疗保险","prompt":"什么是医疗保险？","answer":"把多渠道筹集的保险费汇成基金，用于补偿被保险人因疾病或其他损伤造成的经济损失的一种制度。","why":"辨认时抓住筹资、形成基金和补偿损失。","topic":"coverage","label":"口述整理"}]},{"title":"环境与健康","items":[{"id":"setting","at":"9.2 00:34","kind":"oral","title":"环境与疾病","prompt":"自然环境、生活及生产环境、社会环境，各自对应的核心健康问题是什么？","answer":"自然环境对应生物地球化学性疾病。生活、生产环境对应公害病。社会环境对应社会病。","why":"课上提到的地方病看自然环境，公害病抓严重的环境污染。","ref":"w5:8","topic":"setting","label":"口述整理","query":"paper=w5&n=8"},{"id":"pollutants","topic":"secondary","at":"9.2 01:51","kind":"oral","title":"污染物分类","prompt":"按属性和按理化性质是否发生改变，环境污染物各分成哪几类？","answer":"按属性分化学性、物理性、生物性。按理化性质是否改变分一次污染物和二次污染物。","label":"口述整理"},{"id":"secondary","at":"9.2 02:04","kind":"oral","title":"一次与二次","prompt":"什么是一次污染物、二次污染物？","answer":"一次污染物从污染源直接排出，理化性质未改变。二次污染物由原污染物在环境中转化形成。","why":"光化学烟雾中的臭氧是老师举的二次污染物例子。","ref":"w4:15","topic":"secondary","label":"口述整理","query":"set=focus&at=w4%3A15"},{"id":"entry","at":"9.2 02:58","kind":"oral","title":"吸收与分布","prompt":"脂水分配系数影响什么？初分布和再分布各取决于什么？","answer":"脂水分配系数影响经皮吸收。初分布看组织血流量，再分布看化学物质与器官的亲和力。","topic":"entry","label":"口述整理"},{"id":"metals","at":"9.2 06:12","kind":"oral","title":"水俣病","prompt":"日本水俣病的主要污染物是什么？","answer":"甲基汞。","why":"镉污染对应的是痛痛病。","topic":"metals","label":"口述整理"},{"id":"soil","at":"9.2 07:44","kind":"oral","title":"土壤传播","prompt":"“土壤到人”这一路径，课上举了哪两种微生物？","answer":"破伤风梭菌和肉毒梭菌。","why":"按 07:50 投影片，分清由土壤本身到人，还是经土壤从人或动物传给人。","topic":"soil","label":"口述整理"},{"id":"joint","topic":"effects","at":"9.2 08:31","kind":"oral","title":"联合作用","prompt":"环境因素联合作用的五个类型是什么？","answer":"独立、相加、增强、协同、拮抗。","why":"增强看一种因素单独无此效应，却能加强另一种的效应。协同看合用效应大于各自效应之和。","label":"口述整理"},{"id":"effects","at":"9.2 08:57","kind":"oral","title":"直接与间接危害","prompt":"环境污染的直接危害和间接危害怎么区分？","answer":"直接看急慢性及远期危害，含致畸致癌、生殖发育和内分泌干扰。间接看温室效应、酸雨、臭氧层破坏和大气棕色云团。","why":"先看是污染物直接作用于人体，还是先改变环境再影响健康。","ref":"w5:42","topic":"effects","label":"口述整理","query":"set=focus&at=w5%3A42"}]},{"title":"职业卫生与案例","items":[{"id":"work","at":"9.2 16:40","kind":"oral","title":"三大来源","prompt":"职业性有害因素有哪三大来源？","answer":"生产过程、劳动过程、生产环境。","why":"最主要的是生产过程。14:12 还提示，预防职业病的根本措施是改革生产工艺。","topic":"work","label":"口述整理"},{"id":"chemicals","topic":"work","at":"9.2 14:44","kind":"oral","title":"生产过程","prompt":"生产过程中的化学因素又包括什么？","answer":"生产性毒物和生产性粉尘。","why":"“化学、物理、生物”是上一层的分类。","label":"口述整理"},{"id":"labor","topic":"work","at":"9.2 15:49","kind":"oral","title":"劳动过程","prompt":"劳动过程中的有害因素包括哪些？","answer":"劳动组织不合理、人际关系和组织关系不协调、不良的工作条件。","why":"重复用力、姿势不当属于工效学方面的线索。","label":"口述整理"},{"id":"diagnosis","at":"9.2 19:25","kind":"oral","title":"案例识别","prompt":"案例中怎样识别是哪一种毒物引起的？","answer":"先找职业和接触史，再找有辨别力的临床表现。","why":"课堂案例先找线索。完整的诊断依据还包括工作场所调查资料和辅助检查。","ref":"w2:5","topic":"diagnosis","label":"口述整理","query":"paper=w2&n=5"},{"id":"benzene","at":"9.2 23:18","kind":"oral","title":"慢性苯中毒","prompt":"慢性苯中毒早期，血象先关注哪项异常？","answer":"先看白细胞异常，尤其是白细胞减少。","why":"结合喷漆等接触史。急性以中枢神经系统表现为主，慢性突出造血功能障碍。","ref":"w2:19","topic":"benzene","label":"口述整理","query":"set=focus&at=w2%3A19"},{"id":"gases","topic":"oxygen","at":"9.2 23:43","kind":"oral","title":"气体分类","prompt":"怎样分辨老师列举的刺激性气体和窒息性气体？","answer":"氯气、氨、氮氧化物等归刺激性气体。氮气、甲烷、一氧化碳等归窒息性气体。","why":"前者看对接触部位的刺激，后者看氧的供给、运输或利用受阻。","ref":"w2:13","label":"口述整理","query":"set=focus&at=w2%3A13"},{"id":"oxygen","at":"9.2 24:43","kind":"oral","title":"单纯窒息性气体","prompt":"单纯窒息性气体有哪些？","answer":"课件举了氮气和甲烷。","why":"看空气中可供呼吸的氧相对减少。","topic":"oxygen","label":"口述整理"},{"id":"carbon","at":"9.2 25:18","kind":"oral","title":"一氧化碳","prompt":"一氧化碳的主要来源是什么？","answer":"含碳物质不完全燃烧。","why":"25:41 的课上例子把密闭浴室和燃气热水器放在一起。","topic":"carbon","label":"口述整理"}]},{"title":"营养与食物","items":[{"id":"nutrition","topic":"diet","at":"9.3 00:12","kind":"oral","title":"营养与营养素","prompt":"怎样区分营养和营养素？","answer":"营养指摄取、消化、吸收和利用食物中营养物质的过程。营养素指其中维持正常生理功能所需的物质。","why":"00:26 的图列了蛋白质、脂类、碳水化合物、矿物质和维生素。","label":"口述整理"},{"id":"dri","at":"9.3 01:09","kind":"oral","title":"四个缩写","prompt":"膳食营养素参考摄入量中，平均需要量、推荐摄入量、适宜摄入量、可耐受最高摄入量的英文缩写各是什么？","answer":"EAR 平均需要量，RNI 推荐摄入量，AI 适宜摄入量，UL 可耐受最高摄入量。","why":"看到“上限”选 UL。它用来衡量摄入过量的风险，不能当作推荐目标。","ref":"w4:18","topic":"dri","label":"口述整理","query":"set=focus&at=w4%3A18"},{"id":"amino","at":"9.3 04:38","kind":"oral","title":"限制氨基酸","prompt":"谷类和大豆相对缺少的限制氨基酸分别是什么？","answer":"谷类相对缺赖氨酸，大豆相对缺蛋氨酸。","why":"搭配食用能发挥蛋白质互补作用。","ref":"w3:59","topic":"amino","label":"口述整理","query":"set=focus&at=w3%3A59"},{"id":"fat","at":"9.3 05:29","kind":"oral","title":"必需脂肪酸","prompt":"什么是必需脂肪酸？课上举了哪两种？","answer":"人体需要、必须由食物提供的脂肪酸。记亚油酸和 α-亚麻酸。","topic":"fat","label":"口述整理"},{"id":"diet-fiber","topic":"fat","at":"9.3 05:51","kind":"oral","title":"膳食纤维的定义","prompt":"什么是膳食纤维？","answer":"按 06:06 课件，抓住人体消化酶不能消化、不能直接被吸收利用的多糖。","why":"主要来自植物细胞壁中的复合碳水化合物，有可溶性和不可溶性两类。","label":"口述整理"},{"id":"calcium-food","topic":"calcium","at":"9.3 07:46","kind":"oral","title":"钙的来源","prompt":"含钙高的食物有哪些？","answer":"奶及奶制品、大豆及其制品、部分海产品和绿色蔬菜。","why":"课件列举了虾皮、海带、紫菜、小白菜和油菜等。","label":"口述整理"},{"id":"iron","at":"9.3 09:10","kind":"oral","title":"非血红素铁","prompt":"影响非血红素铁吸收的膳食因素有哪些？","answer":"有利因素举维生素 C。不利因素举植酸、单宁等。","why":"这里问吸收的影响因素。问食物来源时再考虑动物血、肝脏等。","topic":"iron","label":"口述整理"},{"id":"vitamins","at":"9.3 12:52","kind":"oral","title":"维生素对照","prompt":"维生素 A、D、B₁、B₂、B₉ 和 C 的别名、缺乏表现和来源怎样对应？","why":"点击各项核对。时间对应老师逐个讲解的位置，B₂ 的食物来源补自第六章课件第 123 页。","topic":"vitamins","label":"口述整理","table":[["A · 13:19","视黄醇 · 暗适应下降、夜盲\n动物肝脏、鱼肝油"],["D · 13:59","钙化醇 · 儿童佝偻病\n日照合成、海鱼、蛋黄"],["B₁ · 14:47","硫胺素 · 脚气病\n谷类、瘦肉"],["B₂ · 15:36","核黄素 · 口腔生殖综合征\n奶类、肝脏"],["B₉ · 15:46","叶酸 · 巨幼红细胞性贫血、胎儿神经管缺陷\n绿叶菜、肝肾"],["C · 16:19","抗坏血酸 · 坏血病\n新鲜蔬菜和水果"]]}]}]</script>
+<script id="video-practice">
+(() => {
+  'use strict';
+  const root = document.getElementById('video');
+  const get = name => document.getElementById('v-' + name);
+  const all = JSON.parse(document.getElementById('video-data').textContent);
+  const byId = new Map(all.flatMap(g => g.items).map(q => [q.id, q]));
+  const only = get('only');
+  let groups, questions, cursors;
+  const jump = get('jump'), status = get('status'), answer = get('answer');
+  const fields = [get('insured'), get('paid')];
+  const key = 'study-desk:premed:video:1';
+  const guide = root.dataset.guide;
+  const node = (tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el;
+  };
+  function route(wantSingles) {
+    only.checked = wantSingles;
+    // The two opening rounds include calculation and recall. In choice mode
+    // their five MCQs fit in one round without a one-question interruption.
+    groups = all;
+    if (wantSingles) {
+      const intro = {title:all[0].title, items:all.slice(0,2).flatMap(g=>g.items)};
+      groups = [intro, ...all.slice(2)].map(g => ({title:g.title, items:g.items.filter(q=>q.options)}))
+        .filter(g=>g.items.length);
+    }
+    questions = groups.flatMap(g => g.items);
+    jump.replaceChildren();
+    for (const group of groups) {
+      const section = document.createElement('optgroup');
+      section.label = group.title;
+      for (const q of group.items) section.append(new Option(q.title + ' · ' + q.at, q.id));
+      jump.append(section);
+    }
+    const cursor = wantSingles ? cursors.single : cursors.all;
+    current = questions.find(q=>q.id===cursor) || questions[0];
+  }
+
+  // Never write homework progress, count a reveal as correct, or score oral recall.
+  let current, marked, draft, shown, group, last, stored;
+  function load() {
+    let state;
+    try {
+      stored = localStorage.getItem(key);
+      state = JSON.parse(stored);
+    } catch {
+      get('storage').hidden = false;
+    }
+    cursors = {all:state?.all, single:state?.single};
+    route(state?.only === true);
+    marked = new Set(Array.isArray(state?.again) ? state.again.filter(id => byId.has(id)) : []);
+    draft = [0, 1].map(i => typeof state?.bill?.[i] === 'string' ? state.bill[i].slice(0,20) : '');
+  }
+  function save() {
+    try {
+      cursors[only.checked ? 'single' : 'all'] = current.id;
+      stored = JSON.stringify({...cursors,only:only.checked,again:[...marked],bill:draft});
+      localStorage.setItem(key, stored);
+    } catch {
+      get('storage').hidden = false;
+    }
+  }
+  const activeMarks = () => questions.filter(q => marked.has(q.id)).map(q => q.id);
+  function marks() {
+    const yes = marked.has(current.id);
+    get('mark').setAttribute('aria-pressed', String(yes));
+    get('mark').textContent = yes ? '取消稍后练' : '稍后练';
+    const count = activeMarks().length;
+    get('review').hidden = !count;
+    get('review').textContent = '回练 ' + count + ' 项';
+  }
+  function mark(yes) {
+    if (yes) marked.add(current.id);
+    else marked.delete(current.id);
+    marks();
+    save();
+  }
+  function focusAt(el) {
+    el.focus({preventScroll:true});
+    const box = el.getBoundingClientRect();
+    const top = document.querySelector('.desk-topbar')?.getBoundingClientRect().bottom || 0;
+    const actions = root.querySelector('.v-actions');
+    const bottom = actions.getBoundingClientRect().bottom;
+    if (el === answer && box.top >= top && bottom - box.top < innerHeight - top - 16) {
+      if (bottom > innerHeight - 12) window.scrollBy(0,bottom - innerHeight + 12);
+    } else if (box.top < top || box.bottom > innerHeight) el.scrollIntoView({block:'start'});
+  }
+  function go(q) {
+    current = q;
+    save();
+    render();
+    focusAt(get('prompt'));
+    if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block:'start'});
+  }
+  function render() {
+    const q = current;
+    group = groups.find(g => g.items.includes(q));
+    const position = group.items.indexOf(q) + 1;
+    last = position === group.items.length;
+    jump.value = q.id;
+    get('count').textContent = '换题 ' + position + '/' + group.items.length + ' ⌄';
+    get('source').textContent = q.at + ' · ' + q.label;
+    get('count').title = group.title;
+    get('given').hidden = !q.given;
+    get('given').textContent = q.given || '';
+    get('prompt').textContent = q.prompt;
+    const options = get('options');
+    options.replaceChildren();
+    options.hidden = !q.options;
+    (q.options || []).forEach((option,i) => {
+      const letter = 'ABCDE'[i];
+      const choice = document.createElement('button');
+      choice.type = 'button';
+      choice.className = 'flow-opt';
+      const badge = node('span',letter);
+      badge.className = 'flow-opt-key';
+      choice.append(badge,node('span',option));
+      choice.onclick = () => { if (!shown) reveal(letter); };
+      options.append(choice);
+    });
+    get('bill').hidden = !q.amounts;
+    get('bill').querySelector('button').hidden = false;
+    fields.forEach((input,i) => {
+      input.value = draft[i];
+      input.removeAttribute('aria-invalid');
+    });
+    const rows = get('rows');
+    rows.replaceChildren();
+    rows.hidden = !q.table;
+    for (const [title, body] of q.table || []) {
+      const detail = document.createElement('details');
+      detail.append(node('summary',title),node('p',body));
+      rows.append(detail);
+    }
+    shown = false;
+    answer.replaceChildren();
+    answer.hidden = get('retry').hidden = get('end').hidden = true;
+    get('show').hidden = false;
+    get('show').classList.toggle('v-primary', !q.options && !q.amounts && !q.table);
+    get('show').textContent = q.table ? '全部展开' : q.amounts ? '看算式' : '看答案';
+    get('next').classList.remove('v-primary');
+    get('next').textContent = q === questions.at(-1) ? '回到开头' : last ? '下一组' : '跳过';
+    status.textContent = '';
+    marks();
+    get('body').hidden = false;
+  }
+
+  function reveal(pick) {
+    if (shown) return;
+    const q = current;
+    shown = true;
+    save();
+    if (q.options) {
+      [...get('options').children].forEach((btn,i) => {
+        const id = 'ABCDE'[i];
+        btn.setAttribute('aria-disabled','true');
+        if (id === q.key) btn.classList.add('is-correct');
+        else if (id === pick) btn.classList.add('is-miss');
+      });
+      if (pick) {
+        mark(pick !== q.key);
+        status.textContent = pick === q.key ? '选对了。' :
+          '你选了 ' + pick + ' · ' + q.options[pick.charCodeAt(0)-65] + '。已放入稍后练。';
+      }
+    }
+    if (q.table) {
+      for (const detail of get('rows').children) detail.open = true;
+    }
+    if (q.amounts) {
+      get('bill').querySelector('button').hidden = true;
+      fields.forEach(input => input.removeAttribute('aria-invalid'));
+      status.textContent = pick === 'checked' ? '两笔金额都对。' : '';
+      if (pick === 'checked') mark(false);
+      answer.append(node('strong','医保报销 ' + q.amounts[0] + ' 元，个人自付 ' + q.amounts[1] + ' 元。'));
+      const ol = document.createElement('ol');
+      for (const step of q.steps) ol.append(node('li',step));
+      answer.append(ol);
+    } else if (q.answer) {
+      answer.append(node('strong',q.answer));
+    }
+    if (q.why) answer.append(node('p',q.why));
+    if (q.note) answer.append(node('p',q.note));
+    if (q.source) answer.append(node('small',q.source));
+    const links = document.createElement('div');
+    links.className = 'v-related';
+    function link(label, url) {
+      const a = node('a',label);
+      a.href = url;
+      a.rel = 'noreferrer';
+      links.append(a);
+    }
+    link('对照讲解',guide + '#topic-' + q.topic);
+    if (q.query) link(q.match ? '对照换序原题' : '做配套原题',root.dataset.base + 'rapid.html?' + q.query);
+    if (q.id === 'iron-source') link('月龄有出入的一题',guide + '#infant-check');
+    for (const [name,url] of q.links || []) link(name,url);
+    answer.append(links);
+    answer.hidden = false;
+    get('retry').hidden = false;
+    get('show').hidden = true;
+    get('next').classList.add('v-primary');
+    if (!last) get('next').textContent = '下一题 →';
+    else {
+      const next = groups[groups.indexOf(group)+1];
+      get('end').hidden = false;
+      get('end').textContent = next ? '这组到这里。下一组是「' + next.title + '」，也可以转去练原题。' :
+        only.checked ? '已到视频单选末尾。取消勾选「只练单选」，可接着练计算和回忆题。' :
+          '已到视频练习末尾。可回练标记项，或接着做学习通原题。';
+    }
+    if (!q.table) focusAt(answer);
+    else focusAt(get('prompt'));
+  }
+  function yuan(raw) {
+    const text = raw.normalize('NFKC').trim();
+    const m = text.match(/^(\d{1,8}|\d{1,3}(?:,\d{3}){1,2})(?:\.(\d{1,6}))?\s*(万)?元?$/);
+    if (!m) return null;
+    // Convert decimal text exactly. Do not round a near miss into a correct answer.
+    const fraction = m[2] || '', shift = m[3] ? 4 : 0;
+    if (/[1-9]/.test(fraction.slice(shift))) return NaN;
+    return Number(m[1].replaceAll(',','') + fraction.slice(0,shift).padEnd(shift,'0'));
+  }
+  fields.forEach((input,i) => {
+    input.addEventListener('input',() => {
+      draft[i] = input.value;
+      const caret = input.selectionStart;
+      if (shown) {
+        render();
+        input.setSelectionRange(caret,caret);
+      }
+      fields.forEach(field => field.removeAttribute('aria-invalid'));
+      status.textContent = '';
+      save();
+    });
+  });
+  get('bill').onsubmit = event => {
+    event.preventDefault();
+    if (!current.amounts || shown) return;
+    for (const [i,input] of fields.entries()) {
+      const value = yuan(input.value);
+      if (value === current.amounts[i]) continue;
+      input.setAttribute('aria-invalid','true');
+      if (value === null) {
+        status.textContent = '请填' + (i ? '个人自付' : '医保报销') + '金额，可用元或万元。';
+      } else {
+        mark(true);
+        status.textContent = i ? '医保报销已对。自付用总费用减去报销额。' :
+          '先看报销。扣起付线后，把余额和例题的封顶线比较，再乘 70%。';
+      }
+      input.focus();
+      return;
+    }
+    reveal('checked');
+  };
+  get('show').onclick = () => reveal();
+  get('retry').onclick = () => {
+    if (current.amounts) draft = ['',''];
+    go(current);
+  };
+  get('mark').onclick = () => mark(!marked.has(current.id));
+  get('next').onclick = () => go(questions[questions.indexOf(current)+1] || questions[0]);
+  get('review').onclick = () => {
+    const ids = activeMarks();
+    if (!ids.length) return;
+    go(byId.get(ids[(ids.indexOf(current.id)+1)%ids.length]));
+  };
+  jump.onchange = () => { if (byId.has(jump.value)) go(byId.get(jump.value)); };
+  only.onchange = () => {
+    const single = only.checked;
+    cursors[single ? 'all' : 'single'] = current.id;
+    if (single && !cursors.single && current.options) cursors.single = current.id;
+    route(single);
+    save();
+    render();
+    status.textContent = single ? '只练视频里的单选。取消勾选可接回原位置。' : '已回到全部视频题。';
+  };
+  load();
+  const url = new URL(location.href);
+  const target = byId.get(url.searchParams.get('video'));
+  if ((target || url.searchParams.get('mode') === 'single') && !guide) {
+    route(url.searchParams.get('mode') === 'single' && (!target || Boolean(target.options)));
+    if (target) current = target;
+    save();
+    url.searchParams.delete('video');
+    if (url.searchParams.get('mode') === 'single') url.searchParams.delete('mode');
+    try { history.replaceState(history.state,'',url); } catch {}
+  }
+  render();
+  function sync() {
+    if (root.contains(document.activeElement) && document.activeElement.matches('input,select')) return;
+    try {
+      if (localStorage.getItem(key) === stored) return;
+    } catch { return; }
+    load();
+    render();
+  }
+  window.addEventListener('pageshow',sync);
+  window.addEventListener('storage',event => { if (event.key === key || !event.key) sync(); });
+})();
+</script>
+<!-- video-practice:end -->
       <section class="resume-strip" id="resume-card" aria-label="快速继续">
         <div class="resume-left">
           <span class="resume-dot" aria-hidden="true"></span>
@@ -2196,7 +2619,7 @@ body.study-page {
         <div class="desk-fold-body" id="short-route">
           <p data-exam="xigai"><small>12 月 22 日</small><a href="../xigai/rapid.html">习概 · 期中单选 →</a><br>先试 10 题，再练作业多选、判断和填空。换序题记选项文字。</p>
           <p data-exam="psych"><small>12 月 25 日</small><a href="../psych/rapid.html">医学心理学 · 共用备选 →</a><br>先练 10 题，接着是 7 道期中与章测重现题。再试<a href="../supplement/psych.html?set=example">老师的 4 段评估原例</a>。</p>
-          <p data-exam="premed"><small>12 月 29 日</small><a href="../premed/rapid.html?set=focus">预防医学 · 老师重点 →</a><br>先试 10 道原题。答完能看讲解时间，错题可以单独再练。</p>
+          <p data-exam="premed"><small>12 月 29 日</small><a href="../premed/index.html#video">预防医学 · 老师视频题 →</a><br>先试投影片上的题，再练<a href="../premed/rapid.html?set=focus">七章配套原题</a>。答完能看讲解时间。</p>
           <p>每组都可以停。章测和补充练习按需选，不会自动接到主线后面。</p>
         </div>
       </details>
@@ -2238,10 +2661,11 @@ body.study-page {
         <details class="subject-drawer" data-exam="premed" data-keywords="预防 公卫 公共卫生 老师重点 重点梳理">
           <summary>
             <span class="subj-head"><h2>预防医学</h2><span class="desk-tag subject-date" data-status="legacy" hidden></span></span>
-            <span class="subj-right"><span class="subj-hint">5 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
+            <span class="subj-right"><span class="subj-hint">6 项</span><span class="subj-chevron" aria-hidden="true">▸</span></span>
           </summary>
           <ul class="resources">
-            <li data-kind="quiz" data-keywords="老师重点 七章 学习通 原题 速刷 预防医学 环卫 营养 期中 职业卫生 作业"><a href="../premed/rapid.html?set=focus"><span class="res-left"><strong>老师重点 · 先试 10 题</strong><span class="desk-tag" data-kind="quiz">主线</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz" data-keywords="视频 原题 老师重点 口述 投影片 课件 学习通 重点梳理 医保计算 三级预防 食物中毒 职业卫生 营养"><a href="../premed/index.html#video"><span class="res-left"><strong>老师视频题 · 直接练</strong><span class="desk-tag" data-kind="quiz">主线</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
+            <li data-kind="quiz" data-keywords="老师重点 七章 学习通 原题 速刷 预防医学 环卫 营养 期中 职业卫生 作业"><a href="../premed/rapid.html?set=focus"><span class="res-left"><strong>配套原题 · 先练 10 题</strong><span class="desk-tag" data-kind="quiz">原题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="guide" data-keywords="重点梳理 讲解 食物中毒 医保计算 中暑 预防 指南"><a href="../premed/index.html#teacher"><span class="res-left"><strong>七章讲解与回看时间</strong><span class="desk-tag" data-kind="guide">指南</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="quiz" data-keywords="学习通 原题 速刷 预防医学 环卫 营养 期中 职业卫生 作业"><a href="../premed/rapid.html"><span class="res-left"><strong>全部原卷 · 先练跨卷重现的 31 题</strong><span class="desk-tag" data-kind="quiz">原题</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
             <li data-kind="recall" data-keywords="轻量 复习 作业 自测 期末"><a href="../premed/final.html"><span class="res-left"><strong>自测卡与大纲</strong><span class="desk-tag" data-kind="recall">自测</span></span><span class="arrow" aria-hidden="true">→</span></a></li>
@@ -2451,6 +2875,7 @@ const board = byId('exam-board');
   const extras = byId('done-extras');
   const project = byId('supplement-project');
   const shortcuts = byId('short-paths');
+  const video = byId('video');
   const steps = all('#short-route [data-exam]');
   const plan = byId('dec-plan-link');
   const field = byId('search');
@@ -2600,8 +3025,13 @@ const board = byId('exam-board');
     const tag = document.createElement('span');
     const next = active.find(e => e.card);
     const resume = last && !last.ended;
+    // Lead with a live question. Keep a real previous visit available below it.
+    const priority = next?.course === 'premed' && !byId('v-body').hidden;
+    video.hidden = !priority || wasFiltering;
+    byId('resume-card').hidden = priority && !resume;
     tag.textContent = resume ? '继续上次' : next ? next.step ? '刷题' : '复习' : '归档';
-    const title = next && (next.item.dataset.shortTitle+(next.step ? ' · 先练 10 题' : ' · '+shortDate(next)));
+    const title = priority ? '预防医学 · 老师视频题' :
+      next && (next.item.dataset.shortTitle+(next.step ? ' · 先练 10 题' : ' · '+shortDate(next)));
     label.replaceChildren(tag,document.createTextNode(resume ? last.label : title || '本轮考试已结束'));
     link.href = resume ? last.href : next ? next.item.querySelector('.exam-title').getAttribute('href') : '#done-subjects-box';
     link.textContent = resume ? last.quiz ? '继续刷题 →' : '继续 →' : next ?
@@ -2647,6 +3077,7 @@ const board = byId('exam-board');
       setOpen(legacy,terms.length>0 && old>0 && !live && !past);
     }
     wasFiltering = filtering;
+    recommend(exams.filter(e => !e.ended));
     clear.hidden = !terms.length;
     byId('empty').hidden = Boolean(live+past+old);
   }
@@ -2671,8 +3102,7 @@ const board = byId('exam-board');
       showExams(active,ended);
       showSubjects(active,ended);
       filter();
-    }
-    recommend(active);
+    } else recommend(active);
   });
   function revealArchive() {
     if (location.hash === '#exam-board') setOpen(board,true,{animate:false});

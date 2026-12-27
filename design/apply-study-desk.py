@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from rapid.teacher_focus import apply_guide, rapid_focus
+from rapid.teacher_video import apply_video, checked_video
 
 DESIGN = Path(__file__).resolve().parent
 ROOT = DESIGN.parent
@@ -127,6 +128,7 @@ def render_rapid(page):
         "style": (folder / "rapid.css").read_text(encoding="utf-8").strip(),
         "segments": "",
         "focus": rapid_focus(bank) if page == "premed/rapid.html" else "",
+        "video": '<a class="flow-filter-chip" href="./index.html#video">视频题</a>' if page == "premed/rapid.html" else "",
     }
     if supplement:
         fields["segments"] = (
@@ -444,8 +446,12 @@ def main():
         updated = apply_theme(source.replace("\r\n", "\n"), PAGES[name], theme, shell, flows)
         if name == "psych/practice.html":
             updated = apply_psych_checks(updated)
-        if name == "premed/index.html":
-            updated = apply_guide(updated, json.loads((ROOT / "premed/rapid.json").read_text(encoding="utf-8")))
+        if name in {"learn/index.html", "premed/index.html"}:
+            bank = json.loads((ROOT / "premed/rapid.json").read_text(encoding="utf-8"))
+            videos = checked_video(bank)
+            if name == "premed/index.html":
+                updated = apply_guide(updated, bank, videos)
+            updated = apply_video(updated, name, videos)
         updated = apply_navigation(updated, name, navigation)
         updated = apply_december(updated, PAGES[name])
         updated = apply_exams(updated, PAGES[name])

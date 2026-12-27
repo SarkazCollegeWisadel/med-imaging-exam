@@ -7,6 +7,7 @@
   const extras = byId('done-extras');
   const project = byId('supplement-project');
   const shortcuts = byId('short-paths');
+  const video = byId('video');
   const steps = all('#short-route [data-exam]');
   const plan = byId('dec-plan-link');
   const field = byId('search');
@@ -156,8 +157,13 @@
     const tag = document.createElement('span');
     const next = active.find(e => e.card);
     const resume = last && !last.ended;
+    // Lead with a live question. Keep a real previous visit available below it.
+    const priority = next?.course === 'premed' && !byId('v-body').hidden;
+    video.hidden = !priority || wasFiltering;
+    byId('resume-card').hidden = priority && !resume;
     tag.textContent = resume ? '继续上次' : next ? next.step ? '刷题' : '复习' : '归档';
-    const title = next && (next.item.dataset.shortTitle+(next.step ? ' · 先练 10 题' : ' · '+shortDate(next)));
+    const title = priority ? '预防医学 · 老师视频题' :
+      next && (next.item.dataset.shortTitle+(next.step ? ' · 先练 10 题' : ' · '+shortDate(next)));
     label.replaceChildren(tag,document.createTextNode(resume ? last.label : title || '本轮考试已结束'));
     link.href = resume ? last.href : next ? next.item.querySelector('.exam-title').getAttribute('href') : '#done-subjects-box';
     link.textContent = resume ? last.quiz ? '继续刷题 →' : '继续 →' : next ?
@@ -203,6 +209,7 @@
       setOpen(legacy,terms.length>0 && old>0 && !live && !past);
     }
     wasFiltering = filtering;
+    recommend(exams.filter(e => !e.ended));
     clear.hidden = !terms.length;
     byId('empty').hidden = Boolean(live+past+old);
   }
@@ -227,8 +234,7 @@
       showExams(active,ended);
       showSubjects(active,ended);
       filter();
-    }
-    recommend(active);
+    } else recommend(active);
   });
   function revealArchive() {
     if (location.hash === '#exam-board') setOpen(board,true,{animate:false});

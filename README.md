@@ -24,7 +24,7 @@
 | 诊断学 | [diagnostics-finals/](diagnostics-finals/) | [打开诊断学](https://sarkazcollegewisadel.github.io/med-imaging-exam/diagnostics-finals/) |
 | 习概 | [xigai/](xigai/) | [自测卡与专题大纲](https://sarkazcollegewisadel.github.io/med-imaging-exam/xigai/) |
 | 医学心理学 | [psych/](psych/) | [自测卡](https://sarkazcollegewisadel.github.io/med-imaging-exam/psych/final.html) · [总览](https://sarkazcollegewisadel.github.io/med-imaging-exam/psych/) |
-| 预防医学 | [premed/](premed/) | [自测卡](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/final.html) · [学习指南](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/) |
+| 预防医学 | [premed/](premed/) | [老师视频题](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/index.html#video) · [只练单选](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/index.html?mode=single#video) · [配套原题](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/rapid.html?set=focus) · [七章讲解](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/index.html#teacher) · [自测卡](https://sarkazcollegewisadel.github.io/med-imaging-exam/premed/final.html) |
 | 口腔材料学 | [dental-materials/](dental-materials/) | [打开口腔材料学](https://sarkazcollegewisadel.github.io/med-imaging-exam/dental-materials/) |
 
 [12 月 15–29 日复习日程](https://sarkazcollegewisadel.github.io/med-imaging-exam/learn/december.html)可单独查看。直接打开单科也能开始练习。
