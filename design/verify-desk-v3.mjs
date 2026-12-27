@@ -203,7 +203,7 @@ async function verifyExamSchedule(page) {
   assert.deepEqual(entries, [
     ['dec26-x-exam', '习概期末考试', '12-22 周二 12:30–14:00', '2026-12-22T12:30:00+08:00', '2026-12-22T14:00:00+08:00', ['../xigai/rapid.html']],
     ['dec26-p-exam', '医学心理学期末考试', '12-25 周五 10:30–12:00', '2026-12-25T10:30:00+08:00', '2026-12-25T12:00:00+08:00', ['../psych/rapid.html']],
-    ['dec26-y-exam', '预防医学期末考试', '12-29 周二 12:30–14:00', '2026-12-29T12:30:00+08:00', '2026-12-29T14:00:00+08:00', ['../premed/rapid.html']],
+    ['dec26-y-exam', '预防医学期末考试', '12-29 周二 12:30–14:00', '2026-12-29T12:30:00+08:00', '2026-12-29T14:00:00+08:00', ['../premed/rapid.html?set=focus']],
     ['oral-theory-exam', '口腔组织病理学理论期末', '2027-01-04 周一 08:30–10:30', '2027-01-04T08:30:00+08:00', '2027-01-04T10:30:00+08:00', ['../oral-finals/index.html', '../oral-finals/practice.html']],
     ['diag-exam', '诊断学期末考试（二类单选）', '2027-01-08 周五 08:30–10:30', '2027-01-08T08:30:00+08:00', '2027-01-08T10:30:00+08:00', ['../diagnostics-finals/outline.html', '../diagnostics-finals/practice.html']],
   ]);
@@ -213,6 +213,8 @@ async function verifyExamSchedule(page) {
   assert.deepEqual(await drawers.evaluateAll(nodes => nodes.map(n =>
     [...n.querySelectorAll('a[href$="/rapid.html"]')].map(a => a.getAttribute('href')))),
     [['../xigai/rapid.html'], ['../psych/rapid.html'], ['../premed/rapid.html'], [], []]);
+  assert.equal(await drawers.locator('a[href="../premed/rapid.html?set=focus"]').count(), 1);
+  assert.equal(await drawers.locator('a[href="../premed/index.html#teacher"]').count(), 1);
   for (const drawer of await drawers.all()) {
     assert.equal(await drawer.locator('.subj-hint').textContent(), (await drawer.locator('.resources li').count()) + ' 项');
   }
@@ -236,7 +238,7 @@ async function verifyExamSchedule(page) {
     ['2026-12-22T12:30:00+08:00', '进行中', 'now', /进行中.*习概.*14:00 结束/, '../xigai/rapid.html'],
     ['2026-12-22T13:59:59+08:00', '进行中', 'now', /进行中.*习概/, '../xigai/rapid.html'],
     ['2026-12-22T14:00:00+08:00', '已结束', 'past', /12-25 医学心理学/, '../psych/rapid.html'],
-    ['2026-12-25T12:00:00+08:00', '已结束', 'past', /12-29 预防医学/, '../premed/rapid.html'],
+    ['2026-12-25T12:00:00+08:00', '已结束', 'past', /12-29 预防医学/, '../premed/rapid.html?set=focus'],
     ['2026-12-29T14:00:00+08:00', '已结束', 'past', /01-04 口组病理论/, '../oral-finals/index.html'],
     ['2027-01-04T10:30:00+08:00', '已结束', 'past', /01-08 诊断学/, '../diagnostics-finals/outline.html'],
     ['2027-01-08T10:30:00+08:00', '已结束', 'past', /全部结束/, '#done-subjects-box'],

@@ -213,7 +213,7 @@ class ExamDeskTest(unittest.TestCase):
         p.click(".desk-back")
         self.assertEqual(p.get_attribute("#resume-link", "href"), "../psych/rapid.html")
         self.jump(p, ENDS[1])
-        self.assertEqual(p.get_attribute("#resume-link", "href"), "../premed/rapid.html")
+        self.assertEqual(p.get_attribute("#resume-link", "href"), "../premed/rapid.html?set=focus")
         p.click("#done-subjects-box > summary")
         self.assertEqual(p.get_attribute("#archived-resume", "href"), "../psych/rapid.html")
         p.click("#archived-resume")

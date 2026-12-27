@@ -26,8 +26,8 @@
 .rapid .flow-opt.is-miss::after { content: "×"; color: var(--bad); margin-left: auto; }
 .rapid #draft-row { display: block; font-size: .88rem; color: var(--desk-muted); }
 .rapid #draft { display: block; margin-top: 8px; width: 100%; resize: vertical; background: var(--desk-paper); color: var(--desk-ink); padding: 12px; font: 1rem/1.5 var(--desk-sans); border: 1px solid var(--desk-line-strong); border-radius: var(--radius-sm); }
-.rapid #feedback { margin-top: 14px; white-space: pre-line; }
-.rapid #feedback p { margin: .4em 0 0; font-size: .98rem; color: var(--desk-ink); }
+.rapid #feedback { margin-top: 14px; }
+.rapid #feedback p { margin: .4em 0 0; font-size: .98rem; color: var(--desk-ink); white-space: pre-line; }
 .rapid #feedback :is(#explanation,#reference) { font-size: .88rem; line-height: 1.7; }
 .rapid #feedback #explanation { color: var(--desk-ink-secondary); }
 .rapid #feedback a,.rapid .inside a { color: var(--desk-accent-ink); text-decoration: underline; text-underline-offset: .18em; }

@@ -48,6 +48,11 @@
   const short = q => q.paper.short + ' · ' + q.n;
   const bank = new Map(), cousins = new Map(), tracks = new Map(), steps = new Map();
   const groups = new Map();
+  // A lecture route reuses existing originals. Do not change their full-plan positions.
+  const focusSteps = new Map(), focusFamilies = new Set(), lectures = new Map();
+  const stepsFor = name => name === 'focus' ? focusSteps : steps;
+  const lectureHref = card => './index.html#topic-' + card.id;
+  const lectureLink = card => anchor('讲解\u00a0·\u00a0'+card.at.replace(' ','\u00a0')+'\u00a0→',lectureHref(card));
   // Preserve complete shared-option sets and case subquestions, even at a group boundary.
   function splitRound(round) {
     const out = [];
@@ -73,7 +78,28 @@
     if (!pieces.length) return;
     groups.set(name,pieces);
     tracks.set(name,pieces.flatMap(g => g.items));
-    for (const g of pieces) g.items.forEach((id,index) => steps.set(id,{round:g, index, name}));
+    for (const g of pieces) g.items.forEach((id,index) => stepsFor(name).set(id,{round:g, index, name}));
+  }
+  function indexLectures() {
+    const node = $('teacher-focus');
+    if (!node || supplement) return;
+    const {rounds,cards} = JSON.parse(node.textContent);
+    const byId = new Map();
+    for (const card of cards) {
+      if (!/^[a-z-]+$/.test(card.id) || !card.at || !card.point) throw Error();
+      for (const id of card.items) {
+        const q = bank.get(id);
+        if (!q || lane(q) !== 'original' || !canGrade(q) || byId.has(keyOf(q))) throw Error();
+        byId.set(keyOf(q),card);
+      }
+    }
+    const ids = rounds.flatMap(r => r.items);
+    if (!ids.length || ids.some(id => !bank.has(id) || !byId.get(keyOf(bank.get(id)))?.items.includes(id))) throw Error();
+    const keys = new Set(ids.map(id => keyOf(bank.get(id))));
+    if (keys.size !== ids.length) throw Error();
+    guided('focus',rounds);
+    for (const [key,card] of byId) lectures.set(key,card);
+    for (const key of keys) focusFamilies.add(key);
   }
   const variants = new Map();
   const types = {single:'单选', multi:'多选', fill:'填空', judge:'判断'};
@@ -128,6 +154,12 @@
     } else {
       guided('plan',main);
       guided('chapters',chapters);
+      try { indexLectures(); }
+      catch {
+        const notice = el('p','重点索引不完整，仍可按原卷练习。');
+        notice.setAttribute('role','status');
+        $('question').before(notice);
+      }
       if (data.course === 'xigai') {
         for (const [name,type] of Object.entries(types)) {
           const ids = tracks.get('plan').filter(id => bank.get(id).type === type);
@@ -171,7 +203,7 @@
   else if (requestedFilter === 'dispute' && data.course !== 'xigai') destination = true;
   else if (requestedFilter === 'original') destination = false;
   else if (['slides','class','example','choices'].includes(mode)) destination = true;
-  else if (['chapters','single','multi','judge','fill'].includes(mode)) destination = false;
+  else if (['chapters','single','multi','judge','fill','focus'].includes(mode)) destination = false;
   if (destination !== supplement) {
     location.replace(otherPath + location.search + location.hash);
     return;
@@ -195,6 +227,17 @@
   function showRoute() {
     const chapter = home === 'chapters';
     const count = tracks.get(home).length;
+    if (tracks.has('focus')) {
+      const active = home === 'focus';
+      $('lectures-switch').textContent = active ? '返回全部原题' : '练老师重点';
+      if (active) {
+        $('plan-note').textContent = '先做 10 题，七章都能练到。答完看对应讲解，想继续就做下一组，也可以跳到薄弱章节。';
+        $('coverage').textContent = '老师重点';
+        $('inventory').textContent = '从五份原卷选出 '+count+' 题。与全部原题共享答题记录，分开续做。错题和标记只显示本路线内的题。';
+        document.body.dataset.deskTitle = '老师重点';
+        return;
+      }
+    }
     $('plan-note').textContent = chapter ? chapterIntro : (supplement ? extraIntro : intro)[data.course];
     $('coverage').textContent = chapter ? '章测选练' : supplement ? '补充选练' :
       ({xigai:'期中与作业', psych:'期中卷', premed:'先练重复题'})[data.course];
@@ -262,7 +305,7 @@
       if (name === 'plan' && legacy) {
         if (scheduled) cursors.set(steps.get(scheduled).name,scheduled);
       } else if (onPage(q)) {
-        cursors.set(name,groups.has(name) ? scheduled || id : id);
+        cursors.set(name,groups.has(name) && name !== 'focus' ? scheduled || id : id);
       }
     }
     if (legacy) {
@@ -272,6 +315,7 @@
         if (route && !cursors.has(route)) cursors.set(route,id);
       }
       for (const name of groups.keys()) {
+        if (name === 'focus') continue;
         const path = tracks.get(name);
         if (!cursors.has(name)) cursors.set(name,path.find(id => !records.has(keyOf(bank.get(id)))) || path.at(-1));
       }
@@ -294,7 +338,8 @@
     $('marked').textContent = '已标记 ' + markCount;
     $('marked').disabled = !markCount;
     $('back').hidden = track === 'plan';
-    $('back').textContent = home === 'chapters' && track !== 'chapters' ? '回到章测' : planLabel;
+    $('back').textContent = home === 'focus' ? (track === 'focus' ? '全部原题' : '回到重点') :
+      home === 'chapters' && track !== 'chapters' ? '回到章测' : planLabel;
     $('record').textContent = current ? labels[records.get(keyOf(current))] || '' : '';
     if (!current) return;
     const active = marked.has(keyOf(current));
@@ -304,7 +349,8 @@
   function cancel() { clearTimeout(timer); }
   function queue(name) {
     if (name === 'wrong' || name === 'marked') {
-      return [...(name === 'wrong' ? wrong : marked).values()].filter(id => scopeOf(bank.get(id)) === home);
+      return [...(name === 'wrong' ? wrong : marked).values()].filter(id =>
+        home === 'focus' ? focusFamilies.has(keyOf(bank.get(id))) : scopeOf(bank.get(id)) === home);
     }
     if (name === 'unseen') return tracks.get(home).filter(id => !records.has(keyOf(bank.get(id))));
     return tracks.get(name) || [];
@@ -313,7 +359,7 @@
     const items = queue(name);
     track = items.length ? name : home;
     list = items.length ? items : tracks.get(track);
-    if (tracks.has(track)) home = scopeOf(bank.get(list[0]));
+    if (tracks.has(track)) home = track === 'focus' ? 'focus' : scopeOf(bank.get(list[0]));
     const route = track === 'wrong' || track === 'marked' || track === 'unseen' ? home : track;
     const suffix = route === 'plan' ? '' : route.startsWith('paper/') ?
       '?paper='+encodeURIComponent(route.slice(6)) : '?set='+encodeURIComponent(route);
@@ -338,7 +384,7 @@
   }
   function titleHere() {
     if (groups.has(track)) {
-      const g = steps.get(current.id).round;
+      const g = stepsFor(track).get(current.id).round;
       return g.title + (g.part ? ' · 第'+g.part+'组' : '');
     }
     if (Object.hasOwn(types,track)) return '主线 · ' + types[track];
@@ -363,7 +409,7 @@
     pos = index;
     current = bank.get(list[pos]);
     const q = current;
-    const group = groups.has(track) ? steps.get(q.id) : null;
+    const group = groups.has(track) ? stepsFor(track).get(q.id) : null;
     if (track === 'contrast') { home = scopeOf(q); showRoute(); }
     $('round').textContent = titleHere();
     $('position').textContent = (group ? group.index + 1 : pos + 1) + ' / ' + (group ? group.round.items.length : list.length);
@@ -395,8 +441,11 @@
     $('prev').disabled = pos === 0;
     $('next').textContent = pos+1 === list.length ? '看小结' :
       group && group.index+1 === group.round.items.length ? '下一组' : '下一题';
-    const next = group && group.index+1 === group.round.items.length && steps.get(list[pos+1]);
+    const next = group && group.index+1 === group.round.items.length && stepsFor(track).get(list[pos+1]);
     show($('stop-note'),next ? '本组到这里。可以先停，或接着练「'+groupTitle(next.round)+'」'+next.round.items.length+' 题。' : '');
+    if (next && track === 'focus' && group.round === groups.get(track)[0]) {
+      $('stop-note').append(' ',anchor('试算老师的医保例题 →','./index.html#topic-bill'));
+    }
     if (next && track === 'plan' && !supplement && data.course === 'psych' && group.round === groups.get(track)[1]) {
       $('stop-note').append(' ',anchor('老师原例 · 4 段评估方法 →', extraPath+'?set=example'));
     }
@@ -409,6 +458,8 @@
       hold:'现有依据不足，暂不计对错。'
     })[q.proof];
     $('twins').replaceChildren();
+    const card = lectures.get(keyOf(q));
+    if (card) $('twins').append(lectureLink(card));
     for (const twin of extra) if (twin.id !== q.id) {
       $('twins').append(sourceJump('同题',twin));
     }
@@ -456,6 +507,14 @@
     show($('answer'), shown ? solutionFor(q) : '');
     show($('alternative'), shown ? q.alternate : '');
     show($('explanation'), shown ? annotation(q) : '');
+    const card = lectures.get(keyOf(q));
+    if (shown && card) {
+      const note = $('explanation');
+      if (note.textContent) note.append(el('br'));
+      note.hidden = false;
+      note.append(card.point+' ',lectureLink(card));
+      if (card.id === 'botulinum') note.append(' ',anchor('四种对照','./index.html#topic-food-table'));
+    }
     const peer = $('peer');
     peer.hidden = !(shown && peerHref(q));
     peer.removeAttribute('href');
@@ -563,7 +622,9 @@
       area.append(button('继续未核对题',() => openTrack('unseen',rest[0])));
     }
     const classroom = supplement && ['class','example'].includes(track);
-    if (track === 'plan' && !supplement) {
+    if (track === 'focus') {
+      area.append(anchor('按章看讲解','./index.html#teacher'),button('返回全部原题',() => openTrack('plan')));
+    } else if (track === 'plan' && !supplement) {
       if (data.course === 'psych') area.append(anchor('老师原例 · 4 段',extraPath+'?set=example'));
       if (tracks.has('chapters')) area.append(button('接着练章测', () => openTrack('chapters')));
       else area.append(anchor('按需补充',directory));
@@ -577,8 +638,8 @@
     } else if (track === 'plan') {
       area.append(anchor('回原题速刷',mainPath));
     }
-    if (!classroom && track !== 'plan' && track !== 'chapters') {
-      area.append(button(home === 'chapters' ? '回到章测' : planLabel,() => openTrack(home)));
+    if (!classroom && !groups.has(track)) {
+      area.append(button(home === 'focus' ? '回到重点' : home === 'chapters' ? '回到章测' : planLabel,() => openTrack(home)));
     }
     if (tracks.has(track)) area.append(button('从头再练',() => {
       for (const id of list) drafts.delete(id);
@@ -758,13 +819,14 @@
         row(p.title,p.items.length,() => openTrack(name),track === name);
       }
     } else {
-      const selected = home === 'chapters' ? 'chapters' : 'plan';
-      const header = selected === 'chapters' ? '章节测验' : supplement ? '补充练习' : data.course === 'psych' ? '期中卷' : '期中与作业';
+      const selected = home;
+      const header = selected === 'focus' ? '老师重点' : selected === 'chapters' ? '章节测验' :
+        supplement ? '补充练习' : data.course === 'psych' ? '期中卷' : '期中与作业';
       menu.append(el('h3',header+' · '+tracks.get(selected).length+' 题'));
       if (track !== selected) menu.append(button('回到上次的位置', () => openTrack(selected),'menu-line'));
       const sections = groups.get(selected);
       const catalog = el('details',undefined,'group-index');
-      const here = steps.get(current?.id)?.round;
+      const here = stepsFor(selected).get(current?.id)?.round;
       catalog.append(el('summary',track === selected && here ? '当前 · '+groupTitle(here) : '分组跳转'));
       if (sections.length > 1) menu.append(catalog);
       for (const g of sections) {
@@ -773,6 +835,11 @@
       }
       if (!supplement && data.course === 'psych') menu.append(anchor('老师原例 · 4 段评估方法 →',extraPath+'?set=example','answer-more'));
       if (sections.length > 1) menu.append(el('h3','按需练习'));
+      if (tracks.has('focus')) {
+        const other = selected === 'focus' ? 'plan' : 'focus';
+        row(other === 'plan' ? '全部原题' : '老师重点',tracks.get(other).length,() => openTrack(other));
+        menu.append(anchor('按章看讲解 →','./index.html#teacher','answer-more'));
+      }
       if (tracks.has('chapters')) {
         const other = selected === 'plan' ? 'chapters' : 'plan';
         row(other === 'plan' ? '原题主线' : '章节测验',tracks.get(other).length, () => openTrack(other));
@@ -837,7 +904,7 @@
   $('reveal').onclick = revealOrReset;
   $('wrong').onclick = () => openTrack('wrong');
   $('marked').onclick = () => openTrack('marked');
-  $('back').onclick = () => openTrack(track === 'chapters' ? 'plan' : home);
+  $('back').onclick = () => openTrack(track === home ? 'plan' : home);
   const actions = $('path-actions');
   const addRoute = (label,name) => {
     if (tracks.has(name)) actions.append(button(label,() => openTrack(name)));
@@ -848,6 +915,11 @@
     addRoute('课件选择题','choices');
   } else {
     if (data.course === 'psych') actions.append(anchor('老师原例 · 4 段',extraPath+'?set=example'));
+    if (tracks.has('focus')) {
+      const toggle = button('练老师重点',() => openTrack(home === 'focus' ? 'plan' : 'focus'));
+      toggle.id = 'lectures-switch';
+      actions.append(toggle,anchor('七章讲解','./index.html#teacher'));
+    }
     if (tracks.has('chapters')) {
       const switcher = button('选练章测',() => openTrack(home === 'chapters' ? 'plan' : 'chapters'));
       switcher.dataset.switch = '';
@@ -887,7 +959,8 @@
   const paper = 'paper/' + requested.get('paper');
   const target = tracks.has(paper) ? paper : requested.get('set');
   const id = requested.get('paper') + ':' + requested.get('n');
-  const match = tracks.get(paper)?.includes(id) ? id : null;
+  const at = requested.get('at');
+  const match = tracks.get(paper)?.includes(id) ? id : target === 'focus' && focusSteps.has(at) ? at : null;
   openTrack(tracks.has(target) ? target : 'plan',match,false);
   if (requested.has('answers')) openAnswers(requested.get('answers'));
 })();

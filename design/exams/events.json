@@ -102,7 +102,7 @@
       "course": "premed",
       "title": "预防医学期末考试",
       "plan": "y",
-      "href": "../premed/rapid.html"
+      "href": "../premed/rapid.html?set=focus"
     },
     {
       "id": "oral-theory-exam",

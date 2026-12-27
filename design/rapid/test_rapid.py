@@ -16,6 +16,35 @@ BANKS = {k: json.loads((ROOT / k / "rapid.json").read_text(encoding="utf-8"))
 
 
 class SourceTest(unittest.TestCase):
+    def test_premed_lecture_sources(self):
+        notes = json.loads((ROOT / "design/rapid/premed-focus.json").read_text(encoding="utf-8"))
+        original = {p["id"] + ":" + q["n"]: q for p in BANKS["premed"]["papers"] if not p.get("extra")
+                    for q in p["items"]}
+        guide = (ROOT / "premed/index.html").read_text(encoding="utf-8")
+        cards = [c for ch in notes["chapters"] for c in ch["cards"]]
+        self.assertEqual([ch["number"] for ch in notes["chapters"]], [1, 4, 5, 6, 7, 14, 15])
+        self.assertEqual(len(cards), 75)
+        self.assertEqual({c["at"].split()[0] for c in cards}, {"9.1", "9.2", "9.3"})
+        for card in cards:
+            self.assertEqual(guide.count('id="topic-' + card["id"] + '"'), 1)
+            for row in card.get("table", []):
+                self.assertEqual(len(row), len(card["table"][0]))
+        mapped = [i for c in cards for i in c["items"]]
+        reviews = [i for c in cards for i in c.get("review", [])]
+        self.assertEqual((len(mapped), len(reviews)), (121, 12))
+        self.assertCountEqual(re.findall('data-original="([^"]+)"', guide), mapped + reviews)
+        groups = notes["rounds"]
+        route = [i for r in groups for i in r["items"]]
+        self.assertEqual(len(route), 71)
+        self.assertTrue(set(route) <= set(mapped))
+        self.assertEqual(len({original[i].get("same", i) for i in mapped + reviews}), len(mapped + reviews))
+        self.assertTrue(all(original[i].get("o") and original[i]["proof"] in ("key", "mark") for i in mapped))
+        self.assertTrue(all(not original[i].get("o") or original[i]["proof"] == "ref" for i in reviews))
+        chapters = {i: ch["number"] for ch in notes["chapters"] for c in ch["cards"] for i in c["items"]}
+        self.assertEqual({chapters[i] for i in groups[0]["items"]}, {1, 4, 5, 6, 7, 14, 15})
+        for page in ["psych/rapid", "xigai/rapid", "supplement/premed", "supplement/xigai", "supplement/psych"]:
+            self.assertNotIn('<script id="teacher-focus"', (ROOT / (page + ".html")).read_text(encoding="utf-8"))
+
     def test_papers_and_rounds(self):
         expected = {"xigai": (351, 306, 3), "psych": (232, 225, 347), "premed": (262, 231, 125)}
         files = json.loads((ROOT / "design/pages-manifest.json").read_text(encoding="utf-8"))
@@ -518,8 +547,8 @@ class RapidTest(unittest.TestCase):
         p.goto(self.base + "learn/index.html#short-route")
         p.wait_for_selector("#short-route")
         self.assertEqual(p.locator("#short-route a").count(), 4)
-        p.tap('#short-route a[href$="premed/rapid.html"]')
-        p.wait_for_url("**/premed/rapid.html")
+        p.tap('#short-route a[href$="premed/rapid.html?set=focus"]')
+        p.wait_for_url("**/premed/rapid.html?set=focus")
         self.assertEqual(p.inner_text("#position"), "1 / 10")
         p.tap("#pick")
         catalog = p.locator(".group-index", has_text="原卷与补充练习")
@@ -538,6 +567,108 @@ class RapidTest(unittest.TestCase):
         p.locator("#twins a", has_text="换一版").tap()
         p.wait_for_url("**/premed/rapid.html?paper=w3*")
         self.assertIn("第 13 题", p.inner_text("#number"))
+
+    def test_premed_focus_all_rounds_and_reveal(self):
+        p = self.page
+        self.visit("premed", "?set=focus")
+        groups = json.loads((ROOT / "design/rapid/premed-focus.json").read_text(encoding="utf-8"))["rounds"]
+        actual = p.evaluate("""() => {
+          const original = JSON.parse(document.querySelector('#rapid-data').textContent).papers;
+          const qs = new Map(original.flatMap(p => p.items.map(q => [p.id+':'+q.n, q])));
+          const $ = sel => document.querySelector(sel);
+          const ids = [];
+          for (const group of JSON.parse($('#teacher-focus').textContent).rounds) {
+            for (const [index,id] of group.items.entries()) {
+              const q = qs.get(id);
+              if ($('#stem').textContent !== q.q || $('#position').textContent !== (index+1)+' / '+group.items.length ||
+                  !$('#feedback').hidden || $('#explanation').textContent || $('#answer').textContent) throw Error(id);
+              const choices = [...document.querySelectorAll('#choices button')];
+              if (choices.length !== q.o.length || choices.some((el,i) => el.lastChild.textContent !== q.o[i])) throw Error(id);
+              for (const letter of q.a) $('#choices [data-letter="'+letter+'"]').click();
+              if (q.type === '多选') $('#check').click();
+              if ($('#verdict').textContent !== '答对了' || !$('#explanation a')?.hash.startsWith('#topic-') ||
+                  $('#explanation a').hash !== $('#twins a').hash) throw Error(id);
+              if (id === 'w1:22' && (!$('#answer').textContent.includes('社会动员') ||
+                  !$('#explanation').textContent.includes('强化社区行动'))) throw Error('mixed strategies');
+              ids.push(id);
+              $('#next').click();
+            }
+          }
+          return ids;
+        }""")
+        self.assertEqual(actual, [i for g in groups for i in g["items"]])
+        self.assertIn("独立答对 71 题", p.inner_text("#finish-detail"))
+        self.assertEqual(p.get_attribute("#finish-actions a", "href"), "./index.html#teacher")
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
+
+    def test_premed_focus_resume_and_shared_families(self):
+        p = self.page
+        self.visit("premed")
+        p.tap("#next")
+        prior = p.inner_text("#number")
+        self.visit("premed", "?paper=w1&n=7")
+        p.tap("#star")
+        self.visit("premed", "?set=focus")
+        self.assertEqual(p.inner_text("#marked"), "已标记 0")
+        self.assertIn("第 13 题", p.inner_text("#number"))
+        p.tap("[data-letter=A]")
+        self.assertFalse(p.is_visible("#answer"))
+        self.assertFalse(p.is_visible("#explanation"))
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 1")
+        p.tap("#star")
+        p.tap("#next")
+        second = p.inner_text("#stem")
+        p.reload()
+        self.assertEqual(p.inner_text("#stem"), second)
+        p.tap("#wrong")
+        p.tap("[data-letter=E]")
+        self.assertEqual(p.inner_text("#wrong"), "错题回练 0")
+        p.tap("#back")
+        self.assertEqual(p.inner_text("#stem"), second)
+        p.tap("#back")
+        self.assertEqual(p.inner_text("#number"), prior)
+        self.assertEqual(p.inner_text("#marked"), "已标记 2")
+        p.tap("#about summary")
+        p.tap("#lectures-switch")
+        self.assertEqual(p.inner_text("#stem"), second)
+        self.visit("premed", "?paper=w3&n=24")
+        self.assertEqual(p.inner_text("#record"), "独立答对")
+        self.assertEqual(p.get_attribute("#star", "aria-pressed"), "true")
+        self.visit("premed", "?set=focus&at=ppt6:P57")
+        self.assertEqual(p.inner_text("#stem"), second)
+        self.visit("premed", "?set=focus&at=w1:22")
+        p.tap("#reveal")
+        p.tap("#explanation a")
+        p.wait_for_url("**/premed/index.html#topic-strategy")
+        p.wait_for_selector("#topic-strategy + div")
+        p.tap('[data-original="w1:22"]')
+        p.wait_for_url("**/premed/rapid.html?set=focus")
+        self.assertIn("第 22 题", p.inner_text("#number"))
+        self.assertFalse(p.is_visible("#answer"))
+        self.visit("premed", extra=True)
+        self.assertEqual(p.inner_text("#marked"), "已标记 0")
+
+    def test_premed_focus_deep_links_and_invalid_index(self):
+        p = self.page
+        p.goto(self.base + "premed/index.html#topic-bill")
+        self.assertTrue(p.is_visible("#topic-bill + div"))
+        self.assertFalse(p.is_visible("#topic-bill + div ol"))
+        p.tap("#topic-bill + div details summary")
+        self.assertIn("56000", p.inner_text("#topic-bill + div ol"))
+        self.assertIn("44000", p.inner_text("#topic-bill + div ol"))
+        p.goto(self.base + "premed/index.html#topic-food-table")
+        self.assertEqual(p.locator("#topic-food-table + div tbody tr:visible").count(), 4)
+        self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        source = (ROOT / "premed/rapid.html").read_text(encoding="utf-8")
+        prefix, payload = source.split('<script id="teacher-focus"')
+        bad = prefix + '<script id="teacher-focus"' + payload.replace('"w4:13"', '"ppt6:P57"', 1)
+        p.route("**/bad-focus.html*", lambda r: r.fulfill(content_type="text/html; charset=utf-8", body=bad))
+        p.goto(self.base + "bad-focus.html?set=focus")
+        self.assertIn("重点索引不完整", p.inner_text("body"))
+        self.assertTrue(p.is_visible("#question"))
+        self.assertFalse(p.is_visible("#error"))
+        self.assertFalse(p.url.endswith("?set=focus"))
+        self.assertEqual(p.inner_text("#coverage"), "先练重复题")
 
     def test_storage_failure_and_missing_key(self):
         p = self.page
