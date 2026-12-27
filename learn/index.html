@@ -6,6 +6,17 @@
 <meta name="theme-color" content="#f5f2eb">
 <meta name="description" content="医学影像、诊断学、心电与口腔等学科的复习学习台入口。">
 <title>学习台 · 总入口</title>
+<script>
+// A streamed return from the quiz can reveal a partially built hub in WebKit.
+// Avoid capturing that one frame. Fully loaded pages keep the desk transition.
+window.addEventListener('pagereveal', ({viewTransition}) => {
+  if (!viewTransition || document.readyState !== 'loading') return;
+  viewTransition.ready.catch(error => {
+    if (error.name !== 'AbortError') throw error;
+  });
+  viewTransition.skipTransition();
+});
+</script>
 <style>
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

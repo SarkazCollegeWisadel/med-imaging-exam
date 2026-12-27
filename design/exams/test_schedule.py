@@ -131,6 +131,36 @@ class ExamDeskTest(unittest.TestCase):
                 self.jump(p, "2027-01-04T00:00:00")
                 self.assertEqual(p.text_content("#oral-theory-exam .exam-countdown"), "今天 08:30")
 
+    def test_hub_skips_only_an_early_incoming_transition(self):
+        # A streamed navigation can reveal the hub before the initial question
+        # is parsed. WebKit on Windows crashed when returning from rapid.html.
+        p = self.page("premed/rapid.html?set=focus", "2026-12-27T19:00:00", width=768)
+        probe = """<script>
+          window.skipped = [];
+          window.simulateReveal = () => {
+            const event = new Event("pagereveal");
+            let reject;
+            event.viewTransition = {
+              ready: new Promise((_, fail) => { reject = fail; }),
+              skipTransition() {
+                skipped.push(document.readyState);
+                reject(new DOMException("Transition skipped", "AbortError"));
+              }
+            };
+            dispatchEvent(event);
+          };
+          dispatchEvent(new Event("pagereveal"));
+          simulateReveal();
+        </script>"""
+        html = (ROOT / HUB).read_text(encoding="utf-8").replace("</head>",probe+"</head>",1)
+        p.route(self.base+HUB, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=html))
+        p.click(".desk-back")
+        p.wait_for_selector("#v-prompt")
+        p.evaluate("simulateReveal()")
+        self.assertEqual(p.evaluate("window.skipped"), ["loading"])
+        p.click("#v-options button:last-child")
+        self.assertEqual(p.inner_text("#v-status"), "选对了。")
+
     def test_video_priority_and_archive_without_reload(self):
         p = self.page(HUB, "2026-12-29T13:59:59", "America/Toronto", 390, running=True)
         p.click("#v-options button")
